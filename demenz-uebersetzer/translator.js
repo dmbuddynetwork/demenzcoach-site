@@ -49,7 +49,10 @@
 
   const button = (text, className, onClick, attributes = {}) => {
     const node = element('button', { className, text, attributes: { type: 'button', ...attributes } });
-    node.addEventListener('click', onClick);
+    node.addEventListener('click', (event) => {
+      if (node.classList.contains('translator-chip') && event.detail > 1) return;
+      onClick(event);
+    });
     return node;
   };
 
@@ -737,7 +740,7 @@
     const status = element('p', { className: 'translator-ai-status', attributes: { role: 'status' } });
     const box = element('div', { className: 'translator-ai' });
     const waiting = aiWaiting();
-    const run = async () => {
+    const run = async (manual = false) => {
       ask.disabled = true;
       ask.hidden = auto;
       // Automatisch: Die Warte-Ansicht sagt schon, dass die Antwort geschrieben wird (kein doppelter Text).
@@ -766,7 +769,7 @@
           if (invitation) node.after(invitation);
         }
         document.body.classList.remove('translator-answers-seen');
-        if (!auto) {
+        if (!auto || manual) {
           focus.setAttribute('tabindex', '-1');
           focus.focus({ preventScroll: true });
           top.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
@@ -800,6 +803,15 @@
         output.querySelector('.translator-suggest')?.remove();
         return;
       }
+      // Auch bei unvollständigen Antworten darf ein empfangenes Sicherheitssignal
+      // nicht zusammen mit den ungültigen Beratungsfeldern verschwinden.
+      if (result.safetyLevel === 'urgent' || (result.safetyLevel === 'concern' && (ui?.gradedSafety === false || !result.safetyMessage))) {
+        box.querySelector('.safety-note')?.remove();
+        box.prepend(urgentNote(data.safetySignals.text));
+      } else if (result.safetyLevel === 'concern' && result.safetyMessage) {
+        box.querySelector('.safety-note')?.remove();
+        box.prepend(element('aside', { className: 'safety-note', attributes: { role: 'note' } }, [element('span', { text: result.safetyMessage })]));
+      }
       // Ohne Treffer gibt es darunter die Gefühle-Auswahl: dorthin führen statt nur „später“.
       const next = source === 'unknown' ? ' Wähle unten, was du bei der Person spürst.' : '';
       status.textContent = tr(result.reason === 'busy'
@@ -810,7 +822,7 @@
       ask.disabled = false;
       onFail();
     };
-    const ask = button('KI fragen', 'button translator-ai-button', run);
+    const ask = button('KI fragen', 'button translator-ai-button', () => run(true));
     // Bei einem Fehler steht erst die Erklärung, dann der Knopf zum erneuten Versuch.
     box.append(...(auto ? [status, ask] : [ask, status]));
     if (!auto) box.append(element('p', { className: 'translator-ai-note', text: 'Dein Satz geht dafür an OpenAI. Wir speichern ihn nicht. Bitte ohne Namen.' }));
@@ -1247,6 +1259,9 @@
     chip.addEventListener('click', (event) => {
       // Links funktionieren auch ohne JavaScript und mit „in neuem Tab öffnen“.
       if (chip.tagName === 'A' && (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
+      // Nach dem ersten Klick kann das Formular verrutschen. Ein zweiter Klick
+      // derselben Mehrfachaktivierung darf dann keine fremde Kachel öffnen.
+      if (event.detail > 1) { event.preventDefault(); return; }
       const entry = entryByKey.get(chip.dataset.translatorKey);
       if (entry) { event.preventDefault(); show(entry, 'chip'); }
     });
