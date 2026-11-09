@@ -4,6 +4,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
+const { execFileSync } = require('node:child_process');
+const { createHash } = require('node:crypto');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const base = new URL(process.env.SITE_URL || 'http://127.0.0.1:8912').origin;
 const output = process.env.QA_OUTPUT || fs.mkdtempSync(path.join(os.tmpdir(), 'dc-webapp-'));
@@ -11,6 +13,16 @@ fs.mkdirSync(output, { recursive: true });
 const valid = { kind: 'answer', safetyLevel: 'standard', meaning: 'Fiktive Bedeutung.',
   phrases: ['Fiktiver Testsatz.'], nextStep: 'Fiktiver Schritt.', avoid: 'Fiktiver Gegenbeispielsatz.' };
 const results = [];
+const revision = () => {
+  const git = args => execFileSync('git', args, { cwd: path.resolve(__dirname, '..'), encoding: 'utf8' }).trim();
+  return { sha: git(['rev-parse', 'HEAD']), tree: git(['rev-parse', 'HEAD^{tree}']),
+    clean: !git(['status', '--porcelain']), files: Object.fromEntries([
+      'demenz-uebersetzer/translator.js', 'demenz-uebersetzer/translator-ai.js', 'start/start.js',
+      'einfach.css', 'scripts/validate-webapp-usecases.cjs'
+    ].map(file => [file, createHash('sha256').update(fs.readFileSync(path.resolve(__dirname, '..', file))).digest('hex')])) };
+};
+const startedAt = new Date().toISOString(), startRevision = revision();
+if (process.env.QA_REQUIRE_CLEAN === '1') assert.ok(startRevision.clean, 'a clean fixed checkout is required');
 (async () => {
   const browser = await chromium.launch({ headless: true,
     ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}) });
@@ -39,6 +51,7 @@ const results = [];
     page.setDefaultTimeout(6000);
     page.on('pageerror', error => errors.push(error.message));
     const check = async (name, run) => {
+      if (process.env.QA_FILTER && !new RegExp(process.env.QA_FILTER).test(name)) return;
       errors = []; mode = 'answer'; response = valid; calls = [];
       try {
         await run();
@@ -50,7 +63,7 @@ const results = [];
         process.exitCode = 1;
       }
       console.log(`${results.at(-1).status.toUpperCase()}: ${name}`);
-      fs.writeFileSync(path.join(output, 'results.json'), JSON.stringify({ base,
+      fs.writeFileSync(path.join(output, 'results.json'), JSON.stringify({ base, startedAt, startRevision,
         mode: 'isolated browser; all remote services mocked or blocked', results }, null, 2));
     };
     const submit = async (text = 'Zyxwvu fiktiver Alltagsfall') => {
@@ -58,6 +71,55 @@ const results = [];
       await page.locator('#translator-input').press('Enter');
     };
     const open = async (route = '/de/') => page.goto(base + route);
+    const fullWarning = async route => {
+      const note = page.locator('#translator-result .safety-note').first();
+      await note.waitFor();
+      assert.ok(await note.isVisible());
+      const expected = await page.locator('#translator-data').evaluate(node => JSON.parse(node.textContent).safetySignals.text);
+      assert.equal(await note.locator(':scope > span').textContent(), expected, 'the complete existing localized warning remains unchanged');
+      for (const number of route === '/en/' ? ['911', '999'] : ['112']) {
+        assert.ok(await note.locator(`a[href="tel:${number}"]`).count());
+      }
+    };
+    for (const route of ['/de/', '/en/']) {
+      for (const [name, message] of [['blank', ' \n\t '], ['empty', ''], ['missing', undefined], ['null', null], ['object', {}], ['number', 1]]) {
+        for (const usableAnswer of [true, false]) {
+          await check(`Safety delta: ${name} ${usableAnswer ? 'valid' : 'invalid'} concern ${route}`, async () => {
+            response = { ...valid, safetyLevel: 'concern', safetyMessage: message,
+              ...(usableAnswer ? {} : { meaning: undefined }) };
+            await open(route); await submit(); await fullWarning(route);
+            const answerExpected = usableAnswer && (message == null || typeof message === 'string');
+            if (answerExpected) await page.locator('.translator-ai-answer').waitFor();
+            else await page.locator('.translator-ai-button:visible').waitFor();
+            assert.equal(await page.locator('.translator-ai-answer').count(), answerExpected ? 1 : 0);
+            assert.equal(await page.locator('.translator-plan-cta').count(), 0);
+            assert.ok(!(await page.locator('#translator-result').innerText()).includes('[object Object]'));
+          });
+        }
+      }
+      for (const [kind, level, message] of [
+        ['off_topic', 'urgent', 'SYNTHETISCHER SICHERHEITSHINWEIS'],
+        ['off_topic', 'concern', ' \t '], ['error', 'concern', {}],
+        ['unknown', 'concern', ' \n '], ['error', 'urgent', 'SYNTHETISCHER SICHERHEITSHINWEIS'],
+        ['unknown', 'concern', 'SYNTHETISCHER SICHERHEITSHINWEIS']
+      ]) {
+        const messageType = typeof message === 'string' ? (message.trim() ? 'usable-text' : 'blank') : typeof message;
+        await check(`Safety delta: ${kind}-${level} ${messageType} ${route}`, async () => {
+          response = { kind, safetyLevel: level, safetyMessage: message };
+          await open(route); await submit();
+          if (level === 'urgent' || route === '/en/' || typeof message !== 'string' || !message.trim()) await fullWarning(route);
+          else {
+            const note = page.locator('#translator-result .safety-note').first();
+            await note.waitFor(); assert.equal(await note.innerText(), message);
+          }
+          assert.equal(await page.locator('.translator-ai-answer, .translator-plan-cta').count(), 0);
+          const warnings = await page.locator('#translator-result .safety-note').allTextContents();
+          assert.ok(warnings.every(text => text.trim() && !text.includes('[object Object]')));
+          if (kind === 'off_topic') assert.ok((await page.locator('.translator-ai-status').innerText()).trim());
+          else await page.locator('.translator-ai-button:visible').waitFor();
+        });
+      }
+    }
     for (const width of [1280, 390]) {
       await check(`Keyboard retry focuses returned answer at ${width}px`, async () => {
         await page.setViewportSize({ width, height: 1000 });
@@ -217,6 +279,11 @@ const results = [];
       assert.ok((await b.locator('h1').innerText()).includes('ihn'));
       await a.close(); await b.close();
     });
-    console.log(JSON.stringify({ checks: results.length, passed: results.filter(x => x.status === 'passed').length, output }));
+    const endRevision = revision();
+    assert.deepEqual(endRevision, startRevision, 'the tested checkout must remain unchanged throughout the run');
+    fs.writeFileSync(path.join(output, 'results.json'), JSON.stringify({ base, startedAt, endedAt: new Date().toISOString(),
+      startRevision, endRevision, mode: 'isolated browser; all remote services mocked or blocked', results }, null, 2));
+    console.log(JSON.stringify({ checks: results.length, passed: results.filter(x => x.status === 'passed').length,
+      sha: startRevision.sha, tree: startRevision.tree, clean: startRevision.clean, output }));
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

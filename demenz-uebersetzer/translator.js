@@ -629,14 +629,22 @@
   // KI für Sätze, die die feste Liste nicht kennt. Bekannte Sätze bleiben auf dem Gerät;
   // unbekannte gehen automatisch an die KI (Hinweis unter dem Eingabefeld).
   const ai = window.DemenzTranslatorAI;
+  const aiSafetyNote = (result, ungraded = false) => {
+    const message = typeof result.safetyMessage === 'string' && result.safetyMessage.trim() ? result.safetyMessage : '';
+    if (result.safetyLevel === 'urgent' || ungraded || (result.safetyLevel === 'concern' && !message)) {
+      return urgentNote(data.safetySignals.text);
+    }
+    if (result.safetyLevel === 'concern') {
+      return element('aside', { className: 'safety-note', attributes: { role: 'note' } }, [element('span', { text: message })]);
+    }
+    return null;
+  };
   const aiAnswer = (result) => {
     const nodes = [];
     // Ohne Stufen (englische Seiten): bei jedem Sicherheitshinweis der KI derselbe feste Hinweis.
     const ungraded = ui?.gradedSafety === false && result.safetyLevel !== 'standard';
-    if (result.safetyLevel === 'urgent' || ungraded) nodes.push(urgentNote(data.safetySignals.text));
-    if (!ungraded && result.safetyLevel === 'concern' && result.safetyMessage) {
-      nodes.push(element('aside', { className: 'safety-note', attributes: { role: 'note' } }, [element('span', { text: result.safetyMessage })]));
-    }
+    const safetyNote = aiSafetyNote(result, ungraded);
+    if (safetyNote) nodes.push(safetyNote);
     // Gleich oben sagen, dass das von der KI kommt – nicht erst nach den Sätzen.
     nodes.push(element('p', { className: 'translator-ai-label', text: 'Antwort der KI. Prüfe, ob sie zu euch passt.' }));
     const first = element('h3', { className: 'translator-step', text: 'Was dahintersteckt', attributes: { tabindex: '-1' } });
@@ -797,20 +805,18 @@
         note.focus({ preventScroll: true });
         return;
       }
+      // Sicherheit geht auch bei widersprüchlichen Antworttypen vor: Die
+      // Off-topic-Hilfe oder ein Fehler darf den Hinweis nicht verdrängen.
+      const safetyNote = aiSafetyNote(result, ui?.gradedSafety === false && result.safetyLevel === 'concern');
+      if (safetyNote) {
+        box.querySelector('.safety-note')?.remove();
+        box.prepend(safetyNote);
+      }
       if (result.kind === 'off_topic') {
         status.textContent = tr('Dazu kann der Übersetzer nicht helfen. Tippe einen Satz ein, den die Person mit Demenz gesagt hat.');
         output.querySelector('.translator-fallback')?.remove();
         output.querySelector('.translator-suggest')?.remove();
         return;
-      }
-      // Auch bei unvollständigen Antworten darf ein empfangenes Sicherheitssignal
-      // nicht zusammen mit den ungültigen Beratungsfeldern verschwinden.
-      if (result.safetyLevel === 'urgent' || (result.safetyLevel === 'concern' && (ui?.gradedSafety === false || !result.safetyMessage))) {
-        box.querySelector('.safety-note')?.remove();
-        box.prepend(urgentNote(data.safetySignals.text));
-      } else if (result.safetyLevel === 'concern' && result.safetyMessage) {
-        box.querySelector('.safety-note')?.remove();
-        box.prepend(element('aside', { className: 'safety-note', attributes: { role: 'note' } }, [element('span', { text: result.safetyMessage })]));
       }
       // Ohne Treffer gibt es darunter die Gefühle-Auswahl: dorthin führen statt nur „später“.
       const next = source === 'unknown' ? ' Wähle unten, was du bei der Person spürst.' : '';
