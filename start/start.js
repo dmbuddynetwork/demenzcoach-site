@@ -327,7 +327,7 @@
 
   // ---- Ergebnis mit Zeitstrahl (wie Noom: Prognose mit Datum, hier ehrlich: Momente, für die du Sätze hast) --
   function resultScreen() {
-    if (!completed) { completed = true; track("quiz_complete", "Lead"); }
+    if (!completed) { completed = true; track("quiz_complete", "Lead"); window.DemenzTeller?.stage("complete"); }
     const short = (date) => new Intl.DateTimeFormat("de-DE", { day: "numeric", month: "short" }).format(date).replace(".", "");
     const points = [[1, "Heute"], [7, short(inDays(7))], [10, short(inDays(28))], [18, short(inDays(84))]];
     const width = 320;
@@ -656,6 +656,7 @@
     if (name !== "plan") track(`quiz_${name}`);
   }
   function go(name, { replace = false } = {}) {
+    if (isQuestion(current)) window.DemenzTeller?.stage("first_answer");
     history[replace ? "replaceState" : "pushState"]({ screen: name }, "", location.href);
     render(name);
   }

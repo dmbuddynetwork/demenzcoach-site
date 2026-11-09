@@ -213,10 +213,12 @@ async function startCheckout(email) {
   try {
     const token = await state.user.getIdToken();
     const deal = state.plan === "yearly" && currentDeal() ? window.DemenzAngebot.forCheckout() : null;
+    await window.DemenzTeller?.ready;
     const session = await api("/session", {
       method: "POST",
       token,
       body: { plan: state.plan, termsVersion: state.offer?.textVersions?.terms, source: state.source, campaign: state.campaign,
+        ...window.DemenzTeller?.attribution(),
         ...(deal ? { offer: deal } : {}), ...(email ? { email } : {}) }
     });
     renderSummary(session.trialDays, session.firstYear);
