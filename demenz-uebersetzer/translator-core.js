@@ -227,7 +227,11 @@
       // Gefühl der erkrankten Person behandeln. Es gelten vorhandene Schutztexte.
       const harm = original.match(/ (ich|sie|er) (?:(?:koennte|kann|will|werde|wird) )?(?:ihr|ihm|mir|dir|sie|ihn|jemandem) (?:(?:etwas|was) (?:antue|antun|antut)|(?:weh ?tue|weh ?tun|weh ?tut)|verletz[a-z]*)\b/);
       if (harm) {
-        const ownRisk = /^ ich (?:habe angst|fuerchte|befuerchte) /.test(original) && harm[1] === 'ich';
+        // Die eigene Befürchtung muss unmittelbar zum drohenden Ich gehören.
+        // Hier keine Satz-/Zitatgrenzen wegfalten: fremde direkte Rede ist unklar.
+        const ownThought = fold(input).trim().match(/^ich[ \t]+(?:habe[ \t]+angst|fuerchte|befuerchte)[ \t]*,?[ \t]*(?:dass[ \t]+)?(ich[ \t]+[^\r\n]*)/);
+        const ownRisk = harm[1] === 'ich' && Boolean(ownThought
+          && ownThought[1].replace(/[ \t]+/g, ' ').startsWith(harm[0].trim()));
         const protection = ownRisk ? data.entries.find((entry) => entry.key === 'erschoepft' && entry.safetyOnly && entry.selfCare) : null;
         return { entry: protection ?? null, alternatives: [], also: [], feeling: null, mood: null,
           safetyHit: true, protection: protection ? 'self' : 'clarify' };

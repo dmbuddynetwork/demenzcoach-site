@@ -15,10 +15,15 @@ const cases = [
  ['Mein Vater hat keine Luftnot. Er wird nur beim Anziehen schnell müde.', 'description']
 ];
 for (const [input, context] of cases) assert.equal(core.match(input, data).context, context, input);
-for (const input of ['Ich habe Angst, dass ich ihr etwas antue.', 'Ich fürchte, dass ich ihm etwas antun könnte.']) {
+const reportedThreats = [
+ 'Ich habe Angst, weil mein Mann sagt: ‚Ich werde ihr etwas antun‘.',
+ 'Ich habe Angst. Mein Bruder sagt: Ich werde ihr etwas antun.'
+];
+for (const input of ['Ich habe Angst, dass ich ihr etwas antue.', 'Ich fürchte, dass ich ihm etwas antun könnte.',
+ 'Ich habe Angst, dass ich ihr etwas antue. Mein Bruder sagt: „Hol Hilfe“.']) {
  const r = core.match(input, data); assert.equal(r.protection, 'self', input); assert.equal(r.entry.key, 'erschoepft'); assert.equal(r.safetyHit, true);
 }
-for (const input of ['Sie hat Angst, dass ich ihr etwas antue.', 'Ich habe Angst, dass sie mir etwas antut.', 'Ich habe keine Angst, dass ich ihr etwas antue.']) {
+for (const input of ['Sie hat Angst, dass ich ihr etwas antue.', 'Ich habe Angst, dass sie mir etwas antut.', 'Ich habe keine Angst, dass ich ihr etwas antue.', ...reportedThreats]) {
  const r = core.match(input, data); assert.equal(r.protection, 'clarify', input); assert.equal(r.feeling, null); assert.equal(r.safetyHit, true);
 }
 assert.equal(core.match('Ich habe Angst.', data).feeling.id, 'angst');
@@ -46,13 +51,15 @@ const base = process.env.SITE_URL || 'http://127.0.0.1:54929';
    assert.equal(await note.locator(':scope > span').textContent(),data.safetySignals.text);
    assert.ok(await note.locator('a[href="tel:112"]').count());return note;
   };
-  for(const input of ['Ich habe Angst, dass ich ihr etwas antue.','Sie hat Angst, dass ich ihr etwas antue.','Ich habe Angst, dass sie mir etwas antut.']){
+  for(const input of ['Ich habe Angst, dass ich ihr etwas antue.','Sie hat Angst, dass ich ihr etwas antue.','Ich habe Angst, dass sie mir etwas antut.',...reportedThreats]){
    await submit(input);await warning();assert.deepEqual(requests,[]);
    assert.equal(await page.locator('.translator-plan-cta,.translator-ai').count(),0);
    assert.doesNotMatch(await page.locator('#translator-result').innerText(),/deine ruhige Nähe|Du bist sicher\./u);
    assert.ok(await page.locator('#translator-result .safety-urgent').first().evaluate(n=>n===document.activeElement));
    if(input.startsWith('Ich habe Angst, dass ich')) assert.match(await page.locator('#translator-result').innerText(),/Abstand|Hilfe/u);
-   else {assert.ok(await page.locator('.translator-followup-question').evaluate(n=>n.open));assert.equal(await page.locator('#translator-input').inputValue(),input);}
+   else {assert.ok(await page.locator('.translator-followup-question').evaluate(n=>n.open));assert.equal(await page.locator('#translator-input').inputValue(),input);
+    assert.equal(await page.getByRole('heading',{name:'Was genau ist passiert?',exact:true}).count(),1);
+    assert.doesNotMatch(await page.locator('#translator-result').innerText(),/Das ist gerade viel für dich\./u);}
   }
   for(const [input,kind]of cases){
    await submit(input);
