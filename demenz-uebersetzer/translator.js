@@ -239,7 +239,8 @@
         const value = JSON.parse(raw);
         if (!exactFields(value, ['version', 'items']) || value.version !== 1
           || !Array.isArray(value.items) || value.items.length > 20) return { ok: false, items: [] };
-        return { ok: true, items: value.items.map(normalizeHelpful).filter(Boolean) };
+        const items = value.items.map(normalizeHelpful);
+        return items.some((item) => !item) ? { ok: false, items: [] } : { ok: true, items };
       } catch { return { ok: false, items: [] }; }
     },
     write(items) {
@@ -690,7 +691,7 @@
     formStartParent.insertBefore(overview, formStartNext);
     overview.after(message);
     const announce = (text) => { message.textContent = text; message.hidden = false; };
-    const focusList = () => (overview.querySelector('button') || input).focus({ preventScroll: true });
+    const focusList = () => ((!overview.hidden && overview.querySelector('button')) || input).focus({ preventScroll: true });
     const erase = (item) => {
       const ok = item ? helpfulStore.remove(item) : helpfulStore.clear();
       if (!ok) { announce(helpfulCopy.removeFailed); return; }

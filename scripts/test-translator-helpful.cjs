@@ -82,7 +82,8 @@ const server = http.createServer((req, res) => {
       await home();
       const legacy = JSON.stringify([{ key: 'mutter', says: 'Wo ist meine Mutter?', text: 'Ich bin bei dir.' }]);
       await page.evaluate(({ phraseKey, legacy }) => localStorage.setItem(phraseKey, legacy), { phraseKey, legacy });
-      assert.equal(await store(), null); assert.equal(await overview().isVisible(), false); checks++;
+      assert.equal(await store(), null); assert.equal(await overview().isVisible(), false);
+      checks++;
       await open();
       await page.getByText('„Ja, merken“ speichert die Antwort in diesem Browser, sichtbar für alle, die ihn nutzen.', { exact: true }).waitFor();
       assert.equal(await store(), null); await mark();
@@ -124,8 +125,11 @@ const server = http.createServer((req, res) => {
       assert.equal(await page.evaluate(() => document.activeElement.classList.contains('translator-helpful-open')), true); checks++;
       await overview().getByRole('button', { name: 'Alle hilfreichen Antworten löschen', exact: true }).click();
       assert.equal(await store(), null); assert.equal(await overview().isVisible(), false);
+      assert.equal(await page.locator('#translator-input').evaluate(node => node === document.activeElement), true);
       assert.equal(await page.evaluate(key => localStorage.getItem(key), phraseKey), legacy); checks++;
       if (width === 390) {
+        await open(); await mark(); await home(); await overview().locator('.translator-helpful-remove').click();
+        assert.equal(await store(), null); assert.equal(await page.locator('#translator-input').evaluate(node => node === document.activeElement), true); checks++;
         await open(); await page.evaluate(() => { window.__storageFault = 'write'; });
         await page.getByRole('button', { name: 'Ja, merken', exact: true }).click();
         await page.getByText('Das Merken konnte nicht bestätigt werden. Bitte erneut versuchen.', { exact: true }).waitFor();
@@ -147,6 +151,16 @@ const server = http.createServer((req, res) => {
           { kind: 'ai', language: 'de', answer: { meaning: 'No.', phrases: ['No.'], avoid: 'No.', nextStep: '', safetyLevel: 'urgent' } },
           { kind: 'ai', language: 'de', answer: { meaning: 'No.', phrases: ['No.'], avoid: 'No.', nextStep: '', safetyLevel: 'standard', input: 'must reject' } }
         ] })), { key: helpfulKey, unsafeKey });
+        await home(); await overview().getByText('Die gemerkten Antworten konnten nicht gelesen werden.', { exact: true }).waitFor();
+        await overview().getByRole('button', { name: 'Alle hilfreichen Antworten löschen', exact: true }).click(); assert.equal(await store(), null); checks++;
+        await page.evaluate(key => localStorage.setItem(key, JSON.stringify({ version: 1, items: [
+          { kind: 'ai', language: 'de', answer: { meaning: 'No.', phrases: ['No.'], avoid: 'No.', nextStep: '', safetyLevel: 'standard', input: 'must reject' } }
+        ] })), helpfulKey);
+        await home(); await overview().getByText('Die gemerkten Antworten konnten nicht gelesen werden.', { exact: true }).waitFor();
+        await overview().getByRole('button', { name: 'Alle hilfreichen Antworten löschen', exact: true }).click(); assert.equal(await store(), null); checks++;
+        await page.evaluate(({ key, unsafeKey }) => localStorage.setItem(key, JSON.stringify({ version: 1, items: [
+          { kind: 'catalog', language: 'de', key: 'no-longer-in-catalog', goal: '' }, { kind: 'catalog', language: 'de', key: unsafeKey, goal: 'jetzt' }
+        ] })), { key: helpfulKey, unsafeKey });
         await home(); assert.equal(await overview().locator('.translator-helpful-open').count(), 0);
         assert.equal(await overview().getByText('Diese vorbereitete Antwort ist nicht mehr verfügbar.', { exact: true }).count(), 2); checks++;
         const safeAI = { kind: 'ai', language: 'de', answer: { meaning: 'Ein gespeicherter Text.', phrases: ['<img src=x onerror="window.__unsafe=1">'], avoid: 'Nein.', nextStep: '', safetyLevel: 'standard' } };
@@ -157,7 +171,10 @@ const server = http.createServer((req, res) => {
         const second = await context.newPage(); second.setDefaultTimeout(12000); await home('de', second);
         await open(); await mark(); await second.locator('.translator-helpful').waitFor();
         assert.equal(await second.locator('.translator-helpful-open').count(), 1); assert.equal(await second.evaluate(() => Boolean(document.activeElement.closest('.translator-helpful'))), false);
-        await second.getByRole('button', { name: 'Alle hilfreichen Antworten löschen', exact: true }).click(); await home(); assert.equal(await store(), null); await second.close(); checks++;
+        await home(); await overview().locator('.translator-helpful-open').focus();
+        await second.getByRole('button', { name: 'Alle hilfreichen Antworten löschen', exact: true }).click();
+        await page.waitForFunction(() => document.activeElement === document.getElementById('translator-input'));
+        assert.equal(await store(), null); await second.close(); checks++;
         const twenty = Array.from({ length: 20 }, (_, i) => ({ ...safeAI, answer: { ...safeAI.answer, phrases: [`Satz ${i}.`] } }));
         await page.evaluate(({ key, items }) => localStorage.setItem(key, JSON.stringify({ version: 1, items })), { key: helpfulKey, items: twenty });
         await open({ ai: true }); await mark(); assert.equal((await store()).items.length, 20); assert.equal((await store()).items[0].answer.phrases[0], 'Ich bin bei dir.'); checks++;
