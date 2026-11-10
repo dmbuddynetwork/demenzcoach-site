@@ -27,8 +27,10 @@
   const formStartNext = form.nextSibling;
   const initialPlaceholder = input.getAttribute('placeholder') ?? '';
   let syncChat = () => {};
+  let syncHelpful = () => {};
   const setViewState = (state) => {
     document.body.dataset.translatorState = state;
+    syncHelpful();
     requestAnimationFrame(() => syncChat());
     if (!homeHeading) return;
     homeHeading.hidden = state !== 'input';
@@ -184,6 +186,96 @@
     return { toggle, block, open, refresh, addAI };
   };
 
+  // Separate from savedPhrases: explicitly requested browser-local answer copies.
+  // No original input, personalization settings, sharing data or network writes.
+  const helpfulKey = 'demenzcoach.helpfulAnswers.v1';
+  const helpfulLanguage = ui?.lang || 'de';
+  const helpfulCopy = helpfulLanguage === 'de' ? {
+    title: 'Deine hilfreichen Antworten', ai: 'Gemerkte KI-Antwort', open: 'Antwort öffnen',
+    notice: '„Ja, merken“ speichert die Antwort in diesem Browser, sichtbar für alle, die ihn nutzen.',
+    yes: 'Ja, merken', saved: 'Antwort gemerkt.', failed: 'Das Merken konnte nicht bestätigt werden. Bitte erneut versuchen.',
+    local: 'Nur in diesem Browser gespeichert.', remove: 'Entfernen', clear: 'Alle hilfreichen Antworten löschen',
+    removed: 'Antwort entfernt.', cleared: 'Hilfreiche Antworten gelöscht.',
+    removeFailed: 'Das Löschen konnte nicht bestätigt werden.', broken: 'Die gemerkten Antworten konnten nicht gelesen werden.',
+    unavailable: 'Diese vorbereitete Antwort ist nicht mehr verfügbar.',
+    history: 'Gemerkte KI-Antwort. Prüfe, ob sie noch zu eurer Situation passt.'
+  } : helpfulLanguage === 'en' ? {
+    title: 'Your helpful answers', ai: 'Saved AI answer', open: 'Open answer',
+    notice: '“Yes, save” keeps this answer in this browser, visible to anyone who uses it.',
+    yes: 'Yes, save', saved: 'Answer saved.', failed: 'Saving could not be confirmed. Please try again.',
+    local: 'Saved only in this browser.', remove: 'Remove', clear: 'Delete all helpful answers',
+    removed: 'Answer removed.', cleared: 'Helpful answers deleted.',
+    removeFailed: 'Deletion could not be confirmed.', broken: 'Your saved answers could not be read.',
+    unavailable: 'This prepared answer is no longer available.',
+    history: 'Saved AI answer. Check whether it still fits your situation.'
+  } : null;
+  const exactFields = (value, keys) => value && typeof value === 'object' && !Array.isArray(value)
+    && Object.keys(value).length === keys.length && keys.every((key) => Object.hasOwn(value, key));
+  const helpfulText = (text, max, allowEmpty = false) => typeof text === 'string'
+    && text.length <= max && (allowEmpty || text.trim().length > 0);
+  const normalizeHelpful = (item) => {
+    if (!item || !['de', 'en'].includes(item.language)) return null;
+    if (item.kind === 'catalog' && exactFields(item, ['kind', 'language', 'key', 'goal'])
+      && typeof item.key === 'string' && /^[a-z0-9-]{1,60}$/u.test(item.key)
+      && ['', 'jetzt', 'verstehen', 'tipps'].includes(item.goal)) {
+      return { kind: 'catalog', language: item.language, key: item.key, goal: item.goal };
+    }
+    if (item.kind !== 'ai' || !exactFields(item, ['kind', 'language', 'answer'])) return null;
+    const answer = item.answer;
+    if (!exactFields(answer, ['meaning', 'phrases', 'avoid', 'nextStep', 'safetyLevel'])
+      || answer.safetyLevel !== 'standard' || !helpfulText(answer.meaning, 1600)
+      || !Array.isArray(answer.phrases) || !answer.phrases.length || answer.phrases.length > 3
+      || !answer.phrases.every((phrase) => helpfulText(phrase, 1000))
+      || !helpfulText(answer.avoid, 1000) || !helpfulText(answer.nextStep, 1600, true)) return null;
+    return { kind: 'ai', language: item.language, answer: { meaning: answer.meaning,
+      phrases: [...answer.phrases], avoid: answer.avoid, nextStep: answer.nextStep, safetyLevel: 'standard' } };
+  };
+  const helpfulStore = {
+    read() {
+      try {
+        const raw = localStorage.getItem(helpfulKey);
+        if (raw === null) return { ok: true, items: [] };
+        if (raw.length > 120000) return { ok: false, items: [] };
+        const value = JSON.parse(raw);
+        if (!exactFields(value, ['version', 'items']) || value.version !== 1
+          || !Array.isArray(value.items) || value.items.length > 20) return { ok: false, items: [] };
+        return { ok: true, items: value.items.map(normalizeHelpful).filter(Boolean) };
+      } catch { return { ok: false, items: [] }; }
+    },
+    write(items) {
+      try {
+        const normalized = items.slice(0, 20).map(normalizeHelpful);
+        if (normalized.some((item) => !item)) return false;
+        const value = JSON.stringify({ version: 1, items: normalized });
+        if (value.length > 120000) return false;
+        if (normalized.length) {
+          localStorage.setItem(helpfulKey, value);
+          return localStorage.getItem(helpfulKey) === value;
+        }
+        localStorage.removeItem(helpfulKey);
+        return localStorage.getItem(helpfulKey) === null;
+      } catch { return false; }
+    },
+    add(item) {
+      const current = this.read(), normalized = normalizeHelpful(item);
+      if (!current.ok || !normalized) return false;
+      const encoded = JSON.stringify(normalized);
+      return this.write([normalized, ...current.items.filter((saved) => JSON.stringify(saved) !== encoded)]);
+    },
+    remove(item) {
+      const current = this.read();
+      return current.ok && this.write(current.items.filter((saved) => JSON.stringify(saved) !== JSON.stringify(item)));
+    },
+    clear() { return this.write([]); }
+  };
+  const helpfulCatalog = (entry) => entry && entryByKey.get(entry.key) === entry && !entry.safetyOnly
+    && !entry.safety && !entry.urgentLead && !(entry.safetyFirst?.length);
+  const helpfulAI = (result) => result.safetyLevel === 'standard' && !result.safetyMessage ? normalizeHelpful({
+    kind: 'ai', language: helpfulLanguage, answer: { meaning: result.meaning, phrases: result.phrases,
+      avoid: result.avoid, nextStep: result.nextStep ?? '', safetyLevel: result.safetyLevel }
+  }) : null;
+  let renderHelpful = () => {};
+
   const feedbackCopy = !ui ? {
     question: 'Was hat nicht gepasst?', situation: 'Die Situation wurde falsch verstanden.',
     wording: 'Die Formulierung passte nicht.', send: 'Mit deiner Auswahl sendest du uns den Grund.',
@@ -195,19 +287,23 @@
     saving: 'Saving …', saved: 'Thank you. Your choice has been saved.',
     missing: 'Confirmation is missing. Please try again.', skip: 'Continue without choosing', next: 'Continue'
   } : null;
-  const feedbackBlock = (result, retry, { allowShare = true, askReason = true, onContinue } = {}) => {
+  const feedbackBlock = (result, retry, { allowShare = true, askReason = true, onContinue, helpfulItem } = {}) => {
     const wrapper = element('div', { className: 'translator-feedback', attributes: { role: 'group', 'aria-label': 'War das hilfreich?' } }, [
       element('span', { text: 'War das hilfreich?' })
     ]);
     const answer = (helpful) => () => {
       track('translator_feedback', { result_key: result.key, helpful: helpful ? 'yes' : 'no' });
+      if (helpful && helpfulItem) {
+        if (!helpfulStore.add(helpfulItem)) { saveStatus.textContent = helpfulCopy.failed; return; }
+        renderHelpful();
+      }
       // Teilen erst nach „Ja“: eine Zeile weniger unter dem Ergebnis, und
       // gefragt wird genau dann, wenn es geholfen hat.
       // Der gedrückte Knopf verschwindet; damit Tastatur und Vorlesen nicht
       // ins Leere springen, bekommt der Dank-Satz den Fokus.
       const thanks = (text) => element('span', { text, attributes: { tabindex: '-1' } });
       if (helpful) {
-        const note = thanks(allowShare ? 'Danke! Teile es gern mit deiner Familie:' : 'Danke für die Rückmeldung.');
+        const note = thanks(helpfulItem ? helpfulCopy.saved : allowShare ? 'Danke! Teile es gern mit deiner Familie:' : 'Danke für die Rückmeldung.');
         wrapper.replaceChildren(note, ...(allowShare ? [shareBlock(result)] : []));
         note.focus({ preventScroll: true });
         return;
@@ -215,7 +311,7 @@
       const continueAfterFeedback = () => {
         if (onContinue) { onContinue(); return; }
         const asked = input.value.trim() || result.says || '';
-        const box = aiBox(asked, 'feedback');
+        const box = aiBox(asked, 'feedback', () => {}, { allowHelpful: Boolean(helpfulItem) });
         const note = thanks(retry
           ? 'Danke. Oben steht ein zweiter Versuch.'
           : (box ? 'Danke. Frag gern die KI nach einer Antwort für eure Lage:' : 'Danke für die Rückmeldung.'));
@@ -277,7 +373,9 @@
       wrapper.replaceChildren(question, element('span', { text: feedbackCopy.send }), ...choices, status, next);
       question.focus({ preventScroll: true });
     };
-    wrapper.append(withIcon(button('', 'translator-copy', answer(true)), '👍', 'Ja'), withIcon(button('', 'translator-copy', answer(false)), '👎', 'Nein'));
+    const saveStatus = element('span', { attributes: { role: 'status', 'aria-live': 'polite' } });
+    if (helpfulItem) wrapper.append(element('small', { className: 'translator-helpful-notice', text: helpfulCopy.notice }));
+    wrapper.append(withIcon(button('', 'translator-copy', answer(true)), '👍', helpfulItem ? helpfulCopy.yes : 'Ja'), withIcon(button('', 'translator-copy', answer(false)), '👎', 'Nein'), saveStatus);
     return wrapper;
   };
 
@@ -585,6 +683,72 @@
   };
   savedStore?.onChange(renderSaved);
 
+  // A return overview stays in the input view; opening an item never sends a request.
+  if (helpfulCopy) {
+    const overview = element('section', { className: 'translator-helpful', attributes: { 'aria-labelledby': 'translator-helpful-title', hidden: '' } });
+    const message = element('p', { className: 'translator-helpful-status', attributes: { role: 'status', 'aria-live': 'polite', hidden: '' } });
+    formStartParent.insertBefore(overview, formStartNext);
+    overview.after(message);
+    const announce = (text) => { message.textContent = text; message.hidden = false; };
+    const focusList = () => (overview.querySelector('button') || input).focus({ preventScroll: true });
+    const erase = (item) => {
+      const ok = item ? helpfulStore.remove(item) : helpfulStore.clear();
+      if (!ok) { announce(helpfulCopy.removeFailed); return; }
+      renderHelpful();
+      announce(item ? helpfulCopy.removed : helpfulCopy.cleared);
+      focusList();
+    };
+    const reopen = (item) => {
+      const valid = normalizeHelpful(item);
+      if (!valid) return;
+      if (valid.kind === 'catalog') {
+        const entry = entryByKey.get(valid.key);
+        if (!helpfulCatalog(entry)) { announce(helpfulCopy.unavailable); return; }
+        render(entry, { goal: valid.goal });
+        return;
+      }
+      setViewState('answer');
+      const { node, focus } = aiAnswer(valid.answer, { saved: true });
+      output.replaceChildren(node);
+      output.hidden = false;
+      document.body.classList.add('translator-has-result');
+      document.body.classList.remove('translator-answers-seen');
+      formBelow();
+      focusResult(focus);
+      output.scrollIntoView({ behavior: 'instant', block: 'start' });
+    };
+    syncHelpful = () => {
+      const state = document.body.dataset.translatorState;
+      const current = helpfulStore.read();
+      message.hidden = Boolean(state && state !== 'input') || !message.textContent;
+      overview.hidden = Boolean(state && state !== 'input') || (current.ok && !current.items.some((item) => item.language === helpfulLanguage));
+    };
+    renderHelpful = () => {
+      const current = helpfulStore.read();
+      const items = current.items.filter((item) => item.language === helpfulLanguage);
+      overview.replaceChildren(element('h2', { text: helpfulCopy.title, attributes: { id: 'translator-helpful-title' } }),
+        ...(!current.ok ? [element('p', { text: helpfulCopy.broken })] : []),
+        element('ul', {}, items.map((item) => {
+          const entry = item.kind === 'catalog' ? entryByKey.get(item.key) : null;
+          const available = item.kind === 'ai' || helpfulCatalog(entry);
+          const title = item.kind === 'ai' ? `${helpfulCopy.ai}: ${item.answer.phrases[0]}` : available ? entry.says : helpfulCopy.unavailable;
+          return element('li', {}, [
+            available ? button(title.length > 160 ? `${title.slice(0, 157)}…` : title, 'translator-copy translator-helpful-open', () => reopen(item), { 'aria-label': `${helpfulCopy.open}: ${title}` }) : element('span', { text: title }),
+            button(helpfulCopy.remove, 'translator-copy translator-helpful-remove', () => erase(item), { 'aria-label': `${helpfulCopy.remove}: ${title}` })
+          ]);
+        })),
+        button(helpfulCopy.clear, 'translator-copy translator-helpful-clear', () => erase(null)),
+        element('p', { text: helpfulCopy.local }));
+      syncHelpful();
+    };
+    window.addEventListener('storage', (event) => {
+      if (event.key !== helpfulKey && event.key !== null) return;
+      const restoreFocus = overview.contains(document.activeElement);
+      renderHelpful();
+      if (restoreFocus) focusList();
+    });
+  }
+
   // Gefühle als eigene Ergebnisse: Einstieg, wenn ein Satz unbekannt ist oder nicht passt.
   const feelingEntries = new Map((data.feelings ?? []).map((feeling) => [feeling.id, {
     key: `gefuehl-${feeling.id}`,
@@ -690,14 +854,14 @@
     }
     return null;
   };
-  const aiAnswer = (result) => {
+  const aiAnswer = (result, { saved = false, allowHelpful = true } = {}) => {
     const nodes = [];
     // Ohne Stufen (englische Seiten): bei jedem Sicherheitshinweis der KI derselbe feste Hinweis.
     const ungraded = ui?.gradedSafety === false && result.safetyLevel !== 'standard';
     const safetyNote = aiSafetyNote(result, ungraded);
     if (safetyNote) nodes.push(safetyNote);
     // Gleich oben sagen, dass das von der KI kommt – nicht erst nach den Sätzen.
-    nodes.push(element('p', { className: 'translator-ai-label', text: 'Antwort der KI. Prüfe, ob sie zu euch passt.' }));
+    nodes.push(element('p', { className: 'translator-ai-label', text: saved ? helpfulCopy.history : 'Antwort der KI. Prüfe, ob sie zu euch passt.' }));
     const first = element('h3', { className: 'translator-step', text: 'Was dahintersteckt', attributes: { tabindex: '-1' } });
     nodes.push(first, element('p', { className: 'translator-meaning', text: result.meaning }));
     nodes.push(element('h3', { className: 'translator-step', text: 'Das kannst du sagen' }));
@@ -711,8 +875,8 @@
     nodes.push(notesCard(disclaimer(true)));
     // Anonymes Teilen gibt es vorerst nur auf Deutsch (der Server bietet es sonst auch nicht an).
     if (ui?.anonShare !== false && result.share?.sentence && result.share?.token) nodes.push(shareBox(result.share));
-    if (feedbackCopy && result.safetyLevel === 'standard') {
-      nodes.push(feedbackBlock({ key: 'ai' }, null, { allowShare: false, onContinue: () => {
+    if (!saved && feedbackCopy && result.safetyLevel === 'standard') {
+      nodes.push(feedbackBlock({ key: 'ai' }, null, { allowShare: false, helpfulItem: helpfulCopy && allowHelpful ? helpfulAI(result) : null, onContinue: () => {
         setFollowupOpen(true);
         input.focus();
       } }));
@@ -800,7 +964,7 @@
     track('translator_ai', { step: 'limit', source });
     return true;
   };
-  const aiBox = (text, source, onFail = () => {}, { auto = false, localSafetyHit = false } = {}) => {
+  const aiBox = (text, source, onFail = () => {}, { auto = false, localSafetyHit = false, allowHelpful = true } = {}) => {
     if (!ai || !text || text.length < 2) return null;
     const status = element('p', { className: 'translator-ai-status', attributes: { role: 'status' } });
     const box = element('div', { className: 'translator-ai' });
@@ -819,7 +983,7 @@
       if (!box.isConnected) return;
       if (result.kind === 'answer' && Array.isArray(result.phrases)) {
         window.DemenzKiFreigabe?.noteAnswer();
-        const { node, focus, top } = aiAnswer(result);
+        const { node, focus, top } = aiAnswer(result, { allowHelpful: allowHelpful && !localSafetyHit });
         // Die allgemeinen Ersatz-Sätze und „Diesen Satz kenne ich noch nicht.“ braucht es neben der KI-Antwort nicht mehr.
         output.querySelector('.translator-fallback')?.remove();
         output.querySelector('.translator-near-group')?.remove();
@@ -1228,7 +1392,7 @@
 
     if (!result.safetyOnly) {
       if (result.feeling) nodes.push(feelingPicker('Anderes Gefühl?'));
-      nodes.push(feedbackBlock(result, retry, { askReason: !safetyHit && !safetyFirst }));
+      nodes.push(feedbackBlock(result, retry, { askReason: !safetyHit && !safetyFirst, helpfulItem: helpfulCopy && !safetyHit && !safetyFirst && helpfulCatalog(result) ? { kind: 'catalog', language: helpfulLanguage, key: result.key, goal: validGoals.has(goal) ? goal : '' } : null }));
       if (planUp) nodes.push(planUp);
       nodes.push(...offers(result, safetyHit, Boolean(planUp)));
     }
@@ -1383,6 +1547,7 @@
   } else openFromHash();
   window.addEventListener('hashchange', openFromHash);
   renderSaved();
+  renderHelpful();
 
   // Zurück von Kasse oder Anmeldung: den gemerkten Satz (nur sessionStorage dieses Tabs) gleich übersetzen.
   const pendingSentence = window.DemenzKiFreigabe?.takePending();
