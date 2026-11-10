@@ -184,7 +184,18 @@
     return { toggle, block, open, refresh, addAI };
   };
 
-  const feedbackBlock = (result, retry) => {
+  const feedbackCopy = !ui ? {
+    question: 'Was hat nicht gepasst?', situation: 'Die Situation wurde falsch verstanden.',
+    wording: 'Die Formulierung passte nicht.', send: 'Mit deiner Auswahl sendest du uns den Grund.',
+    saving: 'Wird gespeichert …', saved: 'Danke, deine Auswahl wurde gespeichert.',
+    missing: 'Bestätigung fehlt. Bitte versuche es erneut.', skip: 'Ohne Auswahl weiter', next: 'Weiter'
+  } : ui.lang === 'en' ? {
+    question: 'What did not fit?', situation: 'The situation was misunderstood.',
+    wording: 'The wording did not fit.', send: 'Choosing an option sends us the reason.',
+    saving: 'Saving …', saved: 'Thank you. Your choice has been saved.',
+    missing: 'Confirmation is missing. Please try again.', skip: 'Continue without choosing', next: 'Continue'
+  } : null;
+  const feedbackBlock = (result, retry, { allowShare = true, askReason = true, onContinue } = {}) => {
     const wrapper = element('div', { className: 'translator-feedback', attributes: { role: 'group', 'aria-label': 'War das hilfreich?' } }, [
       element('span', { text: 'War das hilfreich?' })
     ]);
@@ -196,22 +207,75 @@
       // ins Leere springen, bekommt der Dank-Satz den Fokus.
       const thanks = (text) => element('span', { text, attributes: { tabindex: '-1' } });
       if (helpful) {
-        const note = thanks('Danke! Teile es gern mit deiner Familie:');
-        wrapper.replaceChildren(note, shareBlock(result));
+        const note = thanks(allowShare ? 'Danke! Teile es gern mit deiner Familie:' : 'Danke für die Rückmeldung.');
+        wrapper.replaceChildren(note, ...(allowShare ? [shareBlock(result)] : []));
         note.focus({ preventScroll: true });
         return;
       }
-      const asked = input.value.trim() || result.says || '';
-      const box = aiBox(asked, 'feedback');
-      const note = thanks(retry
-        ? 'Danke. Oben steht ein zweiter Versuch.'
-        : (box ? 'Danke. Frag gern die KI nach einer Antwort für eure Lage:' : 'Danke für die Rückmeldung.'));
-      wrapper.replaceChildren(note, retry ? '' : (box || ''));
-      note.focus({ preventScroll: true });
-      if (retry) {
-        retry.addAI(box);
-        retry.open('feedback');
+      const continueAfterFeedback = () => {
+        if (onContinue) { onContinue(); return; }
+        const asked = input.value.trim() || result.says || '';
+        const box = aiBox(asked, 'feedback');
+        const note = thanks(retry
+          ? 'Danke. Oben steht ein zweiter Versuch.'
+          : (box ? 'Danke. Frag gern die KI nach einer Antwort für eure Lage:' : 'Danke für die Rückmeldung.'));
+        wrapper.replaceChildren(note, retry ? '' : (box || ''));
+        note.focus({ preventScroll: true });
+        if (retry) {
+          retry.addAI(box);
+          retry.open('feedback');
+        }
+      };
+      // Other translated interfaces retain their existing feedback flow until their
+      // own wording is ready; no German fallback strings appear in those interfaces.
+      if (!feedbackCopy || !askReason) { continueAfterFeedback(); return; }
+      wrapper.setAttribute('aria-label', feedbackCopy.question);
+      const question = thanks(feedbackCopy.question);
+      const status = element('span', { attributes: { role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true' } });
+      let saving = false;
+      let saved = false;
+      const choices = [];
+      const next = button(feedbackCopy.skip, 'translator-copy', () => {
+        if (!saving) continueAfterFeedback();
+      });
+      const choose = async (reason, selected) => {
+        if (saving || saved) return;
+        saving = true;
+        choices.forEach((choice) => choice.setAttribute('aria-disabled', 'true'));
+        next.setAttribute('aria-disabled', 'true');
+        status.textContent = feedbackCopy.saving;
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 8000);
+        try {
+          const endpoint = window.DemenzTranslatorAI?.endpoint;
+          if (!endpoint) throw new Error('unavailable');
+          const response = await fetch(`${endpoint}/feedback`, {
+            method: 'POST', mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ reason }), signal: controller.signal
+          });
+          if (!response.ok || (await response.json())?.ok !== true) throw new Error('unconfirmed');
+          saved = true;
+          selected.setAttribute('aria-pressed', 'true');
+          status.textContent = feedbackCopy.saved;
+        } catch {
+          // A lost acknowledgement can follow a successful write. Never claim
+          // that nothing was saved or retry automatically.
+          status.textContent = feedbackCopy.missing;
+        } finally {
+          clearTimeout(timer);
+          saving = false;
+          choices.forEach((choice) => choice.setAttribute('aria-disabled', String(saved)));
+          next.setAttribute('aria-disabled', 'false');
+          next.textContent = feedbackCopy.next;
+        }
+      };
+      for (const [reason, label] of [['situation_mismatch', feedbackCopy.situation], ['wording_mismatch', feedbackCopy.wording]]) {
+        const choice = button(label, 'translator-copy', () => choose(reason, choice), { 'aria-pressed': 'false' });
+        choices.push(choice);
       }
+      wrapper.replaceChildren(question, element('span', { text: feedbackCopy.send }), ...choices, status, next);
+      question.focus({ preventScroll: true });
     };
     wrapper.append(withIcon(button('', 'translator-copy', answer(true)), '👍', 'Ja'), withIcon(button('', 'translator-copy', answer(false)), '👎', 'Nein'));
     return wrapper;
@@ -647,6 +711,12 @@
     nodes.push(notesCard(disclaimer(true)));
     // Anonymes Teilen gibt es vorerst nur auf Deutsch (der Server bietet es sonst auch nicht an).
     if (ui?.anonShare !== false && result.share?.sentence && result.share?.token) nodes.push(shareBox(result.share));
+    if (feedbackCopy && result.safetyLevel === 'standard') {
+      nodes.push(feedbackBlock({ key: 'ai' }, null, { allowShare: false, onContinue: () => {
+        setFollowupOpen(true);
+        input.focus();
+      } }));
+    }
     return { node: element('div', { className: 'translator-ai-answer' }, nodes), focus: nodes[0].tagName === 'ASIDE' ? nodes[0] : first, top: nodes[0] };
   };
   // Hinweise in einer Karte: oben „Wann ein Gespräch nicht ausreicht“ (falls vorhanden), darunter die Haftungszeile.
@@ -1158,7 +1228,7 @@
 
     if (!result.safetyOnly) {
       if (result.feeling) nodes.push(feelingPicker('Anderes Gefühl?'));
-      nodes.push(feedbackBlock(result, retry));
+      nodes.push(feedbackBlock(result, retry, { askReason: !safetyHit && !safetyFirst }));
       if (planUp) nodes.push(planUp);
       nodes.push(...offers(result, safetyHit, Boolean(planUp)));
     }
