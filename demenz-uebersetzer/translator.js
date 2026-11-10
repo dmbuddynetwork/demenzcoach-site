@@ -741,6 +741,7 @@
         button(helpfulCopy.clear, 'translator-copy translator-helpful-clear', () => erase(null)),
         element('p', { text: helpfulCopy.local }));
       syncHelpful();
+      syncChat();
     };
     window.addEventListener('storage', (event) => {
       if (event.key !== helpfulKey && event.key !== null) return;
@@ -1625,9 +1626,13 @@
       const entryRect = entryPoint?.getBoundingClientRect() ?? inputRect;
       const inputVisible = entryRect.height > 0 && entryRect.bottom > 0 && entryRect.top < innerHeight;
       const wasHidden = chat.hidden;
+      const helpfulRect = document.querySelector('.translator-helpful:not([hidden])')?.getBoundingClientRect();
+      const helpfulVisible = helpfulRect?.height > 0 && helpfulRect.bottom > 0 && helpfulRect.top < innerHeight;
+      // Keep the return list readable without interrupting a deliberately focused chat draft.
+      const helpfulInUse = helpfulVisible && !chat.contains(document.activeElement);
       // Auf der Startseite stehen die Beispiele zuerst: ihr noch nicht erreichtes
       // Eingabefeld soll keinen Chat über den auswählbaren Situationen öffnen.
-      chat.hidden = inputVisible || document.body.dataset.translatorState === 'goal'
+      chat.hidden = inputVisible || helpfulInUse || document.body.dataset.translatorState === 'goal'
         || (form.hasAttribute('data-chat-after-input') && entryRect.top >= 0);
       chat.style.bottom = '';
       chat.classList.toggle('translator-chat-small', small);

@@ -109,7 +109,16 @@ const server = http.createServer((req, res) => {
         await page.setViewportSize({ width: 320, height: 1000 });
         await page.addStyleTag({ content: 'html{font-size:200% !important}' });
         assert.equal(await overview().evaluate(node => [...node.querySelectorAll('button')].every(b => b.getBoundingClientRect().right <= innerWidth + 1)), true);
+        await overview().scrollIntoViewIfNeeded();
+        await page.waitForFunction(() => document.querySelector('.translator-chat')?.hidden === true);
+        assert.equal(await page.locator('.translator-chat').isVisible(), false); checks++;
         if (screenshots) await overview().screenshot({ path: path.join(screenshots, 'helpful-return-320-font200.png') });
+        await page.locator('footer').scrollIntoViewIfNeeded();
+        await page.locator('.translator-chat:not([hidden])').waitFor();
+        await page.locator('.translator-chat-input').fill('QA unsent draft');
+        await page.evaluate(() => document.querySelector('.translator-helpful').scrollIntoView());
+        assert.equal(await page.locator('.translator-chat-input').inputValue(), 'QA unsent draft');
+        assert.equal(await page.locator('.translator-chat-input').isVisible(), true); checks++;
         await page.setViewportSize({ width, height: 1000 });
         await page.reload({ waitUntil: 'domcontentloaded' });
       }
