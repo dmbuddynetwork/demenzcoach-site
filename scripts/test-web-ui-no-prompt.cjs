@@ -188,6 +188,18 @@ const answer = {
           await submit(duplicateText); await page.locator('.translator-ai .translator-ai-button').waitFor({ state: 'visible' });
           assert.equal(await page.locator('[data-translator-local-safety="true"]').count(), 1, 'Malformed concern cannot remove provisional protection');
           assert.equal(await page.locator('.translator-fixed-concern').count(), 0);
+
+          await submit('Ich nehme keine Tabletten. Ich habe Fieber.');
+          await page.locator('.translator-feedback').waitFor();
+          const oldWarning = await page.locator('[data-translator-local-safety="true"]').elementHandle();
+          assert.ok(oldWarning);
+          await page.locator('#translator-input').fill('ConcernGoalsFixture');
+          await page.locator('.translator-feedback').getByRole('button', { name: /Nein/ }).click();
+          await page.locator('.translator-ai-goal-retry').click();
+          await page.locator('.translator-fixed-concern').waitFor();
+          assert.equal(await oldWarning.evaluate(node => node.isConnected), true, 'A new feedback draft cannot erase the old result warning');
+          assert.equal(await page.locator('#translator-result .safety-urgent').count(), 1);
+          assert.equal(requests.at(-1).body.text, 'ConcernGoalsFixture');
         }
         assert.ok(requests.every(request => request.body.share === false)); assert.deepEqual(errors, []);
         report.languages.push({ language, existingGoalContract: true, explicitGoalBound: true, narrowOverlayPrevented: true,
