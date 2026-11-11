@@ -937,7 +937,11 @@
     element('span', { text })
   ]);
   // Ein einziger, ungestufter Hinweis: Das Tool schätzt nicht ein, wie dringend etwas ist.
-  const generalNote = (lead = '') => urgentNote(data.safetySignals.text, lead);
+  const generalNote = (lead = '') => {
+    const note = urgentNote(data.safetySignals.text, lead);
+    note.dataset.translatorLocalSafety = 'true';
+    return note;
+  };
 
   // KI für Sätze, die die feste Liste nicht kennt. Bekannte Sätze bleiben auf dem Gerät;
   // unbekannte gehen automatisch an die KI (Hinweis unter dem Eingabefeld).
@@ -951,6 +955,15 @@
       return element('aside', { className: 'safety-note', attributes: { role: 'note' } }, [element('span', { text: message })]);
     }
     return null;
+  };
+  const fixedSafetyNote = result => {
+    if (result.safetyLevel !== 'concern') return urgentNote(data.safetySignals.text);
+    // Only a valid fixed server response can replace this request's provisional
+    // generic local warning. Model concern/error responses never use this path.
+    output.querySelectorAll('[data-translator-local-safety="true"]').forEach(note => note.remove());
+    const note = aiSafetyNote({ safetyLevel: 'concern', safetyMessage: result.message });
+    note.classList.add('translator-fixed-concern');
+    return note;
   };
   const aiAnswer = (result, { saved = false, allowHelpful = true, goal } = {}) => {
     const nodes = [];
@@ -1116,6 +1129,15 @@
         return;
       }
       if (result.kind === 'safety') {
+        if (result.safetyLevel === 'concern') {
+          const note = fixedSafetyNote(result);
+          box.replaceWith(note);
+          output.querySelectorAll('.translator-suggest, .translator-plan-cta, .translator-extra-offers, .translator-signup, .translator-app-cta').forEach(offer => offer.remove());
+          setFollowupOpen(false);
+          note.tabIndex = -1;
+          note.focus({ preventScroll: true });
+          return;
+        }
         const freshNote = urgentNote(data.safetySignals.text);
         const existing = [...output.querySelectorAll('.safety-urgent')].find((note) => !box.contains(note) && note.textContent === freshNote.textContent);
         const note = existing ?? freshNote;
@@ -1208,7 +1230,7 @@
       if (!box.isConnected) return;
       busy = false; box.setAttribute('aria-busy', 'false'); retry.disabled = false;
       if (result.kind === 'safety') {
-        const note = urgentNote(data.safetySignals.text);
+        const note = fixedSafetyNote(result);
         box.remove(); output.prepend(note); setViewState('answer');
         note.tabIndex = -1; note.focus({ preventScroll: true });
         note.scrollIntoView({ behavior: 'instant', block: 'start' });
