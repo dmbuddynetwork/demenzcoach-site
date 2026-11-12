@@ -1,0 +1,56 @@
+{
+  "alternatives": [
+    {
+      "id": 1,
+      "title": "Demenz im Alltag: Was sagen, was tun?",
+      "description": "Beschreibe eure Situation und dein Ziel. Die KI schlägt passende Worte und kleine nächste Schritte für euren Alltag vor."
+    },
+    {
+      "id": 2,
+      "title": "Wenn dir bei Demenz die Worte fehlen",
+      "description": "Finde mit KI Satzvorschläge für schwierige Gespräche und Ideen, was du als Nächstes tun kannst."
+    },
+    {
+      "id": 3,
+      "title": "Eine schwierige Situation. Ein nächster Schritt.",
+      "description": "Schilder, was gerade passiert. Wähle dein Ziel und erhalte Vorschläge für Worte und kleine Schritte."
+    },
+    {
+      "id": 4,
+      "title": "Ruhiger reagieren im Demenz-Alltag",
+      "description": "Überlege mit KI, was die Person brauchen könnte und welche Worte zu eurem Moment passen."
+    },
+    {
+      "id": 5,
+      "title": "Was hilft in eurem Demenz-Alltag?",
+      "description": "Deine Situation ist der Ausgangspunkt: Die KI unterstützt dich mit Worten und alltagstauglichen Handlungsideen."
+    },
+    {
+      "id": 6,
+      "title": "Demenz verstehen und passende Worte finden",
+      "description": "Beschreibe einen schwierigen Moment. Erhalte KI-Vorschläge dazu, was dahinterstecken und was helfen könnte."
+    },
+    {
+      "id": 7,
+      "title": "Unterstützung für den nächsten schwierigen Moment",
+      "description": "Finde mit KI Worte zum Ausprobieren und einen kleinen nächsten Schritt für eure Situation."
+    },
+    {
+      "id": 8,
+      "title": "Von der Demenz-Frage zur Handlungsidee",
+      "description": "Lege dein Ziel fest. Die KI schlägt vor, was du sagen und tun kannst, und gibt Hinweise zur Einordnung."
+    },
+    {
+      "id": 9,
+      "title": "Deine Situation. Dein Ziel. Passende Alltagshilfe.",
+      "description": "Nutze KI, um Worte und nächste Schritte für den Umgang mit einem Menschen mit Demenz zu finden."
+    },
+    {
+      "id": 10,
+      "title": "Neue Worte für schwierige Gespräche bei Demenz",
+      "description": "Wenn ein Gespräch schwierig wird, helfen KI-Vorschläge beim Formulieren und beim Überlegen des nächsten Schritts."
+    }
+  ],
+  "proposedWinner": 1,
+  "reason": "Clear existing user problem, both words and action, explicitly AI, no unlimited-free/local-only or guaranteed-effect claim. Not an AB-tested winner."
+}
