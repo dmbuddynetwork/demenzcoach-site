@@ -1,6 +1,6 @@
-// Baut die Seiten des Gesprächs-Simulators (Deutsch und Englisch) aus content/ready-situations.*.json.
-// Aufruf: node scripts/build-simulator.mjs
-// Die Seiten sind erzeugt. Texte und Situationen ändert man hier und in den Inhaltsdateien, dann neu bauen.
+// Builds the practice-conversation pages (German and English) from content/ready-situations.*.json.
+// Run: node scripts/build-simulator.mjs
+// The pages are generated. Change texts and situations here and in the content files, then rebuild.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -11,10 +11,10 @@ const endpoint = "https://europe-west1-dementica-df17b.cloudfunctions.net/api/v1
 const german = JSON.parse(readFileSync(join(root, "content/ready-situations.de.json"), "utf8"));
 const englishEntries = JSON.parse(readFileSync(join(root, "content/ready-situations.en.json"), "utf8"));
 const englishByPath = new Map(englishEntries.map((entry) => [entry.page.path, entry]));
-// Keine Selbstfürsorge-Karten, kein Notruf-Satz („Hilfe! Hilfe!“): Das üben wir hier nicht.
+// No self-care cards and no emergency line ("Hilfe! Hilfe!"): we do not practise those here.
 const excluded = new Set(["erschoepft", "pflegeaufteilen", "hilfe"]);
 const firstKeys = ["nachhause", "waschen", "geld", "bett", "arbeit", "hunger"];
-// Welche gespielte Person die Zeichnung zeigt (Standard: eine ältere Frau).
+// Which played person the drawing shows (default: an older woman).
 const male = new Set(["arbeit", "geld", "auto", "untreue", "liegen"]);
 
 const imageSize = (value) => ({ src: value.image, width: value.imageWidth, height: value.imageHeight });
@@ -52,7 +52,7 @@ const copy = {
     ogLocale: "de_DE",
     ogImage: `${baseURL}/assets/og-de.webp`,
     h1: "Gespräche üben",
-    intro: "Wähle eine Situation. Eine KI spielt die Person. Du übst, was du sagen kannst.",
+    intro: "Wähle eine Situation und übe, was du sagen kannst.",
     siteName: "Demenz Coach",
     home: "/de/",
     brandLabel: "Demenz Coach App Startseite",
@@ -70,22 +70,12 @@ const copy = {
     footerNote: "Allgemeine Hinweise ohne Gewähr, kein Ersatz für ärztlichen Rat. Kein Medizinprodukt. Bei Gefahr: Notruf 112.",
     otherLabel: "English",
     app: "https://apps.apple.com/app/apple-store/id6790763941?pt=120702089&mt=8&ct=",
-    infoTitle: "Warum üben hilft",
-    info: [
-      "Im Stress fallen uns oft zuerst Erklärungen und Korrekturen ein. Wer vorher übt, hat eher einen ruhigen Satz bereit. Die Person hier ist erfunden. Du kannst nichts falsch machen."
-    ],
-    howTitle: "So geht es",
-    how: [
-      "Wähle eine Situation.",
-      "Tippe an, was du sagen würdest.",
-      "Du siehst, ob es hilft. Die Person antwortet."
-    ],
-    safetyTitle: "Sicherheit zuerst",
-    safety: "Nur eine Übung. Kein ärztlicher Rat. Bei Schmerzen, Sturz, Atemnot oder Gefahr: Notruf 112, Bereitschaftsdienst 116 117.",
+    note: "Die Person ist erfunden und wird von einer KI gespielt. Du kannst nichts falsch machen. Nur eine Übung, kein ärztlicher Rat. Bei Gefahr: Notruf 112.",
     noscript: "Der Gesprächs-Simulator braucht JavaScript. Situationen und Sätze ohne Übung findest du im Demenz-Übersetzer.",
     ui: {
       more: "Mehr Situationen",
-      freeLabel: "Oder schreibe eure Situation:",
+      freeOpen: "Eigene Situation beschreiben",
+      freeLabel: "Was sagt oder tut die Person?",
       freePlaceholder: "Zum Beispiel: Mama will nachts zur Arbeit.",
       freeButton: "Üben",
       freeTooShort: "Bitte schreibe einen kurzen Satz.",
@@ -94,21 +84,30 @@ const copy = {
       back: "Andere Situation",
       thePerson: "Die Person",
       says: "{who} sagt:",
-      wait: "Die Person antwortet …",
+      answers: "{who} antwortet:",
+      prepare: "Einen Moment …",
+      wait: "{who} antwortet …",
       ask: "Was sagst du?",
       ownOpen: "Eigenen Satz schreiben",
       ownLabel: "Dein Satz",
       ownPlaceholder: "Schreibe deinen Satz …",
       sayButton: "Sagen",
-      verdict: { good: "Gut gemacht.", ok: "Geht so.", tricky: "Lieber anders." },
-      better: "Besser:",
+      verdict: { good: "Gut gewählt.", ok: "Das geht noch besser.", tricky: "Eine andere Antwort hilft mehr." },
+      yourChoice: "Deine Wahl",
+      better: "Besser wäre",
+      next: "Weiter",
+      finish: "Zum Abschluss",
+      tryAgain: "Nochmal anders versuchen",
+      remember: "Merke dir",
       doneTitle: { calm: "Geschafft! {who} ist ruhig.", calmer: "Gut! {who} ist ruhiger.", unsure: "Gut geübt. Das war schwer.", upset: "Gut geübt. Das war schwer." },
       again: "Nochmal üben",
       other: "Andere Situation",
-      app: "Mehr Sätze in der App",
+      appLead: "Mehr Übungen für jeden Tag:",
+      app: "Demenz Coach App",
       busy: "Gerade üben viele. Bitte versuche es gleich noch einmal.",
       unavailable: "Das Üben geht gerade nicht. Bitte versuche es gleich noch einmal.",
       retry: "Nochmal versuchen",
+      trainer: "Mit fertigen Sätzen üben",
       offTopic: "Das können wir hier nicht üben. Schreibe, was die Person sagt oder tut. Zum Beispiel: Mama will nachts zur Arbeit."
     }
   },
@@ -122,7 +121,7 @@ const copy = {
     ogLocale: "en_US",
     ogImage: `${baseURL}/assets/og-en.webp`,
     h1: "Practice conversations",
-    intro: "Pick a situation. An AI plays the person. You practise what to say.",
+    intro: "Pick a situation and practise what to say.",
     siteName: "Dementia Coach",
     home: "/en/",
     brandLabel: "Dementia Coach App home",
@@ -140,22 +139,12 @@ const copy = {
     footerNote: "General information without guarantee, not a substitute for medical advice. Not a medical device. In danger, call your local emergency number.",
     otherLabel: "Deutsch",
     app: "https://apps.apple.com/app/apple-store/id6790763941?pt=120702089&mt=8&ct=",
-    infoTitle: "Why practising helps",
-    info: [
-      "Under stress, explanations and corrections come to mind first. If you practise beforehand, a calm sentence is easier to find. The person here is invented. You cannot do anything wrong."
-    ],
-    howTitle: "How it works",
-    how: [
-      "Pick a situation.",
-      "Tap what you would say.",
-      "You see if it helps. The person answers."
-    ],
-    safetyTitle: "Safety first",
-    safety: "Practice only. Not medical advice. For pain, a fall, trouble breathing or danger, call your local emergency number.",
+    note: "The person is invented and played by an AI. You cannot do anything wrong. Practice only, not medical advice. In danger, call your local emergency number.",
     noscript: "The conversation simulator needs JavaScript. You can find situations and sentences without practice in the Dementia Translator.",
     ui: {
       more: "More situations",
-      freeLabel: "Or write your situation:",
+      freeOpen: "Describe your own situation",
+      freeLabel: "What does the person say or do?",
       freePlaceholder: "For example: Mom wants to go to work at night.",
       freeButton: "Practise",
       freeTooShort: "Please write a short sentence.",
@@ -164,21 +153,30 @@ const copy = {
       back: "Other situation",
       thePerson: "The person",
       says: "{who} says:",
-      wait: "The person is answering …",
+      answers: "{who} answers:",
+      prepare: "One moment …",
+      wait: "{who} is answering …",
       ask: "What do you say?",
       ownOpen: "Write your own sentence",
       ownLabel: "Your sentence",
       ownPlaceholder: "Write your sentence …",
       sayButton: "Say it",
-      verdict: { good: "Well done.", ok: "So-so.", tricky: "Better not." },
-      better: "Better:",
+      verdict: { good: "Good choice.", ok: "That can be even better.", tricky: "Another answer helps more." },
+      yourChoice: "Your choice",
+      better: "Better",
+      next: "Next",
+      finish: "Finish",
+      tryAgain: "Try another way",
+      remember: "Remember",
       doneTitle: { calm: "Well done! {who} is calm.", calmer: "Good! {who} is calmer.", unsure: "Good practice. That was hard.", upset: "Good practice. That was hard." },
       again: "Practise again",
       other: "Other situation",
-      app: "More sentences in the app",
+      appLead: "More practice for every day:",
+      app: "Dementia Coach app",
       busy: "Many people are practising. Please try again in a moment.",
       unavailable: "Practice is not available right now. Please try again in a moment.",
       retry: "Try again",
+      trainer: "Practise with ready-made sentences",
       offTopic: "We cannot practise that here. Write what the person says or does. For example: Mom wants to go to work at night."
     }
   }
@@ -252,7 +250,7 @@ const page = (language) => {
   <link rel="sitemap" type="application/xml" href="${baseURL}/sitemap.xml">
   <link rel="stylesheet" href="/translator.css">
   <link rel="stylesheet" href="/einfach.css">
-  <link rel="stylesheet" href="/simulator.css?v=20261120c">
+  <link rel="stylesheet" href="/simulator.css?v=20261120d">
   <script>${font}</script>
   <script type="application/ld+json">${json(schema)}</script>
 </head>
@@ -269,16 +267,11 @@ const page = (language) => {
       <h1>${escape(c.h1)}</h1>
       <p>${escape(c.intro)}</p>
     </section>
-    <div id="sim" aria-live="polite">
+    <div id="sim">
       <noscript><p>${escape(c.noscript)} <a href="${c.translatorHref}">${escape(c.translatorName)}</a></p></noscript>
     </div>
-    <section class="sim-info" aria-labelledby="sim-how-title">
-      <h2 id="sim-how-title">${escape(c.howTitle)}</h2>
-      <ol>${c.how.map((item) => `<li>${escape(item)}</li>`).join("")}</ol>
-      <h2>${escape(c.infoTitle)}</h2>
-      ${c.info.map((item) => `<p>${escape(item)}</p>`).join("\n      ")}
-      <aside class="sim-safety"><strong>${escape(c.safetyTitle)}</strong> ${escape(c.safety)}</aside>
-    </section>
+    <p id="sim-live" class="sr-only" aria-live="polite"></p>
+    <p class="sim-note-foot">${escape(c.note)}</p>
   </main>
   <footer class="e-footer">
     <div class="e-wrap">
@@ -292,7 +285,7 @@ const page = (language) => {
   <script>window.demenzCoachSiteLocale=${json(language === "en" ? { menuOpen: "Open menu", menuClose: "Close menu", privacyURL: "/privacy-en.html" } : { menuOpen: "Menü öffnen", menuClose: "Menü schließen", privacyURL: "/datenschutz.html" })};</script>
   <script src="/lovable-home.js?v=20261108a"></script>
   <script type="application/json" id="sim-data">${json(data)}</script>
-  <script src="/simulator.js?v=20261120c"></script>
+  <script src="/simulator.js?v=20261120d"></script>
 </body>
 </html>
 `;
