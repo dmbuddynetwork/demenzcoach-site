@@ -61,7 +61,7 @@
     const button = make('button', 'button', 'Liste kostenlos holen');
     button.type = 'submit';
     // Einwilligung klar benennen: Mit dem Absenden kommen Liste und gelegentliche E-Mails (Double-Opt-in folgt).
-    const small = make('small', '', 'Du bekommst die Liste und ab und zu einen neuen Satz per E-Mail. Abmelden jederzeit mit einem Klick. ');
+    const small = make('small', '', 'Du bekommst die Liste, ab und zu einen neuen Satz und Hinweise auf Demenz Coach per E-Mail. Abmelden jederzeit mit einem Klick. ');
     const privacy = make('a', 'text-link', 'Datenschutz');
     privacy.href = '/datenschutz.html#e-mail-liste';
     small.append(privacy);
