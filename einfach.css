@@ -172,6 +172,8 @@ body.einfach .translator-answer :is(p, .translator-meaning) { margin: 0; }
 body.einfach .translator-phrases { display: grid; gap: 12px; margin: 0; padding: 0; }
 body.einfach .translator-phrase { margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; }
 body.einfach .translator-phrase q { display: block; font-weight: 700; color: var(--e-text); quotes: "„" "“"; }
+html[lang^="en"] body.einfach .translator-phrase q { quotes: "“" "”"; }
+html:not([lang^="de"]):not([lang^="en"]) body.einfach .translator-phrase q { quotes: auto; }
 body.einfach :is(blockquote, .phrase-list > p) { margin: 0 0 12px !important; padding: 0 !important; background: none !important; border: 0 !important; font-weight: 700; }
 body.einfach .translator-personal { padding: 0 !important; background: none !important; border: 0 !important; }
 body.einfach .translator-personal-body { display: grid; gap: 12px; margin-top: 12px; padding: 16px; background: var(--e-card); border: 1px solid var(--e-line); border-radius: var(--e-radius); }
