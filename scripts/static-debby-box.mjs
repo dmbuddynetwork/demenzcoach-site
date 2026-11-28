@@ -6,7 +6,7 @@ import path from 'node:path';
 
 const root = path.resolve(process.argv[2] || '.');
 const V = '20261128a';
-const card = '<p class="debby debby-byline"><img src="/assets/debby/debby-rund-192.webp" width="44" height="44" alt="" loading="lazy" decoding="async"><span>Gegründet von Debby Frey, Altenpflegerin. <a href="/de/#debby">Ihre Geschichte</a></span></p>';
+const card = '<p class="debby debby-byline"><img src="/assets/debby/debby-rund-192.webp" width="44" height="44" alt="" loading="lazy" decoding="async"><span>Gegründet von Deborah, Altenpflegerin. <a href="/de/#debby">Ihre Geschichte</a></span></p>';
 const css = `<link rel="stylesheet" href="/assets/debby/debby.css?v=${V}">`;
 
 // Nach „Häufige Fragen“, sonst nach „Warum sagt ein Mensch mit Demenz …“.
