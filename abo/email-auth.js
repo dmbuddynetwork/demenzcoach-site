@@ -57,7 +57,11 @@ export function createEmailAccess({ webAuth, config, host = window, now = Date.n
   // Zeitüberschreitung schickt Firebase wie bisher die Standard-Mail: Anmelden bleibt immer möglich.
   async function brandedMail({ user, email, nonce, returnTo, language }) {
     const endpoint = config.signInMail?.enabled === true ? config.signInMail.endpoint : '';
-    if (!endpoint || !user) return false;
+    if (!endpoint) return false;
+    // Neues Gerät ohne Sitzung: ein Gast-Zugang reicht dem Server als Absender-Nachweis. Die Anmeldung danach
+    // wechselt wie bisher in das Konto mit dieser E-Mail (gespeicherter Versuch ohne Nutzerkennung).
+    if (!user) { try { user = (await context(true)).auth.currentUser; } catch { return false; } }
+    if (!user) return false;
     // Der Server kennt nur diese Rücksprungziele. Im selben Browser gilt ohnehin das gespeicherte Ziel.
     const serverReturn = mailReturnPaths.has(returnTo) ? returnTo : returnTo.startsWith('/en/') ? '/en/dementia-translator/' : '/de/';
     let response;
