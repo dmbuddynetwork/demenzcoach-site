@@ -15,7 +15,11 @@
   const track = (place, what) => { try { window.gtag?.('event', 'debby_' + what, { place }); } catch {} };
 
   const full = () => el('div', { class: 'debby debby-full' }, [
-    el('img', { class: 'debby-photo', src: BASE + 'debby-portrait.webp', width: 480, height: 480, alt: 'Debby Frey lächelt, in blauer Pflegekleidung', loading: 'lazy', decoding: 'async' }),
+    el('p', { class: 'debby-tagline', text: 'Damals Altenpflegerin. Heute Gründerin von Demenz Coach.' }),
+    el('div', { class: 'debby-pair' }, [
+      el('img', { src: BASE + 'debby-damals.webp', width: 438, height: 548, alt: 'Damals: Debby Frey in grüner Schutzkleidung in der Pflege', loading: 'lazy', decoding: 'async' }),
+      el('img', { src: BASE + 'debby-heute.webp', width: 438, height: 548, alt: 'Heute: Debby Frey mit dem Handy und der Demenz Coach App', loading: 'lazy', decoding: 'async' })
+    ]),
     el('div', { class: 'debby-head' }, [el('p', { class: 'debby-name', text: 'Debby Frey' }), el('p', { class: 'debby-role', text: 'Altenpflegerin und Gründerin von Demenz Coach' })]),
     el('div', { class: 'debby-story' }, [
       el('p', { text: 'Ich bin Altenpflegerin. Ich habe in der Gerontopsychiatrie, in der Palliativpflege und in der Demenzbegleitung gearbeitet.' }),

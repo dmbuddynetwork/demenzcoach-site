@@ -434,7 +434,7 @@ function mount() {
     root.classList.add('hs-anim');
     const groups = [
       ['.hs-steps li', 'side'], ['.hs-example:not([hidden])', 'up'], ['.hs-swap li', 'up'], ['.hs-voice', 'pop'], ['.hs-way', 'up'],
-      ['.hs-cases li', 'pop'], ['.hs-tricks li', 'pop'], ['.hs-plan', 'up'], ['.hs-guarantee', 'up'], ['.hs-perks li', 'up'], ['.debby-photo', 'pop'], ['.hs-final img', 'pop']
+      ['.hs-cases li', 'pop'], ['.hs-tricks li', 'pop'], ['.hs-plan', 'up'], ['.hs-guarantee', 'up'], ['.hs-perks li', 'up'], ['.debby-pair img', 'pop'], ['.hs-final img', 'pop']
     ];
     const reveal = new IntersectionObserver(entries => {
       for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add('is-in'); reveal.unobserve(entry.target); }
