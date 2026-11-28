@@ -4,6 +4,8 @@
 // Aufbau wie Propstage: Ausprobieren oben (unser Eingabefeld), Vertrauen, drei Schritte, Vorher/Nachher, Stimmen, Vergleich,
 // viele Situationen, Preis mit Garantie, Vorteile, Fragen, Schluss. Jeder Kaufknopf öffnet sofort die Kasse (abo/kasse.js).
 // Keine erfundenen Bewertungen, Zahlen oder Uhren. Stimmen aus start/stimmen.js (Vornamen mit Zustimmung).
+import { commonFaq } from '/de/faq-allgemein.js?v=20261128a';
+
 const root = document.documentElement;
 const arm = root.dataset.homeArm || 'a';
 const track = (name, extra = {}) => { try { window.DemenzConsent?.track?.(name, { home_arm: arm, ...extra }); } catch { /* ohne Einwilligung nichts */ } };
@@ -375,12 +377,13 @@ function mount() {
 
   // ---- 9. Fragen --------------------------------------------------------------------------------------------------
   const faqYearly = el('span'), faqMonthly = el('span');
+  // Die ersten vier Fragen sind dieselben wie auf den Situations-Seiten (de/faq-allgemein.js, Daniel 28. Nov 2026).
+  const faqMonthlyText = el('span', {}, [faqMonthly, ' im Monat']);
   const faq = section('', 'Häufige Fragen', null, [el('div', { class: 'hs-faq' }, [
+    ...commonFaq({ yearly: faqYearly, monthly: faqMonthlyText }, offer.trialDays),
     ['Für wen ist Demenz Coach?', ['Für Angehörige und Pflegende, die einen Menschen mit Demenz im Alltag begleiten. Besonders, wenn im Gespräch die Worte fehlen.']],
     ['Brauche ich ein iPhone?', ['Nein. Demenz Coach läuft im Browser auf jedem Handy, Tablet und Computer. Auf dem iPhone kannst du zusätzlich die App nutzen.']],
     ['Muss ich meine Frage genau formulieren?', ['Nein. Beschreibe den Moment in deinen Worten. Du kannst tippen oder sprechen.']],
-    ['Ersetzt Demenz Coach ärztlichen Rat?', ['Nein. Demenz Coach hilft bei Worten und Alltag. Es gibt keine Diagnose und keine Behandlung. Bei medizinischen Fragen sprich mit einer Ärztin oder einem Arzt. Im Notfall 112.']],
-    ['Was kostet es?', [`Die ersten ${offer.trialDays} Tage sind kostenlos. Danach kostet der 12-Monats-Plan `, faqYearly, ', der 1-Monats-Plan ', faqMonthly, ' im Monat. Alle Preise inklusive MwSt.']],
     ['Wie kündige ich?', ['Online über „Verträge hier kündigen“ unten auf jeder Seite, ohne Anmeldung. Kündigst du in der Probezeit, zahlst du nichts.']],
     ['Gilt das auch in der App?', ['Ja. Du meldest dich in der iPhone-App mit demselben Konto an. Dann ist alles freigeschaltet.']]
   ].map(([question, answer]) => el('details', { ontoggle: event => { if (event.target.open) track('home_sales_faq', { q: question.slice(0, 40) }); } }, [el('summary', { text: question }), el('p', {}, answer)])))]);

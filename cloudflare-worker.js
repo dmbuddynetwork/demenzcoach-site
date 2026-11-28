@@ -31,6 +31,13 @@ const safeGermanQuery = (input, target) => {
     }
   }
 };
+// Bestätigungslink der E-Mail-Liste (Brevo-Formular „Demenz-Übersetzer (DE)“ leitet auf /demenz-uebersetzer/?bestaetigt):
+// eigene Danke-Seite mit Eingabefeld statt der allgemeinen Übersetzer-Seite (Daniel, 28. Nov 2026).
+export const listConfirmedTarget = request => {
+  if (!['GET', 'HEAD'].includes(request.method)) return null;
+  const input = new URL(request.url);
+  return germanHubQueries.has(input.pathname) && input.searchParams.has('bestaetigt') ? new URL('/de/liste-danke/', input.origin).toString() : null;
+};
 export const germanSituationTarget = request => {
   if (!['GET', 'HEAD'].includes(request.method)) return null;
   const input = new URL(request.url);
@@ -166,6 +173,8 @@ export default {
       }
       return new Response(null, { status: 302, headers: { ...headers, Location: tellerTarget(request) } });
     }
+    const confirmed = listConfirmedTarget(request);
+    if (confirmed) return new Response(null, { status: 302, headers: { Location: confirmed, 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' } });
     const asset = async (pathname) => {
       // Pfad direkt setzen statt neu auflösen: "//host/…" darf nie als fremde Adresse enden.
       const assetURL = new URL(url);

@@ -7,6 +7,7 @@
 // Idempotent: re-running replaces both blocks.
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const root = path.resolve(process.argv[2] || '.');
 const origin = 'https://dementiacoachapp.com';
@@ -36,6 +37,11 @@ const ui = {
     quote: p => `“${p}”`,
   },
 };
+
+// Vier gleiche Fragen wie auf /de/ (de/faq-allgemein.js, Daniel 28. Nov 2026), nur sichtbar, nicht im FAQPage-Schema:
+// sie sind auf jeder Seite gleich und gehören nicht zur Situation.
+const { commonFaq } = await import(pathToFileURL(path.join(root, 'de/faq-allgemein.js')).href);
+const commonFaqSection = `<section class="e-card situation-faq" id="haeufige-fragen" aria-labelledby="haeufige-fragen-title"><h2 id="haeufige-fragen-title">Häufige Fragen</h2>${commonFaq().map(([q, a]) => `<details><summary>${escape(q)}</summary><p>${escape(a.join('').trim())}</p></details>`).join('')}</section>`;
 
 const routes = JSON.parse(fs.readFileSync(path.join(root, 'content/generator-public-routes.json'), 'utf8')).routes;
 let changed = 0, pages = 0;
@@ -76,12 +82,13 @@ for (const [lang, t] of Object.entries(ui)) {
     const block = `<script type="application/ld+json" id="situation-faq-schema">${json({'@context': 'https://schema.org', '@graph': graph})}</script>`;
 
     let next_ = html.replace(/<script type="application\/ld\+json" id="situation-faq-schema">[\s\S]*?<\/script>/, '')
-      .replace(/<section class="e-card situation-more"[\s\S]*?<\/section>/, '');
+      .replace(/<section class="e-card situation-more"[\s\S]*?<\/section>/, '')
+      .replace(/<section class="e-card situation-faq"[\s\S]*?<\/section>/, '');
     next_ = next_.replace('</head>', `${block}</head>`);
     const sources = next_.indexOf('<details class="translator-sources"');
     const after = next_.indexOf('</details>', sources) + '</details>'.length;
     if (sources < 0 || after < sources) throw new Error(`No sources anchor: ${rel}`);
-    next_ = next_.slice(0, after) + section + next_.slice(after);
+    next_ = next_.slice(0, after) + section + (lang === 'de' ? commonFaqSection : '') + next_.slice(after);
     pages++;
     if (next_ !== html) { fs.writeFileSync(file, next_); changed++; }
   }

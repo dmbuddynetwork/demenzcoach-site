@@ -301,3 +301,13 @@ test("Reel-Kurz-Links leiten mit Quelle und Reel-Namen auf /de/", async () => {
   for (const path of ["/fb/a/b", "/fbx/a", "/facebook/a"]) assert.notEqual((await request(path)).status, 302, path);
   assert.equal((await request("/fb/a", "POST")).status === 302, false);
 });
+
+test('list confirmation link opens the thank-you page', async () => {
+  const { listConfirmedTarget } = await import('../cloudflare-worker.js');
+  for (const path of ['/demenz-uebersetzer/?bestaetigt', '/demenz-uebersetzer/?bestaetigt=1', '/de/?bestaetigt', '/de/demenz-uebersetzer/?bestaetigt']) {
+    assert.equal(listConfirmedTarget(new Request(`https://dementiacoachapp.com${path}`)), 'https://dementiacoachapp.com/de/liste-danke/', path);
+  }
+  assert.equal(listConfirmedTarget(new Request('https://dementiacoachapp.com/demenz-uebersetzer/')), null);
+  assert.equal(listConfirmedTarget(new Request('https://dementiacoachapp.com/de/demenz-uebersetzer/wo-bin-ich.html?bestaetigt')), null);
+  assert.equal(listConfirmedTarget(new Request('https://dementiacoachapp.com/demenz-uebersetzer/?bestaetigt', { method: 'POST' })), null);
+});
