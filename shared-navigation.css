@@ -20,7 +20,7 @@
 @media(max-width:480px){.dc-navigation{font-size:13px;gap:4px}.dc-navigation-menu>summary{font-size:14px;padding:8px 9px}.dc-navigation-account{padding:8px 5px}.dc-navigation-host .e-brand span{max-width:105px}.dc-navigation-host .brand{font-size:14px;min-width:0}.start-top.dc-navigation-host .abo-brand span{display:none}.start-top.dc-navigation-host .abo-brand{justify-self:center}}
 @media print{.dc-navigation,.dc-membership-invite{display:none!important}}
 
-.dc-account-top{margin-bottom:24px}.dc-account-top>a{color:#302768;text-decoration:none;font-weight:700}
+.dc-account-top{margin-bottom:24px;flex-wrap:wrap;row-gap:8px}/* 360 px: Menü rutscht unter den Namen statt über den Rand (Test 28. Nov 2026) */.dc-account-top>a{color:#302768;text-decoration:none;font-weight:700}
 .dc-membership-invite .offer-body{display:grid;gap:16px}.dc-membership-invite .offer-body p{margin:0}.dc-membership-invite .primary{text-decoration:none}
 
 /* The content theme uses global important type sizes; keep secondary navigation compact. */

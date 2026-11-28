@@ -333,6 +333,8 @@ export async function open(options) {
     if (problem.code === "email_required") return fail(t("Bitte gib deine E-Mail-Adresse ein. Geh dafür einen Schritt zurück.", "Please enter your email address. Go back one step to do this."));
     if (problem.code === "terms_outdated") return fail(t("Die Seite ist nicht mehr aktuell. Bitte lade sie neu.", "This page is out of date. Please reload it."));
     options.track?.("checkout_load_failed");
+    // Auch Ladefehler zählen (Test 28. Nov 2026: „Die Zahlung konnte nicht geladen werden“ fehlte in webClientErrors).
+    reportCheckoutFault(`checkout_load_${faultName(problem?.code || problem?.status ? problem : { code: problem?.message })}`);
     fail(isTransient(problem)
       ? t("Die Zahlung konnte nicht geladen werden. Das liegt meist an der Internetverbindung. Du hast nichts bezahlt.", "The payment could not load. This is usually the internet connection. You have not paid anything.")
       : t("Die Zahlung kann gerade nicht starten. Du hast nichts bezahlt. Bitte versuch es noch einmal.", "The payment cannot start right now. You have not paid anything. Please try again."));

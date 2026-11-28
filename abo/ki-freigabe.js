@@ -73,7 +73,7 @@
       accessContractReady = value.contract === 'signup-bonus-v1';
       signupCopyStatus = accessContractReady ? value.signupCopy : undefined;
     } else if (accessContractReady && access?.verified === true && value.verified === false) {
-      void refresh().catch(() => {});
+      void loadStatus().catch(() => {}); // bewusst frisch, nicht geteilt
       return;
     }
     access = { ...value, ...(accessContractReady ? { contract: 'signup-bonus-v1', signupCopy: signupCopyStatus } : {}) };
@@ -130,7 +130,22 @@
     if (!enabled()) return;
     void requestContext({}).catch(() => {});
   }
-  async function refresh() {
+  // Mehrere Teile der Seite fragen kurz nacheinander denselben Zugang ab (Test 28. Nov 2026: 2–3 Abrufe je Seite, der Server
+  // erlaubt 30 in 10 Minuten je Adresse). Gleiche Anmeldung und gleicher Seitenstand teilen sich eine laufende oder höchstens
+  // 3 Sekunden alte Abfrage. Nach Anmelden/Abmelden ändert sich die Generation, dann wird neu gefragt.
+  let statusShare = null;
+  function refresh() {
+    if (!enabled()) return Promise.resolve(null);
+    const generation = currentGeneration(), mount = mountGeneration, shared = statusShare;
+    if (shared && shared.generation === generation && shared.mount === mount && (shared.pending || Date.now() - shared.at < 3000)) return shared.promise;
+    const entry = { generation, mount, pending: true, at: 0 };
+    entry.promise = loadStatus().then(
+      (value) => { entry.pending = false; entry.at = Date.now(); return value; },
+      (error) => { if (statusShare === entry) statusShare = null; throw error; });
+    statusShare = entry;
+    return entry.promise;
+  }
+  async function loadStatus() {
     if (!enabled()) return null;
     const generation = mountGeneration;
     const context = createAccessContext();

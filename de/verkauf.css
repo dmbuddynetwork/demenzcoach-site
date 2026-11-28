@@ -393,3 +393,22 @@ body.einfach .hs-answer-buy .hs-answer-buy-voice blockquote { font-weight: 500 !
 .hs-answer-buy > .hs-cta-wrap .hs-btn { max-width: none; }
 .hs-ap-alt[hidden] { display: none !important; }
 body.einfach .hs-ap-alt { font-size: .9375rem !important; line-height: 1.4 !important; }
+
+/* Kassen-Fenster (abo/kasse.js) auf /de/ und /en/. Die Regeln standen nur in abo/abo.css und hilfe/hilfe.css. Ohne sie lag das
+   Fenster ungestaltet am Seitenende und die Seite sprang beim Kauf-Tipp dorthin (Test 28. Nov 2026). */
+.start-noscroll { overflow: hidden; }
+.kasse { position: fixed; inset: 0; z-index: 200; display: flex; align-items: flex-end; justify-content: center; background: rgba(28, 27, 31, .45); }
+.kasse-card { box-sizing: border-box; width: 100%; max-width: 560px; max-height: 94vh; overflow-y: auto; background: #f6f5f2; color: #1c1b1f;
+  border-radius: 20px 20px 0 0; padding: 18px 16px calc(18px + env(safe-area-inset-bottom, 0px)); font-size: 1rem; line-height: 1.45; text-align: left; }
+.kasse-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 10px; }
+.kasse-head h2 { margin: 0; font-size: 1.125rem; line-height: 1.3; }
+.kasse-head h2:focus { outline: none; }
+.kasse-close { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #ece9f7; color: #47408c; font-size: 1.75rem; line-height: 1; cursor: pointer; }
+.kasse-loading { margin: 0 0 14px; color: #55525e; }
+.kasse-help { display: block; margin-top: 14px; text-align: center; color: #55525e; }
+.kasse-card .abo-error { margin: 0 0 12px; color: #b3261e; font-weight: 700; }
+.kasse-card .abo-error[hidden], .kasse-loading[hidden] { display: none; }
+.kasse-card .abo-muted { font-size: .875rem; overflow-wrap: anywhere; margin: 12px 0; color: #55525e; }
+.kasse-card .abo-button { box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; border: 0;
+  border-radius: 999px; background: #47408c; color: #fff; font: inherit; font-size: 1.0625rem; font-weight: 700; text-decoration: none; cursor: pointer; margin-top: 12px; }
+@media (min-width: 640px) { .kasse { align-items: center; } .kasse-card { border-radius: 20px; } }
