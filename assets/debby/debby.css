@@ -1,0 +1,35 @@
+/* Wer steht dahinter: Debby Frey als echtes Gesicht (28. Nov 2026). Echte Fotos, kein KI-Gesicht. Für 60+: groß, ruhig. */
+.debby { --db-ink: #1f1b2e; --db-muted: #5b5668; --db-line: rgba(31, 27, 46, .12); --db-purple: #47408c;
+  color: var(--db-ink); font-size: 1.125rem; line-height: 1.55; }
+.debby p { margin: 0; }
+.debby a { color: var(--db-purple); font-weight: 700; }
+.debby-name { font-size: 1.375rem; font-weight: 800; line-height: 1.25; }
+.debby-role { color: var(--db-muted); font-weight: 600; }
+
+/* Groß: eigener Abschnitt auf /de/ */
+.debby-full { max-width: 600px; margin: 0 auto; display: grid; gap: 18px; }
+.debby .debby-tagline { margin: -4px 0 0 !important; text-align: center; font-size: 1.25rem !important; font-weight: 700; color: var(--db-purple); }
+.debby-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.debby-pair img { display: block; width: 100%; height: auto; border-radius: 18px; }
+.debby-photo { display: block; width: min(320px, 80%); height: auto; margin: 0 auto; border-radius: 50%; }
+.debby-head { text-align: center; }
+.debby-story { display: grid; gap: 12px; }
+.debby-sign { font-weight: 800; font-size: 1.375rem; }
+
+/* Klein: Situationsseiten und /start/ */
+.debby-mini { display: grid; grid-template-columns: 80px 1fr; gap: 16px; align-items: start; max-width: 600px;
+  margin: 24px auto 0; padding: 18px 20px; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px var(--db-line); text-align: left; }
+.debby-mini img { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; }
+.debby .debby-name { margin: 0 !important; }
+.debby-full .debby-name { font-size: 1.5rem !important; }
+.debby-mini .debby-name { font-size: 1.1875rem !important; }
+.debby-mini .debby-line { margin: 4px 0 0 !important; }
+.debby-mini .debby-line { margin-top: 4px; }
+.debby-mini .debby-more { display: inline-block; margin-top: 8px; padding: 10px 0; line-height: 1.35; }
+.debby .debby-mini-label { margin: 0 0 2px !important; font-size: .875rem !important; font-weight: 700; color: var(--db-muted); text-transform: uppercase; letter-spacing: .04em; }
+@media (max-width: 380px) { .debby-mini { grid-template-columns: 64px 1fr; gap: 12px; padding: 16px; } .debby-mini img { width: 64px; height: 64px; } }
+
+/* Leise Zeile ganz unten auf den Situationsseiten (Daniel, 28. Nov 2026: Karte „zu auffällig platziert“). Kein Kasten. */
+body.einfach .debby-byline { display: flex; align-items: center; gap: 12px; margin: 24px 0 0 !important; color: var(--db-muted); font-size: 1rem !important; line-height: 1.45; }
+.debby-byline img { flex: none; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+.debby-byline a { white-space: nowrap; }

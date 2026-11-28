@@ -1060,7 +1060,9 @@
     // Kurze Zeile in der Lücke über dem Knopf: so steht die Garantie auch auf kleinen Handys im ersten Bild. Das Kleingedruckte bleibt direkt unter dem Knopf.
     // Daniel, 28. Nov 2026: die grüne Zeile „30 Tage Geld-zurück-Garantie“ unter den Tarifen ist raus („nimm den hinweis raus“).
     const offerBlock = (top) => [ticket(), table(), ...(applePayHere ? applePayCta() : [cta()]), fine(),
-      top ? guarantee() : null, payments(), top ? voiceNearPrice() : null];
+      top ? guarantee() : null, payments(), top ? voiceNearPrice() : null,
+      // Wer steht dahinter (Daniel, 28. Nov 2026): kleine Karte mit Debby unter Garantie und Stimme. Nie über dem Preis.
+      top ? (window.DemenzDebby?.mini('start') ?? null) : null];
 
 
     return [
