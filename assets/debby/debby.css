@@ -25,5 +25,8 @@
 .debby-mini .debby-more { display: inline-block; margin-top: 8px; padding: 10px 0; line-height: 1.35; }
 .debby .debby-mini-label { margin: 0 0 2px !important; font-size: .875rem !important; font-weight: 700; color: var(--db-muted); text-transform: uppercase; letter-spacing: .04em; }
 @media (max-width: 380px) { .debby-mini { grid-template-columns: 64px 1fr; gap: 12px; padding: 16px; } .debby-mini img { width: 64px; height: 64px; } }
-/* Auf den Situationsseiten so breit wie die Karten der Antwort. */
-.translator-result .debby-mini { max-width: none; margin: 16px 0 0; }
+
+/* Leise Zeile ganz unten auf den Situationsseiten (Daniel, 28. Nov 2026: Karte „zu auffällig platziert“). Kein Kasten. */
+body.einfach .debby-byline { display: flex; align-items: center; gap: 12px; margin: 24px 0 0 !important; color: var(--db-muted); font-size: 1rem !important; line-height: 1.45; }
+.debby-byline img { flex: none; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+.debby-byline a { white-space: nowrap; }

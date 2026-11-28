@@ -2,8 +2,6 @@
 // Echte Fotos von Debby (assets/debby/), kein KI-Gesicht. Text aus Debbys eigener Geschichte (teller/index.html), gekürzt.
 // Wichtig: Debby prüft nicht jede KI-Antwort. Darum steht hier nirgends „geprüft von Debby“.
 (() => {
-  // data-debby-mini am Script-Tag: hier zeigt translator.js die kleine Karte unter der Antwort (nur Situationsseiten).
-  const place = document.currentScript?.dataset.debbyMini || null;
   const BASE = '/assets/debby/';
   const el = (tag, attrs = {}, kids = []) => {
     const node = document.createElement(tag);
@@ -37,5 +35,5 @@
     ])
   ]);
 
-  window.DemenzDebby = { full, mini, place };
+  window.DemenzDebby = { full, mini };
 })();
