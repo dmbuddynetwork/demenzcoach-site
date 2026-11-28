@@ -12,6 +12,8 @@ window.DEMENZ_ABO_CONFIG = Object.freeze({
   // Anmeldung mit Apple erst anzeigen, wenn die Apple-Services-ID in Firebase eingerichtet ist (docs/WEB_CHECKOUT.md, Schritt 3).
   // Web sign-in uses email links. Enable emailLink only after provider/domain preflight; no SMS UI.
   signIn: Object.freeze({ apple: false, emailLink: true, funnelAfterEmail: true, google: true, offerAfterAnswer: true }),
+  // Eigene Anmelde-Mail über Brevo statt Firebase-Standardtext (Daniel, 28. Nov 2026). false = wieder Firebase-Mail.
+  signInMail: Object.freeze({ enabled: true, endpoint: "https://europe-west1-dementica-df17b.cloudfunctions.net/api/v1/web-auth/sign-in-email" }),
   // Server-side normal-answer introduction. Enable only after backend/auth readiness checks.
   // GrowthBook is evaluated on the backend, never trusted for browser entitlements.
   translatorGate: Object.freeze({

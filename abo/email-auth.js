@@ -1,8 +1,9 @@
-// Native Firebase email-link authentication; no newsletter or answer uploads.
+// Firebase email-link authentication; the link mail goes via our Brevo route with Firebase as fallback. No newsletter or answer uploads.
 const attemptKey = 'demenzcoach.emailLinkAttempt.v1';
 const signupKey = 'demenzcoach.emailSignupCompleted.v1';
 const maxAge = 30 * 60 * 1000;
 const paths = new Set(['/de/', '/de/meine-saetze/', '/de/gespraeche-ueben/', '/en/practice-conversations/', '/en/dementia-translator/', '/abo/', '/abo/index.html', '/abo/mein-plan.html', '/abo/ueber-mama.html']);
+const mailReturnPaths = new Set(['/de/', '/en/dementia-translator/', '/abo/', '/abo/index.html', '/abo/mein-plan.html', '/abo/ueber-mama.html']);
 const emailValue = (value) => typeof value === 'string' && value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(value.trim()) ? value.trim() : '';
 export class EmailAccessError extends Error {
   constructor(code) { super(code); this.code = code; }
@@ -51,6 +52,27 @@ export function createEmailAccess({ webAuth, config, host = window, now = Date.n
       return typeof value?.hasCustomer === 'boolean' ? value.hasCustomer : null;
     } catch { return null; }
   }
+  // Eigene Anmelde-Mail über Brevo (Daniel, 28. Nov 2026: „Eigener kurzer Text, keine Uhrzeit“). Der Server erzeugt
+  // denselben Firebase-Link und schickt ihn als kurze Du-Mail ohne UTC-Uhrzeit. Ohne Sitzung, bei Serverfehler oder
+  // Zeitüberschreitung schickt Firebase wie bisher die Standard-Mail: Anmelden bleibt immer möglich.
+  async function brandedMail({ user, email, nonce, returnTo, language }) {
+    const endpoint = config.signInMail?.enabled === true ? config.signInMail.endpoint : '';
+    if (!endpoint || !user) return false;
+    // Der Server kennt nur diese Rücksprungziele. Im selben Browser gilt ohnehin das gespeicherte Ziel.
+    const serverReturn = mailReturnPaths.has(returnTo) ? returnTo : returnTo.startsWith('/en/') ? '/en/dementia-translator/' : '/de/';
+    let response;
+    try {
+      const requestID = Array.from(host.crypto.getRandomValues(new Uint8Array(16)), (byte) => byte.toString(16).padStart(2, '0')).join('');
+      response = await host.fetch(endpoint, {
+        method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(10000),
+        headers: { Authorization: `Bearer ${await user.getIdToken()}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, nonce, requestID, returnTo: serverReturn, language: language === 'en' ? 'en' : 'de' })
+      });
+    } catch { return false; }
+    if (response.status === 429) throw new EmailAccessError('wait_before_resend');
+    if (!response.ok) return false;
+    try { return (await response.json())?.sent === true; } catch { return false; }
+  }
   function queueSignup() {
     try {
       if (host.localStorage.getItem('demenzcoach.analyticsConsent.v1') === 'granted') host.sessionStorage.setItem(signupKey, JSON.stringify({ expires: now() + 600000 }));
@@ -76,7 +98,11 @@ export function createEmailAccess({ webAuth, config, host = window, now = Date.n
       catch { throw new EmailAccessError('storage_unavailable'); }
       // Apply the actual page language to this send, not a different checkout's auth instance.
       value.auth.languageCode = /^en(?:-|$)/i.test(host.document?.documentElement?.lang || '') ? 'en' : 'de';
-      try { await timeout(value.sdk.sendSignInLinkToEmail(value.auth, email, { url: url.href, handleCodeInApp: true })); }
+      try {
+        if (!await brandedMail({ user: value.auth.currentUser, email, nonce, returnTo: target.split('?')[0], language: value.auth.languageCode })) {
+          await timeout(value.sdk.sendSignInLinkToEmail(value.auth, email, { url: url.href, handleCodeInApp: true }));
+        }
+      }
       catch (error) { forget(); throw error; }
       return { target };
     },
