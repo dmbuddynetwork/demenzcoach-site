@@ -447,6 +447,9 @@
   const appLinkFor = (result) => (result?.campaign ? appURL.replace(/ct=[^&]+/, `ct=${result.campaign}`) : appURL);
   // E-Mail-Liste (translator-signup.js): nur sichtbar, wenn das Skript geladen ist.
   const signupBox = () => window.DemenzTranslatorSignup?.box((step) => track('translator_signup', { step }));
+  // Offener Kasten direkt unter den Sätzen (Daniel, 28. Nov 2026: Feld wurde zugeklappt kaum gesehen).
+  // Steht er schon im Ergebnis, kommt unten kein zweiter.
+  const signupUnderPhrases = () => window.DemenzTranslatorSignup?.box((step) => track('translator_signup', { step, place: 'saetze' }), { fridge: true });
   // Am Computer lässt sich die iPhone-App nicht direkt laden, und einen QR-Code nutzt die Zielgruppe nicht
   // (Daniel, 8. Nov). Dort kommt deshalb zuerst die E-Mail-Liste, dann der App-Hinweis.
   const onComputer = () => window.matchMedia?.('(min-width: 900px) and (hover: hover) and (pointer: fine)').matches === true;
@@ -470,7 +473,7 @@
       ])
     ]);
   };
-  const offers = (result, safetyHit = false, planShown = false) => [safetyHit || planShown || !result ? null : planCTA(result), ...(onComputer() ? [signupBox(), appCTA(result)] : [appCTA(result), signupBox()])];
+  const offers = (result, safetyHit = false, planShown = false, signupShown = false) => [safetyHit || planShown || !result ? null : planCTA(result), ...(onComputer() ? [signupShown ? null : signupBox(), appCTA(result)] : [appCTA(result), signupShown ? null : signupBox()])];
   const appCTA = (result) => element('aside', { className: 'article-cta translator-app-cta' }, [
     element('div', {}, [
       element('h2', { text: 'Für eure eigene Situation' }),
@@ -2095,6 +2098,8 @@
       : goal === 'tipps' ? [doWithTrick, phraseBlock, meaningBlock]
         : [meaningBlock, phraseBlock, doWithTrick];
     // Unter den Sätzen dieselbe Situation, wenn es wieder ruhig ist („Danach“-Zeichnung).
+    const fridgeSignup = phraseBlock.length && !ui && !result.safetyOnly && !result.selfCare && !result.feeling && !safetyHit ? signupUnderPhrases() : null;
+    if (fridgeSignup) phraseBlock.push(fridgeSignup);
     if (phraseBlock.length && !result.safetyOnly && !result.selfCare && !safetyHit) phraseBlock.push(sceneArt(result.afterImage));
     answerCard.append(...order.flat().filter(Boolean));
     const planPlace = safetyHit || result.feeling || result.selfCare || result.safetyOnly ? '' : typedCount >= 2 ? 'wieder' : goal === 'tipps' ? 'tipps' : 'ergebnis';
@@ -2154,7 +2159,7 @@
       if (result.feeling) nodes.push(feelingPicker('Anderes Gefühl?'));
       nodes.push(feedbackBlock(result, retry, { askReason: !safetyHit && !safetyFirst, helpfulItem: helpfulCopy && !safetyHit && !safetyFirst && helpfulCatalog(result) ? { kind: 'catalog', language: helpfulLanguage, key: result.key, goal: validGoals.has(goal) ? goal : '' } : null }));
       if (planUp) nodes.push(planUp);
-      nodes.push(...offers(result, safetyHit, Boolean(planUp)));
+      nodes.push(...offers(result, safetyHit, Boolean(planUp), Boolean(fridgeSignup)));
     }
 
     output.replaceChildren(...nodes.filter(Boolean));

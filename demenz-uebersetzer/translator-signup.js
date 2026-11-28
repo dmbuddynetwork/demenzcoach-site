@@ -41,15 +41,19 @@
   };
 
   // track: optionale Messfunktion der Seite; sie bekommt nur feste Schritte, nie die Adresse.
-  const box = (track = () => {}) => {
+  // fridge: offener Kasten direkt unter den Sätzen mit eigener Überschrift (Daniel, 28. Nov 2026).
+  const box = (track = () => {}, { fridge = false } = {}) => {
     if (!formURL || signedUp) return null;
     counter += 1;
     const id = `translator-email-${counter}`;
-    const wrap = make('aside', 'translator-signup');
+    const wrap = make('aside', fridge ? 'translator-signup translator-signup-fridge' : 'translator-signup');
     wrap.setAttribute('aria-label', 'Kostenlose Liste per E-Mail');
     const form = make('form', 'translator-signup-form');
     form.noValidate = true;
-    const label = make('label', '', 'Alle Sätze mit Antworten als Liste zum Ausdrucken. Kostenlos per E-Mail:');
+    if (fridge) form.append(make('h3', 'translator-signup-title', 'Alle Sätze als Liste für den Kühlschrank'));
+    const label = make('label', '', fridge
+      ? 'Alle Situationen mit Sätzen auf einer Liste. Zum Ausdrucken. Kostenlos per E-Mail:'
+      : 'Alle Sätze mit Antworten als Liste zum Ausdrucken. Kostenlos per E-Mail:');
     label.htmlFor = id;
     const input = make('input');
     Object.assign(input, { id, type: 'email', name: 'EMAIL', autocomplete: 'email', placeholder: 'Deine E-Mail-Adresse', required: true });
