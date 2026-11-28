@@ -269,6 +269,10 @@ function mount() {
     el('p', { class: 'hs-quiet', text: 'Stimmen von Angehörigen, die Demenz Coach ausprobiert haben. Vornamen mit Zustimmung. Die Zeichnungen zeigen die Geschichte, nicht die Personen. Einzelne Erfahrungen, kein Versprechen für dein Ergebnis.' })], 'stimmen');
   voices.hidden = true;
 
+  // ---- 3b. Wer steht dahinter (Daniel, 28. Nov 2026: Debby als echtes Gesicht, nur ein Foto) -------------------------
+  // Baustein aus /assets/debby/debby.js. Fehlt er, bleibt die Seite wie vorher.
+  const debby = window.DemenzDebby ? section('', 'Wer steht dahinter', null, [window.DemenzDebby.full()], 'debby') : null;
+
   // ---- 4. Drei Wege im Vergleich -----------------------------------------------------------------------------------
   const ways = section('', 'Drei Wege durch einen schweren Moment', 'Was dich jeder Weg kostet, bevor du weißt, was du sagen kannst.', [
     el('div', { class: 'hs-ways' }, [
@@ -401,8 +405,10 @@ function mount() {
   const situationsBlock = document.querySelector('.home-situations');
   const anchor = situationsBlock || document.getElementById('translator-result');
   if (!anchor) return;
-  const sales = el('div', { class: 'hs', id: 'verkauf' }, [steps, examples, swap, voices, ways, situations, tricks, band, prices, perks, faq, final, more]);
+  const sales = el('div', { class: 'hs', id: 'verkauf' }, [steps, examples, swap, voices, debby, ways, situations, tricks, band, prices, perks, faq, final, more].filter(Boolean));
   anchor.after(sales);
+  // Link „Debbys Geschichte lesen“ (/de/#debby) von Situationsseiten und /start/: Abschnitt entsteht erst jetzt.
+  if (location.hash === '#debby') requestAnimationFrame(() => document.getElementById('debby')?.scrollIntoView({ block: 'start' }));
   // Abwechselnd heller und getönter Hintergrund, egal wie viele Abschnitte es gibt.
   [...sales.children].filter(node => node.matches('.hs-section:not(.hs-cta-band):not(.hs-final)')).forEach((node, index) => node.classList.toggle('hs-band', index % 2 === 0));
 
@@ -428,7 +434,7 @@ function mount() {
     root.classList.add('hs-anim');
     const groups = [
       ['.hs-steps li', 'side'], ['.hs-example:not([hidden])', 'up'], ['.hs-swap li', 'up'], ['.hs-voice', 'pop'], ['.hs-way', 'up'],
-      ['.hs-cases li', 'pop'], ['.hs-tricks li', 'pop'], ['.hs-plan', 'up'], ['.hs-guarantee', 'up'], ['.hs-perks li', 'up'], ['.hs-final img', 'pop']
+      ['.hs-cases li', 'pop'], ['.hs-tricks li', 'pop'], ['.hs-plan', 'up'], ['.hs-guarantee', 'up'], ['.hs-perks li', 'up'], ['.debby-photo', 'pop'], ['.hs-final img', 'pop']
     ];
     const reveal = new IntersectionObserver(entries => {
       for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add('is-in'); reveal.unobserve(entry.target); }

@@ -473,7 +473,14 @@
       ])
     ]);
   };
-  const offers = (result, safetyHit = false, planShown = false, signupShown = false) => [safetyHit || planShown || !result ? null : planCTA(result), ...(onComputer() ? [signupShown ? null : signupBox(), appCTA(result)] : [appCTA(result), signupShown ? null : signupBox()])];
+  // Wer steht dahinter (Daniel, 28. Nov 2026): kleine Karte mit Debby vor dem Angebot. Nur wo die Seite debby.js mit
+  // data-debby-mini lädt (die deutschen Situationsseiten). Nie bei Notfall, Entlastung oder Gefühl.
+  const debbyCard = (result, safetyHit) => {
+    const debby = window.DemenzDebby;
+    if (!debby?.place || ui || !result || safetyHit || result.safetyOnly || result.selfCare || result.feeling) return null;
+    return debby.mini(debby.place);
+  };
+  const offers = (result, safetyHit = false, planShown = false, signupShown = false) => [debbyCard(result, safetyHit), safetyHit || planShown || !result ? null : planCTA(result), ...(onComputer() ? [signupShown ? null : signupBox(), appCTA(result)] : [appCTA(result), signupShown ? null : signupBox()])];
   const appCTA = (result) => element('aside', { className: 'article-cta translator-app-cta' }, [
     element('div', {}, [
       element('h2', { text: 'Für eure eigene Situation' }),
