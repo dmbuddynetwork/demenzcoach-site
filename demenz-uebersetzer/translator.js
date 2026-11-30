@@ -2302,6 +2302,16 @@
       // Nach dem ersten Klick kann das Formular verrutschen. Ein zweiter Klick
       // derselben Mehrfachaktivierung darf dann keine fremde Kachel öffnen.
       if (event.detail > 1) { event.preventDefault(); return; }
+      // Kacheln auf /de/ bleiben auf der Seite (Daniel, 29. Nov 2026: „macht keinen Sinn, dass wir mehrere Seiten haben“).
+      // Erst die Zielfrage wie auf der Ratgeber-Seite, nach der Zielwahl die geprüfte Antwort mit Kauf-Block (de/verkauf.js).
+      // Schalter im <head> von /de/: html[data-tile-mode="hier"]. Ohne JavaScript bleibt der Link zur Ratgeber-Seite.
+      const tileEntry = document.documentElement.dataset.tileMode === 'hier' && chip.closest('.home-situations') ? entryByKey.get(chip.dataset.translatorKey) : null;
+      if (tileEntry && !tileEntry.safetyOnly) {
+        event.preventDefault();
+        document.dispatchEvent(new CustomEvent('demenz:home-tile', { detail: { key: tileEntry.key } }));
+        show(tileEntry, 'home_tile');
+        return;
+      }
       if (chip.tagName === 'A') {
         const route = publicByKey.get(chip.dataset.translatorKey);
         if (route) chip.href = route.goalPaths && route.selectionPath ? route.selectionPath : route.path;

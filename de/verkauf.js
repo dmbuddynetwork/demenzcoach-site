@@ -31,10 +31,18 @@ function mount() {
     else if (name === 'apple_pay_quick_confirm') tally('applepay_ok');
   };
   tally('view');
+  // Kacheln (Daniel, 29. Nov 2026): Zielfrage und Antwort bleiben auf /de/. Gezählt wird der Tipp („home_tile“) und die
+  // Antwort danach („home_tile_answer“), je Seitenaufruf einmal. Eine getippte Frage beendet den Kachel-Weg.
+  let tileAnswer = false;
   document.addEventListener('submit', event => {
     const input = document.getElementById('translator-input');
-    if (event.target?.id === 'translator-form' && input?.value.trim()) tally('ask');
+    if (event.target?.id === 'translator-form' && input?.value.trim()) { tileAnswer = false; tally('ask'); }
   }, true);
+  document.addEventListener('demenz:home-tile', event => {
+    tileAnswer = true;
+    tally('tile');
+    track('home_tile', { tile: String(event.detail?.key || '').slice(0, 30) });
+  });
 
   // ---- Preise: feste Werte, dann die Werte des Servers (wie /hilfe/ und /start/) ------------------------------------
   let offer = { yearly: 6999, monthly: 1299, trialDays: 7 };
@@ -328,6 +336,13 @@ function mount() {
   const placeAnswerBuy = () => {
     if (window.DemenzKiFreigabe?.isPaid?.()) { document.querySelectorAll('.hs-answer-buy').forEach(node => node.remove()); return; }
     let added = false;
+    // Geprüfte Antwort (aus einer Kachel oder ein Treffer im Katalog): Block direkt unter der Antwort-Karte, wie unter
+    // KI-Antworten (Daniel, 29. Nov 2026: „auf Kauf optimiert“). Nie bei Sicherheitshinweisen.
+    const card = document.querySelector('#translator-result > .translator-answer');
+    if (card && !card.nextElementSibling?.classList.contains('hs-answer-buy') && !document.querySelector('#translator-result > .safety-note:not(.safety-quiet)')) {
+      card.after(answerBuy()); added = true; track('home_sales_answer_buy_view', { from: tileAnswer ? 'tile' : 'catalog' });
+      if (tileAnswer) tally('tile_answer');
+    }
     for (const answer of document.querySelectorAll('#translator-result .translator-goal-answer .translator-ai-answer')) {
       const box = answer.closest('.translator-goal-answer > *');
       if (!box || box.classList.contains('hs-answer-buy') || box.parentElement.querySelector(':scope > .hs-answer-buy') || box.querySelector('.safety-note')) continue;
@@ -337,6 +352,19 @@ function mount() {
   };
   const resultRoot = document.getElementById('translator-result');
   if (resultRoot) new MutationObserver(() => placeAnswerBuy()).observe(resultRoot, { childList: true, subtree: true });
+
+  // Einwilligungs-Fenster auf dem Handy flacher (Daniel, 29. Nov 2026, Plan Punkt 6): Es verdeckte die halbe erste Seite.
+  // Zuerst nur Frage, zwei Zeilen Text und die zwei gleich großen Knöpfe. Der ganze Text ist einen Tipp entfernt
+  // („Ganzen Text lesen“), der Link zur Datenschutzerklärung bleibt immer sichtbar. Ablehnen und Erlauben bleiben gleich.
+  const banner = document.querySelector('.consent-banner');
+  const bannerText = banner?.querySelector('.consent-copy p');
+  if (bannerText && !banner.querySelector('.hs-consent-more')) {
+    banner.classList.add('hs-consent-short');
+    const privacy = bannerText.querySelector('a');
+    const more = el('button', { type: 'button', class: 'hs-consent-more', 'aria-expanded': 'false', text: 'Ganzen Text lesen',
+      onclick: () => { banner.classList.add('is-open'); more.setAttribute('aria-expanded', 'true'); more.hidden = true; } });
+    bannerText.after(el('p', { class: 'hs-consent-links' }, [more, privacy ? el('a', { href: privacy.getAttribute('href'), text: privacy.textContent }) : null]));
+  }
 
   // ---- 7. Preis ---------------------------------------------------------------------------------------------------
   const features = ['Sätze für jeden schweren Moment', 'Nachfragen, bis es passt', 'Gespräche in Ruhe üben', 'Meine Sätze speichern und drucken', 'Im Web und in der iPhone-App'];
