@@ -47,7 +47,11 @@ function mount() {
   // ---- Preise: feste Werte, dann die Werte des Servers (wie /hilfe/ und /start/) ------------------------------------
   let offer = { yearly: 6999, monthly: 1299, trialDays: 7 };
   let offersOn = true;
-  const deal = () => (offersOn ? window.DemenzAngebot?.current?.() || null : null);
+  // Bis der Server den Willkommenspreis bestätigt (oder absagt), zeigen wir den erwarteten Preis (Kaufweg-Test, 1. Dez 2026:
+  // vorher sprang die Seite 1 bis 2,5 Sekunden lang von 69,99 € auf 49,99 €). Kasse und Apple Pay warten auf die Antwort.
+  let introPending = true;
+  let provisional = { firstYear: 4999 };
+  const deal = () => (offersOn ? window.DemenzAngebot?.current?.() || (introPending ? provisional : null) : null);
   const firstYear = () => deal()?.firstYear ?? offer.yearly;
   const euro = cents => new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(cents / 100);
   const saving = () => Math.floor((1 - firstYear() / (offer.monthly * 12)) * 100);
@@ -517,11 +521,14 @@ function mount() {
   load('/start/stimmen.js').then(mountVoices);
 
   // ---- Kasse ------------------------------------------------------------------------------------------------------
-  const checkoutOffer = plan => (plan === 'yearly' && deal() ? window.DemenzAngebot.forCheckout() : null);
+  const checkoutOffer = plan => (plan === 'yearly' && offersOn ? window.DemenzAngebot?.forCheckout?.() || null : null);
+  const offerSettled = () => (introPending && offersOn ? new Promise(resolve => { const t = setTimeout(() => { if (introPending) { introPending = false; refresh(); } resolve(); }, 6000); settleWaiters.push(() => { clearTimeout(t); resolve(); }); }) : Promise.resolve());
+  const settleWaiters = [];
   let kasseReady = null;
   const kasse = () => (kasseReady ||= import('/abo/kasse.js').then(() => window.DemenzKasse).catch(() => null));
   let prepared = '';
-  const prepare = plan => kasse().then(api => {
+  const prepare = plan => kasse().then(async api => {
+    if (plan === 'yearly') await offerSettled();
     const key = `${plan}|${plan === 'yearly' ? deal()?.token || '' : ''}`;
     if (!api?.prepare || prepared === key) return;
     prepared = key; api.prepare({ plan, source, campaign, offer: checkoutOffer(plan) });
@@ -531,11 +538,12 @@ function mount() {
     tally('cta');
     try { window.DemenzConsent?.trackMarketing?.('InitiateCheckout'); } catch { /* */ }
     const api = await kasse();
+    await offerSettled();
     if (!api || !config.firebase?.apiKey) { location.href = `/abo/?plan=${plan}&src=${source}${campaign ? `&c=${campaign}` : ''}&weiter=1`; return; }
     history.pushState({ sheet: true }, '', location.href);
     api.open({ plan, source, campaign, offer: checkoutOffer(plan), stripePage: where.endsWith('_andere'), track: name => { tallyCheckout(name); track(name, { where }); },
       onClose: () => { if (history.state?.sheet) history.back(); },
-      onOfferExpired: () => { const gone = deal(); if (gone) window.DemenzAngebot.drop(gone.kind); refresh(); } });
+      onOfferExpired: () => { const gone = window.DemenzAngebot?.current?.(); if (gone) window.DemenzAngebot.drop(gone.kind); refresh(); remountApplePay(); } });
   };
   addEventListener('popstate', () => { if (window.DemenzKasse?.isOpen?.()) window.DemenzKasse.close(); });
   document.addEventListener('click', event => {
@@ -547,9 +555,14 @@ function mount() {
   document.addEventListener('pointerdown', event => { const target = event.target.closest('[data-hs-buy]'); if (target) prepare(target.dataset.plan === 'monthly' ? 'monthly' : 'yearly'); }, { passive: true });
 
   // Apple Pay auf dem Jahresplan (wie /hilfe/ und /start/): Stripes unsichtbarer Express-Knopf liegt über unserem Knopf.
-  const mountSlot = slot => kasse().then(api => {
+  // Apple Pay erst vorbereiten, wenn der Preis feststeht; ändert sich das Angebot (kommt spät, fällt weg), neu vorbereiten.
+  // Sonst berechnet Apple Pay 69,99 €, während die Seite 49,99 € zeigt (Kaufweg-Test, 1. Dez 2026).
+  const mountSlot = slot => kasse().then(async api => {
     if (!slot || !api?.mountApplePay || !config.firebase?.apiKey || slot.dataset.mounted) return;
     slot.dataset.mounted = '1';
+    await offerSettled();
+    if (!document.body.contains(slot)) return;
+    slot.dataset.offerKind = checkoutOffer('yearly')?.kind || '';
     const where = slot.dataset.ap || 'preis_jahr';
     const wrap = slot.closest('.hs-cta-wrap');
     const alt = wrap?.parentElement?.querySelector(':scope > .hs-ap-alt') || null;
@@ -557,6 +570,15 @@ function mount() {
       onError: message => { const note = wrap?.parentElement?.querySelector('[data-terms], .hs-note'); if (note) note.textContent = message; } })
       .then(shown => { if (shown) { slot.hidden = false; if (alt) alt.hidden = false; } else delete slot.dataset.mounted; });
   });
+  const remountApplePay = () => {
+    const kind = checkoutOffer('yearly')?.kind || '';
+    for (const slot of document.querySelectorAll('.hs-ap-slot[data-mounted]')) {
+      if (slot.dataset.offerKind === undefined || slot.dataset.offerKind === kind) continue;
+      slot.replaceChildren(); slot.hidden = true; delete slot.dataset.mounted; delete slot.dataset.offerKind;
+      const alt = slot.closest('.hs-cta-wrap')?.parentElement?.querySelector(':scope > .hs-ap-alt'); if (alt) alt.hidden = true;
+      mountSlot(slot);
+    }
+  };
   const mountApplePay = () => mountSlot(document.getElementById('hs-ap-yearly'));
 
   // ---- Server-Preise und Willkommenspreis ----------------------------------------------------------------------------
@@ -565,18 +587,17 @@ function mount() {
       if (!data?.plans?.yearly?.amount || !data?.plans?.monthly?.amount) return;
       offer = { yearly: data.plans.yearly.amount, monthly: data.plans.monthly.amount, trialDays: data.trialDays ?? 7 };
       offersOn = Boolean(data.offers?.intro || data.offers?.exit);
+      if (Number.isInteger(data.offers?.intro?.firstYear)) provisional = { firstYear: data.offers.intro.firstYear };
       refresh();
     }).catch(() => { /* feste Preise bleiben */ });
   }
-  let expiryTimer = null;
-  const watchExpiry = () => {
-    clearTimeout(expiryTimer);
-    const current = deal();
-    if (current) expiryTimer = setTimeout(() => { window.DemenzAngebot.drop(current.kind); refresh(); watchExpiry(); }, Math.max(0, current.expiresAt - Date.now()) + 500);
-  };
-  load('/abo/angebot.js').then(() => {
-    if (window.DemenzAngebot && !window.DemenzAngebot.ended('intro')) window.DemenzAngebot.start('intro').then(() => { refresh(); watchExpiry(); }).catch(() => {});
-  });
+  const settle = () => { introPending = false; settleWaiters.splice(0).forEach(done => done()); refresh(); remountApplePay(); };
+  load('/abo/angebot.js?v=20261201a').then(() => {
+    const angebot = window.DemenzAngebot;
+    if (!angebot || angebot.ended('intro')) return settle();
+    // Ohne E-Mail: Preis bleibt, solange die Seite offen ist (keepFresh erneuert das Fenster still, keine Uhr).
+    angebot.start('intro').catch(() => null).then(() => { settle(); angebot.keepFresh(() => { refresh(); remountApplePay(); }); });
+  }, settle);
 
   // ---- Beobachter: Preis sichtbar → Kasse vorbereiten und Apple Pay prüfen; Lesetiefe -----------------------------------
   if ('IntersectionObserver' in window) {
