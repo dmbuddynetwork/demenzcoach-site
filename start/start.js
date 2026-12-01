@@ -127,6 +127,11 @@
   const deals = window.DemenzAngebot;
   let dealAsked = false;
   let freeDealAsked = false;
+  // Kaufweg Runde 2 (1. Dez 2026): Willkommenspreis ohne E-Mail schon beim Laden anfragen (parallel zu /config) und bis zur
+  // Antwort vorläufig 49,99 € zeigen, statt 1–2 s lang 69,99 €. Kasse und Apple Pay warten auf die Antwort (höchstens 6 s).
+  let freePending = false;
+  let configLoaded = false;
+  const offersOK = () => (configLoaded ? Boolean(offer.offers) : true);
   let stopFresh = null;
   let reservationEnded = false;
   // E-Mail übersprungen (Daniel, 26. Nov 2026): Die Adresse wird dann erst vor der Kasse verlangt.
@@ -794,7 +799,7 @@
       deals.start("intro").then((started) => { if (started && current === "plan") render("plan"); }).catch(() => {});
     }
     if (deals && !stopFresh) stopFresh = deals.keepFresh(() => { if (current === "plan") render("plan"); });
-    const deal = offer.offers ? deals?.current() : null;
+    const deal = offersOK() ? deals?.current() || (freePending ? { kind: "intro", firstYear: offer.offers?.intro?.firstYear ?? 4999, provisional: true } : null) : null;
     const firstYear = deal ? deal.firstYear : offer.yearly;
     const perDay = (cents, days) => euro(Math.round(cents / days));
     const yearlyText = deal ? `${euro(firstYear)} im ersten Jahr, danach ${euro(offer.yearly)} pro Jahr` : `${euro(offer.yearly)} pro Jahr`;
@@ -1053,10 +1058,11 @@
         alt.hidden = !ready[plan];
       };
       const mount = (key) => {
+        if (key === "yearly" && freePending) return; // nach der Antwort wird die Seite neu gezeichnet und Apple Pay vorbereitet
         if (!near || mounted[key] || !window.DemenzKasse?.mountApplePay || !config.firebase?.apiKey) return;
         mounted[key] = true;
         const meta = checkoutMeta();
-        window.DemenzKasse.mountApplePay(slots[key], { plan: key, email: answers.email || undefined, offer: key === "yearly" && offer.offers ? deals?.forCheckout() : null,
+        window.DemenzKasse.mountApplePay(slots[key], { plan: key, email: answers.email || undefined, offer: key === "yearly" && offersOK() ? deals?.forCheckout() : null,
           ...(probeMode ? { preis: "probe" } : {}), source: meta.src, campaign: meta.campaign, track: trackApplePay, onError: () => { alt.hidden = false; } })
           .then((shown) => { if (shown) { ready[key] = true; sync(); } else mounted[key] = false; });
       };
@@ -1130,7 +1136,7 @@
     const email = validEmail(answers.email) ? answers.email : validEmail(knownEmail) ? knownEmail : "";
     if (!email && !walletEmail) return;
     const { campaign, src } = checkoutMeta();
-    kasse.prepare({ plan: forPlan, email, offer: forPlan === "yearly" && offer.offers ? deals?.forCheckout() : null, ...(probeMode ? { preis: "probe" } : {}), source: src, campaign });
+    kasse.prepare({ plan: forPlan, email, offer: forPlan === "yearly" && offersOK() ? deals?.forCheckout() : null, ...(probeMode ? { preis: "probe" } : {}), source: src, campaign });
   }
 
   // Bilder der Angebotsseite schon im Hintergrund laden, damit sie beim Wechsel zum Plan sofort da sind.
@@ -1151,7 +1157,7 @@
     return { campaign, src };
   }
 
-  function checkout({ stripePage = false } = {}) {
+  async function checkout({ stripePage = false } = {}) {
     if (!validEmail(answers.email) && validEmail(knownEmail)) answers.email = knownEmail;
     if (!validEmail(answers.email) && !walletEmail) { emailForCheckout = true; go("email"); return; }
     track(directMode ? "direct_offer_checkout" : "quiz_checkout", "InitiateCheckout");
@@ -1179,7 +1185,8 @@
       (window.top !== window ? window.top.location : location).href = `/abo/?plan=${plan}${probeMode ? "&preis=probe" : ""}&src=${src}${campaign ? `&c=${campaign}` : ""}&weiter=1`;
       return;
     }
-    const deal = plan === "yearly" && offer.offers ? deals?.forCheckout() : null;
+    if (plan === "yearly" && freePending) await deals.settled(6000);
+    const deal = plan === "yearly" && offersOK() ? deals?.forCheckout() : null;
     history.pushState({ screen: "plan", sheet: true }, "", location.href);
     kasse.open({ plan, email: answers.email, offer: deal, ...(probeMode ? { preis: "probe" } : {}), source: src, campaign, stripePage, track: (name) => track(name),
       onClose: () => { if (history.state?.sheet) history.back(); },
@@ -1379,6 +1386,7 @@
       walletEmail = data.walletEmail === true;
       offer = { yearly: data.plans.yearly.amount, monthly: data.plans.monthly.amount, currency: data.plans.yearly.currency || "eur",
         trialDays: probeMode ? 0 : data.trialDays ?? 7, offers: data.offers || null, probe: probeFrom(data.plans.probe) };
+      configLoaded = true;
       if (current === "plan" || current === "reveal") render(current);
     }).catch(() => {});
   }
@@ -1386,6 +1394,10 @@
   // Direkt-Angebot (z. B. vom Üben): eine schon bestätigte Konto-Adresse aus diesem Tab übernehmen, wie BetterMe nach der Anmeldung.
   readKnownEmail();
   if (directMode && validEmail(knownEmail)) answers.email = knownEmail;
+  if (directMode && !probeMode && deals && !validEmail(answers.email) && !deals.ended("intro") && !deals.current()) {
+    freeDealAsked = true; freePending = true;
+    deals.start("intro").catch(() => null).then(() => { freePending = false; if (current === "plan") render("plan"); });
+  }
   // Im Layer: Fragebogen schon fertig → Angebotsseite (Daniel, 26. Nov 2026); sonst die erste Frage.
   const resumed = directMode ? "plan" : embedded && (restoreDone() || params.get("angebot") === "1") ? "plan" : restoreProgress();
   if (embedded && resumed === "plan") completed = true;
