@@ -2367,6 +2367,22 @@
     openFromHash();
   }
   window.addEventListener('hashchange', openFromHash);
+  // Anzeigen-Direktlink (Daniel, 1. Dez 2026: zu wenige Besucher tippen überhaupt einen Satz ein).
+  // /de/?moment=<Situations-Schlüssel> öffnet die Situation wie ein Kachel-Tipp: Zielfrage, geprüfte Antwort, Kauf-Block.
+  // Bewusst nicht ?situation=: diesen Parameter leitet der Worker auf die Ratgeber-Seite um (dort keine Werbe-Kennung).
+  // Nur auf /de/ (html[data-tile-mode="hier"]), nur feste Schlüssel, nie Sicherheitsfälle. Die Werbe-Kennung hat der
+  // <head> von /de/ schon gemerkt; die Adresse ist hier bereits geleert.
+  const momentEntry = document.documentElement.dataset.tileMode === 'hier' && !linkedEntry && !validLegacyState
+    ? entryByKey.get(String(params.get('moment') || '').toLowerCase()) : null;
+  if (momentEntry && !momentEntry.safetyOnly) {
+    // de/verkauf.js (Modul) hört auf das Ereignis; Module laufen vor DOMContentLoaded.
+    const openMoment = () => {
+      document.dispatchEvent(new CustomEvent('demenz:home-tile', { detail: { key: momentEntry.key, via: 'link' } }));
+      show(momentEntry, 'home_moment');
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', openMoment, { once: true });
+    else openMoment();
+  }
   renderSaved();
   renderHelpful();
 
