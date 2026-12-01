@@ -14,7 +14,9 @@ const open = async (query) => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
-  await page.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, route => route.abort());
+  // Nur die getestete Website laden, alle fremden Dienste (Kasse, KI, Analytics) blockieren.
+  const host = new URL(site).host;
+  await page.route(url => url.host !== host, route => route.abort());
   await page.goto(`${site}de/${query}`, { waitUntil: 'load' });
   await page.waitForTimeout(1200);
   return { page, errors };
