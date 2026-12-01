@@ -47,7 +47,7 @@ const saving = () => (deal() ? Math.floor((1 - firstYear() / (offer.monthly * 12
 const yearlyText = () => (deal() ? `${euro(firstYear())} im ersten Jahr, danach ${euro(offer.yearly)} pro Jahr` : `${euro(offer.yearly)} pro Jahr`);
 const until = () => new Intl.DateTimeFormat('de-DE', { hour: '2-digit', minute: '2-digit' }).format(new Date(deal().expiresAt));
 const priceText = key => `${key === 'yearly' ? yearlyText() : `${euro(offer.monthly)} pro Monat`} inkl. MwSt.`;
-const termsText = () => `${offer.trialDays > 0 ? `${offer.trialDays} Tage kostenlos, dann ` : ''}${priceText(plan)} ${plan === 'yearly' ? 'Laufzeit 1 Jahr, danach mit 1 Monat Frist kündbar.' : 'Jederzeit zum Monatsende kündbar.'}${plan === 'yearly' && deal() ? ` Willkommenspreis gilt bis ${until()} Uhr.` : ''}`;
+const termsText = () => `${offer.trialDays > 0 ? `${offer.trialDays} Tage kostenlos, dann ` : ''}${priceText(plan)} ${plan === 'yearly' ? 'Laufzeit 1 Jahr, danach mit 1 Monat Frist kündbar.' : 'Jederzeit zum Monatsende kündbar.'}${plan === 'yearly' && deal()?.emailBound ? ` Willkommenspreis gilt bis ${until()} Uhr.` : ''}`;
 const buttonText = () => (offer.trialDays > 0 ? `Für ${euro(0)} starten` : `Für ${euro(plan === 'yearly' ? offer.yearly : offer.monthly)} starten`);
 
 const el = (tag, props = {}, children = []) => {
@@ -119,7 +119,7 @@ const mountBuy = slot => {
   // Ohne Apple Pay (z. B. Instagram- und Facebook-Browser) bleibt alles wie bisher: Knopf → gehostete Stripe-Seite.
   const pay = blocks.length === 0 ? {
     slots: { yearly: el('div', { class: 'lp-ap-slot', id: 'lp-ap-yearly', hidden: '' }), monthly: el('div', { class: 'lp-ap-slot', id: 'lp-ap-monthly', hidden: '' }) },
-    ready: {}, mounted: {},
+    ready: {}, mounted: {}, kind: {},
     mark: el('span', { class: 'lp-ap-mark', role: 'img', 'aria-label': 'Apple Pay', hidden: '' }),
     alt: el('button', { type: 'button', class: 'lp-link lp-ap-alt', 'data-buy': `${where}_andere`, hidden: '', text: 'Mit Karte oder anderer Zahlart bezahlen' })
   } : null;
@@ -140,16 +140,29 @@ const mountBuy = slot => {
 };
 const APPLE_PAY_MARK = '<svg viewBox="0 0 60 24" aria-hidden="true"><path d="M13.6 7.3c.6-.8 1-1.8.9-2.8-.9 0-2 .6-2.6 1.4-.6.6-1.1 1.7-.9 2.7 1 .1 2-.5 2.6-1.3zm.9 1.5c-1.4-.1-2.7.8-3.3.8-.7 0-1.7-.8-2.9-.8-1.5 0-2.8.9-3.6 2.2-1.5 2.7-.4 6.6 1.1 8.8.7 1.1 1.6 2.2 2.7 2.2s1.5-.7 2.8-.7 1.7.7 2.9.7 1.9-1.1 2.6-2.1c.8-1.2 1.1-2.4 1.2-2.5 0 0-2.3-.9-2.3-3.5 0-2.2 1.8-3.2 1.9-3.3-1-1.5-2.6-1.7-3.1-1.8z" fill="#000"/><text x="20" y="18" font-family="-apple-system,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#000">Pay</text></svg>';
 // Express-Knopf für den gewählten Plan einhängen. kasse.js lädt Stripe.js und eine Sitzung nur, wenn das Gerät Apple Pay kann.
-const mountApplePay = () => {
+// Apple Pay erst, wenn der Willkommenspreis feststeht; ändert er sich, neu vorbereiten (Kaufweg-Test, 1. Dez 2026:
+// sonst berechnete Apple Pay 69,99 €, während die Seite 49,99 € zeigte).
+let introPending = Boolean(window.DemenzAngebot && !window.DemenzAngebot.ended('intro'));
+const settleWaiters = [];
+const offerSettled = () => (introPending ? new Promise(resolve => { const t = setTimeout(() => { if (introPending) { introPending = false; refresh(); } resolve(); }, 6000); settleWaiters.push(() => { clearTimeout(t); resolve(); }); }) : Promise.resolve());
+const mountApplePay = async () => {
   const item = blocks.find(entry => entry.pay);
   const kasse = window.DemenzKasse;
   if (!item || !kasse?.mountApplePay || !config.firebase?.apiKey) return;
   const key = plan, pay = item.pay;
   if (pay.mounted[key]) return;
   pay.mounted[key] = true;
+  await offerSettled();
+  pay.kind[key] = key === 'yearly' ? checkoutOffer()?.kind || '' : '';
   kasse.mountApplePay(pay.slots[key], { plan: key, offer: key === 'yearly' && deal() ? window.DemenzAngebot.forCheckout() : null, source, campaign,
     track: name => track(name, { where: item.where, plan: key }), onError: message => { item.terms.textContent = message; } })
     .then(shown => { if (shown) { pay.ready[key] = true; syncApplePay(); } else pay.mounted[key] = false; });
+};
+const remountApplePay = () => {
+  const pay = blocks.find(entry => entry.pay)?.pay;
+  if (!pay || !pay.mounted.yearly || pay.kind.yearly === undefined || pay.kind.yearly === (checkoutOffer()?.kind || '')) return;
+  pay.slots.yearly.replaceChildren(); pay.ready.yearly = false; pay.mounted.yearly = false; delete pay.kind.yearly; syncApplePay();
+  if (applePayWanted) mountApplePay();
 };
 const syncApplePay = () => {
   const pay = blocks.find(entry => entry.pay)?.pay;
@@ -175,7 +188,8 @@ const refresh = () => {
 
 // ---- Kasse: Plan wählen, Knopf, sofort Stripe (über abo/kasse.js) -------------------------------------------------
 let prepared = '';
-const prepare = () => {
+const prepare = async () => {
+  if (plan === 'yearly') await offerSettled();
   const kasse = window.DemenzKasse;
   const key = `${plan}|${plan === 'yearly' ? deal()?.token || '' : ''}`;
   if (!kasse?.prepare || prepared === key) return;
@@ -183,6 +197,8 @@ const prepare = () => {
   kasse.prepare({ plan, source, campaign, offer: checkoutOffer() });
 };
 const checkoutOffer = () => (plan === 'yearly' && deal() ? window.DemenzAngebot.forCheckout() : null);
+// Die Kasse wartet höchstens 6 Sekunden auf den Willkommenspreis. Kommt er nicht, zeigt die Seite den normalen Preis,
+// damit Seite und Kasse immer denselben Preis haben (kommt er später, erscheint er wieder).
 function select(key) {
   plan = key;
   refresh();
@@ -190,7 +206,7 @@ function select(key) {
   if (prepared) prepare();
   if (applePayWanted) mountApplePay();
 }
-const buy = where => {
+const buy = async where => {
   track('lp_checkout', { where, plan }, 'InitiateCheckout');
   count('cta');
   const kasse = window.DemenzKasse;
@@ -201,10 +217,11 @@ const buy = where => {
   // Zurück-Taste des Handys schließt die Kasse statt die Seite zu verlassen.
   history.pushState({ sheet: true }, '', location.href);
   count('kasse');
+  await offerSettled();
   kasse.open({ plan, source, campaign, offer: checkoutOffer(), stripePage: where.endsWith('_andere'), track: name => track(name, { where }),
     onClose: () => { if (history.state?.sheet) history.back(); },
     // Fenster abgelaufen: normaler Preis wird angezeigt, der Kunde tippt erneut (wie /start/).
-    onOfferExpired: () => { const gone = deal(); if (gone) window.DemenzAngebot.drop(gone.kind); refresh(); } });
+    onOfferExpired: () => { const gone = deal(); if (gone) window.DemenzAngebot.drop(gone.kind); refresh(); remountApplePay(); } });
 };
 addEventListener('popstate', () => { if (window.DemenzKasse?.isOpen?.()) window.DemenzKasse.close(); });
 document.addEventListener('click', event => {
@@ -237,16 +254,11 @@ if (config.endpoint) {
     refresh();
   }).catch(() => { /* feste Preise bleiben */ });
 }
-// Willkommensfenster holen (oder fortsetzen). Läuft es ab, springt die Anzeige auf den normalen Preis.
-let expiryTimer = null;
-const watchExpiry = () => {
-  clearTimeout(expiryTimer);
-  const current = deal();
-  if (current) expiryTimer = setTimeout(() => { window.DemenzAngebot.drop(current.kind); refresh(); watchExpiry(); }, Math.max(0, current.expiresAt - Date.now()) + 500);
-};
+// Willkommensfenster holen (oder fortsetzen). Ohne E-Mail erneuert keepFresh es still, solange die Seite offen ist (keine Uhr).
+const settle = () => { introPending = false; settleWaiters.splice(0).forEach(done => done()); refresh(); remountApplePay(); };
 if (window.DemenzAngebot && !window.DemenzAngebot.ended('intro')) {
-  window.DemenzAngebot.start('intro').then(() => { refresh(); watchExpiry(); }).catch(() => {});
-} else watchExpiry();
+  window.DemenzAngebot.start('intro').catch(() => null).then(() => { settle(); window.DemenzAngebot.keepFresh(() => { refresh(); remountApplePay(); }); });
+} else if (window.DemenzAngebot) window.DemenzAngebot.keepFresh(() => { refresh(); remountApplePay(); });
 
 // ---- Live-Demo: Satz antippen, Antwort sofort sehen. Nur feste, geprüfte Texte, keine KI-Anfrage. ------------------
 const data = window.DEMENZ_PLAN_DATA || {};

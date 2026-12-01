@@ -17,7 +17,10 @@
     if (/FBAN|FBAV|FB_IAB|FBIOS/u.test(agent) || /(^|\.)facebook\.com$|(^|\.)fb\.com$|^l\.facebook\.com$/u.test(from)) return "fb_app";
     if (/Instagram/u.test(agent) || /(^|\.)instagram\.com$/u.test(from)) return "ig_app";
     if (/musical_ly|BytedanceWebview|TikTok/iu.test(agent) || /tiktok\.com$/u.test(from)) return "tiktok_app";
-    return "ads";
+    // Kaufweg-Test (1. Dez 2026): ohne Hinweis war alles „ads“, auch normale Besucher. Jetzt Suchmaschine, eigene Seite oder „web“.
+    if (/(^|\.)google\.[a-z.]+$|(^|\.)bing\.com$|(^|\.)duckduckgo\.com$|(^|\.)ecosia\.org$/u.test(from)) return "suche";
+    if (/(^|\.)dementiacoachapp\.com$/u.test(from)) return "seite";
+    return "web";
   };
   // Kampagnen-Framework (Daniel, 20. Nov 2026): /start/?k=<kampagne>&a=<anzeige> füllt Überschrift, Frage und Moment aus
   // intern/kampagnen/kampagnen.json (geschützt; öffentlich nur kampagnen/data.js mit den aktiven). Entwürfe zeigt nur die Vorschau der Verwaltung (&vorschau=1 mit #v=…).
@@ -34,7 +37,7 @@
     if (found) { kampagne = found; anzeige = ad; }
   })();
   const landing = { ...(kampagnenDaten.standard || {}), ...(kampagne?.landing || {}) };
-  const source = (params.get("src") || params.get("utm_source") || kampagne?.src || guessSource()).toLowerCase().replace(/[^a-z0-9_-]/gu, "").slice(0, 30) || "ads";
+  const source = (params.get("src") || params.get("utm_source") || kampagne?.src || guessSource()).toLowerCase().replace(/[^a-z0-9_-]/gu, "").slice(0, 30) || "web";
   const config = window.DEMENZ_ABO_CONFIG || {};
   const embedded = params.get("embed") === "1" && window.top !== window;
   if (params.get("embed") === "1") document.documentElement.classList.add("start-embedded");
@@ -123,6 +126,8 @@
   // Keine sichtbare Frist: eine dauerhaft bindende Begrenzung ist für den veröffentlichten Flow nicht belegt.
   const deals = window.DemenzAngebot;
   let dealAsked = false;
+  let freeDealAsked = false;
+  let stopFresh = null;
   let reservationEnded = false;
   // E-Mail übersprungen (Daniel, 26. Nov 2026): Die Adresse wird dann erst vor der Kasse verlangt.
   let emailForCheckout = false;
@@ -782,6 +787,13 @@
       dealAsked = true;
       deals.start("intro", { email: answers.email }).then((started) => { if (started && current === "plan") render("plan"); });
     }
+    // Ohne E-Mail (Anzeigen, Weihnachtsseite, Situationsseiten, Kurzweg) derselbe Willkommenspreis wie auf /de/ und /hilfe/
+    // (Daniel, 1. Dez 2026, Kaufweg-Test: „Korrigiere Preisfehler“). Ohne Uhr; keepFresh hält das Fenster still offen.
+    else if (!validEmail(answers.email) && offer.offers?.intro && deals && !freeDealAsked && !reservationEnded && !deals.ended("intro") && !deals.current()) {
+      freeDealAsked = true;
+      deals.start("intro").then((started) => { if (started && current === "plan") render("plan"); }).catch(() => {});
+    }
+    if (deals && !stopFresh) stopFresh = deals.keepFresh(() => { if (current === "plan") render("plan"); });
     const deal = offer.offers ? deals?.current() : null;
     const firstYear = deal ? deal.firstYear : offer.yearly;
     const perDay = (cents, days) => euro(Math.round(cents / days));
@@ -881,7 +893,8 @@
     // Läuft sie ab, verschwindet der Sonderpreis wirklich. Ohne Reservierung gibt es keine Uhr.
     for (const stop of clockStops.splice(0)) stop();
     const clock = (soft) => {
-      if (!deal) return null;
+      // Uhr nur für ein an die E-Mail gebundenes Fenster (echtes Ende). Ohne E-Mail gibt es keine Frist.
+      if (!deal?.emailBound) return null;
       const minutes = el("b", { text: "--" }), seconds = el("b", { text: "--" });
       const node = el("span", { class: `start-clock${soft ? " start-clock-soft" : ""}`, role: "timer", "aria-label": "Zeit für den Willkommenspreis" }, [
         minutes, el("i", { text: ":" }), seconds, el("small", { text: "Minuten" }), el("small"), el("small", { text: "Sekunden" })]);
