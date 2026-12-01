@@ -31,6 +31,9 @@
   const formStartParent = form.parentNode;
   const formStartNext = form.nextSibling;
   const keepInputAtTop = document.body.dataset.translatorInputPosition === 'top';
+  // Nach dem Kauf (Daniel, 1. Dez 2026, Kaufweg Runde 3): das vorher gewählte Ziel gleich wieder beantworten, statt die
+  // Zielfrage noch einmal zu zeigen. abo/kasse.js merkt Situation + Ziel, abo/abo.js legt sie für diese Seite ab.
+  let resumeGoal = null;
   const initialPlaceholder = input.getAttribute('placeholder') ?? '';
   // Wechselnde Beispielsätze im leeren Feld (Daniel, 26. Nov): gemeinsame Liste in /eingabe-beispiele.js, auf Deutsch und
   // seit 28. Nov auch auf Englisch (eigene Liste dort, gewählt nach <html lang>). Andere Sprachen behalten den festen Platzhalter.
@@ -1529,6 +1532,7 @@
   // hint: ein schwacher Treffer der festen Liste. Die KI antwortet passend zur Eingabe; der Treffer
   // steht als erster Vorschlag unter „Meinst du vielleicht“ und gibt der Sprechblase seine Zeichnung.
   const aiGoalBox = (text, source, onFail, { auto = false, allowHelpful = true, initialGoal = null } = {}) => {
+    if (!initialGoal && resumeGoal && resumeGoal.text === String(text).trim()) { initialGoal = { id: 'custom', label: resumeGoal.label }; auto = false; resumeGoal = null; }
     const en = ui?.lang === 'en';
     const box = element('section', { className: 'translator-ai translator-ai-goals' });
     const heading = element('h2', { className: 'translator-goal-question', text: en ? 'What would you like to achieve now?' : 'Was möchtest du jetzt erreichen?' });
@@ -1630,6 +1634,7 @@
       clearShareAddress();
       selectedKey = key;
       selectedGoal = { ...goal };
+      try { if (goal?.label) sessionStorage.setItem('demenzcoach.letztesZiel.v1', JSON.stringify({ text: String(planningText).trim().slice(0, 200), label: String(goal.label).slice(0, 160) })); } catch {}
       box.classList.add('translator-ai-goals-selected');
       choices.querySelectorAll('button').forEach(choice => choice.classList.remove('translator-goal'));
       heading.textContent = `${en ? 'Your goal' : 'Dein Ziel'}: ${goal.label}`;
@@ -2375,10 +2380,25 @@
   let signupDraftReturn = false;
   try { signupDraftReturn = sessionStorage.getItem('demenzcoach.signupDraftReturn.v1') === '1'; sessionStorage.removeItem('demenzcoach.signupDraftReturn.v1'); } catch {}
   const pendingSentence = window.DemenzKiFreigabe?.takePending();
+  let purchased = null;
+  try { purchased = JSON.parse(sessionStorage.getItem('demenzcoach.nachKaufZiel.v1') || 'null'); sessionStorage.removeItem('demenzcoach.nachKaufZiel.v1'); } catch {}
+  if (!(purchased?.until > Date.now())) purchased = null;
+  // Ruhige Zeile über dem Eingabefeld (Daniel, 1. Dez 2026): der Kauf hat geklappt. Keine eigene Erfolgsseite.
+  if (purchased && form) {
+    const en = ui?.lang === 'en' || document.documentElement.lang === 'en';
+    const note = element('p', { className: 'translator-access-note', attributes: { role: 'status' }, text: en ? 'Your access is active. Write what is happening.' : 'Dein Zugang ist aktiv. Schreib, was passiert.' });
+    form.before(note);
+  }
   if (pendingSentence) {
     input.value = pendingSentence;
     grow();
-    if (signupDraftReturn) input.focus({ preventScroll: true }); else form.requestSubmit();
+    if (signupDraftReturn) input.focus({ preventScroll: true });
+    else {
+      const label = typeof purchased?.label === 'string' ? purchased.label.trim() : '';
+      if (label && String(purchased.text || '').trim() === pendingSentence.trim()) resumeGoal = { text: pendingSentence.trim(), label };
+      form.requestSubmit();
+      resumeGoal = null;
+    }
   }
 
   // Beim Drucken alle aufklappbaren Abschnitte zeigen.
