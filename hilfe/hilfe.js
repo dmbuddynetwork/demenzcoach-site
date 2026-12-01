@@ -41,7 +41,11 @@ const euro = cents => new Intl.NumberFormat('de-DE', { style: 'currency', curren
 // Willkommenspreis wie auf /start/ (49,99 € im ersten Jahr, danach 69,99 €), damit beide Test-Arme dasselbe Angebot haben.
 // Das Fenster kommt vom Server (abo/angebot.js, POST /offer) mit echtem Ende. Danach gilt der normale Preis.
 let offersOn = true;
-const deal = () => (offersOn ? window.DemenzAngebot?.current?.() || null : null);
+// Bis die Antwort von /offer da ist: vorläufig 49,99 € (Kaufweg Runde 2, 1. Dez 2026: vorher 1–2 s lang 69,99 €).
+// Die Kasse wartet auf die Antwort (offerSettled), damit Seite und Kasse denselben Preis haben.
+let introPending = Boolean(window.DemenzAngebot && !window.DemenzAngebot.ended('intro'));
+let provisional = { firstYear: 4999 };
+const deal = () => (offersOn ? window.DemenzAngebot?.current?.() || (introPending ? provisional : null) : null);
 const firstYear = () => deal()?.firstYear ?? offer.yearly;
 const saving = () => (deal() ? Math.floor((1 - firstYear() / (offer.monthly * 12)) * 100) : Math.floor((1 - offer.yearly / (offer.monthly * 12)) * 20) * 5);
 const yearlyText = () => (deal() ? `${euro(firstYear())} im ersten Jahr, danach ${euro(offer.yearly)} pro Jahr` : `${euro(offer.yearly)} pro Jahr`);
@@ -142,7 +146,6 @@ const APPLE_PAY_MARK = '<svg viewBox="0 0 60 24" aria-hidden="true"><path d="M13
 // Express-Knopf für den gewählten Plan einhängen. kasse.js lädt Stripe.js und eine Sitzung nur, wenn das Gerät Apple Pay kann.
 // Apple Pay erst, wenn der Willkommenspreis feststeht; ändert er sich, neu vorbereiten (Kaufweg-Test, 1. Dez 2026:
 // sonst berechnete Apple Pay 69,99 €, während die Seite 49,99 € zeigte).
-let introPending = Boolean(window.DemenzAngebot && !window.DemenzAngebot.ended('intro'));
 const settleWaiters = [];
 const offerSettled = () => (introPending ? new Promise(resolve => { const t = setTimeout(() => { if (introPending) { introPending = false; refresh(); } resolve(); }, 6000); settleWaiters.push(() => { clearTimeout(t); resolve(); }); }) : Promise.resolve());
 const mountApplePay = async () => {
@@ -251,6 +254,7 @@ if (config.endpoint) {
     if (!data?.plans?.yearly?.amount || !data?.plans?.monthly?.amount) return;
     offer = { yearly: data.plans.yearly.amount, monthly: data.plans.monthly.amount, trialDays: data.trialDays ?? 7 };
     offersOn = Boolean(data.offers?.intro || data.offers?.exit);
+    if (Number.isInteger(data.offers?.intro?.firstYear)) provisional = { firstYear: data.offers.intro.firstYear };
     refresh();
   }).catch(() => { /* feste Preise bleiben */ });
 }

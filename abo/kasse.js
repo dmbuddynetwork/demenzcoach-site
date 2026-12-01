@@ -351,16 +351,9 @@ export async function open(options) {
 // Nur der Express-Knopf von Stripe, kein Kartenformular. Geräte ohne Apple Pay sehen nichts und lösen weder Stripe.js noch eine Sitzung aus.
 const quickSessions = new Map();
 const quickSupported = () => { try { return window.ApplePaySession?.canMakePayments?.() === true; } catch { return false; } };
-function loadStripeScript() {
-  if (window.Stripe) return Promise.resolve();
-  return new Promise((resolve, reject) => {
-    const script = document.createElement("script");
-    script.src = "https://js.stripe.com/dahlia/stripe.js"; // gleiche Version wie die Checkout-Session (ui_mode elements)
-    script.onload = resolve;
-    script.onerror = () => reject(new Error("stripe.js failed"));
-    document.head.append(script);
-  });
-}
+// Derselbe Lader wie die eingebettete Kasse (kasse-embedded.js): Stripe.js nur einmal, auch wenn Formular-Vorladen und
+// Apple Pay gleichzeitig starten (vorher zwei Skript-Tags, Kaufweg-Test 1. Dez 2026).
+const loadStripeScript = () => loadStripe(window);
 // mountApplePay(slot, { plan, email, offer, source, campaign, track, onUnavailable }) -> Promise<boolean> (true = Knopf sichtbar)
 export async function mountApplePay(slot, options) {
   if (!quickSupported()) return false;
