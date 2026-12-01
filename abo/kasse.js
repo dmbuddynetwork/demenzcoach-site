@@ -30,7 +30,10 @@ function rememberAfterPurchase() {
     let text = String(host.document.getElementById("translator-input")?.value || "").trim();
     if (!text) { try { text = String(host.sessionStorage.getItem("demenzcoach.letzteSituation.v1") || ""); } catch { /* */ } }
     if (!text) { try { text = String(JSON.parse(host.sessionStorage.getItem("demenzCoachKiOffen") || "null")?.text || ""); } catch { /* */ } }
-    host.localStorage.setItem(AFTER_PURCHASE_KEY, JSON.stringify({ path: destination, text: text.slice(0, 200), until: Date.now() + 3 * 3600_000 }));
+    // Gewähltes Ziel zu genau dieser Situation (translator.js): danach gleich die Antwort statt der Zielfrage (Kaufweg Runde 3).
+    let goal = "";
+    try { const last = JSON.parse(host.sessionStorage.getItem("demenzcoach.letztesZiel.v1") || "null"); if (last && String(last.text || "").trim() === text.slice(0, 200).trim()) goal = String(last.label || "").slice(0, 160); } catch { /* */ }
+    host.localStorage.setItem(AFTER_PURCHASE_KEY, JSON.stringify({ path: destination, text: text.slice(0, 200), goal, until: Date.now() + 3 * 3600_000 }));
   } catch { /* ohne Speicher: die Erfolgsseite nimmt die Startseite */ }
 }
 
