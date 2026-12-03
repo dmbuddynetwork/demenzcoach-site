@@ -631,3 +631,4 @@ body[data-screen="plan"]:has(.dz-title-short) .dz-points { margin: 12px auto 10p
 .dz-lock-button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .dz-ticket strong { white-space: nowrap; }
 @media (max-width: 380px) { .dz-ticket { font-size: .9375rem; gap: 8px; padding: 10px 12px; } }
+.dz-ticket { max-width: 600px; margin-left: auto; margin-right: auto; }
