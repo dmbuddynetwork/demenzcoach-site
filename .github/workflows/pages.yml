@@ -27,3 +27,5 @@ jobs:
           fi
       - name: Validate SEO, links and structured data
         run: node scripts/validate-seo.mjs .
+      - name: "Spinoff-Framework: Marken und Kern-Fallbacks prüfen"
+        run: node framework/brand-check.mjs

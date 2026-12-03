@@ -13,7 +13,7 @@
   let questions = allQuestions;
   // Nach dem Sprung von einer Satz-Seite: nach der ersten Frage frei wählen lassen, ob weiter geübt wird.
   const jumpedIn = startIndex >= 0;
-  const appURL = 'https://apps.apple.com/app/apple-store/id6790763941?pt=120702089&ct=seo_de_trainer&mt=8';
+  const appURL = `${globalThis.SITE_BRAND?.app?.appStoreURL || 'https://apps.apple.com/app/apple-store/id6790763941'}?pt=${globalThis.SITE_BRAND?.app?.appStoreProviderToken || '120702089'}&ct=seo_de_trainer&mt=8`;
   let index = 0;
   let score = 0;
   const missed = [];

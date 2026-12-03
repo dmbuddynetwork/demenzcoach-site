@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dementiacoachapp.com/framework/brand-schema.json",
+  "title": "Marke (Spinoff-Framework)",
+  "description": "Ein Datensatz je Marke. Heute als Datei brands/<id>/brand.json, später in einer Datenbank. Nur öffentliche Werte, keine Geheimnisse.",
+  "type": "object",
+  "required": ["schemaVersion", "id", "status", "name", "topic", "domain", "origin", "languages", "defaultLanguage", "contact", "legal", "theme", "pricing", "backend", "firebaseWeb", "stripe", "app", "analytics", "storagePrefix"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,30}$" },
+    "status": { "enum": ["draft", "test", "live", "paused"] },
+    "name": { "$ref": "#/$defs/localized" },
+    "topic": { "$ref": "#/$defs/localized" },
+    "audience": { "type": "string" },
+    "domain": { "type": "string", "pattern": "^[a-z0-9.-]+\\.[a-z]{2,}$" },
+    "origin": { "type": "string", "pattern": "^https://[a-z0-9.-]+$" },
+    "languages": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[a-z]{2}$" } },
+    "defaultLanguage": { "type": "string", "pattern": "^[a-z]{2}$" },
+    "contact": {
+      "type": "object", "required": ["email"],
+      "properties": { "email": { "type": "string", "pattern": "^[^@\\s]+@[^@\\s]+$" }, "formPath": { "type": "string", "pattern": "^/" } }
+    },
+    "legal": {
+      "type": "object", "required": ["provider", "address", "nonMedical"],
+      "properties": {
+        "provider": { "type": "string" }, "representative": { "type": "string" }, "address": { "type": "string" },
+        "paymentEntity": { "type": "string" }, "nonMedical": { "const": true }
+      }
+    },
+    "theme": {
+      "type": "object", "required": ["background", "text", "primary"],
+      "additionalProperties": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+    },
+    "pricing": {
+      "type": "object", "required": ["currency", "trialDays", "yearly", "monthly"],
+      "properties": {
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "trialDays": { "type": "integer", "minimum": 0 },
+        "yearly": { "type": "object", "required": ["regular"] },
+        "monthly": { "type": "object", "required": ["regular"] },
+        "moneyBackDays": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "backend": {
+      "type": "object", "required": ["apiBase", "translatorEndpoint", "checkoutEndpoint"],
+      "additionalProperties": { "type": "string" }
+    },
+    "firebaseWeb": {
+      "type": "object", "required": ["apiKey", "authDomain", "projectId", "appId"],
+      "additionalProperties": { "type": "string" }
+    },
+    "stripe": { "type": "object", "properties": { "portalLoginURL": { "type": "string" } } },
+    "app": { "type": "object", "properties": { "appStoreID": { "type": "string" }, "appStoreProviderToken": { "type": "string" }, "appStoreURL": { "type": "string" } } },
+    "analytics": { "type": "object", "properties": { "ga4": { "type": "string" }, "metaPixel": { "type": "string" }, "tiktokPixel": { "type": "string" } } },
+    "storagePrefix": { "type": "string", "pattern": "^[a-z][a-z0-9]{1,30}$" }
+  },
+  "$defs": {
+    "localized": {
+      "type": "object", "required": ["de"],
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    }
+  }
+}

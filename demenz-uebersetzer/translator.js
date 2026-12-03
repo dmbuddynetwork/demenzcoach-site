@@ -69,7 +69,7 @@
   const feelingHash = ui?.feelingHash ?? 'gefuehl-';
   const entryByKey = new Map(data.entries.map((entry) => [entry.key, entry]));
   const toolURL = data.toolURL;
-  const appURL = ui?.appURL ?? 'https://apps.apple.com/app/apple-store/id6790763941?pt=120702089&ct=seo_de_translator&mt=8';
+  const appURL = ui?.appURL ?? `${globalThis.SITE_BRAND?.app?.appStoreURL || 'https://apps.apple.com/app/apple-store/id6790763941'}?pt=${globalThis.SITE_BRAND?.app?.appStoreProviderToken || '120702089'}&ct=seo_de_translator&mt=8`;
   // Only routes emitted by the successful current app build are public app states.
   const routeLanguage = ui?.lang === 'en' ? 'en' : 'de';
   const publicRoutes = (data.generatorRoutes || []).filter(route => route.language === routeLanguage && entryByKey.has(route.key) && /^\/(?!\/)[^?&#]*$/.test(route.path));
