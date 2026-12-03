@@ -9,7 +9,8 @@
   const $ = (id) => document.getElementById(id);
   const params = new URLSearchParams(location.search);
   // Entwürfe für mehr Kauf-Tipps (3. Dez 2026, Daniel: „mach entwürfe“). Nur mit ?entwurf=a|b|c, ohne Parameter bleibt alles wie live.
-  const draft = ["a", "b", "c"].includes(params.get("entwurf")) ? params.get("entwurf") : "";
+  const forcedDraft = ["a", "b", "c"].includes(params.get("entwurf")) ? params.get("entwurf") : "";
+  let draft = forcedDraft;
   let draftPick = "";
   // Quelle: erst src/utm_source. Ohne beides aus dem App-Browser erkennen (Facebook, Instagram und TikTok entfernen den Referrer,
   // der Besuch liefe sonst als „direkt“). Es wird nichts gespeichert, nur der Name der Quelle als Text benutzt.
@@ -122,6 +123,12 @@
   // Gratis-Tage, die Probewoche geht danach in den Monatsplan über. Die Kasse sendet preis="probe" mit; der Server braucht dafür den
   // Tarif „probe“ (Kassen-Thread). Bis dahin nur über den Link mit ?preis=probe zu sehen.
   const probeMode = params.get("preis") === "probe";
+  // Test der Angebotsseite (Daniel, 3. Dez 2026, Karte: „B: Knopf früher“): 50 % heutige Seite, 50 % Entwurf B.
+  // Nur Direkt-Angebot auf eigener Seite (nicht im Layer, nicht vom Üben, nicht mit Probeabo). Zufall je Seitenaufruf,
+  // nichts wird im Browser gespeichert (wie der Zähler). ?entwurf=… erzwingt eine Fassung und zählt nicht als Testgruppe.
+  const testWay = !forcedDraft && params.get("entwurf") !== "heute" && directMode && !embedded && !probeMode && source !== "simulator"
+    ? (Math.random() < 0.5 ? "b" : "heute") : "";
+  if (testWay === "b") draft = "b";
   const probeFrom = (data) => (probeMode ? { amount: Number.isInteger(data?.amount) ? data.amount : 100, days: Number.isInteger(data?.days) ? data.days : 7 } : null);
   let plan = params.get("plan") === "monthly" ? "monthly" : probeMode && params.get("plan") === "probe" ? "probe" : "yearly";
   let offer = { yearly: 6999, monthly: 1299, currency: "eur", trialDays: probeMode ? 0 : 7, offers: null, probe: probeFrom(null) };
@@ -1178,7 +1185,7 @@
       el("h2", { class: "start-center dz-bridge-title", text: "So eine Antwort für jede Situation" }),
       el("p", { class: "dz-bridge start-center", text: "Auch für das, was du in eigenen Worten schreibst oder einsprichst." })
     ] : draft === "b" ? [
-      el("h1", { class: "start-center start-plan-title dz-title-short", text: "Die richtigen Worte, wenn es schwierig wird" })
+      el("h1", { class: "start-center start-plan-title dz-title-short", text: directContext ? `Hilfe bei „${directContext.title}“` : "Die richtigen Worte, wenn es schwierig wird" })
     ] : null;
     if (draftIntro) {
       return [
@@ -1363,7 +1370,9 @@
         credentials: "omit", referrerPolicy: "no-referrer", headers: { "Content-Type": "text/plain" } }).catch(() => {});
     } catch { /* Zählen darf den Fragebogen nie stören */ }
   };
-  const countStep = (name) => countEvent(directMode ? "direct" : name);
+  // Testgruppe zusätzlich zählen (testheute_* / testb_*); die bisherigen Summen bleiben unverändert.
+  const countTest = (step) => { if (directMode && testWay) countEvent(step.replace(/^direct_/u, `test${testWay}_`)); };
+  const countStep = (name) => { countEvent(directMode ? "direct" : name); countTest("direct_view"); };
   // Direkt-Angebot: Tipp auf den Hauptknopf, E-Mail, Kasse. Je Seitenaufruf höchstens einmal je Schritt (nur im Speicher).
   // 27. Nov 2026: Im Fragebogen zählen dieselben Tipps als quiz_cta/quiz_kasse/quiz_applepay (vorher gar nicht gezählt).
   const directCounted = new Set();
@@ -1372,6 +1381,7 @@
     if (!name || directCounted.has(name)) return;
     directCounted.add(name);
     countEvent(name);
+    countTest(name);
   };
   // Stripes Apple-Pay-Knopf (kasse.js meldet Tipp und Bestätigung) zählt wie ein Kaufknopf.
   const trackApplePay = (name) => {
