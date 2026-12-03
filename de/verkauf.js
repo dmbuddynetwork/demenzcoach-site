@@ -360,6 +360,9 @@ function mount() {
   const resultRoot = document.getElementById('translator-result');
   if (resultRoot) new MutationObserver(() => placeAnswerBuy()).observe(resultRoot, { childList: true, subtree: true });
 
+  // Test „Schloss auf der Antwort“ (Daniel, 3. Dez 2026: „Nur /de/, Test 50/50“): de/schloss.js. Nicht auf der alten Seite (?home=a).
+  import('/de/schloss.js?v=20261203a').then(({ mountLockTest }) => mountLockTest({ answerBuy, track, counterReady: tallyReady })).catch(() => { /* ohne Test bleibt alles wie heute */ });
+
   // Einwilligungs-Fenster auf dem Handy flacher (Daniel, 29. Nov 2026, Plan Punkt 6): Es verdeckte die halbe erste Seite.
   // Zuerst nur Frage, zwei Zeilen Text und die zwei gleich großen Knöpfe. Der ganze Text ist einen Tipp entfernt
   // („Ganzen Text lesen“), der Link zur Datenschutzerklärung bleibt immer sichtbar. Ablehnen und Erlauben bleiben gleich.

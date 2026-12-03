@@ -20,7 +20,7 @@ export function signupStyles() {
   });
   return stylesReady;
 }
-export async function mountInlineSignup(card, { bonus, en, onBegin, returnTo, purpose = 'intro', creditActive = false, signupCopy, sentEmail = '', asSheet = false, canPresent = () => true, onPresented = () => {}, returnFocus = null }) {
+export async function mountInlineSignup(card, { bonus, en, onBegin, returnTo, purpose = 'intro', creditActive = false, signupCopy, sentEmail = '', asSheet = false, canPresent = () => true, onPresented = () => {}, returnFocus = null, stayAfterEmail = false }) {
   const config = window.DEMENZ_ABO_CONFIG;
   if (config?.signIn?.emailLink !== true) return;
   const [{ auth }] = await Promise.all([webAuth({ anonymous: false }), signupStyles()]);
@@ -87,7 +87,8 @@ export async function mountInlineSignup(card, { bonus, en, onBegin, returnTo, pu
     signupCopy: window.DemenzWebExperiments?.signupCopyVariant(signupCopy) || 'variant_1', presentation: purpose === 'account' && !asSheet ? 'inline' : 'sheet', returnToSituation: hasSituation,
     getRetryAt: () => (email.attempt()?.createdAt || 0) + 60000,
     onBegin() { expose(); onBegin?.(); },
-    async onEmail(address) { const begun = await email.begin({ email: address, returnTo, intent: 'signin' }); leaveForFunnel({ target: begun?.target || returnTo }); return { sent: true }; },
+    // stayAfterEmail (Schloss-Test auf /de/, 3. Dez 2026): Nach der E-Mail bleibt man bei der gesperrten Antwort, kein Sprung in den Fragebogen.
+    async onEmail(address) { const begun = await email.begin({ email: address, returnTo, intent: 'signin' }); if (!stayAfterEmail) leaveForFunnel({ target: begun?.target || returnTo }); return { sent: true }; },
     async onGoogle() {
       const result = await google.begin();
       if (result?.signedIn === true) {
