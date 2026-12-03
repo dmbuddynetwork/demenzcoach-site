@@ -39,6 +39,9 @@ function mount() {
     if (event.target?.id === 'translator-form' && input?.value.trim()) { tileAnswer = false; tally('ask'); }
   }, true);
   document.addEventListener('demenz:home-tile', event => {
+    // Direktlink aus einer Anzeige (?moment=, 1. Dez 2026): nicht als Kachel-Tipp zählen, damit die Kachel-Auswertung
+    // sauber bleibt. Die Anzeige misst Stripe (Quelle home_<src>, Anzeige utm_content).
+    if (event.detail?.via === 'link') { track('home_moment', { tile: String(event.detail?.key || '').slice(0, 30) }); return; }
     tileAnswer = true;
     tally('tile');
     track('home_tile', { tile: String(event.detail?.key || '').slice(0, 30) });
