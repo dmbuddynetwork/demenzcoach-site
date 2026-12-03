@@ -523,7 +523,7 @@ const countConsent = (step) => {
     if ([params.get('src'), params.get('utm_source')].some(value => String(value || '').trim().toLowerCase() === 'test')) return;
     try { if (localStorage.getItem('demenzcoach.internal.v1') === '1') return; } catch { /* privater Modus */ }
     if (!/^https:$/.test(location.protocol) || !/dementiacoachapp\.com$/.test(location.hostname)) return;
-    fetch('https://europe-west1-dementica-df17b.cloudfunctions.net/api/v1/quiz-count', { method: 'POST', body: JSON.stringify({ step }),
+    fetch(`${globalThis.SITE_BRAND?.backend?.apiBase || 'https://europe-west1-dementica-df17b.cloudfunctions.net/api'}/v1/quiz-count`, { method: 'POST', body: JSON.stringify({ step }),
       keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer', headers: { 'Content-Type': 'text/plain' } }).catch(() => {});
   } catch { /* Zählen darf die Seite nie stören */ }
 };
