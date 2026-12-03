@@ -401,7 +401,7 @@ function mount() {
   }, [
     el('span', { class: 'hs-app-head' }, [
       el('img', { src: '/assets/lovable-logo.jpg', width: 56, height: 56, alt: '', loading: 'lazy', decoding: 'async' }),
-      el('span', { class: 'hs-app-name' }, [el('strong', { text: 'Demenz Coach' }), appStars('5,0 im App Store', '5,0 von 5 Sternen im App Store')])
+      el('span', { class: 'hs-app-name' }, [el('strong', { text: 'Demenz Coach' }), appStars('5,0 · App Store', '5,0 von 5 Sternen im App Store')])
     ]),
     el('span', { class: 'hs-app-text' }, [el('strong', { text: 'Auch als iPhone-App' }), el('span', { text: 'Gleiches Konto. Alles freigeschaltet.' })]),
     el('span', { class: 'hs-app-btn', text: 'Im App Store laden' })

@@ -362,7 +362,7 @@ function mount() {
   }, [
     el('span', { class: 'hs-app-head' }, [
       el('img', { src: '/assets/lovable-logo.jpg', width: 56, height: 56, alt: '', loading: 'lazy', decoding: 'async' }),
-      el('span', { class: 'hs-app-name' }, [el('strong', { text: 'Dementia Coach' }), appStars('5.0 on the App Store', '5.0 out of 5 stars on the App Store')])
+      el('span', { class: 'hs-app-name' }, [el('strong', { text: 'Dementia Coach' }), appStars('5.0 · App Store', '5.0 out of 5 stars on the App Store')])
     ]),
     el('span', { class: 'hs-app-text' }, [el('strong', { text: 'Also as an iPhone app' }), el('span', { text: 'Same account. Everything unlocked.' })]),
     el('span', { class: 'hs-app-btn', text: 'Get it on the App Store' })
