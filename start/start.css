@@ -571,3 +571,64 @@ body[data-screen="plan"] :is(.start-plan-title, .start-big-title, h1, h2) { text
 /* Apple Pay direkt auf der Angebotsseite (Daniel 26. Nov): Link für andere Zahlarten unter dem Knopf. */
 body[data-screen="plan"] .start-ap-alt { display: block; margin: 14px auto 0; font-size: .9375rem; color: var(--ink-2); text-decoration: underline; }
 body[data-screen="plan"] .start-ap-alt[hidden] { display: none; }
+
+/* Entwürfe „Mehr Kauf-Tipps“ (3. Dez 2026). Nur mit ?entwurf=a|b|c aktiv; ohne Parameter greift keine dieser Regeln. */
+.dz-points { display: grid; gap: 6px; width: fit-content; margin: 18px auto 12px; padding: 0; list-style: none; justify-items: start; }
+.dz-points li { display: flex; align-items: center; gap: 10px; font-size: 1.0625rem; font-weight: 600; color: var(--ink); }
+.dz-check { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #e3f1e6; color: #2f8f4e; font-weight: 800; font-size: .875rem; }
+.dz-ticket { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; padding: 12px 16px; border-radius: 14px; background: #e8efd9; color: var(--ink); font-size: 1rem; }
+.dz-ticket svg { width: 22px; height: 22px; color: #6d9a3c; flex: none; }
+.dz-ticket .dz-ticket-price { margin-left: auto; padding: 4px 10px; border-radius: 10px; background: #fff; }
+.dz-title-short { margin: 8px 0 14px; font-size: 1.6rem; }
+.dz-head-bottom { position: fixed; top: auto; bottom: 0; left: 0; right: 0; margin: 0; padding: 12px 16px max(12px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line); border-bottom: 0; box-shadow: 0 -6px 18px rgba(28, 27, 31, .08); transition: transform .2s ease; }
+.dz-head-bottom.is-hidden { transform: translateY(110%); }
+body:has(.dz-head-bottom) .start-page { padding-bottom: 110px; }
+@media (min-width: 900px) { .dz-head-bottom { left: 50%; right: auto; width: min(720px, 100%); transform: translateX(-50%); border-radius: 20px 20px 0 0; }
+  .dz-head-bottom.is-hidden { transform: translate(-50%, 110%); } }
+
+.dz-example-label { margin: 6px 0 10px; font-size: 1rem; font-weight: 700; color: var(--ink-2); }
+.dz-example { display: grid; gap: 12px; margin: 0 0 14px; }
+.dz-bubble { justify-self: start; max-width: 88%; margin: 0; padding: 14px 18px; border-radius: 20px 20px 20px 6px; background: #efece6; display: grid; gap: 2px; }
+.dz-bubble small { font-size: .9375rem; color: var(--ink-2); }
+.dz-bubble strong { font-size: 1.25rem; line-height: 1.3; }
+.dz-answer { padding: 18px 20px; border-radius: 20px; background: #fff; border: 2px solid var(--purple); box-shadow: 0 6px 20px rgba(71, 64, 140, .10); }
+.dz-answer-label { margin: 0 0 8px; font-size: .9375rem; font-weight: 700; color: var(--purple); text-transform: uppercase; letter-spacing: .04em; }
+.dz-say { display: grid; gap: 10px; margin: 0 0 12px; padding: 0; list-style: none; }
+.dz-say li { padding: 12px 14px; border-radius: 14px; background: var(--lav); color: var(--lav-ink); font-size: 1.1875rem; font-weight: 600; line-height: 1.35; }
+.dz-why { margin: 0 0 8px; font-size: 1rem; line-height: 1.45; color: var(--ink); }
+.dz-why:last-child { margin-bottom: 0; }
+.dz-bridge { margin: 0 0 18px; font-size: 1.0625rem; color: var(--ink-2); }
+.dz-bridge-title { margin: 22px 0 6px; font-size: 1.5rem; }
+.dz-other { display: block; margin: 0 auto 8px; font-size: 1rem; }
+
+.dz-try-title { margin-top: 28px; }
+.dz-lead { margin: 0 0 22px; font-size: 1.1875rem; color: var(--ink-2); }
+.dz-try { display: grid; gap: 12px; margin: 0 0 22px; }
+.dz-try-button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 76px; padding: 16px 20px;
+  border: 0; border-radius: 18px; background: var(--purple); color: #fff; font: 600 1.25rem/1.3 var(--sans); text-align: left; cursor: pointer;
+  box-shadow: 0 6px 18px rgba(71, 64, 140, .22); }
+.dz-try-button .dz-arrow { flex: none; font-size: 1.5rem; }
+.dz-try-button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+/* Entwurf B: Abstände knapper, damit Punkte und Knopf auf dem Handy (iPhone 13) im ersten Bild stehen. */
+body[data-screen="plan"] .start-plan-title.dz-title-short { margin: 4px 0 12px; font-size: 1.55rem; }
+body[data-screen="plan"]:has(.dz-title-short) .start-tiers { margin-top: 22px; gap: 16px; margin-bottom: 4px; }
+body[data-screen="plan"]:has(.dz-title-short) .start-page { padding-top: 4px; }
+body[data-screen="plan"]:has(.dz-title-short) .dz-points { margin: 12px auto 10px; gap: 4px; }
+.dz-ticket .dz-ticket-price { white-space: nowrap; }
+/* Entwürfe auf dem Desktop schmal wie der Preisblock (~600 px, Regel Seitenlayout). */
+.dz-example, .dz-bridge, .dz-try, .dz-lead, .dz-example-label, .dz-bridge-title { max-width: 600px; margin-left: auto; margin-right: auto; }
+/* Entwurf A: verschwommener Rest der Antwort mit Schloss (Daniel 3. Dez 2026). */
+.dz-locked { position: relative; margin-top: 10px; border-radius: 14px; overflow: hidden; }
+.dz-blur { filter: blur(7px); user-select: none; pointer-events: none; opacity: .75; }
+.dz-lock { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; padding: 16px; text-align: center;
+  background: linear-gradient(rgba(255, 255, 255, .35), rgba(255, 255, 255, .85)); }
+.dz-lock strong { font-size: 1.0625rem; line-height: 1.3; max-width: 22ch; }
+.dz-lock-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--purple); color: #fff; }
+.dz-lock-icon svg { width: 22px; height: 22px; }
+.dz-lock-button { min-height: 52px; padding: 0 28px; border: 0; border-radius: 999px; background: var(--purple); color: #fff;
+  font: 700 1.0625rem/1 var(--sans); cursor: pointer; box-shadow: 0 6px 18px rgba(71, 64, 140, .25); }
+.dz-lock-button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.dz-ticket strong { white-space: nowrap; }
+@media (max-width: 380px) { .dz-ticket { font-size: .9375rem; gap: 8px; padding: 10px 12px; } }
+.dz-ticket { max-width: 600px; margin-left: auto; margin-right: auto; }

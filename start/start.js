@@ -8,6 +8,10 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const params = new URLSearchParams(location.search);
+  // Entwürfe für mehr Kauf-Tipps (3. Dez 2026, Daniel: „mach entwürfe“). Nur mit ?entwurf=a|b|c, ohne Parameter bleibt alles wie live.
+  const forcedDraft = ["a", "b", "c"].includes(params.get("entwurf")) ? params.get("entwurf") : "";
+  let draft = forcedDraft;
+  let draftPick = "";
   // Quelle: erst src/utm_source. Ohne beides aus dem App-Browser erkennen (Facebook, Instagram und TikTok entfernen den Referrer,
   // der Besuch liefe sonst als „direkt“). Es wird nichts gespeichert, nur der Name der Quelle als Text benutzt.
   const guessSource = () => {
@@ -119,6 +123,13 @@
   // Gratis-Tage, die Probewoche geht danach in den Monatsplan über. Die Kasse sendet preis="probe" mit; der Server braucht dafür den
   // Tarif „probe“ (Kassen-Thread). Bis dahin nur über den Link mit ?preis=probe zu sehen.
   const probeMode = params.get("preis") === "probe";
+  // Test der Angebotsseite (Daniel, 3. Dez 2026: erst Karte „B: Knopf früher“, dann „stelle es live und teste es mit dem Schloss“):
+  // 50 % heutige Seite, 50 % Entwurf A mit verschwommener Antwort und Schloss.
+  // Nur Direkt-Angebot auf eigener Seite (nicht im Layer, nicht vom Üben, nicht mit Probeabo). Zufall je Seitenaufruf,
+  // nichts wird im Browser gespeichert (wie der Zähler). ?entwurf=… erzwingt eine Fassung und zählt nicht als Testgruppe.
+  const testWay = !forcedDraft && params.get("entwurf") !== "heute" && directMode && !embedded && !probeMode && source !== "simulator"
+    ? (Math.random() < 0.5 ? "a" : "heute") : "";
+  if (testWay === "a") draft = "a";
   const probeFrom = (data) => (probeMode ? { amount: Number.isInteger(data?.amount) ? data.amount : 100, days: Number.isInteger(data?.days) ? data.days : 7 } : null);
   let plan = params.get("plan") === "monthly" ? "monthly" : probeMode && params.get("plan") === "probe" ? "probe" : "yearly";
   let offer = { yearly: 6999, monthly: 1299, currency: "eur", trialDays: probeMode ? 0 : 7, offers: null, probe: probeFrom(null) };
@@ -1075,15 +1086,130 @@
       } else setTimeout(start, 400);
       return [wrap, alt];
     };
+    // Entwurf B: Promo-Code in einer Zeile statt Ticket, damit der Knopf auf dem Handy ins erste Bild passt.
+    const compactTicket = () => (deal ? el("p", { class: "dz-ticket" }, [el("span", { html: icons.gift }),
+      el("span", {}, [el("strong", { text: promoCode() }), " angewendet"]), el("strong", { class: "dz-ticket-price", text: euro(firstYear) })]) : null);
+    // Entwurf A/C: eine echte, geprüfte Antwort aus den Übersetzer-Inhalten (plan-data.js), keine KI, keine erfundenen Zahlen.
+    // Entwurf A (Daniel 3. Dez: „Ergebnisse verschwommen machen, so dass man sie freischalten muss“): erster Satz lesbar,
+    // der Rest der echten Antwort verschwommen mit Schloss. Ein Tipp führt zu den Preisen.
+    const lockedExample = (item, speaker) => el("div", { class: "dz-example" }, [
+      el("p", { class: "dz-bubble" }, [el("small", { text: `${speaker} sagt:` }), el("strong", { text: `„${item.quote}“` })]),
+      el("div", { class: "dz-answer" }, [
+        el("p", { class: "dz-answer-label", text: "Das kannst du sagen" }),
+        el("ul", { class: "dz-say", role: "list" }, [el("li", { text: `„${item.say[0]}“` })]),
+        el("div", { class: "dz-locked" }, [
+          el("div", { class: "dz-blur", "aria-hidden": "true" }, [
+            el("ul", { class: "dz-say", role: "list" }, item.say.slice(1, 3).map((line) => el("li", { text: `„${line}“` }))),
+            el("p", { class: "dz-why" }, [el("strong", { text: "Warum das hilft: " }), item.meaning]),
+            item.tip ? el("p", { class: "dz-why" }, [el("strong", { text: "Tipp: " }), item.tip]) : null
+          ]),
+          el("div", { class: "dz-lock" }, [
+            el("span", { class: "dz-lock-icon", html: icons.lock }),
+            el("strong", { text: "2 weitere Sätze, warum es hilft und ein Tipp" }),
+            el("button", { type: "button", class: "dz-lock-button", text: "Freischalten", onclick: () => { track("entwurf_a_lock"); if (testWay === "a" && !directCounted.has("testa_lock")) { directCounted.add("testa_lock"); countEvent("testa_lock"); } scrollToPlans(); } })
+          ])
+        ])
+      ])
+    ]);
+    const exampleFor = (item, speaker) => el("div", { class: "dz-example" }, [
+      el("p", { class: "dz-bubble" }, [el("small", { text: `${speaker} sagt:` }), el("strong", { text: `„${item.quote}“` })]),
+      el("div", { class: "dz-answer" }, [
+        el("p", { class: "dz-answer-label", text: "Das kannst du sagen" }),
+        el("ul", { class: "dz-say", role: "list" }, item.say.slice(0, draft === "c" ? 3 : 2).map((line) => el("li", { text: `„${line}“` }))),
+        el("p", { class: "dz-why" }, [el("strong", { text: "Warum das hilft: " }), item.meaning]),
+        draft === "c" && item.tip ? el("p", { class: "dz-why" }, [el("strong", { text: "Tipp: " }), item.tip]) : null
+      ])
+    ]);
+    const exampleItem = answers.situation?.say ? answers.situation : situations.find((item) => item.key === "nachhause");
+    const tryKeys = ["nachhause", "wer", "wiederholt", "geld"];
+    const tryItems = tryKeys.map((key) => situations.find((item) => item.key === key)).filter(Boolean);
+    const picked = tryItems.find((item) => item.key === draftPick) || null;
+    const pick = (key) => {
+      draftPick = key;
+      render("plan");
+      requestAnimationFrame(() => document.querySelector(".dz-example")?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    };
+    const tryChoices = () => el("div", { class: "dz-try", role: "list" }, tryItems.map((item) =>
+      el("button", { type: "button", class: "dz-try-button", role: "listitem", "aria-pressed": String(item.key === draftPick), onclick: () => pick(item.key) }, [
+        el("strong", { text: `„${item.quote}“` }), el("span", { class: "dz-arrow", "aria-hidden": "true", text: "→" })])));
+
     // Oben (top): nach dem Kleingedruckten Garantie, Zahlungswege, eine Stimme. Unten folgt ohnehin die große Garantie-Karte.
     // Kurze Zeile in der Lücke über dem Knopf: so steht die Garantie auch auf kleinen Handys im ersten Bild. Das Kleingedruckte bleibt direkt unter dem Knopf.
     // Daniel, 28. Nov 2026: die grüne Zeile „30 Tage Geld-zurück-Garantie“ unter den Tarifen ist raus („nimm den hinweis raus“).
-    const offerBlock = (top) => [ticket(), table(), ...(applePayHere ? applePayCta() : [cta()]), fine(),
+    // Entwurf A/B: drei kurze Punkte direkt über dem Knopf (nur belegbare Fakten, keine Uhr, keine Zahlen über Nutzer).
+    const ctaPoints = () => (draft === "a" || draft === "b") ? el("ul", { class: "dz-points", role: "list" },
+      (offer.trialDays > 0 ? ["Heute 0,00 €", `${offer.trialDays} Tage kostenlos testen`, `In den ${offer.trialDays} Tagen online kündbar`] : ["Online kündbar, ohne Anmeldung", `${guaranteeDays} Tage Geld-zurück-Garantie`])
+        .map((text) => el("li", {}, [el("span", { class: "dz-check", "aria-hidden": "true", text: "✓" }), text]))) : null;
+    const offerBlock = (top) => [draft === "b" ? compactTicket() : ticket(), table(), ctaPoints(), ...(applePayHere ? applePayCta() : [cta()]), fine(),
       top ? guarantee() : null, payments(), top ? voiceNearPrice() : null,
       // Wer steht dahinter (Daniel, 28. Nov 2026): kleine Karte mit Debby unter Garantie und Stimme. Nie über dem Preis.
       top ? (window.DemenzDebby?.mini('start') ?? null) : null];
 
 
+    const legal = () => el("p", { class: "start-small start-legal" }, [
+        `${offer.trialDays > 0 ? `Nach ${offer.trialDays} Tagen beginnt das Abo und läuft` : offer.probe ? `Das Abo beginnt sofort. Das Probeabo kostet ${euro(offer.probe.amount)} für ${offer.probe.days} Tage und geht danach in den Monatsplan über. Jedes Abo läuft` : "Das Abo beginnt sofort und läuft"} zum gewählten Preis weiter, bis du kündigst. Der Jahresplan hat eine Laufzeit von einem Jahr und ist danach mit einer Frist von einem Monat kündbar, der Monatsplan jederzeit zum Monatsende.${deal ? " Der Sonderpreis gilt für das erste Jahr des Jahresplans." : ""} Alle Preise inklusive gesetzlicher Umsatzsteuer. Kündigen geht online ohne Anmeldung. Es gelten die `,
+        el("a", { href: "/nutzungsbedingungen.html", text: "Nutzungsbedingungen" }), " und die ",
+        el("a", { href: "/abo/widerruf.html", text: "Widerrufsbelehrung" }),
+        ". Allgemeine Kommunikations- und Alltagshilfe, kein Medizinprodukt."
+      ]);
+    if (draft === "b") {
+      // Entwurf B: Leiste unten (Daumen-Reichweite), nur sichtbar, solange kein Kaufknopf im Bild ist.
+      head.classList.add("dz-head-bottom", "is-hidden");
+      setTimeout(() => {
+        if (!("IntersectionObserver" in window)) return;
+        const seen = new Set();
+        const watch = new IntersectionObserver((entries) => {
+          for (const entry of entries) entry.isIntersecting ? seen.add(entry.target) : seen.delete(entry.target);
+          head.classList.toggle("is-hidden", seen.size > 0 || window.scrollY < 40);
+        });
+        document.querySelectorAll(".start-cta").forEach((node) => watch.observe(node));
+      }, 50);
+    }
+    if (draft === "c" && !picked) {
+      // Entwurf C, erstes Bild: kein Preis, kein Kaufknopf, wenig Text, große beschriftete Knöpfe (Regel 28. Nov für Verkaufsseiten).
+      return [
+        el("h1", { class: "start-center start-plan-title dz-try-title", text: "Was sagt die Person gerade?" }),
+        el("p", { class: "start-center dz-lead", text: "Tippe an. Du siehst sofort, was du sagen kannst." }),
+        tryChoices(),
+        el("p", { class: "start-small start-center", text: "Allgemeine Kommunikations- und Alltagshilfe. Kein Medizinprodukt." })
+      ];
+    }
+    const draftIntro = draft === "a" ? [
+      el("h1", { class: "start-center start-plan-title", text: "Die richtigen Worte, wenn es schwierig wird" }),
+      el("p", { class: "dz-example-label start-center", text: "So sieht eine Antwort aus:" }),
+      lockedExample(exampleItem, answers.situation?.say ? "Die Person" : "Mama"),
+      el("p", { class: "dz-bridge start-center", text: "So eine Antwort bekommst du für jede schwierige Situation. Auch für das, was du in eigenen Worten schreibst." })
+    ] : draft === "c" ? [
+      el("p", { class: "dz-example-label start-center", text: "Deine Antwort" }),
+      exampleFor(picked, "Die Person"),
+      el("button", { type: "button", class: "abo-link-button dz-other", text: "Andere Situation ansehen", onclick: () => { draftPick = ""; render("plan"); window.scrollTo({ top: 0 }); } }),
+      el("h2", { class: "start-center dz-bridge-title", text: "So eine Antwort für jede Situation" }),
+      el("p", { class: "dz-bridge start-center", text: "Auch für das, was du in eigenen Worten schreibst oder einsprichst." })
+    ] : draft === "b" ? [
+      el("h1", { class: "start-center start-plan-title dz-title-short", text: directContext ? `Hilfe bei „${directContext.title}“` : "Die richtigen Worte, wenn es schwierig wird" })
+    ] : null;
+    if (draftIntro) {
+      return [
+        draft === "c" ? null : head,
+        ...draftIntro,
+        ...offerBlock(true),
+        el("h2", { class: "start-section start-center start-big-title", text: "Was du bekommst" }),
+        shots,
+        includedList,
+        voices(),
+        el("h2", { class: "start-section start-center start-big-title", text: "Häufig gestellte Fragen" }),
+        el("div", { class: "start-faq" }, faq.map(([question, answer], index) => el("details", index === 0 ? { open: "" } : {}, [el("summary", { text: question }), el("p", { text: answer })]))),
+        el("h2", { class: "start-section start-center start-big-title", text: "Ruhiger reden. Ab heute." }),
+        ...offerBlock(),
+        el("div", { class: "start-guarantee-card" }, [
+          el("span", { html: icons.shield }),
+          el("h2", { text: `${guaranteeDays}-Tage-Geld-zurück-Garantie` }),
+          el("p", { text: `Hilft es dir nicht, bekommst du dein Geld zurück. Wähle innerhalb von ${guaranteeDays} Tagen nach der ersten Zahlung unter „Verträge hier kündigen“ die Geld-zurück-Garantie. Wir erstatten den vollen Betrag, das Abo endet sofort.` }),
+          el("p", {}, ["Weitere Infos und Bedingungen findest du hier: ", el("a", { href: "/abo/garantie.html", text: "Geld-zurück-Garantie" }), "."])
+        ]),
+        legal()
+      ];
+    }
     return [
       head,
       reservationEnded && !deal ? el("p", { class: "start-small start-center start-ended", text: "Der Willkommenspreis ist nicht mehr verfügbar. Es gilt der normale Preis." }) : null,
@@ -1119,12 +1245,7 @@
         el("p", { text: `Hilft es dir nicht, bekommst du dein Geld zurück. Wähle innerhalb von ${guaranteeDays} Tagen nach der ersten Zahlung unter „Verträge hier kündigen“ die Geld-zurück-Garantie. Wir erstatten den vollen Betrag, das Abo endet sofort.` }),
         el("p", {}, ["Weitere Infos und Bedingungen findest du hier: ", el("a", { href: "/abo/garantie.html", text: "Geld-zurück-Garantie" }), "."])
       ]),
-      el("p", { class: "start-small start-legal" }, [
-        `${offer.trialDays > 0 ? `Nach ${offer.trialDays} Tagen beginnt das Abo und läuft` : offer.probe ? `Das Abo beginnt sofort. Das Probeabo kostet ${euro(offer.probe.amount)} für ${offer.probe.days} Tage und geht danach in den Monatsplan über. Jedes Abo läuft` : "Das Abo beginnt sofort und läuft"} zum gewählten Preis weiter, bis du kündigst. Der Jahresplan hat eine Laufzeit von einem Jahr und ist danach mit einer Frist von einem Monat kündbar, der Monatsplan jederzeit zum Monatsende.${deal ? " Der Sonderpreis gilt für das erste Jahr des Jahresplans." : ""} Alle Preise inklusive gesetzlicher Umsatzsteuer. Kündigen geht online ohne Anmeldung. Es gelten die `,
-        el("a", { href: "/nutzungsbedingungen.html", text: "Nutzungsbedingungen" }), " und die ",
-        el("a", { href: "/abo/widerruf.html", text: "Widerrufsbelehrung" }),
-        ". Allgemeine Kommunikations- und Alltagshilfe, kein Medizinprodukt."
-      ])
+      legal()
     ];
   }
 
@@ -1250,7 +1371,9 @@
         credentials: "omit", referrerPolicy: "no-referrer", headers: { "Content-Type": "text/plain" } }).catch(() => {});
     } catch { /* Zählen darf den Fragebogen nie stören */ }
   };
-  const countStep = (name) => countEvent(directMode ? "direct" : name);
+  // Testgruppe zusätzlich zählen (testheute_* / testa_*); die bisherigen Summen bleiben unverändert.
+  const countTest = (step) => { if (directMode && testWay) countEvent(step.replace(/^direct_/u, `test${testWay}_`)); };
+  const countStep = (name) => { countEvent(directMode ? "direct" : name); countTest("direct_view"); };
   // Direkt-Angebot: Tipp auf den Hauptknopf, E-Mail, Kasse. Je Seitenaufruf höchstens einmal je Schritt (nur im Speicher).
   // 27. Nov 2026: Im Fragebogen zählen dieselben Tipps als quiz_cta/quiz_kasse/quiz_applepay (vorher gar nicht gezählt).
   const directCounted = new Set();
@@ -1259,6 +1382,7 @@
     if (!name || directCounted.has(name)) return;
     directCounted.add(name);
     countEvent(name);
+    countTest(name);
   };
   // Stripes Apple-Pay-Knopf (kasse.js meldet Tipp und Bestätigung) zählt wie ein Kaufknopf.
   const trackApplePay = (name) => {
