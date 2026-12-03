@@ -3,7 +3,7 @@
 //   cd spinoff && npx wrangler dev --local --port 8899   (zweites Terminal:)
 //   SPINOFF_URL=http://localhost:8899 node framework/spinoff-smoke.mjs
 // Prüft je Marke aus spinoff/brands.js: Seiten antworten, Marken-Name steht drin, kein „Demenz“ auf Vorlagen-Seiten,
-// Demenz-Inhalte gibt es nicht (404), Test-Marken sind noindex.
+// Demenz-Inhalte gibt es nicht (404), Test-Marken sind noindex, Kacheln und Startet-bald-Hinweis, Zähler-Route.
 import fs from "node:fs";
 const base = (process.env.SPINOFF_URL || "http://localhost:8899").replace(/\/$/u, "");
 const ids = [...fs.readFileSync(new URL("../spinoff/brands.js", import.meta.url), "utf8").matchAll(/\.\.\/brands\/([a-z0-9-]+)\/brand\.json/gu)].map((m) => m[1]);
@@ -27,6 +27,26 @@ for (const id of ids) {
     const r = await get(path);
     if (r.status !== 404) problems.push(`${id} ${path}: Demenz-Inhalt erreichbar (Status ${r.status})`);
   }
+  // Feste Antworten: jede Kachel und jede Antwort steht schon im HTML. Startet-bald-Marken haben den Hinweis.
+  const home = await get("/");
+  for (const tile of brand.texts?.tiles || []) {
+    if (!home.text.includes(`data-tile="${tile.key}"`)) problems.push(`${id} /: Kachel ${tile.key} fehlt`);
+    if (!home.text.includes(`data-tile-answer="${tile.key}"`)) problems.push(`${id} /: Antwort zu ${tile.key} fehlt`);
+  }
+  if (brand.pricing?.comingSoon === true) {
+    for (const path of ["/", "/angebot/"]) {
+      const r = path === "/" ? home : await get(path);
+      if (brand.texts?.tiles?.length || path !== "/") {
+        if (!r.text.includes('data-coming-soon="true"') || !r.text.includes("sp-soon")) problems.push(`${id} ${path}: Startet-bald-Hinweis fehlt`);
+      }
+    }
+  }
+  if (["live", "rauchtest"].includes(brand.status) === home.text.includes("sp-draft")) problems.push(`${id} /: Test-Banner falsch (Status ${brand.status})`);
+  // Zähler: erlaubte Ereignisse 204, unbekannte 400, GET 405.
+  const post = async (event, body) => (await fetch(`${base}/c/${event}?marke=${id}`, { method: "POST", body: JSON.stringify(body) })).status;
+  if (await post("tile", { key: "test", utm_content: "smoke" }) !== 204) problems.push(`${id} /c/tile: kein 204`);
+  if (await post("hack", {}) !== 400) problems.push(`${id} /c/hack: kein 400`);
+  if ((await fetch(`${base}/c/view?marke=${id}`)).status !== 405) problems.push(`${id} GET /c/view: kein 405`);
   for (const path of ["/abo/kasse.js", "/abo/abo-config.js", "/core/spinoff/site.js", "/core/spinoff/site.css"]) {
     const r = await get(path);
     if (r.status !== 200) problems.push(`${id} ${path}: Kern-Datei fehlt (Status ${r.status})`);

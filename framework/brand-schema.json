@@ -40,9 +40,11 @@
       "enum": [
         "draft",
         "test",
+        "rauchtest",
         "live",
         "paused"
-      ]
+      ],
+      "description": "rauchtest: echte Besucher (Anzeigen), kein Test-Banner, noindex, Kauf nur als Hinweis (pricing.comingSoon=true)."
     },
     "name": {
       "$ref": "#/$defs/localized"
@@ -162,6 +164,10 @@
         "moneyBackDays": {
           "type": "integer",
           "minimum": 0
+        },
+        "comingSoon": {
+          "type": "boolean",
+          "description": "Rauchtest: Kauf-Knöpfe öffnen nur den Hinweis texts.comingSoon. Keine Kasse, kein Stripe."
         }
       }
     },
@@ -241,8 +247,6 @@
       "required": [
         "headline",
         "subline",
-        "inputLabel",
-        "askButton",
         "offerHeadline",
         "benefits",
         "productName"
@@ -270,6 +274,59 @@
               "type": "string"
             }
           }
+        },
+        "tiles": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "description": "Feste Antworten statt KI (Rauchtest). Kachel antippen zeigt die Antwort sofort.",
+          "items": {
+            "type": "object",
+            "required": [
+              "key",
+              "label",
+              "situation",
+              "sayNow",
+              "avoid",
+              "why"
+            ],
+            "properties": {
+              "key": {
+                "type": "string",
+                "pattern": "^[a-z0-9_-]{1,40}$"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 3
+              },
+              "situation": {
+                "type": "string",
+                "minLength": 3
+              },
+              "sayNow": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 3,
+                "items": {
+                  "type": "string",
+                  "minLength": 3
+                }
+              },
+              "avoid": {
+                "type": "string",
+                "minLength": 3
+              },
+              "why": {
+                "type": "string",
+                "minLength": 3
+              }
+            }
+          }
+        },
+        "comingSoon": {
+          "type": "string",
+          "minLength": 10,
+          "description": "Hinweis, wenn pricing.comingSoon=true und jemand auf Kaufen tippt."
         }
       },
       "additionalProperties": true

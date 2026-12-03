@@ -11,6 +11,9 @@
 import { BRANDS } from "./brands.js";
 import layoutTemplate from "./templates/layout.html";
 import homeTemplate from "./templates/home.html";
+import askTemplate from "./templates/ask.html";
+import tilesTemplate from "./templates/tiles.html";
+import plansTemplate from "./templates/plans.html";
 import offerTemplate from "./templates/angebot.html";
 import imprintTemplate from "./templates/impressum.html";
 import notFoundTemplate from "./templates/404.html";
@@ -66,7 +69,9 @@ const themeStyle = (theme = {}) => {
   return `<style>:root{${lines.join(";")}}</style>`;
 };
 
-const draftBanner = (brand) => brand.status === "live" ? ""
+// Banner nur für Entwürfe und Tests. live und rauchtest (echte Besucher, Kauf nur als Hinweis) zeigen keins.
+const showsBanner = (brand) => !["live", "rauchtest"].includes(brand.status);
+const draftBanner = (brand) => !showsBanner(brand) ? ""
   : `<div class="sp-draft" role="note">Testseite: keine echten Käufe. Texte und Rechtliches sind Entwurf.</div>`;
 
 const list = (items, render) => (items || []).map(render).join("");
@@ -79,18 +84,64 @@ function context(brand, extra = {}) {
     name: brand.name?.de || brand.id,
     lang: brand.defaultLanguage || "de",
     priceYearlyFirst: brand.pricing?.yearly?.firstYear || brand.pricing?.yearly?.regular,
+    // Gleicher Preis im ersten Jahr und danach: kein „im ersten Jahr … dann …“.
+    yearlyIntro: (brand.pricing?.yearly?.firstYear || brand.pricing?.yearly?.regular) === brand.pricing?.yearly?.regular ? "pro Jahr" : "im ersten Jahr",
+    yearlyAfter: (brand.pricing?.yearly?.firstYear || brand.pricing?.yearly?.regular) === brand.pricing?.yearly?.regular
+      ? `Danach ${brand.pricing?.yearly?.regular} € pro Jahr.`
+      : `Danach ${brand.pricing?.yearly?.firstYear} € im ersten Jahr, dann ${brand.pricing?.yearly?.regular} € pro Jahr.`,
     priceYearly: brand.pricing?.yearly?.regular,
     priceMonthly: brand.pricing?.monthly?.regular,
     examplesHTML: list(t.examples, (text) => `<li><button type="button" class="sp-example">${escapeHTML(text)}</button></li>`),
     benefitsHTML: list(t.benefits, (text) => `<li>${escapeHTML(text)}</li>`),
     faqHTML: list(t.faq, ([q, a]) => `<details class="sp-faq"><summary>${escapeHTML(q)}</summary><p>${escapeHTML(a)}</p></details>`),
     portalHTML: brand.stripe?.portalLoginURL ? `<a href="${escapeHTML(brand.stripe.portalLoginURL)}">Abo verwalten</a>` : "",
+    comingSoon: brand.pricing?.comingSoon === true ? "true" : "false",
     ...extra
   };
 }
 
-function page(brand, { title, description, body, status = 200, extraHead = "" }) {
-  const ctx = context(brand, { title, description });
+// Feste Antworten (texts.tiles): Kachel antippen, Antwort steht sofort da. Keine KI, alles schon im HTML.
+function tileHTML(t) {
+  const tiles = t.tiles || [];
+  return {
+    tileButtonsHTML: list(tiles, (tile) => `<li><button type="button" class="sp-tile" data-tile="${escapeHTML(tile.key)}" aria-controls="sp-tile-${escapeHTML(tile.key)}" aria-expanded="false">${escapeHTML(tile.label)}</button></li>`),
+    tileAnswersHTML: list(tiles, (tile) => `<article class="sp-tile-answer" id="sp-tile-${escapeHTML(tile.key)}" data-tile-answer="${escapeHTML(tile.key)}" hidden>`
+      + `<p class="sp-situation">${escapeHTML(tile.situation)}</p>`
+      + `<p class="sp-label">${escapeHTML(t.answerSay || "Sag ruhig:")}</p>`
+      + list(tile.sayNow, (sentence) => `<p class="sp-bubble">„${escapeHTML(sentence)}“</p>`)
+      + `<p class="sp-label">${escapeHTML(t.answerAvoid || "Lieber nicht:")}</p><p class="sp-avoid">${escapeHTML(tile.avoid)}</p>`
+      + `<p class="sp-label">${escapeHTML(t.answerWhy || "Warum das hilft:")}</p><p class="sp-next">${escapeHTML(tile.why)}</p>`
+      + `</article>`)
+  };
+}
+
+// Startseite: Kacheln mit festen Antworten (texts.tiles) oder freie Frage an die KI.
+function homeBody(brand) {
+  const ctx = context(brand);
+  ctx.plansHTML = fill(plansTemplate, ctx);
+  if (!ctx.t.tiles?.length) return fill(homeTemplate, { ...ctx, mainHTML: fill(askTemplate, ctx) });
+  const withTiles = { ...ctx, t: { tilesQuestion: "Wähle deine Situation:", ...ctx.t }, ...tileHTML(ctx.t) };
+  return fill(homeTemplate, { ...withTiles, mainHTML: fill(tilesTemplate, withTiles) });
+}
+
+// Anonyme Zähler je Marke (Rauchtest): POST /c/<event>. Kein Cookie, keine IP, keine Kennung.
+// Ziel: Cloudflare Workers Analytics Engine, Datensatz spinoff_events (Bindung EVENTS in wrangler.jsonc).
+export const COUNTER_EVENTS = new Set(["view", "tile", "cta", "ask", "answer"]);
+const clean = (value, pattern, max) => (typeof value === "string" && pattern.test(value) ? value.slice(0, max) : "");
+export async function countEvent(request, env, brand, event) {
+  if (request.method !== "POST") return new Response(null, { status: 405 });
+  if (!COUNTER_EVENTS.has(event)) return new Response(null, { status: 400 });
+  let body = {};
+  try { const text = await request.text(); if (text.length <= 1000) body = JSON.parse(text || "{}") || {}; } catch { body = {}; }
+  const key = clean(body.key, /^[a-z0-9_-]{1,40}$/u, 40);
+  const utmContent = clean(body.utm_content, /^[\w .:-]{1,100}$/u, 100);
+  const path = clean(body.path, /^\/[\w/.-]{0,80}$/u, 80);
+  try { env.EVENTS?.writeDataPoint({ blobs: [brand.id, event, key, utmContent, path], doubles: [1], indexes: [brand.id] }); } catch { /* Zählen stört nie */ }
+  return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+}
+
+function page(brand, { title, description, body, status = 200, extraHead = "", extra = {} }) {
+  const ctx = context(brand, { title, description, ...extra });
   const html = fill(layoutTemplate, {
     ...ctx,
     robots: brand.status === "live" ? "index,follow" : "noindex,nofollow",
@@ -120,7 +171,7 @@ export function rewriteCorePage(html, brand) {
   const head = brandScript(brand) + (brand.status === "live" ? "" : '<meta name="robots" content="noindex,nofollow">');
   out = out.replace(/<head([^>]*)>/iu, `<head$1>${head}`);
   out = out.replace(/<\/head>/iu, `${themeStyle(brand.theme)}</head>`);
-  if (brand.status !== "live") out = out.replace(/<body([^>]*)>/iu, `<body$1><div class="sp-draft" role="note" style="background:#fff4d6;color:#6b4a00;padding:8px 16px;text-align:center;font:600 15px/1.4 system-ui">Testseite: keine echten Käufe. Texte und Rechtliches sind Entwurf.</div>`);
+  if (showsBanner(brand)) out = out.replace(/<body([^>]*)>/iu, `<body$1><div class="sp-draft" role="note" style="background:#fff4d6;color:#6b4a00;padding:8px 16px;text-align:center;font:600 15px/1.4 system-ui">Testseite: keine echten Käufe. Texte und Rechtliches sind Entwurf.</div>`);
   return out;
 }
 
@@ -138,14 +189,16 @@ export async function handle(request, env) {
   const brand = brandFor(url, request.headers.get("Cookie") || "");
   if (!brand) return new Response("Unbekannte Domain", { status: 404 });
   if (url.hostname === `www.${brand.domain}`) return Response.redirect(`${brand.origin}${url.pathname}${url.search}`, 301);
+  const counter = /^\/c\/([a-z]+)$/u.exec(url.pathname);
+  if (counter) return countEvent(request, env, brand, counter[1]);
   if (!["GET", "HEAD"].includes(request.method)) return new Response("Methode nicht erlaubt", { status: 405 });
 
   let response;
   const path = url.pathname;
   if (CORE_ASSET.test(path)) return env.ASSETS.fetch(request);
   if (CORE_PAGES[path]) response = await corePage(request, env, brand, CORE_PAGES[path]);
-  else if (path === "/" || path === "/index.html") response = page(brand, { title: `${brand.texts?.headline || brand.name.de} | ${brand.name.de}`, description: brand.texts?.subline || brand.topic?.de, body: homeTemplate });
-  else if (path === "/angebot/" || path === "/angebot") response = page(brand, { title: `Angebot | ${brand.name.de}`, description: brand.texts?.offerHeadline, body: offerTemplate });
+  else if (path === "/" || path === "/index.html") response = page(brand, { title: `${brand.texts?.headline || brand.name.de} | ${brand.name.de}`, description: brand.texts?.subline || brand.topic?.de, body: homeBody(brand) });
+  else if (path === "/angebot/" || path === "/angebot") response = page(brand, { title: `Angebot | ${brand.name.de}`, description: brand.texts?.offerHeadline, body: offerTemplate, extra: { plansHTML: fill(plansTemplate, context(brand)) } });
   else if (path === "/impressum.html") response = page(brand, { title: `Impressum | ${brand.name.de}`, description: `Impressum von ${brand.name.de}`, body: imprintTemplate });
   else if (path === "/robots.txt") response = new Response(brand.status === "live" ? `User-agent: *\nAllow: /\n` : `User-agent: *\nDisallow: /\n`, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
   else response = page(brand, { title: `Seite nicht gefunden | ${brand.name.de}`, description: "", body: notFoundTemplate, status: 404 });

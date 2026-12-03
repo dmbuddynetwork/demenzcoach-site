@@ -1,0 +1,150 @@
+{
+  "$schema": "../../framework/brand-schema.json",
+  "schemaVersion": 1,
+  "id": "elternwerdenalt",
+  "status": "rauchtest",
+  "name": {
+    "de": "Eltern werden alt"
+  },
+  "topic": {
+    "de": "Worte für erwachsene Kinder, wenn die Eltern älter werden (ohne Krankheit)"
+  },
+  "audience": "Erwachsene Kinder 45–65 mit alternden Eltern",
+  "domain": "elternwerdenalt.de",
+  "origin": "https://elternwerdenalt.de",
+  "previewHosts": [
+    "localhost",
+    "127.0.0.1"
+  ],
+  "languages": [
+    "de"
+  ],
+  "defaultLanguage": "de",
+  "contact": {
+    "email": "debby@dementiacoachapp.com"
+  },
+  "legal": {
+    "provider": "Freyheits UG (haftungsbeschränkt) i. G.",
+    "representative": "Deborah Frey",
+    "address": "Richard-Sorge-Str. 33, 10249 Berlin, Deutschland",
+    "paymentEntity": "VIRAL GROWTH Ventures GmbH",
+    "nonMedical": true,
+    "draft": true
+  },
+  "theme": {
+    "background": "#f7f8f4",
+    "card": "#ffffff",
+    "text": "#1b1f24",
+    "muted": "#535b66",
+    "line": "#d5dbe2",
+    "primary": "#47662d",
+    "primaryDark": "#354d21",
+    "primarySoft": "#e8f0df",
+    "success": "#1f6b3f",
+    "danger": "#a3322a"
+  },
+  "pricing": {
+    "currency": "EUR",
+    "trialDays": 7,
+    "yearly": {
+      "firstYear": "49,99",
+      "regular": "69,99"
+    },
+    "monthly": {
+      "regular": "12,99"
+    },
+    "moneyBackDays": 30,
+    "comingSoon": true
+  },
+  "backend": {
+    "region": "europe-west1",
+    "firebaseProject": "dementica-df17b",
+    "apiBase": "https://europe-west1-dementica-df17b.cloudfunctions.net/api",
+    "translatorEndpoint": "https://europe-west1-dementica-df17b.cloudfunctions.net/api/v1/translator-web",
+    "checkoutEndpoint": "https://europe-west1-dementica-df17b.cloudfunctions.net/webCheckout/v1/web-checkout",
+    "contactEndpoint": "https://europe-west1-dementica-df17b.cloudfunctions.net/contactForm/v1/contact"
+  },
+  "firebaseWeb": {
+    "apiKey": "AIzaSyCluQdOJVa-tMvWnHj6AAajwD0x-FVJFKk",
+    "authDomain": "dementica-df17b.firebaseapp.com",
+    "projectId": "dementica-df17b",
+    "appId": "1:394782501413:web:74292ff25798f54db02dcc"
+  },
+  "stripe": {
+    "portalLoginURL": ""
+  },
+  "app": {},
+  "analytics": {
+    "ga4": "",
+    "metaPixel": "",
+    "tiktokPixel": ""
+  },
+  "storagePrefix": "elternwerdenalt",
+  "texts": {
+    "headline": "Wie sage ich es meinen Eltern?",
+    "subline": "Tippe auf eine Situation. Du bekommst Sätze, die Sorge zeigen und keinen Streit auslösen.",
+    "inputLabel": "Was ist gerade los?",
+    "inputPlaceholder": "Zum Beispiel: Mein Kollege unterbricht mich ständig im Meeting.",
+    "examples": [],
+    "askButton": "Sätze zeigen",
+    "goalQuestion": "Was möchtest du erreichen?",
+    "answerSay": "Sag ruhig:",
+    "answerDo": "Danach:",
+    "offerTeaser": "Für jedes schwierige Gespräch mit deinen Eltern.",
+    "offerButton": "Angebot ansehen",
+    "offerHeadline": "Gute Gespräche mit älter werdenden Eltern",
+    "benefits": [
+      "Passende Sätze in Sekunden",
+      "Sorge zeigen, Stolz schützen",
+      "Auto, Hilfe, Umzug, Geld und mehr",
+      "Jederzeit online kündbar"
+    ],
+    "faq": [
+      [
+        "Kann ich jederzeit kündigen?",
+        "Ja. Online, ohne Anmeldung, über den Link „Abo kündigen“ unten auf jeder Seite."
+      ],
+      [
+        "Gibt es eine Garantie?",
+        "Ja. 30 Tage Geld zurück nach der ersten Zahlung."
+      ]
+    ],
+    "productName": "Eltern werden alt Premium",
+    "comingSoon": "Danke! Eltern werden alt startet in Kürze. Heute kannst du noch nicht kaufen. Die Antworten oben bleiben für dich frei.",
+    "tiles": [
+      {
+        "key": "auto",
+        "label": "Papa soll nicht mehr Auto fahren",
+        "situation": "Dein Vater fährt noch Auto, auch nachts. Du hast Angst um ihn.",
+        "sayNow": [
+          "Papa, ich mache mir Sorgen, wenn du im Dunkeln fährst.",
+          "Wollen wir zusammen überlegen, wie du trotzdem überall gut hinkommst?"
+        ],
+        "avoid": "„Du bist zu alt zum Fahren.“ oder heimlich den Schlüssel nehmen.",
+        "why": "Sorge statt Verbot schützt seinen Stolz. Eine gemeinsame Lösung nimmt er eher an."
+      },
+      {
+        "key": "hilfe",
+        "label": "Mama will keine Hilfe",
+        "situation": "Deine Mutter schleppt schwere Einkäufe und lehnt jede Hilfe ab.",
+        "sayNow": [
+          "Du hast immer so viel für uns getragen.",
+          "Darf ich dir diesmal die Tasche abnehmen? Dann haben wir mehr Zeit zum Reden."
+        ],
+        "avoid": "„Du schaffst das nicht mehr allein.“",
+        "why": "Hilfe als Geschenk, nicht als Zeichen von Schwäche. So kann sie leichter ja sagen."
+      },
+      {
+        "key": "umzug",
+        "label": "Über einen Umzug reden",
+        "situation": "Das Haus deiner Eltern wird zu groß. Du willst über einen Umzug sprechen.",
+        "sayNow": [
+          "Ich möchte, dass ihr euch noch lange wohlfühlt.",
+          "Was wäre euch wichtig, wenn ihr irgendwann kleiner wohnt?"
+        ],
+        "avoid": "Fertige Pläne oder Prospekte mitbringen.",
+        "why": "Eine offene Frage lässt ihnen die Entscheidung. Erst zuhören, dann planen."
+      }
+    ]
+  }
+}

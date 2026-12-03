@@ -35,6 +35,7 @@ function validate(value, rule, where) {
   if (typeof value === "number" && "minimum" in rule && value < rule.minimum) fail(`${where}: kleiner als ${rule.minimum}`);
   if (Array.isArray(value)) {
     if (rule.minItems && value.length < rule.minItems) fail(`${where}: mindestens ${rule.minItems} Einträge`);
+    if (rule.maxItems && value.length > rule.maxItems) fail(`${where}: höchstens ${rule.maxItems} Einträge`);
     if (rule.items) value.forEach((item, index) => validate(item, rule.items, `${where}[${index}]`));
   }
   if (typeOf(value) === "object") {
@@ -65,6 +66,14 @@ const registrySource = fs.existsSync(path.join(root, "spinoff/brands.js")) ? fs.
 for (const [id, brand] of brands) {
   if (id === "demenz") continue;
   if (!brand.texts) fail(`brands/${id}: Feld "texts" fehlt (Spinoff-Vorlagen brauchen es)`);
+  const texts = brand.texts || {};
+  // Startseite: entweder feste Antworten (texts.tiles) oder freie Frage an die KI (inputLabel + askButton).
+  if (!texts.tiles?.length && !(texts.inputLabel && texts.askButton)) fail(`brands/${id}: texts.tiles oder texts.inputLabel + texts.askButton nötig`);
+  const tileKeys = (texts.tiles || []).map((tile) => tile.key);
+  if (new Set(tileKeys).size !== tileKeys.length) fail(`brands/${id}: texts.tiles hat doppelte key-Werte`);
+  if (brand.pricing?.comingSoon === true && !texts.comingSoon) fail(`brands/${id}: pricing.comingSoon braucht texts.comingSoon`);
+  if (brand.status === "live" && brand.pricing?.comingSoon === true) fail(`brands/${id}: live mit comingSoon ist nicht erlaubt (Kauf-Knopf ohne Kasse)`);
+  if (brand.status === "rauchtest" && brand.pricing?.comingSoon !== true) fail(`brands/${id}: rauchtest braucht pricing.comingSoon=true (keine echten Käufe ohne Test-Banner)`);
   if (!registrySource.includes(`../brands/${id}/brand.json`)) fail(`brands/${id}: fehlt in spinoff/brands.js`);
   if (brand.domain === demenz?.domain) fail(`brands/${id}: Domain gehört Demenz Coach`);
 }
