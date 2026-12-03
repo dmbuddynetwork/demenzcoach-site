@@ -1,0 +1,150 @@
+{
+  "$schema": "../../framework/brand-schema.json",
+  "schemaVersion": 1,
+  "id": "ruhigantworten",
+  "status": "rauchtest",
+  "name": {
+    "de": "Ruhig antworten"
+  },
+  "topic": {
+    "de": "Ruhige Antworten an den Ex-Partner, wenn gemeinsame Kinder da sind"
+  },
+  "audience": "Getrennte Eltern 30–55 mit Streit per Nachricht",
+  "domain": "ruhigantworten.de",
+  "origin": "https://ruhigantworten.de",
+  "previewHosts": [
+    "localhost",
+    "127.0.0.1"
+  ],
+  "languages": [
+    "de"
+  ],
+  "defaultLanguage": "de",
+  "contact": {
+    "email": "debby@dementiacoachapp.com"
+  },
+  "legal": {
+    "provider": "Freyheits UG (haftungsbeschränkt) i. G.",
+    "representative": "Deborah Frey",
+    "address": "Richard-Sorge-Str. 33, 10249 Berlin, Deutschland",
+    "paymentEntity": "VIRAL GROWTH Ventures GmbH",
+    "nonMedical": true,
+    "draft": true
+  },
+  "theme": {
+    "background": "#f5f7fa",
+    "card": "#ffffff",
+    "text": "#1b1f24",
+    "muted": "#535b66",
+    "line": "#d5dbe2",
+    "primary": "#2f5f8a",
+    "primaryDark": "#22476a",
+    "primarySoft": "#e4edf5",
+    "success": "#1f6b3f",
+    "danger": "#a3322a"
+  },
+  "pricing": {
+    "currency": "EUR",
+    "trialDays": 7,
+    "yearly": {
+      "firstYear": "99,00",
+      "regular": "99,00"
+    },
+    "monthly": {
+      "regular": "14,99"
+    },
+    "moneyBackDays": 30,
+    "comingSoon": true
+  },
+  "backend": {
+    "region": "europe-west1",
+    "firebaseProject": "dementica-df17b",
+    "apiBase": "https://europe-west1-dementica-df17b.cloudfunctions.net/api",
+    "translatorEndpoint": "https://europe-west1-dementica-df17b.cloudfunctions.net/api/v1/translator-web",
+    "checkoutEndpoint": "https://europe-west1-dementica-df17b.cloudfunctions.net/webCheckout/v1/web-checkout",
+    "contactEndpoint": "https://europe-west1-dementica-df17b.cloudfunctions.net/contactForm/v1/contact"
+  },
+  "firebaseWeb": {
+    "apiKey": "AIzaSyCluQdOJVa-tMvWnHj6AAajwD0x-FVJFKk",
+    "authDomain": "dementica-df17b.firebaseapp.com",
+    "projectId": "dementica-df17b",
+    "appId": "1:394782501413:web:74292ff25798f54db02dcc"
+  },
+  "stripe": {
+    "portalLoginURL": ""
+  },
+  "app": {},
+  "analytics": {
+    "ga4": "",
+    "metaPixel": "",
+    "tiktokPixel": ""
+  },
+  "storagePrefix": "ruhigantworten",
+  "texts": {
+    "headline": "Was schreibe ich meinem Ex zurück?",
+    "subline": "Tippe auf eine Situation. Du bekommst eine kurze, ruhige Antwort, die den Streit beendet.",
+    "inputLabel": "Was ist gerade los?",
+    "inputPlaceholder": "Zum Beispiel: Mein Kollege unterbricht mich ständig im Meeting.",
+    "examples": [],
+    "askButton": "Sätze zeigen",
+    "goalQuestion": "Was möchtest du erreichen?",
+    "answerSay": "Sag ruhig:",
+    "answerDo": "Danach:",
+    "offerTeaser": "Für jede Nachricht die passende ruhige Antwort.",
+    "offerButton": "Angebot ansehen",
+    "offerHeadline": "Ruhig antworten, auch wenn es kracht",
+    "benefits": [
+      "Antwort auf jede Nachricht in Sekunden",
+      "Kurz, freundlich, fest: kein neuer Streit",
+      "Für dich und für die Kinder",
+      "Jederzeit online kündbar"
+    ],
+    "faq": [
+      [
+        "Kann ich jederzeit kündigen?",
+        "Ja. Online, ohne Anmeldung, über den Link „Abo kündigen“ unten auf jeder Seite."
+      ],
+      [
+        "Gibt es eine Garantie?",
+        "Ja. 30 Tage Geld zurück nach der ersten Zahlung."
+      ]
+    ],
+    "productName": "Ruhig antworten Premium",
+    "comingSoon": "Danke! Ruhig antworten startet in Kürze. Heute kannst du noch nicht kaufen. Die Antworten oben bleiben für dich frei.",
+    "tiles": [
+      {
+        "key": "zuspaet",
+        "label": "Vorwurf: „Mal wieder zu spät“",
+        "situation": "Dein Ex schreibt: „Mal wieder zu spät. Typisch.“",
+        "sayNow": [
+          "Danke für den Hinweis.",
+          "Ich bin am Samstag um 10 Uhr da. Bis dann."
+        ],
+        "avoid": "Dich rechtfertigen oder zurückschießen („Du doch auch!“).",
+        "why": "Kurz und sachlich beendet den Streit. Es gibt nichts, worauf der andere reagieren muss."
+      },
+      {
+        "key": "absage",
+        "label": "Kurzfristige Absage",
+        "situation": "Dein Ex sagt das Wochenende mit den Kindern zwei Stunden vorher ab.",
+        "sayNow": [
+          "Okay, ich sage es den Kindern.",
+          "Welcher Ersatztermin passt dir: Samstag oder Sonntag nächste Woche?"
+        ],
+        "avoid": "Vorwürfe vor den Kindern oder lange Nachrichten über alte Fehler.",
+        "why": "Du bleibst bei der Lösung. Zwei feste Termine machen die Antwort leicht."
+      },
+      {
+        "key": "kinder",
+        "label": "Kind erzählt Schlechtes über dich",
+        "situation": "Dein Kind sagt: „Papa sagt, du bist schuld, dass wir nicht mehr zusammen wohnen.“",
+        "sayNow": [
+          "Das ist verwirrend für dich, oder?",
+          "Erwachsene sind manchmal traurig und wütend. Du bist an nichts schuld, und du darfst uns beide lieb haben."
+        ],
+        "avoid": "Den anderen Elternteil schlecht machen oder das Kind ausfragen.",
+        "why": "Das Kind soll nicht zwischen euch stehen. Es braucht Sicherheit, keine Erklärung des Streits."
+      }
+    ]
+  }
+}
