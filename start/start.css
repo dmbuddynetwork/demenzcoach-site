@@ -618,3 +618,14 @@ body[data-screen="plan"]:has(.dz-title-short) .dz-points { margin: 12px auto 10p
 .dz-ticket .dz-ticket-price { white-space: nowrap; }
 /* Entwürfe auf dem Desktop schmal wie der Preisblock (~600 px, Regel Seitenlayout). */
 .dz-example, .dz-bridge, .dz-try, .dz-lead, .dz-example-label, .dz-bridge-title { max-width: 600px; margin-left: auto; margin-right: auto; }
+/* Entwurf A: verschwommener Rest der Antwort mit Schloss (Daniel 3. Dez 2026). */
+.dz-locked { position: relative; margin-top: 10px; border-radius: 14px; overflow: hidden; }
+.dz-blur { filter: blur(7px); user-select: none; pointer-events: none; opacity: .75; }
+.dz-lock { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; padding: 16px; text-align: center;
+  background: linear-gradient(rgba(255, 255, 255, .35), rgba(255, 255, 255, .85)); }
+.dz-lock strong { font-size: 1.0625rem; line-height: 1.3; max-width: 22ch; }
+.dz-lock-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--purple); color: #fff; }
+.dz-lock-icon svg { width: 22px; height: 22px; }
+.dz-lock-button { min-height: 52px; padding: 0 28px; border: 0; border-radius: 999px; background: var(--purple); color: #fff;
+  font: 700 1.0625rem/1 var(--sans); cursor: pointer; box-shadow: 0 6px 18px rgba(71, 64, 140, .25); }
+.dz-lock-button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }

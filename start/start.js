@@ -1082,6 +1082,27 @@
     const compactTicket = () => (deal ? el("p", { class: "dz-ticket" }, [el("span", { html: icons.gift }),
       el("span", {}, [el("strong", { text: promoCode() }), " angewendet"]), el("strong", { class: "dz-ticket-price", text: euro(firstYear) })]) : null);
     // Entwurf A/C: eine echte, geprüfte Antwort aus den Übersetzer-Inhalten (plan-data.js), keine KI, keine erfundenen Zahlen.
+    // Entwurf A (Daniel 3. Dez: „Ergebnisse verschwommen machen, so dass man sie freischalten muss“): erster Satz lesbar,
+    // der Rest der echten Antwort verschwommen mit Schloss. Ein Tipp führt zu den Preisen.
+    const lockedExample = (item, speaker) => el("div", { class: "dz-example" }, [
+      el("p", { class: "dz-bubble" }, [el("small", { text: `${speaker} sagt:` }), el("strong", { text: `„${item.quote}“` })]),
+      el("div", { class: "dz-answer" }, [
+        el("p", { class: "dz-answer-label", text: "Das kannst du sagen" }),
+        el("ul", { class: "dz-say", role: "list" }, [el("li", { text: `„${item.say[0]}“` })]),
+        el("div", { class: "dz-locked" }, [
+          el("div", { class: "dz-blur", "aria-hidden": "true" }, [
+            el("ul", { class: "dz-say", role: "list" }, item.say.slice(1, 3).map((line) => el("li", { text: `„${line}“` }))),
+            el("p", { class: "dz-why" }, [el("strong", { text: "Warum das hilft: " }), item.meaning]),
+            item.tip ? el("p", { class: "dz-why" }, [el("strong", { text: "Tipp: " }), item.tip]) : null
+          ]),
+          el("div", { class: "dz-lock" }, [
+            el("span", { class: "dz-lock-icon", html: icons.lock }),
+            el("strong", { text: "2 weitere Sätze, warum es hilft und ein Tipp" }),
+            el("button", { type: "button", class: "dz-lock-button", text: "Freischalten", onclick: () => { track("entwurf_a_lock"); scrollToPlans(); } })
+          ])
+        ])
+      ])
+    ]);
     const exampleFor = (item, speaker) => el("div", { class: "dz-example" }, [
       el("p", { class: "dz-bubble" }, [el("small", { text: `${speaker} sagt:` }), el("strong", { text: `„${item.quote}“` })]),
       el("div", { class: "dz-answer" }, [
@@ -1148,7 +1169,7 @@
     const draftIntro = draft === "a" ? [
       el("h1", { class: "start-center start-plan-title", text: "Die richtigen Worte, wenn es schwierig wird" }),
       el("p", { class: "dz-example-label start-center", text: "So sieht eine Antwort aus:" }),
-      exampleFor(exampleItem, answers.situation?.say ? "Die Person" : "Mama"),
+      lockedExample(exampleItem, answers.situation?.say ? "Die Person" : "Mama"),
       el("p", { class: "dz-bridge start-center", text: "So eine Antwort bekommst du für jede schwierige Situation. Auch für das, was du in eigenen Worten schreibst." })
     ] : draft === "c" ? [
       el("p", { class: "dz-example-label start-center", text: "Deine Antwort" }),
