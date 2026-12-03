@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Danke für deine Antwort – Demenz Coach</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f6f5f2">
+  <link rel="icon" href="/assets/lovable-logo.jpg">
+  <link rel="stylesheet" href="abo.css">
+  <script src="abo-config.js"></script>
+  <style>
+    .warum-hilfe { margin: 20px 0; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+    .warum-hilfe p { margin: 0 0 10px; }
+    .warum-hilfe p:last-child { margin-bottom: 0; }
+    .warum-nummer { font-size: 1.25rem; font-weight: 700; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <!-- Ein Klick auf einen Grund in der Kündigungs-Mail (backend/web-checkout.mjs, cancellationReasons).
+       Gezählt wird nur die Summe pro Monat. Keine Rabatte, keine Angebote, kein Weg zurück ins Abo auf dieser Seite. -->
+  <main class="abo-page">
+    <div class="abo-top">
+      <span class="abo-brand"><img src="/assets/lovable-logo.jpg" width="40" height="40" alt=""><span>Demenz Coach</span></span>
+    </div>
+    <section id="danke">
+      <h1>Danke für deine Antwort</h1>
+      <p id="danke-text">Das hilft uns, den Demenz Coach besser zu machen.</p>
+      <p>Alles Gute für dich und deine Familie.</p>
+    </section>
+    <section id="abschied" hidden>
+      <h1>Unser herzliches Beileid</h1>
+      <p>Es tut uns sehr leid. Du hast deinen Menschen begleitet, oft über eine lange Zeit. Das war viel.</p>
+      <p>Du musst nichts mehr tun. Wir schicken dir keine Wochen-E-Mails mehr.</p>
+      <div class="warum-hilfe">
+        <p><strong>Trauer braucht Zeit.</strong> Wenn du reden möchtest, ist die Telefonseelsorge rund um die Uhr für dich da. Der Anruf ist kostenlos und anonym:</p>
+        <p><a class="warum-nummer" href="tel:08001110111">0800 111 0 111</a> oder <a class="warum-nummer" href="tel:08001110222">0800 111 0 222</a></p>
+        <p>Viele Hospizdienste bieten auch Trauerbegleitung an, meist kostenlos. Frag beim Hospizdienst in deiner Nähe.</p>
+      </div>
+      <p>Wir denken an dich.<br>Dein Team vom Demenz Coach</p>
+    </section>
+    <footer class="abo-footer">
+      <a href="/impressum.html">Impressum</a>
+      <a href="/datenschutz.html">Datenschutz</a>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var reason = params.get("r") || "";
+      if (reason === "verstorben") {
+        document.getElementById("danke").hidden = true;
+        document.getElementById("abschied").hidden = false;
+        document.title = "Unser herzliches Beileid – Demenz Coach";
+      } else if (reason === "heim") {
+        document.getElementById("danke-text").textContent = "Ein Umzug ins Heim ist ein großer Schritt. Danke, dass du es uns sagst.";
+      }
+      // Zählen ist nur eine Summe. Klappt es nicht, bleibt die Seite trotzdem gleich.
+      var id = params.get("id") || "";
+      var token = params.get("t") || "";
+      if (!id || !token || !reason || !window.DEMENZ_ABO_CONFIG) return;
+      try {
+        fetch(window.DEMENZ_ABO_CONFIG.endpoint + "/cancel/reason", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id: id, token: token, reason: reason }),
+          keepalive: true
+        }).catch(function () {});
+      } catch (error) {}
+    })();
+  </script>
+</body>
+</html>
