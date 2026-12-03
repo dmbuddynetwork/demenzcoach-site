@@ -41,6 +41,11 @@ for (const id of ids) {
       }
     }
   }
+  if (brand.pricing?.comingSoon === true) {
+    const privacy = await get("/datenschutz.html");
+    if (privacy.status !== 200 || !privacy.text.includes("Anonyme Zählung") || /Demenz|Stripe|OpenAI/u.test(privacy.text)) problems.push(`${id} /datenschutz.html: Rauchtest-Datenschutz fehlt oder nennt fremde Dienste`);
+    if (home.text.includes("/abo/kuendigen.html")) problems.push(`${id} /: Abo-Links im Fuß, obwohl es keine Kasse gibt`);
+  }
   if (["live", "rauchtest"].includes(brand.status) === home.text.includes("sp-draft")) problems.push(`${id} /: Test-Banner falsch (Status ${brand.status})`);
   // Zähler: erlaubte Ereignisse 204, unbekannte 400, GET 405.
   const post = async (event, body) => (await fetch(`${base}/c/${event}?marke=${id}`, { method: "POST", body: JSON.stringify(body) })).status;

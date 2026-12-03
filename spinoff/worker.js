@@ -17,6 +17,7 @@ import plansTemplate from "./templates/plans.html";
 import offerTemplate from "./templates/angebot.html";
 import imprintTemplate from "./templates/impressum.html";
 import notFoundTemplate from "./templates/404.html";
+import privacySmokeTemplate from "./templates/datenschutz-rauchtest.html";
 
 const byHost = new Map();
 for (const brand of BRANDS) {
@@ -96,6 +97,13 @@ function context(brand, extra = {}) {
     faqHTML: list(t.faq, ([q, a]) => `<details class="sp-faq"><summary>${escapeHTML(q)}</summary><p>${escapeHTML(a)}</p></details>`),
     portalHTML: brand.stripe?.portalLoginURL ? `<a href="${escapeHTML(brand.stripe.portalLoginURL)}">Abo verwalten</a>` : "",
     comingSoon: brand.pricing?.comingSoon === true ? "true" : "false",
+    // Ohne Kasse (Rauchtest): keine Abo-Links im Fuß, keine Zahlungsabwicklung im Impressum.
+    legalLinksHTML: brand.pricing?.comingSoon === true
+      ? `<a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a>`
+      : `<a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="/nutzungsbedingungen.html">Nutzungsbedingungen</a><a href="/abo/widerruf.html">Widerruf</a><a href="/abo/kuendigen.html">Abo kündigen</a>`
+        + (brand.stripe?.portalLoginURL ? `<a href="${escapeHTML(brand.stripe.portalLoginURL)}">Abo verwalten</a>` : ""),
+    paymentHTML: brand.pricing?.comingSoon === true || !brand.legal?.paymentEntity ? ""
+      : `<p><strong>Zahlungsabwicklung</strong><br>${escapeHTML(brand.legal.paymentEntity)}</p>`,
     ...extra
   };
 }
@@ -196,7 +204,9 @@ export async function handle(request, env) {
   let response;
   const path = url.pathname;
   if (CORE_ASSET.test(path)) return env.ASSETS.fetch(request);
-  if (CORE_PAGES[path]) response = await corePage(request, env, brand, CORE_PAGES[path]);
+  // Rauchtest ohne Kasse: eigene kurze Datenschutz-Seite (keine KI, kein Konto, kein Kauf, anonyme Zähler).
+  if (path === "/datenschutz.html" && brand.pricing?.comingSoon === true) response = page(brand, { title: `Datenschutz | ${brand.name.de}`, description: `Datenschutz von ${brand.name.de}`, body: privacySmokeTemplate });
+  else if (CORE_PAGES[path]) response = await corePage(request, env, brand, CORE_PAGES[path]);
   else if (path === "/" || path === "/index.html") response = page(brand, { title: `${brand.texts?.headline || brand.name.de} | ${brand.name.de}`, description: brand.texts?.subline || brand.topic?.de, body: homeBody(brand) });
   else if (path === "/angebot/" || path === "/angebot") response = page(brand, { title: `Angebot | ${brand.name.de}`, description: brand.texts?.offerHeadline, body: offerTemplate, extra: { plansHTML: fill(plansTemplate, context(brand)) } });
   else if (path === "/impressum.html") response = page(brand, { title: `Impressum | ${brand.name.de}`, description: `Impressum von ${brand.name.de}`, body: imprintTemplate });
