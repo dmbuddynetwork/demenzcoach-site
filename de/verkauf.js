@@ -361,7 +361,8 @@ function mount() {
   // Zuerst nur Frage, zwei Zeilen Text und die zwei gleich großen Knöpfe. Der ganze Text ist einen Tipp entfernt
   // („Ganzen Text lesen“), der Link zur Datenschutzerklärung bleibt immer sichtbar. Ablehnen und Erlauben bleiben gleich.
   const banner = document.querySelector('.consent-banner');
-  const bannerText = banner?.querySelector('.consent-copy p');
+  // Mit Nutzen-Zeile (lovable-home.js, 3. Dez 2026) wird nur der kleine Pflichttext gekürzt, die Nutzen-Zeile bleibt ganz.
+  const bannerText = banner?.querySelector('.consent-copy .consent-fine') || banner?.querySelector('.consent-copy p');
   if (bannerText && !banner.querySelector('.hs-consent-more')) {
     banner.classList.add('hs-consent-short');
     const privacy = bannerText.querySelector('a');

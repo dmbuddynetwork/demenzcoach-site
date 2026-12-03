@@ -511,7 +511,26 @@ const hideConsentBanner = () => {
   else consentSettingsButton.focus({ preventScroll: true });
 };
 
-const applyConsent = (statistics, marketing) => {
+// Zustimmungsrate ohne Einwilligung messen (Daniel, 3. Dez 2026: „wir wollen ja sofort tracken“): wie abo/zaehler.js nur
+// Summen je Tag und Schritt (consent_shown, consent_yes, consent_no, consent_custom). Keine Kennung, nichts im Browser gespeichert.
+// Nur der automatisch gezeigte Banner zählt, nicht das erneute Öffnen über „Datenschutz-Einstellungen“.
+let consentAutoShown = false;
+const countConsent = (step) => {
+  if (!consentAutoShown && step !== 'consent_shown') return;
+  try {
+    if (window.DemenzZaehler) { if (!window.DemenzZaehler.test) window.DemenzZaehler.count(step); return; }
+    const params = new URLSearchParams(location.search);
+    if ([params.get('src'), params.get('utm_source')].some(value => String(value || '').trim().toLowerCase() === 'test')) return;
+    try { if (localStorage.getItem('demenzcoach.internal.v1') === '1') return; } catch { /* privater Modus */ }
+    if (!/^https:$/.test(location.protocol) || !/dementiacoachapp\.com$/.test(location.hostname)) return;
+    fetch('https://europe-west1-dementica-df17b.cloudfunctions.net/api/v1/quiz-count', { method: 'POST', body: JSON.stringify({ step }),
+      keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer', headers: { 'Content-Type': 'text/plain' } }).catch(() => {});
+  } catch { /* Zählen darf die Seite nie stören */ }
+};
+
+const applyConsent = (statistics, marketing, step) => {
+  countConsent(step);
+  consentAutoShown = false;
   if (statistics) websiteAnalytics.grant();
   else websiteAnalytics.deny();
   if (websiteAnalytics.askMarketing) {
@@ -523,8 +542,8 @@ const applyConsent = (statistics, marketing) => {
   hideConsentBanner();
 };
 
-consentBanner.querySelector('.consent-decline').addEventListener('click', () => applyConsent(false, false));
-consentBanner.querySelector('.consent-accept').addEventListener('click', () => applyConsent(true, true));
+consentBanner.querySelector('.consent-decline').addEventListener('click', () => applyConsent(false, false, 'consent_no'));
+consentBanner.querySelector('.consent-accept').addEventListener('click', () => applyConsent(true, true, 'consent_yes'));
 consentChooseButton?.addEventListener('click', () => {
   consentChoices.querySelector('[name="statistics"]').checked = websiteAnalytics.readConsent() === 'granted';
   consentChoices.querySelector('[name="marketing"]').checked = websiteAnalytics.readMarketing() === 'granted';
@@ -535,7 +554,8 @@ consentChooseButton?.addEventListener('click', () => {
 });
 consentBanner.querySelector('.consent-save').addEventListener('click', () => applyConsent(
   consentChoices.querySelector('[name="statistics"]').checked,
-  consentChoices.querySelector('[name="marketing"]').checked
+  consentChoices.querySelector('[name="marketing"]').checked,
+  'consent_custom'
 ));
 
 consentSettingsButton.addEventListener('click', showConsentBanner);
@@ -578,6 +598,8 @@ const embeddedInLayer = (() => { try { return window.parent !== window && new UR
 if (!embeddedInLayer && (websiteAnalytics.readConsent() === null
   || (websiteAnalytics.askMarketing && websiteAnalytics.readMarketing() === null))) {
   showConsentBanner();
+  consentAutoShown = true;
+  countConsent('consent_shown');
 }
 
 // Messung: Karte „Persönliche Hilfe“ gesehen (einmal je Seite, zu mindestens 30 % im Bild).
