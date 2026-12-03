@@ -31,6 +31,9 @@
   const formStartParent = form.parentNode;
   const formStartNext = form.nextSibling;
   const keepInputAtTop = document.body.dataset.translatorInputPosition === 'top';
+  // Nach dem Kauf (Daniel, 1. Dez 2026, Kaufweg Runde 3): das vorher gewählte Ziel gleich wieder beantworten, statt die
+  // Zielfrage noch einmal zu zeigen. abo/kasse.js merkt Situation + Ziel, abo/abo.js legt sie für diese Seite ab.
+  let resumeGoal = null;
   const initialPlaceholder = input.getAttribute('placeholder') ?? '';
   // Wechselnde Beispielsätze im leeren Feld (Daniel, 26. Nov): gemeinsame Liste in /eingabe-beispiele.js, auf Deutsch und
   // seit 28. Nov auch auf Englisch (eigene Liste dort, gewählt nach <html lang>). Andere Sprachen behalten den festen Platzhalter.
@@ -447,6 +450,9 @@
   const appLinkFor = (result) => (result?.campaign ? appURL.replace(/ct=[^&]+/, `ct=${result.campaign}`) : appURL);
   // E-Mail-Liste (translator-signup.js): nur sichtbar, wenn das Skript geladen ist.
   const signupBox = () => window.DemenzTranslatorSignup?.box((step) => track('translator_signup', { step }));
+  // Offener Kasten direkt unter den Sätzen (Daniel, 28. Nov 2026: Feld wurde zugeklappt kaum gesehen).
+  // Steht er schon im Ergebnis, kommt unten kein zweiter.
+  const signupUnderPhrases = () => window.DemenzTranslatorSignup?.box((step) => track('translator_signup', { step, place: 'saetze' }), { fridge: true });
   // Am Computer lässt sich die iPhone-App nicht direkt laden, und einen QR-Code nutzt die Zielgruppe nicht
   // (Daniel, 8. Nov). Dort kommt deshalb zuerst die E-Mail-Liste, dann der App-Hinweis.
   const onComputer = () => window.matchMedia?.('(min-width: 900px) and (hover: hover) and (pointer: fine)').matches === true;
@@ -470,7 +476,7 @@
       ])
     ]);
   };
-  const offers = (result, safetyHit = false, planShown = false) => [safetyHit || planShown || !result ? null : planCTA(result), ...(onComputer() ? [signupBox(), appCTA(result)] : [appCTA(result), signupBox()])];
+  const offers = (result, safetyHit = false, planShown = false, signupShown = false) => [safetyHit || planShown || !result ? null : planCTA(result), ...(onComputer() ? [signupShown ? null : signupBox(), appCTA(result)] : [appCTA(result), signupShown ? null : signupBox()])];
   const appCTA = (result) => element('aside', { className: 'article-cta translator-app-cta' }, [
     element('div', {}, [
       element('h2', { text: 'Für eure eigene Situation' }),
@@ -1526,6 +1532,7 @@
   // hint: ein schwacher Treffer der festen Liste. Die KI antwortet passend zur Eingabe; der Treffer
   // steht als erster Vorschlag unter „Meinst du vielleicht“ und gibt der Sprechblase seine Zeichnung.
   const aiGoalBox = (text, source, onFail, { auto = false, allowHelpful = true, initialGoal = null } = {}) => {
+    if (!initialGoal && resumeGoal && resumeGoal.text === String(text).trim()) { initialGoal = { id: 'custom', label: resumeGoal.label }; auto = false; resumeGoal = null; }
     const en = ui?.lang === 'en';
     const box = element('section', { className: 'translator-ai translator-ai-goals' });
     const heading = element('h2', { className: 'translator-goal-question', text: en ? 'What would you like to achieve now?' : 'Was möchtest du jetzt erreichen?' });
@@ -1627,6 +1634,7 @@
       clearShareAddress();
       selectedKey = key;
       selectedGoal = { ...goal };
+      try { if (goal?.label) sessionStorage.setItem('demenzcoach.letztesZiel.v1', JSON.stringify({ text: String(planningText).trim().slice(0, 200), label: String(goal.label).slice(0, 160) })); } catch {}
       box.classList.add('translator-ai-goals-selected');
       choices.querySelectorAll('button').forEach(choice => choice.classList.remove('translator-goal'));
       heading.textContent = `${en ? 'Your goal' : 'Dein Ziel'}: ${goal.label}`;
@@ -2095,6 +2103,8 @@
       : goal === 'tipps' ? [doWithTrick, phraseBlock, meaningBlock]
         : [meaningBlock, phraseBlock, doWithTrick];
     // Unter den Sätzen dieselbe Situation, wenn es wieder ruhig ist („Danach“-Zeichnung).
+    const fridgeSignup = phraseBlock.length && !ui && !result.safetyOnly && !result.selfCare && !result.feeling && !safetyHit ? signupUnderPhrases() : null;
+    if (fridgeSignup) phraseBlock.push(fridgeSignup);
     if (phraseBlock.length && !result.safetyOnly && !result.selfCare && !safetyHit) phraseBlock.push(sceneArt(result.afterImage));
     answerCard.append(...order.flat().filter(Boolean));
     const planPlace = safetyHit || result.feeling || result.selfCare || result.safetyOnly ? '' : typedCount >= 2 ? 'wieder' : goal === 'tipps' ? 'tipps' : 'ergebnis';
@@ -2154,7 +2164,7 @@
       if (result.feeling) nodes.push(feelingPicker('Anderes Gefühl?'));
       nodes.push(feedbackBlock(result, retry, { askReason: !safetyHit && !safetyFirst, helpfulItem: helpfulCopy && !safetyHit && !safetyFirst && helpfulCatalog(result) ? { kind: 'catalog', language: helpfulLanguage, key: result.key, goal: validGoals.has(goal) ? goal : '' } : null }));
       if (planUp) nodes.push(planUp);
-      nodes.push(...offers(result, safetyHit, Boolean(planUp)));
+      nodes.push(...offers(result, safetyHit, Boolean(planUp), Boolean(fridgeSignup)));
     }
 
     output.replaceChildren(...nodes.filter(Boolean));
@@ -2297,6 +2307,16 @@
       // Nach dem ersten Klick kann das Formular verrutschen. Ein zweiter Klick
       // derselben Mehrfachaktivierung darf dann keine fremde Kachel öffnen.
       if (event.detail > 1) { event.preventDefault(); return; }
+      // Kacheln auf /de/ bleiben auf der Seite (Daniel, 29. Nov 2026: „macht keinen Sinn, dass wir mehrere Seiten haben“).
+      // Erst die Zielfrage wie auf der Ratgeber-Seite, nach der Zielwahl die geprüfte Antwort mit Kauf-Block (de/verkauf.js).
+      // Schalter im <head> von /de/: html[data-tile-mode="hier"]. Ohne JavaScript bleibt der Link zur Ratgeber-Seite.
+      const tileEntry = document.documentElement.dataset.tileMode === 'hier' && chip.closest('.home-situations') ? entryByKey.get(chip.dataset.translatorKey) : null;
+      if (tileEntry && !tileEntry.safetyOnly) {
+        event.preventDefault();
+        document.dispatchEvent(new CustomEvent('demenz:home-tile', { detail: { key: tileEntry.key } }));
+        show(tileEntry, 'home_tile');
+        return;
+      }
       if (chip.tagName === 'A') {
         const route = publicByKey.get(chip.dataset.translatorKey);
         if (route) chip.href = route.goalPaths && route.selectionPath ? route.selectionPath : route.path;
@@ -2360,10 +2380,25 @@
   let signupDraftReturn = false;
   try { signupDraftReturn = sessionStorage.getItem('demenzcoach.signupDraftReturn.v1') === '1'; sessionStorage.removeItem('demenzcoach.signupDraftReturn.v1'); } catch {}
   const pendingSentence = window.DemenzKiFreigabe?.takePending();
+  let purchased = null;
+  try { purchased = JSON.parse(sessionStorage.getItem('demenzcoach.nachKaufZiel.v1') || 'null'); sessionStorage.removeItem('demenzcoach.nachKaufZiel.v1'); } catch {}
+  if (!(purchased?.until > Date.now())) purchased = null;
+  // Ruhige Zeile über dem Eingabefeld (Daniel, 1. Dez 2026): der Kauf hat geklappt. Keine eigene Erfolgsseite.
+  if (purchased && form) {
+    const en = ui?.lang === 'en' || document.documentElement.lang === 'en';
+    const note = element('p', { className: 'translator-access-note', attributes: { role: 'status' }, text: en ? 'Your access is active. Write what is happening.' : 'Dein Zugang ist aktiv. Schreib, was passiert.' });
+    form.before(note);
+  }
   if (pendingSentence) {
     input.value = pendingSentence;
     grow();
-    if (signupDraftReturn) input.focus({ preventScroll: true }); else form.requestSubmit();
+    if (signupDraftReturn) input.focus({ preventScroll: true });
+    else {
+      const label = typeof purchased?.label === 'string' ? purchased.label.trim() : '';
+      if (label && String(purchased.text || '').trim() === pendingSentence.trim()) resumeGoal = { text: pendingSentence.trim(), label };
+      form.requestSubmit();
+      resumeGoal = null;
+    }
   }
 
   // Beim Drucken alle aufklappbaren Abschnitte zeigen.
@@ -2547,4 +2582,12 @@
     addEventListener('resize', syncChat, { passive: true });
     syncChat();
   }
+})();
+
+// Kauf-Block auf deutschen Situationsseiten (Kaufweg-Test, Daniel, 1. Dez 2026): wie unter Antworten auf /de/, Kasse sofort,
+// gleicher Willkommenspreis. Vorher nur „Persönliche Hilfe ansehen“ weit unten (→ /start/). abo/kauf-block.js setzt den Block.
+(() => {
+  if (!/^\/de\/demenz-uebersetzer\/[a-z0-9-]+\.html$/.test(location.pathname)) return;
+  const key = String(document.body?.dataset.translatorInitialSituation || location.pathname.split('/').pop().replace(/\.html$/, '')).replace(/[^a-z0-9_-]/g, '').slice(0, 30);
+  import('/abo/kauf-block.js?v=20261201a').then(() => window.DemenzKaufBlock?.place({ source: `sit_${key}` })).catch(() => {});
 })();

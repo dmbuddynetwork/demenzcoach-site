@@ -1,0 +1,40 @@
+/* Kauf-Block für Inhaltsseiten (abo/kauf-block.js, Kaufweg-Test 1. Dez 2026). Gleiches Aussehen wie der Block unter Antworten auf /de/. */
+.kb { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; box-sizing: border-box; max-width: 100%; gap: 8px; margin: 28px 0 8px; padding: 22px 18px;
+  border-radius: 22px; background: #fff; color: #1f1b2e; box-shadow: 0 0 0 2px #47408c, 0 14px 30px -20px rgba(31, 27, 46, .45); text-align: center; }
+.kb > * { max-width: 100%; min-width: 0; }
+body.einfach .kb h3, .kb h3 { margin: 0 !important; font-size: 1.375rem !important; line-height: 1.25 !important; text-wrap: balance; color: #1f1b2e; }
+.kb-list { display: grid; gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; text-align: left; }
+.kb-list li { display: flex; align-items: flex-start; gap: 8px; margin: 0 !important; }
+body.einfach .kb-list li span, .kb-list li span { font-size: 1.0625rem !important; line-height: 1.4; }
+.kb-ico { flex: none; display: inline-flex; width: 22px; height: 22px; color: #1f6b3f; }
+.kb-ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+body.einfach .kb-price, .kb-price { display: grid; justify-items: center; gap: 2px; margin: 4px 0 0 !important; font-size: 1.0625rem !important; }
+.kb-price strong { font-size: 1.375rem; }
+body.einfach .kb-seal, .kb-seal { display: inline-flex; align-items: center; gap: 8px; margin: 2px 0 0 !important; font-size: .9375rem !important; font-weight: 600; }
+.kb-cta { display: grid; justify-items: center; gap: 6px; width: 100%; }
+.kb-wrap { position: relative; width: 100%; max-width: 420px; }
+.kb-btn { display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; min-height: 60px; margin: 0; padding: 14px 24px; border: 0; border-radius: 999px;
+  background: #47408c; color: #fff !important; font: inherit; font-size: 1.1875rem !important; font-weight: 700; cursor: pointer; }
+.kb-btn:hover { background: #362f6e; }
+.kb-btn:focus-visible, .kb-alt:focus-visible { outline: 3px solid #7c65d3; outline-offset: 3px; }
+.kb-cta-inline .kb-wrap > button { width: 100%; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.kb-ap { position: absolute; inset: 0; opacity: 0; overflow: hidden; border-radius: 999px; z-index: 2; }
+body.einfach .kb-terms, .kb-terms { margin: 0 !important; font-size: .9375rem !important; color: #5b5668; }
+.kb-alt { border: 0; background: none; padding: 8px; color: #47408c; font: inherit; font-size: .9375rem; text-decoration: underline; cursor: pointer; }
+
+/* Kasse als Fenster über der Seite (abo/kasse.js), gleiche Regeln wie de/verkauf.css. */
+.kasse { position: fixed; inset: 0; z-index: 200; display: flex; align-items: flex-end; justify-content: center; background: rgba(28, 27, 31, .45); }
+.kasse-card { box-sizing: border-box; width: 100%; max-width: 560px; max-height: 94vh; overflow-y: auto; background: #f6f5f2; color: #1c1b1f;
+  border-radius: 20px 20px 0 0; padding: 18px 16px calc(18px + env(safe-area-inset-bottom, 0px)); font-size: 1rem; line-height: 1.45; text-align: left; }
+.kasse-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 10px; }
+.kasse-head h2 { margin: 0; font-size: 1.125rem; line-height: 1.3; }
+.kasse-head h2:focus { outline: none; }
+.kasse-close { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #ece9f7; color: #47408c; font-size: 1.75rem; line-height: 1; cursor: pointer; }
+.kasse-loading { margin: 0 0 14px; color: #55525e; }
+.kasse-help { display: block; margin-top: 14px; text-align: center; color: #55525e; }
+.kasse-card .abo-error { margin: 0 0 12px; color: #b3261e; font-weight: 700; }
+.kasse-card .abo-error[hidden], .kasse-loading[hidden] { display: none; }
+.kasse-card .abo-muted { font-size: .875rem; overflow-wrap: anywhere; margin: 12px 0; color: #55525e; }
+.kasse-card .abo-button { box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; border: 0;
+  border-radius: 999px; background: #47408c; color: #fff; font: inherit; font-size: 1.0625rem; font-weight: 700; text-decoration: none; cursor: pointer; margin-top: 12px; }
+@media (min-width: 640px) { .kasse { align-items: center; } .kasse-card { border-radius: 20px; } }

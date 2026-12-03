@@ -17,7 +17,10 @@
     if (/FBAN|FBAV|FB_IAB|FBIOS/u.test(agent) || /(^|\.)facebook\.com$|(^|\.)fb\.com$|^l\.facebook\.com$/u.test(from)) return "fb_app";
     if (/Instagram/u.test(agent) || /(^|\.)instagram\.com$/u.test(from)) return "ig_app";
     if (/musical_ly|BytedanceWebview|TikTok/iu.test(agent) || /tiktok\.com$/u.test(from)) return "tiktok_app";
-    return "ads";
+    // Kaufweg-Test (1. Dez 2026): ohne Hinweis war alles „ads“, auch normale Besucher. Jetzt Suchmaschine, eigene Seite oder „web“.
+    if (/(^|\.)google\.[a-z.]+$|(^|\.)bing\.com$|(^|\.)duckduckgo\.com$|(^|\.)ecosia\.org$/u.test(from)) return "suche";
+    if (/(^|\.)dementiacoachapp\.com$/u.test(from)) return "seite";
+    return "web";
   };
   // Kampagnen-Framework (Daniel, 20. Nov 2026): /start/?k=<kampagne>&a=<anzeige> füllt Überschrift, Frage und Moment aus
   // intern/kampagnen/kampagnen.json (geschützt; öffentlich nur kampagnen/data.js mit den aktiven). Entwürfe zeigt nur die Vorschau der Verwaltung (&vorschau=1 mit #v=…).
@@ -34,7 +37,7 @@
     if (found) { kampagne = found; anzeige = ad; }
   })();
   const landing = { ...(kampagnenDaten.standard || {}), ...(kampagne?.landing || {}) };
-  const source = (params.get("src") || params.get("utm_source") || kampagne?.src || guessSource()).toLowerCase().replace(/[^a-z0-9_-]/gu, "").slice(0, 30) || "ads";
+  const source = (params.get("src") || params.get("utm_source") || kampagne?.src || guessSource()).toLowerCase().replace(/[^a-z0-9_-]/gu, "").slice(0, 30) || "web";
   const config = window.DEMENZ_ABO_CONFIG || {};
   const embedded = params.get("embed") === "1" && window.top !== window;
   if (params.get("embed") === "1") document.documentElement.classList.add("start-embedded");
@@ -123,6 +126,13 @@
   // Keine sichtbare Frist: eine dauerhaft bindende Begrenzung ist für den veröffentlichten Flow nicht belegt.
   const deals = window.DemenzAngebot;
   let dealAsked = false;
+  let freeDealAsked = false;
+  // Kaufweg Runde 2 (1. Dez 2026): Willkommenspreis ohne E-Mail schon beim Laden anfragen (parallel zu /config) und bis zur
+  // Antwort vorläufig 49,99 € zeigen, statt 1–2 s lang 69,99 €. Kasse und Apple Pay warten auf die Antwort (höchstens 6 s).
+  let freePending = false;
+  let configLoaded = false;
+  const offersOK = () => (configLoaded ? Boolean(offer.offers) : true);
+  let stopFresh = null;
   let reservationEnded = false;
   // E-Mail übersprungen (Daniel, 26. Nov 2026): Die Adresse wird dann erst vor der Kasse verlangt.
   let emailForCheckout = false;
@@ -782,7 +792,14 @@
       dealAsked = true;
       deals.start("intro", { email: answers.email }).then((started) => { if (started && current === "plan") render("plan"); });
     }
-    const deal = offer.offers ? deals?.current() : null;
+    // Ohne E-Mail (Anzeigen, Weihnachtsseite, Situationsseiten, Kurzweg) derselbe Willkommenspreis wie auf /de/ und /hilfe/
+    // (Daniel, 1. Dez 2026, Kaufweg-Test: „Korrigiere Preisfehler“). Ohne Uhr; keepFresh hält das Fenster still offen.
+    else if (!validEmail(answers.email) && offer.offers?.intro && deals && !freeDealAsked && !reservationEnded && !deals.ended("intro") && !deals.current()) {
+      freeDealAsked = true;
+      deals.start("intro").then((started) => { if (started && current === "plan") render("plan"); }).catch(() => {});
+    }
+    if (deals && !stopFresh) stopFresh = deals.keepFresh(() => { if (current === "plan") render("plan"); });
+    const deal = offersOK() ? deals?.current() || (freePending ? { kind: "intro", firstYear: offer.offers?.intro?.firstYear ?? 4999, provisional: true } : null) : null;
     const firstYear = deal ? deal.firstYear : offer.yearly;
     const perDay = (cents, days) => euro(Math.round(cents / days));
     const yearlyText = deal ? `${euro(firstYear)} im ersten Jahr, danach ${euro(offer.yearly)} pro Jahr` : `${euro(offer.yearly)} pro Jahr`;
@@ -881,7 +898,8 @@
     // Läuft sie ab, verschwindet der Sonderpreis wirklich. Ohne Reservierung gibt es keine Uhr.
     for (const stop of clockStops.splice(0)) stop();
     const clock = (soft) => {
-      if (!deal) return null;
+      // Uhr nur für ein an die E-Mail gebundenes Fenster (echtes Ende). Ohne E-Mail gibt es keine Frist.
+      if (!deal?.emailBound) return null;
       const minutes = el("b", { text: "--" }), seconds = el("b", { text: "--" });
       const node = el("span", { class: `start-clock${soft ? " start-clock-soft" : ""}`, role: "timer", "aria-label": "Zeit für den Willkommenspreis" }, [
         minutes, el("i", { text: ":" }), seconds, el("small", { text: "Minuten" }), el("small"), el("small", { text: "Sekunden" })]);
@@ -1040,10 +1058,11 @@
         alt.hidden = !ready[plan];
       };
       const mount = (key) => {
+        if (key === "yearly" && freePending) return; // nach der Antwort wird die Seite neu gezeichnet und Apple Pay vorbereitet
         if (!near || mounted[key] || !window.DemenzKasse?.mountApplePay || !config.firebase?.apiKey) return;
         mounted[key] = true;
         const meta = checkoutMeta();
-        window.DemenzKasse.mountApplePay(slots[key], { plan: key, email: answers.email || undefined, offer: key === "yearly" && offer.offers ? deals?.forCheckout() : null,
+        window.DemenzKasse.mountApplePay(slots[key], { plan: key, email: answers.email || undefined, offer: key === "yearly" && offersOK() ? deals?.forCheckout() : null,
           ...(probeMode ? { preis: "probe" } : {}), source: meta.src, campaign: meta.campaign, track: trackApplePay, onError: () => { alt.hidden = false; } })
           .then((shown) => { if (shown) { ready[key] = true; sync(); } else mounted[key] = false; });
       };
@@ -1060,7 +1079,9 @@
     // Kurze Zeile in der Lücke über dem Knopf: so steht die Garantie auch auf kleinen Handys im ersten Bild. Das Kleingedruckte bleibt direkt unter dem Knopf.
     // Daniel, 28. Nov 2026: die grüne Zeile „30 Tage Geld-zurück-Garantie“ unter den Tarifen ist raus („nimm den hinweis raus“).
     const offerBlock = (top) => [ticket(), table(), ...(applePayHere ? applePayCta() : [cta()]), fine(),
-      top ? guarantee() : null, payments(), top ? voiceNearPrice() : null];
+      top ? guarantee() : null, payments(), top ? voiceNearPrice() : null,
+      // Wer steht dahinter (Daniel, 28. Nov 2026): kleine Karte mit Debby unter Garantie und Stimme. Nie über dem Preis.
+      top ? (window.DemenzDebby?.mini('start') ?? null) : null];
 
 
     return [
@@ -1115,7 +1136,7 @@
     const email = validEmail(answers.email) ? answers.email : validEmail(knownEmail) ? knownEmail : "";
     if (!email && !walletEmail) return;
     const { campaign, src } = checkoutMeta();
-    kasse.prepare({ plan: forPlan, email, offer: forPlan === "yearly" && offer.offers ? deals?.forCheckout() : null, ...(probeMode ? { preis: "probe" } : {}), source: src, campaign });
+    kasse.prepare({ plan: forPlan, email, offer: forPlan === "yearly" && offersOK() ? deals?.forCheckout() : null, ...(probeMode ? { preis: "probe" } : {}), source: src, campaign });
   }
 
   // Bilder der Angebotsseite schon im Hintergrund laden, damit sie beim Wechsel zum Plan sofort da sind.
@@ -1136,7 +1157,7 @@
     return { campaign, src };
   }
 
-  function checkout({ stripePage = false } = {}) {
+  async function checkout({ stripePage = false } = {}) {
     if (!validEmail(answers.email) && validEmail(knownEmail)) answers.email = knownEmail;
     if (!validEmail(answers.email) && !walletEmail) { emailForCheckout = true; go("email"); return; }
     track(directMode ? "direct_offer_checkout" : "quiz_checkout", "InitiateCheckout");
@@ -1164,7 +1185,8 @@
       (window.top !== window ? window.top.location : location).href = `/abo/?plan=${plan}${probeMode ? "&preis=probe" : ""}&src=${src}${campaign ? `&c=${campaign}` : ""}&weiter=1`;
       return;
     }
-    const deal = plan === "yearly" && offer.offers ? deals?.forCheckout() : null;
+    if (plan === "yearly" && freePending) await deals.settled(6000);
+    const deal = plan === "yearly" && offersOK() ? deals?.forCheckout() : null;
     history.pushState({ screen: "plan", sheet: true }, "", location.href);
     kasse.open({ plan, email: answers.email, offer: deal, ...(probeMode ? { preis: "probe" } : {}), source: src, campaign, stripePage, track: (name) => track(name),
       onClose: () => { if (history.state?.sheet) history.back(); },
@@ -1364,6 +1386,7 @@
       walletEmail = data.walletEmail === true;
       offer = { yearly: data.plans.yearly.amount, monthly: data.plans.monthly.amount, currency: data.plans.yearly.currency || "eur",
         trialDays: probeMode ? 0 : data.trialDays ?? 7, offers: data.offers || null, probe: probeFrom(data.plans.probe) };
+      configLoaded = true;
       if (current === "plan" || current === "reveal") render(current);
     }).catch(() => {});
   }
@@ -1371,6 +1394,10 @@
   // Direkt-Angebot (z. B. vom Üben): eine schon bestätigte Konto-Adresse aus diesem Tab übernehmen, wie BetterMe nach der Anmeldung.
   readKnownEmail();
   if (directMode && validEmail(knownEmail)) answers.email = knownEmail;
+  if (directMode && !probeMode && deals && !validEmail(answers.email) && !deals.ended("intro") && !deals.current()) {
+    freeDealAsked = true; freePending = true;
+    deals.start("intro").catch(() => null).then(() => { freePending = false; if (current === "plan") render("plan"); });
+  }
   // Im Layer: Fragebogen schon fertig → Angebotsseite (Daniel, 26. Nov 2026); sonst die erste Frage.
   const resumed = directMode ? "plan" : embedded && (restoreDone() || params.get("angebot") === "1") ? "plan" : restoreProgress();
   if (embedded && resumed === "plan") completed = true;

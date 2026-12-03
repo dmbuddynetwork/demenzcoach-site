@@ -1,7 +1,7 @@
 // Weihnachts-Seite (28. Nov 2026, Lehre B der Diagnose-Auswertung): Ziel der Weihnachts-Reels.
 // Ablauf wie der Kurzweg (hilfe/kurz/kurz.js): Situation eintippen oder Moment antippen → echte KI-Antwort → Angebot.
 // KI: window.DemenzTranslatorAI (demenz-uebersetzer/translator-ai.js), derselbe Dienst und dieselben Prüfungen wie der Übersetzer.
-// Angebot: bestehende Angebotsseite /start/?direkt=1 mit src=xmas_<kanal> (Kasse: „direkt_xmas_<kanal>“).
+// Angebot: seit 1. Dez 2026 Kasse direkt auf der Seite (abo/kauf-block.js, Quelle xmas_<kanal>); ohne Kasse /start/?direkt=1.
 // Zählen ohne Einwilligung über abo/zaehler.js (Weg „xmas“, nur Schritt + Tag). GA4 nur mit Einwilligung.
 
 const $ = id => document.getElementById(id);
@@ -51,6 +51,17 @@ const offerURL = (() => {
 for (const link of document.querySelectorAll('[data-xm-offer]')) {
   link.href = offerURL;
   link.addEventListener('click', () => { count('xmas_cta'); track('xmas_cta', { where: link.closest('#offer') ? 'answer' : 'band' }); });
+}
+// Kaufweg-Test (Daniel, 1. Dez 2026): Kasse direkt auf dieser Seite statt Umweg über /start/ (ein Tipp weniger), gleicher
+// Willkommenspreis wie /de/. Die Preiszeile ersetzt „Du siehst den Preis, bevor du startest“. Ohne Kasse bleibt der Link.
+if (clean(params.get('src')) !== 'test') {
+  import('/abo/kauf-block.js?v=20261201a').then(() => {
+    for (const link of document.querySelectorAll('[data-xm-offer]')) {
+      const where = link.closest('#offer') ? 'answer' : 'band';
+      link.nextElementSibling?.classList.contains('xm-note') && link.nextElementSibling.remove();
+      window.DemenzKaufBlock?.button(link, { source, where, count: stage => count(`xmas_${stage}`) });
+    }
+  }).catch(() => {});
 }
 let offerShown = false;
 const showOffer = (title = '') => {

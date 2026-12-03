@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Danke, deine Liste ist unterwegs | Demenz Coach</title>
+  <meta name="description" content="Deine Liste mit Sätzen bei Demenz ist unterwegs. Schreib hier, was gerade passiert ist. Du bekommst sofort ruhige Worte.">
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#f6f5f2">
+  <meta name="apple-itunes-app" content="app-id=6790763941">
+  <link rel="canonical" href="https://dementiacoachapp.com/de/liste-danke/">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://europe-west1-dementica-df17b.cloudfunctions.net" crossorigin>
+  <link rel="stylesheet" href="/hilfe/hilfe.css">
+  <link rel="stylesheet" href="liste-danke.css?v=20261128a">
+  <script src="/kampagnen/data.js"></script>
+  <script src="/start/kampagne-utm.js"></script>
+  <script src="/abo/abo-config.js"></script>
+  <script src="/demenz-uebersetzer/translator-ai.js"></script>
+  <script src="/eingabe-beispiele.js" defer></script>
+  <script type="module" src="liste-danke.js?v=20261128a"></script>
+</head>
+<body data-marketing-pixels>
+  <!-- Danke-Seite nach dem Bestätigungslink der E-Mail-Liste (Daniel, 28. Nov 2026, Paket 1 „Gratis-Liste → erste Antwort“).
+       Der Brevo-Link führt auf /demenz-uebersetzer/?bestaetigt; cloudflare-worker.js leitet hierher um.
+       Ablauf wie die Weihnachts-Seite: Danke + Liste sofort öffnen → „Was ist gerade passiert?“ → echte KI-Antwort →
+       ruhiges Angebot /start/?direkt=1&src=liste_danke (Kasse: „direkt_liste_danke“). Kein Preis oben, keine Uhr, kein Druck. -->
+  <header class="lp-top">
+    <a class="lp-brand" href="/de/"><img src="/assets/lovable-logo.jpg" width="40" height="40" alt=""><span>Demenz Coach</span></a>
+  </header>
+
+  <main>
+    <section class="lp-wrap ld-thanks" id="danke">
+      <p class="ld-check" aria-hidden="true">✓</p>
+      <h1>Danke, deine Liste ist unterwegs.</h1>
+      <p class="xm-lead">Sie kommt in wenigen Minuten per E-Mail. <a class="ld-pdf" id="pdf" href="/demenz-uebersetzer/saetze-zum-ausdrucken.pdf" target="_blank" rel="noopener">Oder gleich hier öffnen</a></p>
+    </section>
+
+    <section class="lp-wrap xm-ask" id="ask">
+      <h2>Was ist gerade passiert?</h2>
+      <p class="xm-lead">Schreib es in deinen Worten. Du bekommst sofort ruhige Worte für genau diesen Moment.</p>
+
+      <form class="xm-form" id="form" novalidate>
+        <label class="xm-sr" for="text">Was ist gerade passiert?</label>
+        <textarea id="text" name="text" rows="3" maxlength="200" autocomplete="off" enterkeyhint="send"
+          placeholder="Mama fragt immer wieder nach ihrer Mutter."></textarea>
+        <p class="xm-error" id="error" role="alert" hidden></p>
+        <button class="lp-btn xm-send" type="submit" id="send">Antwort finden <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="xm-terms">Kostenlos, ohne Anmeldung. Die Antwort schreibt eine KI. Es gelten die <a href="/nutzungsbedingungen.html">Nutzungsbedingungen</a> und der <a href="/datenschutz.html#ki-uebersetzer">Datenschutz</a>.</p>
+    </section>
+
+    <section class="lp-wrap xm-wait" id="wait" hidden aria-live="polite">
+      <div class="xm-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="xm-wait-title">Einen Moment.</p>
+      <ol class="xm-wait-steps" id="wait-steps">
+        <li>Ich lese deine Situation.</li>
+        <li>Ich suche ruhige Worte.</li>
+        <li>Ich prüfe die Antwort.</li>
+      </ol>
+    </section>
+
+    <section class="lp-wrap xm-result" id="result" hidden>
+      <p class="xm-quiet" id="r-quote"></p>
+      <div id="r-body" tabindex="-1"></div>
+      <p class="xm-quiet xm-ai">Vorschlag der KI. Bitte prüfe ihn. Kein ärztlicher Rat. Im Notfall 112.</p>
+    </section>
+
+    <section class="lp-wrap xm-offer" id="offer" hidden>
+      <h2 id="offer-title">Wenn du öfter Hilfe brauchst</h2>
+      <ul class="xm-gets">
+        <li>Frag so oft du willst. Auch Nachfragen.</li>
+        <li>Speichere gute Sätze und teile sie mit der Familie.</li>
+        <li>Im Browser und in der iPhone-App.</li>
+      </ul>
+      <a class="lp-btn xm-next" data-ld-offer href="/start/?direkt=1&amp;src=liste_danke">7 Tage kostenlos testen</a>
+      <p class="xm-note">Kein Muss. Du siehst den Preis vorher. Kündigen geht online.</p>
+    </section>
+  </main>
+
+  <footer class="lp-footer">
+    <nav aria-label="Rechtliches">
+      <a href="/abo/kuendigen.html">Verträge hier kündigen</a>
+      <a href="/abo/widerruf.html">Widerruf</a>
+      <a href="/nutzungsbedingungen.html">AGB</a>
+      <a href="/datenschutz.html">Datenschutz</a>
+      <a href="/impressum.html">Impressum</a>
+    </nav>
+    <p>Allgemeine Kommunikations- und Alltagshilfe für Angehörige. Kein Medizinprodukt, kein Ersatz für ärztlichen Rat. Im Notfall 112.</p>
+  </footer>
+
+  <script src="/lovable-home.js?v=20261108a"></script>
+  <noscript><p class="lp-quiet lp-center">Bitte JavaScript einschalten oder direkt zur <a href="/de/">Startseite</a>.</p></noscript>
+</body>
+</html>

@@ -4,6 +4,8 @@
 // Aufbau wie Propstage: Ausprobieren oben (unser Eingabefeld), Vertrauen, drei Schritte, Vorher/Nachher, Stimmen, Vergleich,
 // viele Situationen, Preis mit Garantie, Vorteile, Fragen, Schluss. Jeder Kaufknopf öffnet sofort die Kasse (abo/kasse.js).
 // Keine erfundenen Bewertungen, Zahlen oder Uhren. Stimmen aus start/stimmen.js (Vornamen mit Zustimmung).
+import { commonFaq } from '/de/faq-allgemein.js?v=20261128a';
+
 const root = document.documentElement;
 const arm = root.dataset.homeArm || 'a';
 const track = (name, extra = {}) => { try { window.DemenzConsent?.track?.(name, { home_arm: arm, ...extra }); } catch { /* ohne Einwilligung nichts */ } };
@@ -29,15 +31,27 @@ function mount() {
     else if (name === 'apple_pay_quick_confirm') tally('applepay_ok');
   };
   tally('view');
+  // Kacheln (Daniel, 29. Nov 2026): Zielfrage und Antwort bleiben auf /de/. Gezählt wird der Tipp („home_tile“) und die
+  // Antwort danach („home_tile_answer“), je Seitenaufruf einmal. Eine getippte Frage beendet den Kachel-Weg.
+  let tileAnswer = false;
   document.addEventListener('submit', event => {
     const input = document.getElementById('translator-input');
-    if (event.target?.id === 'translator-form' && input?.value.trim()) tally('ask');
+    if (event.target?.id === 'translator-form' && input?.value.trim()) { tileAnswer = false; tally('ask'); }
   }, true);
+  document.addEventListener('demenz:home-tile', event => {
+    tileAnswer = true;
+    tally('tile');
+    track('home_tile', { tile: String(event.detail?.key || '').slice(0, 30) });
+  });
 
   // ---- Preise: feste Werte, dann die Werte des Servers (wie /hilfe/ und /start/) ------------------------------------
   let offer = { yearly: 6999, monthly: 1299, trialDays: 7 };
   let offersOn = true;
-  const deal = () => (offersOn ? window.DemenzAngebot?.current?.() || null : null);
+  // Bis der Server den Willkommenspreis bestätigt (oder absagt), zeigen wir den erwarteten Preis (Kaufweg-Test, 1. Dez 2026:
+  // vorher sprang die Seite 1 bis 2,5 Sekunden lang von 69,99 € auf 49,99 €). Kasse und Apple Pay warten auf die Antwort.
+  let introPending = true;
+  let provisional = { firstYear: 4999 };
+  const deal = () => (offersOn ? window.DemenzAngebot?.current?.() || (introPending ? provisional : null) : null);
   const firstYear = () => deal()?.firstYear ?? offer.yearly;
   const euro = cents => new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(cents / 100);
   const saving = () => Math.floor((1 - firstYear() / (offer.monthly * 12)) * 100);
@@ -65,6 +79,23 @@ function mount() {
     el('div', { class: 'hs-wrap' }, [title && el('h2', { id: id ? `${id}-title` : undefined, text: title }), sub && el('p', { class: 'hs-sub', text: sub }), ...children])
   ]);
   const buyButton = (plan, where, label) => el('button', { type: 'button', class: 'hs-btn', 'data-hs-buy': where, 'data-plan': plan, text: label || startText() });
+  // Apple Pay sofort auf jedem Jahres-Knopf (Daniel 28 Nov): Stripes unsichtbarer Express-Knopf liegt über unserem Knopf.
+  // Nur auf Geräten mit Apple Pay. Alle Knöpfe teilen eine Stripe-Sitzung (kasse.js merkt sie sich je Konto und Plan).
+  const canApplePay = (() => { try { return window.ApplePaySession?.canMakePayments?.() === true; } catch { return false; } })();
+  let apObserver = null;
+  // Beobachtet wird die Hülle: Der Platz für Apple Pay ist bis zum Einbau versteckt und hätte keine Fläche.
+  const apWatch = wrap => {
+    if (!canApplePay || !('IntersectionObserver' in window)) return;
+    apObserver ||= new IntersectionObserver(entries => { for (const entry of entries) if (entry.isIntersecting) { apObserver.unobserve(entry.target); mountSlot(entry.target.querySelector('.hs-ap-slot')); } }, { rootMargin: '400px 0px' });
+    apObserver.observe(wrap);
+  };
+  const yearlyCta = where => {
+    const wrap = el('div', { class: 'hs-cta-wrap' }, [buyButton('yearly', where), el('div', { class: 'hs-ap-slot', hidden: true, 'data-ap': where })]);
+    apWatch(wrap);
+    // Reihenfolge: Knopf, Preis direkt darunter, dann der Link zu anderen Zahlarten.
+    return [wrap, el('p', { class: 'hs-note' }),
+      el('button', { type: 'button', class: 'hs-link hs-ap-alt', 'data-hs-buy': `${where}_andere`, 'data-plan': 'yearly', hidden: true, text: 'Mit Karte oder anderer Zahlart bezahlen' })];
+  };
   const ICON = {
     check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
     shield: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 3 8.3 7 9.5 4-1.2 7-5.1 7-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg>',
@@ -250,6 +281,10 @@ function mount() {
     el('p', { class: 'hs-quiet', text: 'Stimmen von Angehörigen, die Demenz Coach ausprobiert haben. Vornamen mit Zustimmung. Die Zeichnungen zeigen die Geschichte, nicht die Personen. Einzelne Erfahrungen, kein Versprechen für dein Ergebnis.' })], 'stimmen');
   voices.hidden = true;
 
+  // ---- 3b. Wer steht dahinter (Daniel, 28. Nov 2026: Debby als echtes Gesicht, nur ein Foto) -------------------------
+  // Baustein aus /assets/debby/debby.js. Fehlt er, bleibt die Seite wie vorher.
+  const debby = window.DemenzDebby ? section('', 'Wer steht dahinter', null, [window.DemenzDebby.full()], 'debby') : null;
+
   // ---- 4. Drei Wege im Vergleich -----------------------------------------------------------------------------------
   const ways = section('', 'Drei Wege durch einen schweren Moment', 'Was dich jeder Weg kostet, bevor du weißt, was du sagen kannst.', [
     el('div', { class: 'hs-ways' }, [
@@ -282,11 +317,11 @@ function mount() {
   const band = el('section', { class: 'hs-section hs-cta-band' }, [el('div', { class: 'hs-wrap hs-narrow' }, [
     el('h2', { text: 'Beim nächsten Mal hast du einen Satz' }),
     el('p', { class: 'hs-sub', text: 'Du musst nicht auf alles eine Antwort haben. Aber du kannst einen Anfang haben.' }),
-    buyButton('yearly', 'band'), el('p', { class: 'hs-note' })
+    ...yearlyCta('band')
   ])]);
 
   // ---- Mehr Kaufstellen (Daniel, 28. Nov: „Bau mehr Kaufmöglichkeiten ein“). Nie im ersten Bildschirm.
-  const miniCta = where => el('div', { class: 'hs-mini-cta' }, [buyButton('yearly', where), el('p', { class: 'hs-note' })]);
+  const miniCta = where => el('div', { class: 'hs-mini-cta' }, [...yearlyCta(where)]);
   for (const [block, where] of [[steps, 'schritte'], [examples, 'beispiele'], [voices, 'stimmen']]) block.querySelector('.hs-wrap').append(miniCta(where));
 
   // Kauf-Block unter jeder Antwort: Überschrift, Nutzen, sofort der Knopf, Preis klein darunter (Daniel 28 Nov: Preis nicht über dem Knopf). Nicht für Kunden mit Abo, nicht bei Sicherheitshinweisen.
@@ -298,14 +333,20 @@ function mount() {
   const answerBuy = () => el('aside', { class: 'hs-answer-buy', 'aria-label': 'Demenz Coach freischalten' }, [
     el('h3', { text: 'Hol dir solche Antworten, wann immer du sie brauchst' }),
     el('ul', { class: 'hs-answer-buy-list' }, [el('li', {}, [el('span', { class: 'hs-ico', html: ICON.check }), el('span', { text: 'Passende Worte für jede Situation' })]), el('li', {}, [el('span', { class: 'hs-ico', html: ICON.check }), el('span', { text: 'Nachfragen und Gespräche üben' })]), el('li', {}, [el('span', { class: 'hs-ico', html: ICON.check }), el('span', { text: 'Tag und Nacht sofort da' })])]),
-    buyButton('yearly', 'antwort'),
-    el('p', { class: 'hs-note' }),
+    ...yearlyCta('antwort'),
     el('p', { class: 'hs-answer-buy-seal' }, [el('span', { class: 'hs-ico', html: ICON.shield }), el('span', { text: '30 Tage Geld\u2011zurück\u2011Garantie' })]),
     answerVoice()
   ].filter(Boolean));
   const placeAnswerBuy = () => {
     if (window.DemenzKiFreigabe?.isPaid?.()) { document.querySelectorAll('.hs-answer-buy').forEach(node => node.remove()); return; }
     let added = false;
+    // Geprüfte Antwort (aus einer Kachel oder ein Treffer im Katalog): Block direkt unter der Antwort-Karte, wie unter
+    // KI-Antworten (Daniel, 29. Nov 2026: „auf Kauf optimiert“). Nie bei Sicherheitshinweisen.
+    const card = document.querySelector('#translator-result > .translator-answer');
+    if (card && !card.nextElementSibling?.classList.contains('hs-answer-buy') && !document.querySelector('#translator-result > .safety-note:not(.safety-quiet)')) {
+      card.after(answerBuy()); added = true; track('home_sales_answer_buy_view', { from: tileAnswer ? 'tile' : 'catalog' });
+      if (tileAnswer) tally('tile_answer');
+    }
     for (const answer of document.querySelectorAll('#translator-result .translator-goal-answer .translator-ai-answer')) {
       const box = answer.closest('.translator-goal-answer > *');
       if (!box || box.classList.contains('hs-answer-buy') || box.parentElement.querySelector(':scope > .hs-answer-buy') || box.querySelector('.safety-note')) continue;
@@ -316,6 +357,19 @@ function mount() {
   const resultRoot = document.getElementById('translator-result');
   if (resultRoot) new MutationObserver(() => placeAnswerBuy()).observe(resultRoot, { childList: true, subtree: true });
 
+  // Einwilligungs-Fenster auf dem Handy flacher (Daniel, 29. Nov 2026, Plan Punkt 6): Es verdeckte die halbe erste Seite.
+  // Zuerst nur Frage, zwei Zeilen Text und die zwei gleich großen Knöpfe. Der ganze Text ist einen Tipp entfernt
+  // („Ganzen Text lesen“), der Link zur Datenschutzerklärung bleibt immer sichtbar. Ablehnen und Erlauben bleiben gleich.
+  const banner = document.querySelector('.consent-banner');
+  const bannerText = banner?.querySelector('.consent-copy p');
+  if (bannerText && !banner.querySelector('.hs-consent-more')) {
+    banner.classList.add('hs-consent-short');
+    const privacy = bannerText.querySelector('a');
+    const more = el('button', { type: 'button', class: 'hs-consent-more', 'aria-expanded': 'false', text: 'Ganzen Text lesen',
+      onclick: () => { banner.classList.add('is-open'); more.setAttribute('aria-expanded', 'true'); more.hidden = true; } });
+    bannerText.after(el('p', { class: 'hs-consent-links' }, [more, privacy ? el('a', { href: privacy.getAttribute('href'), text: privacy.textContent }) : null]));
+  }
+
   // ---- 7. Preis ---------------------------------------------------------------------------------------------------
   const features = ['Sätze für jeden schweren Moment', 'Nachfragen, bis es passt', 'Gespräche in Ruhe üben', 'Meine Sätze speichern und drucken', 'Im Web und in der iPhone-App'];
   const planCard = plan => el('article', { class: `hs-plan${plan === 'yearly' ? ' is-best' : ''}`, 'data-plan-card': plan }, [
@@ -324,7 +378,7 @@ function mount() {
     el('p', { class: 'hs-plan-price', 'data-price': '' }),
     el('p', { class: 'hs-plan-then', 'data-then': '' }),
     el('p', { class: 'hs-plan-day', 'data-per-day': plan }),
-    plan === 'yearly' ? el('div', { class: 'hs-cta-wrap' }, [buyButton('yearly', 'preis_jahr'), el('div', { class: 'hs-ap-slot', id: 'hs-ap-yearly', hidden: true })]) : buyButton('monthly', 'preis_monat'),
+    plan === 'yearly' ? el('div', { class: 'hs-cta-wrap' }, [buyButton('yearly', 'preis_jahr'), el('div', { class: 'hs-ap-slot', id: 'hs-ap-yearly', hidden: true, 'data-ap': 'preis_jahr' })]) : buyButton('monthly', 'preis_monat'),
     plan === 'yearly' ? el('button', { type: 'button', class: 'hs-link hs-ap-alt', 'data-hs-buy': 'preis_jahr_andere', 'data-plan': 'yearly', hidden: true, text: 'Mit Karte oder anderer Zahlart bezahlen' }) : null,
     el('p', { class: 'hs-plan-terms', 'data-terms': '' }),
     checks(features)
@@ -368,12 +422,13 @@ function mount() {
 
   // ---- 9. Fragen --------------------------------------------------------------------------------------------------
   const faqYearly = el('span'), faqMonthly = el('span');
+  // Die ersten vier Fragen sind dieselben wie auf den Situations-Seiten (de/faq-allgemein.js, Daniel 28. Nov 2026).
+  const faqMonthlyText = el('span', {}, [faqMonthly, ' im Monat']);
   const faq = section('', 'Häufige Fragen', null, [el('div', { class: 'hs-faq' }, [
+    ...commonFaq({ yearly: faqYearly, monthly: faqMonthlyText }, offer.trialDays),
     ['Für wen ist Demenz Coach?', ['Für Angehörige und Pflegende, die einen Menschen mit Demenz im Alltag begleiten. Besonders, wenn im Gespräch die Worte fehlen.']],
     ['Brauche ich ein iPhone?', ['Nein. Demenz Coach läuft im Browser auf jedem Handy, Tablet und Computer. Auf dem iPhone kannst du zusätzlich die App nutzen.']],
     ['Muss ich meine Frage genau formulieren?', ['Nein. Beschreibe den Moment in deinen Worten. Du kannst tippen oder sprechen.']],
-    ['Ersetzt Demenz Coach ärztlichen Rat?', ['Nein. Demenz Coach hilft bei Worten und Alltag. Es gibt keine Diagnose und keine Behandlung. Bei medizinischen Fragen sprich mit einer Ärztin oder einem Arzt. Im Notfall 112.']],
-    ['Was kostet es?', [`Die ersten ${offer.trialDays} Tage sind kostenlos. Danach kostet der 12-Monats-Plan `, faqYearly, ', der 1-Monats-Plan ', faqMonthly, ' im Monat. Alle Preise inklusive MwSt.']],
     ['Wie kündige ich?', ['Online über „Verträge hier kündigen“ unten auf jeder Seite, ohne Anmeldung. Kündigst du in der Probezeit, zahlst du nichts.']],
     ['Gilt das auch in der App?', ['Ja. Du meldest dich in der iPhone-App mit demselben Konto an. Dann ist alles freigeschaltet.']]
   ].map(([question, answer]) => el('details', { ontoggle: event => { if (event.target.open) track('home_sales_faq', { q: question.slice(0, 40) }); } }, [el('summary', { text: question }), el('p', {}, answer)])))]);
@@ -383,7 +438,7 @@ function mount() {
     el('img', { src: '/assets/zeichnungen/v-umarmung.webp', width: 480, height: 489, alt: 'Eine Tochter umarmt ihre lachende Mutter', loading: 'lazy', decoding: 'async' }),
     el('h2', { text: 'Fang heute an. In Ruhe.' }),
     el('p', { class: 'hs-sub', text: 'Probiere Demenz Coach 7 Tage aus. Passt es nicht, kündigst du online.' }),
-    buyButton('yearly', 'schluss'), el('p', { class: 'hs-note' }), appHint('schluss')
+    ...yearlyCta('schluss'), appHint('schluss')
   ])]);
   const more = el('h2', { class: 'hs-more-title', text: 'Noch mehr Situationen und Alltagstricks' });
 
@@ -391,8 +446,10 @@ function mount() {
   const situationsBlock = document.querySelector('.home-situations');
   const anchor = situationsBlock || document.getElementById('translator-result');
   if (!anchor) return;
-  const sales = el('div', { class: 'hs', id: 'verkauf' }, [steps, examples, swap, voices, ways, situations, tricks, band, prices, perks, faq, final, more]);
+  const sales = el('div', { class: 'hs', id: 'verkauf' }, [steps, examples, swap, voices, debby, ways, situations, tricks, band, prices, perks, faq, final, more].filter(Boolean));
   anchor.after(sales);
+  // Link „Debbys Geschichte lesen“ (/de/#debby) von Situationsseiten und /start/: Abschnitt entsteht erst jetzt.
+  if (location.hash === '#debby') requestAnimationFrame(() => document.getElementById('debby')?.scrollIntoView({ block: 'start' }));
   // Abwechselnd heller und getönter Hintergrund, egal wie viele Abschnitte es gibt.
   [...sales.children].filter(node => node.matches('.hs-section:not(.hs-cta-band):not(.hs-final)')).forEach((node, index) => node.classList.toggle('hs-band', index % 2 === 0));
 
@@ -418,7 +475,7 @@ function mount() {
     root.classList.add('hs-anim');
     const groups = [
       ['.hs-steps li', 'side'], ['.hs-example:not([hidden])', 'up'], ['.hs-swap li', 'up'], ['.hs-voice', 'pop'], ['.hs-way', 'up'],
-      ['.hs-cases li', 'pop'], ['.hs-tricks li', 'pop'], ['.hs-plan', 'up'], ['.hs-guarantee', 'up'], ['.hs-perks li', 'up'], ['.hs-final img', 'pop']
+      ['.hs-cases li', 'pop'], ['.hs-tricks li', 'pop'], ['.hs-plan', 'up'], ['.hs-guarantee', 'up'], ['.hs-perks li', 'up'], ['.debby-pair img', 'pop'], ['.hs-final img', 'pop']
     ];
     const reveal = new IntersectionObserver(entries => {
       for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add('is-in'); reveal.unobserve(entry.target); }
@@ -473,11 +530,14 @@ function mount() {
   load('/start/stimmen.js').then(mountVoices);
 
   // ---- Kasse ------------------------------------------------------------------------------------------------------
-  const checkoutOffer = plan => (plan === 'yearly' && deal() ? window.DemenzAngebot.forCheckout() : null);
+  const checkoutOffer = plan => (plan === 'yearly' && offersOn ? window.DemenzAngebot?.forCheckout?.() || null : null);
+  const offerSettled = () => (introPending && offersOn ? new Promise(resolve => { const t = setTimeout(() => { if (introPending) { introPending = false; refresh(); } resolve(); }, 6000); settleWaiters.push(() => { clearTimeout(t); resolve(); }); }) : Promise.resolve());
+  const settleWaiters = [];
   let kasseReady = null;
   const kasse = () => (kasseReady ||= import('/abo/kasse.js').then(() => window.DemenzKasse).catch(() => null));
   let prepared = '';
-  const prepare = plan => kasse().then(api => {
+  const prepare = plan => kasse().then(async api => {
+    if (plan === 'yearly') await offerSettled();
     const key = `${plan}|${plan === 'yearly' ? deal()?.token || '' : ''}`;
     if (!api?.prepare || prepared === key) return;
     prepared = key; api.prepare({ plan, source, campaign, offer: checkoutOffer(plan) });
@@ -487,11 +547,12 @@ function mount() {
     tally('cta');
     try { window.DemenzConsent?.trackMarketing?.('InitiateCheckout'); } catch { /* */ }
     const api = await kasse();
+    await offerSettled();
     if (!api || !config.firebase?.apiKey) { location.href = `/abo/?plan=${plan}&src=${source}${campaign ? `&c=${campaign}` : ''}&weiter=1`; return; }
     history.pushState({ sheet: true }, '', location.href);
     api.open({ plan, source, campaign, offer: checkoutOffer(plan), stripePage: where.endsWith('_andere'), track: name => { tallyCheckout(name); track(name, { where }); },
       onClose: () => { if (history.state?.sheet) history.back(); },
-      onOfferExpired: () => { const gone = deal(); if (gone) window.DemenzAngebot.drop(gone.kind); refresh(); } });
+      onOfferExpired: () => { const gone = window.DemenzAngebot?.current?.(); if (gone) window.DemenzAngebot.drop(gone.kind); refresh(); remountApplePay(); } });
   };
   addEventListener('popstate', () => { if (window.DemenzKasse?.isOpen?.()) window.DemenzKasse.close(); });
   document.addEventListener('click', event => {
@@ -503,14 +564,31 @@ function mount() {
   document.addEventListener('pointerdown', event => { const target = event.target.closest('[data-hs-buy]'); if (target) prepare(target.dataset.plan === 'monthly' ? 'monthly' : 'yearly'); }, { passive: true });
 
   // Apple Pay auf dem Jahresplan (wie /hilfe/ und /start/): Stripes unsichtbarer Express-Knopf liegt über unserem Knopf.
-  const mountApplePay = () => kasse().then(api => {
-    const slot = document.getElementById('hs-ap-yearly');
-    if (!api?.mountApplePay || !config.firebase?.apiKey || !slot || slot.dataset.mounted) return;
+  // Apple Pay erst vorbereiten, wenn der Preis feststeht; ändert sich das Angebot (kommt spät, fällt weg), neu vorbereiten.
+  // Sonst berechnet Apple Pay 69,99 €, während die Seite 49,99 € zeigt (Kaufweg-Test, 1. Dez 2026).
+  const mountSlot = slot => kasse().then(async api => {
+    if (!slot || !api?.mountApplePay || !config.firebase?.apiKey || slot.dataset.mounted) return;
     slot.dataset.mounted = '1';
-    api.mountApplePay(slot, { plan: 'yearly', offer: checkoutOffer('yearly'), source, campaign, track: name => { tallyCheckout(name); track(name, { where: 'preis_jahr' }); },
-      onError: message => { prices.querySelector('[data-plan-card="yearly"] [data-terms]').textContent = message; } })
-      .then(shown => { if (shown) { slot.hidden = false; prices.querySelector('.hs-ap-alt').hidden = false; } else delete slot.dataset.mounted; });
+    await offerSettled();
+    if (!document.body.contains(slot)) return;
+    slot.dataset.offerKind = checkoutOffer('yearly')?.kind || '';
+    const where = slot.dataset.ap || 'preis_jahr';
+    const wrap = slot.closest('.hs-cta-wrap');
+    const alt = wrap?.parentElement?.querySelector(':scope > .hs-ap-alt') || null;
+    api.mountApplePay(slot, { plan: 'yearly', offer: checkoutOffer('yearly'), source, campaign, track: name => { tallyCheckout(name); track(name, { where }); },
+      onError: message => { const note = wrap?.parentElement?.querySelector('[data-terms], .hs-note'); if (note) note.textContent = message; } })
+      .then(shown => { if (shown) { slot.hidden = false; if (alt) alt.hidden = false; } else delete slot.dataset.mounted; });
   });
+  const remountApplePay = () => {
+    const kind = checkoutOffer('yearly')?.kind || '';
+    for (const slot of document.querySelectorAll('.hs-ap-slot[data-mounted]')) {
+      if (slot.dataset.offerKind === undefined || slot.dataset.offerKind === kind) continue;
+      slot.replaceChildren(); slot.hidden = true; delete slot.dataset.mounted; delete slot.dataset.offerKind;
+      const alt = slot.closest('.hs-cta-wrap')?.parentElement?.querySelector(':scope > .hs-ap-alt'); if (alt) alt.hidden = true;
+      mountSlot(slot);
+    }
+  };
+  const mountApplePay = () => mountSlot(document.getElementById('hs-ap-yearly'));
 
   // ---- Server-Preise und Willkommenspreis ----------------------------------------------------------------------------
   if (config.endpoint) {
@@ -518,18 +596,17 @@ function mount() {
       if (!data?.plans?.yearly?.amount || !data?.plans?.monthly?.amount) return;
       offer = { yearly: data.plans.yearly.amount, monthly: data.plans.monthly.amount, trialDays: data.trialDays ?? 7 };
       offersOn = Boolean(data.offers?.intro || data.offers?.exit);
+      if (Number.isInteger(data.offers?.intro?.firstYear)) provisional = { firstYear: data.offers.intro.firstYear };
       refresh();
     }).catch(() => { /* feste Preise bleiben */ });
   }
-  let expiryTimer = null;
-  const watchExpiry = () => {
-    clearTimeout(expiryTimer);
-    const current = deal();
-    if (current) expiryTimer = setTimeout(() => { window.DemenzAngebot.drop(current.kind); refresh(); watchExpiry(); }, Math.max(0, current.expiresAt - Date.now()) + 500);
-  };
-  load('/abo/angebot.js').then(() => {
-    if (window.DemenzAngebot && !window.DemenzAngebot.ended('intro')) window.DemenzAngebot.start('intro').then(() => { refresh(); watchExpiry(); }).catch(() => {});
-  });
+  const settle = () => { introPending = false; settleWaiters.splice(0).forEach(done => done()); refresh(); remountApplePay(); };
+  load('/abo/angebot.js?v=20261201a').then(() => {
+    const angebot = window.DemenzAngebot;
+    if (!angebot || angebot.ended('intro')) return settle();
+    // Ohne E-Mail: Preis bleibt, solange die Seite offen ist (keepFresh erneuert das Fenster still, keine Uhr).
+    angebot.start('intro').catch(() => null).then(() => { settle(); angebot.keepFresh(() => { refresh(); remountApplePay(); }); });
+  }, settle);
 
   // ---- Beobachter: Preis sichtbar → Kasse vorbereiten und Apple Pay prüfen; Lesetiefe -----------------------------------
   if ('IntersectionObserver' in window) {

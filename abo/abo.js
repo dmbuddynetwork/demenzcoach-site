@@ -597,12 +597,14 @@ function afterPurchaseTarget() {
   if (saved && !(saved.until > Date.now())) saved = null;
   let path = safe(saved?.path) ? saved.path : "";
   if (!path) { try { const back = String(JSON.parse(localStorage.getItem("demenzCoachKi") || "{}").returnTo || ""); if (safe(back)) path = back; } catch { /* */ } }
-  return { path: path || (EN ? "/en/" : "/de/"), text: typeof saved?.text === "string" ? saved.text.slice(0, 200) : "" };
+  return { path: path || (EN ? "/en/" : "/de/"), text: typeof saved?.text === "string" ? saved.text.slice(0, 200) : "", goal: typeof saved?.goal === "string" ? saved.goal.slice(0, 160) : "" };
 }
 function goToResult() {
-  const { path, text } = afterPurchaseTarget();
+  const { path, text, goal } = afterPurchaseTarget();
   try { localStorage.removeItem("demenzcoach.nachKauf.v1"); } catch { /* */ }
   try { if (text) sessionStorage.setItem("demenzCoachKiOffen", JSON.stringify({ text, until: Date.now() + 900000 })); } catch { /* */ }
+  // Für die Übersetzer-Seite (Kaufweg Runde 3, Daniel 1. Dez 2026): Zeile „Dein Zugang ist aktiv“ und das gewählte Ziel.
+  try { sessionStorage.setItem("demenzcoach.nachKaufZiel.v1", JSON.stringify({ text, label: goal, until: Date.now() + 900000 })); } catch { /* */ }
   // Kurz warten, damit die Messung (Probezeit/Kauf) noch abgeht, dann ohne Zwischenseite weiter. replace: „Zurück“ führt nicht hierher.
   setTimeout(() => location.replace(path), 500);
 }

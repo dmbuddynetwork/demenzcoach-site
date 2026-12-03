@@ -6,7 +6,7 @@ import { webcrypto } from 'node:crypto';
 const source = await readFile(new URL('../abo/email-auth.js', import.meta.url), 'utf8');
 const { createEmailAccess, safeEmailReturn, emailAccountURL } = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
 const address = 'caregiver@example.test';
-function fixture({ customer = false, status = 200, collision = false, uid = 'guest-one', initialEmail = null, enabled = true, locale = 'de' } = {}) {
+function fixture({ customer = false, status = 200, collision = false, uid = 'guest-one', initialEmail = null, enabled = true, locale = 'de', branded = false } = {}) {
   let time = 100000, used = false;
   const storage = new Map(), session = new Map(), calls = [];
   const user = (id, email = null) => ({ uid: id, email, emailVerified: Boolean(email), isAnonymous: !email, providerData: email ? [{ providerId: 'password' }] : [], getIdToken: async () => 'synthetic-token' });
@@ -31,9 +31,9 @@ function fixture({ customer = false, status = 200, collision = false, uid = 'gue
   const host = { document: { documentElement: { lang: locale } }, location: { origin: 'https://dementiacoachapp.com' }, crypto: webcrypto,
     localStorage: { getItem: (key) => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value), removeItem: (key) => storage.delete(key) },
     sessionStorage: { getItem: (key) => session.get(key) ?? null, setItem: (key, value) => session.set(key, value), removeItem: (key) => session.delete(key) },
-    fetch: async (url, options) => { calls.push({ kind: 'binding', url, options }); return new Response(JSON.stringify(customer === 'malformed' ? {} : { hasCustomer: customer }), { status }); }
+    fetch: async (url, options) => { if (String(url).endsWith('/sign-in-email')) { calls.push({ kind: 'send', email: JSON.parse(options.body).email, settings: { url: `https://dementiacoachapp.com/abo/email-link.html?state=${JSON.parse(options.body).nonce}&returnTo=${encodeURIComponent(JSON.parse(options.body).returnTo)}` } }); return new Response(JSON.stringify({ sent: true }), { status: 202 }); } calls.push({ kind: 'binding', url, options }); return new Response(JSON.stringify(customer === 'malformed' ? {} : { hasCustomer: customer }), { status }); }
   };
-  const api = createEmailAccess({ webAuth: async ({ anonymous }) => { if (anonymous && !auth.currentUser) auth.currentUser = user('new-guest'); return { auth, sdk }; }, config: { signIn: { emailLink: enabled }, endpoint: 'https://synthetic.invalid/v1/web-checkout' }, host, now: () => time });
+  const api = createEmailAccess({ webAuth: async ({ anonymous }) => { if (anonymous && !auth.currentUser) auth.currentUser = user('new-guest'); return { auth, sdk }; }, config: { signIn: { emailLink: enabled }, endpoint: 'https://synthetic.invalid/v1/web-checkout', ...(branded ? { signInMail: { enabled: true, endpoint: 'https://synthetic.invalid/v1/web-auth/sign-in-email' } } : {}) }, host, now: () => time });
   const link = () => {
     const url = new URL(calls.findLast((call) => call.kind === 'send').settings.url);
     url.searchParams.set('mode', 'signIn'); url.searchParams.set('oobCode', 'synthetic-action-code'); return url.href;
@@ -183,4 +183,58 @@ test('setup offer is voluntary fresh-intro presentation, excluding account, paid
   const fresh = { purpose: 'intro', creditActive: true, entry: { uid: 'guest-one', anonymous: true }, user: { uid: 'guest-one', emailVerified: true }, access: { enabled: true, verified: true, paid: false } };
   assert.equal(mayOfferSignupSetup(fresh), true);
   for (const override of [{ purpose: 'account' }, { purpose: 'invitation' }, { creditActive: false }, { entry: { uid: 'guest-one', anonymous: false } }, { user: { uid: 'existing-returning-account', emailVerified: true } }, { user: { uid: 'guest-one', emailVerified: false } }, { access: { enabled: true, verified: true, paid: true } }, { access: undefined }]) assert.equal(mayOfferSignupSetup({ ...fresh, ...override }), false);
+});
+
+function brandedFixture({ status = 202, body = { sent: true }, uid = 'guest-one', throws = false } = {}) {
+  const calls = [], storage = new Map();
+  const auth = { currentUser: uid ? { uid, isAnonymous: true, getIdToken: async () => 'synthetic-token' } : null };
+  const sdk = { async sendSignInLinkToEmail(_, email, settings) { calls.push({ kind: 'firebase', email, settings }); } };
+  const host = { document: { documentElement: { lang: 'de' } }, location: { origin: 'https://dementiacoachapp.com' }, crypto: webcrypto,
+    localStorage: { getItem: (key) => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value), removeItem: (key) => storage.delete(key) },
+    fetch: async (url, options) => { calls.push({ kind: 'brevo', url, options }); if (throws) throw new TypeError('offline'); return new Response(JSON.stringify(body), { status }); } };
+  const api = createEmailAccess({ webAuth: async ({ anonymous }) => { if (anonymous && !auth.currentUser) auth.currentUser = { uid: 'fresh-guest', isAnonymous: true, getIdToken: async () => 'guest-token' }; return { auth, sdk }; }, config: { signIn: { emailLink: true }, signInMail: { enabled: true, endpoint: 'https://synthetic.invalid/v1/web-auth/sign-in-email' } }, host, now: () => 100000 });
+  return { api, calls, storage };
+}
+
+test('branded mail: server sends the link, Firebase stays silent, request carries only fixed fields', async () => {
+  const f = brandedFixture();
+  await f.api.begin({ email: address, returnTo: '/de/meine-saetze/' });
+  assert.deepEqual(f.calls.map((call) => call.kind), ['brevo']);
+  const { options } = f.calls[0];
+  assert.equal(options.method, 'POST'); assert.equal(options.headers.Authorization, 'Bearer synthetic-token');
+  const sent = JSON.parse(options.body);
+  assert.deepEqual(Object.keys(sent).sort(), ['email', 'language', 'nonce', 'requestID', 'returnTo']);
+  assert.equal(sent.returnTo, '/de/'); assert.equal(sent.language, 'de'); assert.match(sent.requestID, /^[a-f0-9]{32}$/u);
+  assert.equal(sent.nonce, f.api.attempt().nonce); assert.equal(f.api.attempt().target, '/de/meine-saetze/');
+});
+
+test('branded mail: server error, offline or no session falls back to the Firebase mail', async () => {
+  for (const options of [{ status: 503, body: { code: 'email_unavailable' } }, { throws: true }]) {
+    const f = brandedFixture(options);
+    await f.api.begin({ email: address, intent: 'signin' });
+    assert.equal(f.calls.at(-1).kind, 'firebase', JSON.stringify(options));
+  }
+});
+
+test('branded mail: server rate limit asks to wait and sends nothing else', async () => {
+  const f = brandedFixture({ status: 429, body: { code: 'wait_before_resend' } });
+  await assert.rejects(f.api.begin({ email: address }), { code: 'wait_before_resend' });
+  assert.deepEqual(f.calls.map((call) => call.kind), ['brevo']); assert.equal(f.api.attempt(), null);
+});
+
+test('branded mail on a new device: sign-in without session gets a guest token, stores no user id', async () => {
+  const f = brandedFixture({ uid: null });
+  await f.api.begin({ email: address, intent: 'signin' });
+  assert.deepEqual(f.calls.map((call) => call.kind), ['brevo']);
+  assert.equal(f.calls[0].options.headers.Authorization, 'Bearer guest-token');
+  assert.equal(f.api.attempt().uid, null);
+});
+
+test('branded mail on a new device: link from the server signs in to the existing email account', async () => {
+  const f = fixture({ uid: null, branded: true });
+  await f.api.begin({ email: address, intent: 'signin' });
+  assert.equal(f.auth.currentUser.uid, 'new-guest');
+  const result = await f.api.finish({ url: f.link(), state: f.api.attempt().nonce });
+  assert(f.calls.some((call) => call.kind === 'signin'));
+  assert.equal(result.user.email, address); assert.equal(result.target, '/de/');
 });
