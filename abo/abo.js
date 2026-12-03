@@ -97,7 +97,7 @@ const faultName = (problem) => [problem?.status, problem?.code].filter(Boolean).
 function reportCheckoutFault(kind) {
   if (checkoutFaults.has(kind) || checkoutFaults.size >= 8) return;
   checkoutFaults.add(kind);
-  const gate = config.translatorGate?.endpoint || "https://europe-west1-dementica-df17b.cloudfunctions.net/api/v1/translator-web";
+  const gate = config.translatorGate?.endpoint || globalThis.SITE_BRAND?.backend?.translatorEndpoint || "https://europe-west1-dementica-df17b.cloudfunctions.net/api/v1/translator-web";
   try {
     fetch(gate.replace(/\/v1\/translator-web$/u, "/v1/client-error"), { method: "POST", headers: { "Content-Type": "text/plain" },
       body: JSON.stringify({ kind, page: location.pathname }), keepalive: true }).catch(() => {});
@@ -576,7 +576,7 @@ function localizeEnglish() {
   text("#app-store-link", "For iPhone: get Dementia Coach");
   // Die Kündigungsseite gibt es nur auf Deutsch; der Pflichtknopf bleibt erreichbar.
   link(".abo-footer .abo-cancel-link", "/abo/kuendigen.html", "Cancel contracts here");
-  link(".abo-footer .abo-portal-link", config.portalLoginURL || "https://billing.stripe.com/p/login/dRmbJ17QQ8TP85s79Z1ZS00", "Manage subscription");
+  link(".abo-footer .abo-portal-link", config.portalLoginURL || globalThis.SITE_BRAND?.stripe?.portalLoginURL || "https://billing.stripe.com/p/login/dRmbJ17QQ8TP85s79Z1ZS00", "Manage subscription");
   link('.abo-footer a[href="widerruf.html"]', "/terms-en.html#abo-web", "Withdrawal");
   link('.abo-footer a[href="/nutzungsbedingungen.html"]', "/terms-en.html", "Terms of Use");
   link('.abo-footer a[href="/datenschutz.html"]', "/privacy-en.html", "Privacy");

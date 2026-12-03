@@ -58,10 +58,11 @@ export async function showEmbeddedCheckout({ host = hostWindow(), session, publi
     const intro = make("p", { class: "kasse-embed-terms" }, terms || "");
     const links = make("p", { class: "kasse-embed-links" });
     links.append(en ? "Cancel online, no login needed: " : "Online kündbar, ohne Anmeldung: ");
+    const portalURL = globalThis.DEMENZ_ABO_CONFIG?.portalLoginURL || globalThis.SITE_BRAND?.stripe?.portalLoginURL || "https://billing.stripe.com/p/login/dRmbJ17QQ8TP85s79Z1ZS00";
     const linkList = en
-      ? [["/abo/kuendigen.html", "Cancel contracts here"], ["https://billing.stripe.com/p/login/dRmbJ17QQ8TP85s79Z1ZS00", "Manage subscription"], ["/terms-en.html#abo-web", "30-day money-back guarantee"],
+      ? [["/abo/kuendigen.html", "Cancel contracts here"], [portalURL, "Manage subscription"], ["/terms-en.html#abo-web", "30-day money-back guarantee"],
         ["/terms-en.html", "Terms of Use"], ["/terms-en.html#abo-web", "Right of withdrawal"], ["/privacy-en.html", "Privacy"]]
-      : [["/abo/kuendigen.html", "Verträge hier kündigen"], ["https://billing.stripe.com/p/login/dRmbJ17QQ8TP85s79Z1ZS00", "Abo verwalten"], ["/abo/garantie.html", "30 Tage Geld-zurück-Garantie"],
+      : [["/abo/kuendigen.html", "Verträge hier kündigen"], [portalURL, "Abo verwalten"], ["/abo/garantie.html", "30 Tage Geld-zurück-Garantie"],
         ["/nutzungsbedingungen.html", "Nutzungsbedingungen"], ["/abo/widerruf.html", "Widerrufsbelehrung"], ["/datenschutz.html", "Datenschutz"]];
     for (const [index, [href, text]] of linkList.entries()) {
       if (index) links.append(" · ");

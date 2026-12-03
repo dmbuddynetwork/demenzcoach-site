@@ -2,8 +2,9 @@
 // Nichts wird im Browser gespeichert. Fällt die Funktion aus, steht die E-Mail-Adresse in der Fehlermeldung.
 (function () {
   "use strict";
-  var endpoint = "https://europe-west1-dementica-df17b.cloudfunctions.net/contactForm/v1/contact";
-  var mail = "debby@dementiacoachapp.com";
+  var brand = window.SITE_BRAND || {};
+  var endpoint = (brand.backend && brand.backend.contactEndpoint) || "https://europe-west1-dementica-df17b.cloudfunctions.net/contactForm/v1/contact"; // SITE_BRAND-Fallback
+  var mail = (brand.contact && brand.contact.email) || "debby@dementiacoachapp.com"; // SITE_BRAND-Fallback
   var form = document.getElementById("kontakt-form");
   if (!form) return;
   var status = document.getElementById("kontakt-status");

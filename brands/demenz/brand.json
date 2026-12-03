@@ -1,0 +1,74 @@
+{
+  "$schema": "../../framework/brand-schema.json",
+  "schemaVersion": 1,
+  "id": "demenz",
+  "status": "live",
+  "name": { "de": "Demenz Coach", "en": "Dementia Coach" },
+  "topic": {
+    "de": "Ruhige Sätze und nächste Schritte für Angehörige von Menschen mit Demenz",
+    "en": "Calm phrases and next steps for family caregivers of people with dementia"
+  },
+  "audience": "Angehörige 45+, oft 60+, im Stress",
+  "domain": "dementiacoachapp.com",
+  "origin": "https://dementiacoachapp.com",
+  "languages": ["de", "en"],
+  "defaultLanguage": "de",
+  "contact": {
+    "email": "debby@dementiacoachapp.com",
+    "formPath": "/kontakt.html"
+  },
+  "legal": {
+    "provider": "Freyheits UG (haftungsbeschränkt) i. G.",
+    "representative": "Deborah Frey",
+    "address": "Richard-Sorge-Str. 33, 10249 Berlin, Deutschland",
+    "paymentEntity": "VIRAL GROWTH Ventures GmbH",
+    "nonMedical": true
+  },
+  "theme": {
+    "background": "#f6f5f2",
+    "card": "#ffffff",
+    "text": "#1c1b1f",
+    "muted": "#55525e",
+    "line": "#d6d3dc",
+    "primary": "#47408c",
+    "primaryDark": "#362f6e",
+    "primarySoft": "#ece9f7",
+    "success": "#1f6b3f",
+    "danger": "#a3322a"
+  },
+  "pricing": {
+    "currency": "EUR",
+    "trialDays": 7,
+    "yearly": { "firstYear": "49,99", "regular": "69,99" },
+    "monthly": { "regular": "12,99" },
+    "moneyBackDays": 30
+  },
+  "backend": {
+    "region": "europe-west1",
+    "firebaseProject": "dementica-df17b",
+    "apiBase": "https://europe-west1-dementica-df17b.cloudfunctions.net/api",
+    "translatorEndpoint": "https://europe-west1-dementica-df17b.cloudfunctions.net/api/v1/translator-web",
+    "checkoutEndpoint": "https://europe-west1-dementica-df17b.cloudfunctions.net/webCheckout/v1/web-checkout",
+    "contactEndpoint": "https://europe-west1-dementica-df17b.cloudfunctions.net/contactForm/v1/contact"
+  },
+  "firebaseWeb": {
+    "apiKey": "AIzaSyCluQdOJVa-tMvWnHj6AAajwD0x-FVJFKk",
+    "authDomain": "dementica-df17b.firebaseapp.com",
+    "projectId": "dementica-df17b",
+    "appId": "1:394782501413:web:74292ff25798f54db02dcc"
+  },
+  "stripe": {
+    "portalLoginURL": "https://billing.stripe.com/p/login/dRmbJ17QQ8TP85s79Z1ZS00"
+  },
+  "app": {
+    "appStoreID": "6790763941",
+    "appStoreProviderToken": "120702089",
+    "appStoreURL": "https://apps.apple.com/app/apple-store/id6790763941"
+  },
+  "analytics": {
+    "ga4": "G-5NRN1EMJDC",
+    "metaPixel": "1159455413225262",
+    "tiktokPixel": ""
+  },
+  "storagePrefix": "demenzcoach"
+}

@@ -1,7 +1,7 @@
 // Calls for anonymous answer links. No login, no cookies, no referrer.
 // The server stores a link record only after create. Resolve, delete and compose never call the AI.
 (function (root) {
-  const base = 'https://europe-west1-dementica-df17b.cloudfunctions.net/api/v1/translator-web/snapshots/';
+  const base = (root.SITE_BRAND?.backend?.translatorEndpoint || 'https://europe-west1-dementica-df17b.cloudfunctions.net/api/v1/translator-web') + '/snapshots/';
   const call = async (action, body) => {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 20000);

@@ -3,7 +3,7 @@
   'use strict';
   const config = root.DEMENZ_ABO_CONFIG || {};
   const enabled = () => config.translatorGate?.enabled === true;
-  const endpoint = config.translatorGate?.endpoint || 'https://europe-west1-dementica-df17b.cloudfunctions.net/api/v1/translator-web';
+  const endpoint = config.translatorGate?.endpoint || root.SITE_BRAND?.backend?.translatorEndpoint || 'https://europe-west1-dementica-df17b.cloudfunctions.net/api/v1/translator-web';
   const pendingKey = 'demenzCoachKiOffen';
   const en = /^en(?:-|$)/i.test(root.document?.documentElement?.lang || '');
   let access, signupCopyStatus, accessContractReady = false, headerPromise, authModule, mountGeneration = 0, invitationShown = false;

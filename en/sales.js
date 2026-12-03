@@ -357,7 +357,7 @@ function mount() {
     el('span', { class: 'hs-app-star-row', 'aria-hidden': 'true', html: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z" fill="currentColor"/></svg>'.repeat(5) }), el('span', { 'aria-hidden': 'true', text })
   ]);
   const appHint = place => /Android/i.test(navigator.userAgent) ? el('span', { hidden: true }) : el('a', {
-    class: 'hs-app', href: `https://apps.apple.com/app/apple-store/id6790763941?pt=120702089&ct=web_en_home_${place}&mt=8`,
+    class: 'hs-app', href: `${globalThis.SITE_BRAND?.app?.appStoreURL || 'https://apps.apple.com/app/apple-store/id6790763941'}?pt=${globalThis.SITE_BRAND?.app?.appStoreProviderToken || '120702089'}&ct=web_en_home_${place}&mt=8`,
     'data-store-link': `home-${place}`, onclick: () => track('home_sales_app', { place })
   }, [
     el('span', { class: 'hs-app-head' }, [
