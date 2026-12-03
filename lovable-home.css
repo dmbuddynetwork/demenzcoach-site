@@ -559,12 +559,12 @@ blockquote { margin: 24px auto 26px; font-size: clamp(2.2rem, 4.2vw, 4.2rem); }
 }
 .consent-banner[hidden] { display: none; }
 .consent-copy { max-width: 610px; }
-.consent-copy strong { font-family: var(--serif); font-size: 1.35rem; }
-.consent-copy p { margin: 5px 0 0; color: #d7e1d9; font-size: .9rem; line-height: 1.5; }
+.consent-copy strong { font-family: var(--serif); font-size: 1.05rem; }
+.consent-copy p { margin: 4px 0 0; color: #d7e1d9; font-size: .75rem; line-height: 1.45; }
 .consent-copy a { color: white; text-underline-offset: 3px; }
 .consent-banner:focus { outline: none; }
-.consent-copy .consent-lead { color: white; font-size: 1rem; }
-.consent-copy .consent-fine { font-size: .8rem; }
+.consent-copy .consent-lead { color: white; font-size: .82rem; }
+.consent-copy .consent-fine { font-size: .7rem; }
 .consent-actions { display: flex; flex: 0 0 auto; gap: 10px; }
 .consent-button, .consent-settings {
   min-height: 44px;

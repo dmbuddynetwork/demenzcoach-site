@@ -357,19 +357,8 @@ function mount() {
   const resultRoot = document.getElementById('translator-result');
   if (resultRoot) new MutationObserver(() => placeAnswerBuy()).observe(resultRoot, { childList: true, subtree: true });
 
-  // Einwilligungs-Fenster auf dem Handy flacher (Daniel, 29. Nov 2026, Plan Punkt 6): Es verdeckte die halbe erste Seite.
-  // Zuerst nur Frage, zwei Zeilen Text und die zwei gleich großen Knöpfe. Der ganze Text ist einen Tipp entfernt
-  // („Ganzen Text lesen“), der Link zur Datenschutzerklärung bleibt immer sichtbar. Ablehnen und Erlauben bleiben gleich.
-  const banner = document.querySelector('.consent-banner');
-  // Mit Nutzen-Zeile (lovable-home.js, 3. Dez 2026) wird nur der kleine Pflichttext gekürzt, die Nutzen-Zeile bleibt ganz.
-  const bannerText = banner?.querySelector('.consent-copy .consent-fine') || banner?.querySelector('.consent-copy p');
-  if (bannerText && !banner.querySelector('.hs-consent-more')) {
-    banner.classList.add('hs-consent-short');
-    const privacy = bannerText.querySelector('a');
-    const more = el('button', { type: 'button', class: 'hs-consent-more', 'aria-expanded': 'false', text: 'Ganzen Text lesen',
-      onclick: () => { banner.classList.add('is-open'); more.setAttribute('aria-expanded', 'true'); more.hidden = true; } });
-    bannerText.after(el('p', { class: 'hs-consent-links' }, [more, privacy ? el('a', { href: privacy.getAttribute('href'), text: privacy.textContent }) : null]));
-  }
+  // Einwilligungs-Fenster: seit 3. Dez 2026 ein Banner für alle Seiten (Daniel: „wieso zeigst du mir zwei verschiedene an?“).
+  // Die frühere Kurzfassung mit „Ganzen Text lesen“ entfällt; die kleine Schrift hält den Banner flach.
 
   // ---- 7. Preis ---------------------------------------------------------------------------------------------------
   const features = ['Sätze für jeden schweren Moment', 'Nachfragen, bis es passt', 'Gespräche in Ruhe üben', 'Meine Sätze speichern und drucken', 'Im Web und in der iPhone-App'];
