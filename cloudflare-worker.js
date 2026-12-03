@@ -110,6 +110,20 @@ export const reelTarget = (request) => {
   return target.toString();
 };
 
+// Kurz-Adresse aus der Gratis-Liste zum Ausdrucken (Daniel, 3. Dez 2026): letzte PDF-Seite druckt groß „dementiacoachapp.com/liste“.
+// /liste und /liste/ leiten sofort (302) auf /de/ mit Quelle „pdf“. Nichts aus der Anfrage wird übernommen.
+export const listePdfTarget = (request) => {
+  if (!['GET', 'HEAD'].includes(request.method)) return null;
+  const input = new URL(request.url);
+  if (!/^\/liste\/?$/i.test(input.pathname)) return null;
+  const target = new URL('/de/', input.origin);
+  target.searchParams.set('src', 'pdf');
+  target.searchParams.set('utm_source', 'liste');
+  target.searchParams.set('utm_medium', 'print');
+  target.searchParams.set('utm_campaign', 'liste_pdf');
+  return target.toString();
+};
+
 // Verwaltung (/intern/…): nur mit Passwort. Das Passwort steht als Secret INTERN_PASSWORD im Cloudflare-Worker, nie im Repo.
 // Fehlt das Secret oder ist es zu kurz, bleibt alles gesperrt (503), nie offen. Nur die Geräte-Markierung /intern/ ist frei,
 // sie speichert nur ein Merkzeichen im eigenen Browser. Antworten werden nie zwischengespeichert und nie indexiert.
@@ -147,7 +161,7 @@ export default {
     const url = new URL(request.url);
     const blocked = await internGate(request, env);
     if (blocked) return blocked;
-    const reel = reelTarget(request);
+    const reel = reelTarget(request) || listePdfTarget(request);
     if (reel) {
       return new Response(null, { status: 302, headers: { Location: reel, 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer', 'X-Robots-Tag': 'noindex' } });
     }
