@@ -23,3 +23,24 @@ test('regional English uses the English signup and account return path', () => {
   for (const locale of ['en', 'en-US', 'en-GB']) assert.equal(fixture(false, locale).returnPath(), '/en/dementia-translator/');
   assert.equal(fixture(false, 'de-DE').returnPath(), '/de/');
 });
+test('parallel and back-to-back access checks share one request (28 Nov 2026: 2-3 checks per page hit the 30/10 min limit)', async () => {
+  let calls = 0;
+  const host = { DEMENZ_ABO_CONFIG: { translatorGate: { enabled: true } }, document: { readyState: 'loading', documentElement: { lang: 'de' }, addEventListener() {} }, addEventListener() {},
+    fetch: async () => { calls += 1; return { ok: true, json: async () => ({ enabled: true, needsSession: true, contract: 'signup-bonus-v1' }) }; } };
+  runInContext(source, createContext({ window: host, AbortSignal }));
+  const gate = host.DemenzKiFreigabe;
+  const [a, b] = await Promise.all([gate.refresh(), gate.refresh()]);
+  assert.equal(calls, 1);
+  assert.deepEqual(a, b);
+  await gate.refresh();
+  assert.equal(calls, 1, 'a check right after the first one reuses it');
+});
+test('a failed access check is not reused', async () => {
+  let calls = 0;
+  const host = { DEMENZ_ABO_CONFIG: { translatorGate: { enabled: true } }, document: { readyState: 'loading', documentElement: { lang: 'de' }, addEventListener() {} }, addEventListener() {},
+    fetch: async () => { calls += 1; return { ok: false, status: 429, json: async () => ({}) }; } };
+  runInContext(source, createContext({ window: host, AbortSignal }));
+  await assert.rejects(host.DemenzKiFreigabe.refresh());
+  await assert.rejects(host.DemenzKiFreigabe.refresh());
+  assert.equal(calls, 2);
+});

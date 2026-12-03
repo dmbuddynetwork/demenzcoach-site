@@ -17,7 +17,10 @@
     if (/FBAN|FBAV|FB_IAB|FBIOS/u.test(agent) || /(^|\.)facebook\.com$|(^|\.)fb\.com$|^l\.facebook\.com$/u.test(from)) return "fb_app";
     if (/Instagram/u.test(agent) || /(^|\.)instagram\.com$/u.test(from)) return "ig_app";
     if (/musical_ly|BytedanceWebview|TikTok/iu.test(agent) || /tiktok\.com$/u.test(from)) return "tiktok_app";
-    return "ads";
+    // Kaufweg-Test (1. Dez 2026): ohne Hinweis war alles „ads“, auch normale Besucher. Jetzt Suchmaschine, eigene Seite oder „web“.
+    if (/(^|\.)google\.[a-z.]+$|(^|\.)bing\.com$|(^|\.)duckduckgo\.com$|(^|\.)ecosia\.org$/u.test(from)) return "suche";
+    if (/(^|\.)dementiacoachapp\.com$/u.test(from)) return "seite";
+    return "web";
   };
   // Kampagnen-Framework (Daniel, 20. Nov 2026): /start/?k=<kampagne>&a=<anzeige> füllt Überschrift, Frage und Moment aus
   // intern/kampagnen/kampagnen.json (geschützt; öffentlich nur kampagnen/data.js mit den aktiven). Entwürfe zeigt nur die Vorschau der Verwaltung (&vorschau=1 mit #v=…).
@@ -34,7 +37,7 @@
     if (found) { kampagne = found; anzeige = ad; }
   })();
   const landing = { ...(kampagnenDaten.standard || {}), ...(kampagne?.landing || {}) };
-  const source = (params.get("src") || params.get("utm_source") || kampagne?.src || guessSource()).toLowerCase().replace(/[^a-z0-9_-]/gu, "").slice(0, 30) || "ads";
+  const source = (params.get("src") || params.get("utm_source") || kampagne?.src || guessSource()).toLowerCase().replace(/[^a-z0-9_-]/gu, "").slice(0, 30) || "web";
   const config = window.DEMENZ_ABO_CONFIG || {};
   const embedded = params.get("embed") === "1" && window.top !== window;
   if (params.get("embed") === "1") document.documentElement.classList.add("start-embedded");
@@ -100,19 +103,36 @@
   const requestedContext = params.get("s") || params.get("m") || "";
   const contextCandidate = window.DemenzSituationContext?.resolve(requestedContext) || null;
   // Invalid or excluded keys use the existing general entry, never an invented situation.
-  const directMode = params.get("direkt") === "1" && (!requestedContext || Boolean(contextCandidate));
+  // Daniel, 27. Nov 2026: „Zeige lieber die Angebotsseite direkt“ und danach „wenn Niemand den Fragebogen beantwortet,
+  // dann zeigt doch bitte direkt die Angebotsseite an.“ Alle Besucher (Website, Layer, Werbung, Kurzweg) sehen sofort die
+  // Angebotsseite. Den Fragebogen gibt es nur noch mit ausdrücklich quiz=1. Ungültige Situations-Schlüssel zeigen das
+  // allgemeine Angebot, nie eine erfundene Situation.
+  const directMode = params.get("quiz") !== "1";
   const directContext = directMode ? contextCandidate : null;
 
   const answers = { relation: null, name: "", situation: null, frequency: null, dayTime: null, duration: null, living: null,
     tries: [], goal: null, burden: null, minutes: null, email: "",
     age: null, personAge: null, reaction: null, visits: null, outings: null, meals: null, helpreact: null, feeling: null, sleep: null,
     breaks: null, work: null, when: null, joy: null, moments: [], calms: [], helpers: [], learn: [] };
-  let plan = params.get("plan") === "monthly" ? "monthly" : "yearly";
-  let offer = { yearly: 6999, monthly: 1299, currency: "eur", trialDays: 7, offers: null };
+  // Daniel, 27. Nov 2026 (Screenshot BetterMe „1-wöchiges Probeabo“): „bereite das schon mal vor“. Vorbereitete Variante ?preis=probe:
+  // bezahlte Probewoche statt Gratis-Test, aufgebaut wie bei BetterMe (Probeabo, 1 Monat, 12 Monate). Monat und Jahr starten dann ohne
+  // Gratis-Tage, die Probewoche geht danach in den Monatsplan über. Die Kasse sendet preis="probe" mit; der Server braucht dafür den
+  // Tarif „probe“ (Kassen-Thread). Bis dahin nur über den Link mit ?preis=probe zu sehen.
+  const probeMode = params.get("preis") === "probe";
+  const probeFrom = (data) => (probeMode ? { amount: Number.isInteger(data?.amount) ? data.amount : 100, days: Number.isInteger(data?.days) ? data.days : 7 } : null);
+  let plan = params.get("plan") === "monthly" ? "monthly" : probeMode && params.get("plan") === "probe" ? "probe" : "yearly";
+  let offer = { yearly: 6999, monthly: 1299, currency: "eur", trialDays: probeMode ? 0 : 7, offers: null, probe: probeFrom(null) };
   // Willkommenspreis (angebot.js): Preis vom Server; die Gültigkeit prüft die Kasse erneut.
   // Keine sichtbare Frist: eine dauerhaft bindende Begrenzung ist für den veröffentlichten Flow nicht belegt.
   const deals = window.DemenzAngebot;
   let dealAsked = false;
+  let freeDealAsked = false;
+  // Kaufweg Runde 2 (1. Dez 2026): Willkommenspreis ohne E-Mail schon beim Laden anfragen (parallel zu /config) und bis zur
+  // Antwort vorläufig 49,99 € zeigen, statt 1–2 s lang 69,99 €. Kasse und Apple Pay warten auf die Antwort (höchstens 6 s).
+  let freePending = false;
+  let configLoaded = false;
+  const offersOK = () => (configLoaded ? Boolean(offer.offers) : true);
+  let stopFresh = null;
   let reservationEnded = false;
   // E-Mail übersprungen (Daniel, 26. Nov 2026): Die Adresse wird dann erst vor der Kasse verlangt.
   let emailForCheckout = false;
@@ -397,7 +417,7 @@
           el("p", { text: explained
             ? "Erklären und Widersprechen probieren fast alle zuerst. Oft wird es dadurch aber schwerer, weil die Person ihre Welt gerade anders erlebt."
             : "Hinter fast jedem Menschen mit Demenz stehen Angehörige, die jeden Tag nach den richtigen Worten suchen." }),
-          el("p", { text: "Fachleute raten: erst das Gefühl aufgreifen, dann die Fakten. Genau dafür ist dein Plan gemacht." })
+          el("p", { text: "Fachleute raten: erst das Gefühl aufgreifen, dann die Fakten. Genau dabei hilft dir die App." })
         ]),
         next("insight")
       ];
@@ -493,13 +513,13 @@
   }
   // Zwischenstopps (Zeichnung, kurze Überschrift, zwei Sätze). Keine erfundenen Zahlen, Logos oder Zitate.
   const infoPages = {
-    hello: ["together.webp", "Du bist nicht allein", "Viele Angehörige suchen jeden Tag nach den richtigen Worten. Mit jeder Antwort wird dein Plan genauer."],
-    feelings: ["schritt-zurueck.webp", "Erst das Gefühl, dann die Fakten", "Hinter vielen Sätzen steckt ein Gefühl: Angst, Sehnsucht oder der Wunsch, gebraucht zu werden. Dein Plan zeigt dir, was dahinter stecken könnte."],
-    self: ["pause-tochter.webp", "Auch du zählst", "Wer sich kümmert, braucht selbst Pausen. Dein Plan hat kleine Hilfen für dich, die nur wenige Minuten brauchen."],
+    hello: ["together.webp", "Du bist nicht allein", "Viele Angehörige suchen jeden Tag nach den richtigen Worten. Mit jeder Antwort passt deine Hilfe besser."],
+    feelings: ["schritt-zurueck.webp", "Erst das Gefühl, dann die Fakten", "Hinter vielen Sätzen steckt ein Gefühl: Angst, Sehnsucht oder der Wunsch, gebraucht zu werden. Die App zeigt dir, was dahinter stecken könnte."],
+    self: ["pause-tochter.webp", "Auch du zählst", "Wer sich kümmert, braucht selbst Pausen. Die App hat kleine Hilfen für dich, die nur wenige Minuten brauchen."],
     hope: ["ruhig-abend.webp", "Wir helfen dir, ruhig zu bleiben", "Mit passenden Sätzen wird es leichter, nicht zu streiten. Du bekommst jeden Tag einen Moment mit Sätzen zum Sagen."],
-    content: ["words.webp", "So entstehen deine Sätze", "Die Sätze stammen aus unseren Übersetzer-Seiten. Sie sind ruhig, einfach und ohne Vorwurf. Dein Plan wählt die aus, die zu eurem Alltag passen."],
-    step: ["ruhig-hilfe.webp", "Kleine Schritte reichen", "Du musst nicht alles auf einmal ändern. Dein Plan gibt dir jeden Tag einen kleinen Schritt, der in wenigen Minuten klappt."],
-    motivate: ["v-garten.webp", "Denk an einen guten Moment", "Gab es zuletzt einen Augenblick, der leichter war? Ein Lächeln, ein Lied, ein gemeinsamer Tee. Darauf baut dein Plan auf."]
+    content: ["words.webp", "So entstehen deine Sätze", "Die Sätze stammen aus unseren Übersetzer-Seiten. Sie sind ruhig, einfach und ohne Vorwurf. Die App wählt die aus, die zu eurem Alltag passen."],
+    step: ["ruhig-hilfe.webp", "Kleine Schritte reichen", "Du musst nicht alles auf einmal ändern. Die App gibt dir jeden Tag einen kleinen Schritt, der in wenigen Minuten klappt."],
+    motivate: ["v-garten.webp", "Denk an einen guten Moment", "Gab es zuletzt einen Augenblick, der leichter war? Ein Lächeln, ein Lied, ein gemeinsamer Tee. Darauf baut deine Hilfe auf."]
   };
   for (const [name, [image, title, text]] of Object.entries(infoPages)) {
     screens[name] = () => [el("img", { class: "start-art", src: `../assets/zeichnungen/${image}`, width: "600", height: "600", alt: "" }),
@@ -547,7 +567,7 @@
     };
     input.addEventListener("keydown", (event) => { if (event.key === "Enter") send(); });
     return [
-      el("h1", { text: contract ? "E-Mail für die Vertragsbestätigung" : forWho() ? `Gib deine E-Mail ein, um den persönlichen Plan für ${forWho()} zu erhalten` : "Gib deine E-Mail ein, um deinen persönlichen Plan zu erhalten" }),
+      el("h1", { text: contract ? "E-Mail für die Vertragsbestätigung" : forWho() ? `Gib deine E-Mail ein, um deine Hilfe für Gespräche mit ${forWho()} zu erhalten` : "Gib deine E-Mail ein, um deine persönliche Hilfe zu erhalten" }),
       contract ? el("p", { class: "start-lead", text: "An diese Adresse schicken wir die Vertragsbestätigung, wenn du ein Abo abschließt." }) : null,
       el("label", { for: "email", class: "sr-only", text: "E-Mail-Adresse" }),
       input,
@@ -610,7 +630,7 @@
       + '<circle cx="30" cy="130" r="7" fill="#fff" stroke="#47408c" stroke-width="4"/><circle cx="300" cy="28" r="8" fill="#47408c"/>'
       + '<g font-family="system-ui,sans-serif" font-size="11" fill="#5b5870" text-anchor="middle"><text x="30" y="162">Jetzt</text><text x="97" y="162">Woche 1</text><text x="164" y="162">Woche 2</text><text x="231" y="162">Woche 3</text><text x="291" y="162">Woche 4</text></g>';
     return [
-      el("h1", { text: name ? `${name}: Dein Plan ist bereit!` : "Dein Plan ist bereit!" }),
+      el("h1", { text: name ? `Deine Hilfe für Gespräche mit ${name} ist bereit!` : "Deine Hilfe für schwierige Gespräche ist bereit!" }),
       el("div", { class: "start-graph-card" }, [
         el("p", { class: "start-graph-title", text: "Sicherheit im Gespräch" }),
         chart,
@@ -772,18 +792,28 @@
       dealAsked = true;
       deals.start("intro", { email: answers.email }).then((started) => { if (started && current === "plan") render("plan"); });
     }
-    const deal = offer.offers ? deals?.current() : null;
+    // Ohne E-Mail (Anzeigen, Weihnachtsseite, Situationsseiten, Kurzweg) derselbe Willkommenspreis wie auf /de/ und /hilfe/
+    // (Daniel, 1. Dez 2026, Kaufweg-Test: „Korrigiere Preisfehler“). Ohne Uhr; keepFresh hält das Fenster still offen.
+    else if (!validEmail(answers.email) && offer.offers?.intro && deals && !freeDealAsked && !reservationEnded && !deals.ended("intro") && !deals.current()) {
+      freeDealAsked = true;
+      deals.start("intro").then((started) => { if (started && current === "plan") render("plan"); }).catch(() => {});
+    }
+    if (deals && !stopFresh) stopFresh = deals.keepFresh(() => { if (current === "plan") render("plan"); });
+    const deal = offersOK() ? deals?.current() || (freePending ? { kind: "intro", firstYear: offer.offers?.intro?.firstYear ?? 4999, provisional: true } : null) : null;
     const firstYear = deal ? deal.firstYear : offer.yearly;
     const perDay = (cents, days) => euro(Math.round(cents / days));
     const yearlyText = deal ? `${euro(firstYear)} im ersten Jahr, danach ${euro(offer.yearly)} pro Jahr` : `${euro(offer.yearly)} pro Jahr`;
     // Preise immer mit Hinweis auf die Umsatzsteuer (PAngV § 6 Abs. 1 Nr. 1).
-    const priceText = (key) => `${key === "yearly" ? yearlyText : `${euro(offer.monthly)} pro Monat`} inkl. MwSt.`;
+    const probeText = () => `${euro(offer.probe.amount)} für ${offer.probe.days} Tage, danach ${euro(offer.monthly)} pro Monat`;
+    const priceText = (key) => `${key === "yearly" ? yearlyText : key === "probe" && offer.probe ? probeText() : `${euro(offer.monthly)} pro Monat`} inkl. MwSt.`;
     // Nur ein belegbarer Vergleich (Jahrespreis gegenüber 12 Monatszahlungen), keine unbelegte Spitzenstellung wie „Beliebt“.
     const saving = Math.floor((1 - offer.yearly / (offer.monthly * 12)) * 20) * 5;
     const name = forWho();
     // Labels wie BetterMe („GET MY PLAN“, „MOST POPULAR“). Statt „Beliebtester“ (ohne Verkaufszahlen nicht belegbar, UWG)
     // steht auf dem Jahresplan „Bester Preis“: belegbar, weil er pro Tag am günstigsten ist.
-    const ctaText = "Plan anfordern";
+    // Knopftext (Daniel, 26. Nov, Entscheidung „Direkt: 7 Tage kostenlos testen“): nennt Probezeit und „kostenlos“. Ohne Probezeit bleibt „Plan anfordern“.
+    // Daniel 26. Nov: „verkaufen wir einen Plan?“ → kein „Plan“ mehr; Knopf „Jetzt kostenlos freischalten“ (Vorschlag „Zugang freischalten“).
+    const ctaText = offer.trialDays > 0 ? "Jetzt kostenlos freischalten" : "Jetzt freischalten";
     setTimeout(() => { if (current === "plan") prepareCheckout(plan); }, 300);
 
     const tables = [];
@@ -809,15 +839,22 @@
       const yearlyLine = deal
         ? el("span", {}, [el("s", { text: euro(offer.yearly) }), ` → ${euro(firstYear)} im 1. Jahr`])
         : el("span", { text: `${euro(offer.yearly)} pro Jahr` });
+      // Probeabo wie BetterMe: oben, mit kleinem Schild „Danach 1 Monat“ (BetterMe: „PLAN FÜR 4-WOCHE“), rechts der Tagespreis.
+      const probeTier = offer.probe ? tier("probe", "1-wöchiges Probeabo",
+        el("span", { class: "start-tier-probe" }, [el("small", { class: "start-tier-chip", text: "Danach 1 Monat" }), el("span", { text: `${euro(offer.probe.amount)} für ${offer.probe.days} Tage` })]),
+        offer.probe.amount, offer.probe.days, null, null) : null;
       const group = el("div", { role: "radiogroup", "aria-label": "Tarif", class: "start-tiers" }, [
-        tier("monthly", "1-Monats-Plan", el("span", { text: `${euro(offer.monthly)} pro Monat` }), offer.monthly, 30, null, null),
-        tier("yearly", "12-Monats-Plan", yearlyLine, firstYear, 365, deal ? offer.yearly : null, saving >= 10 ? `Bester Preis · Spare ${deal ? Math.floor((1 - firstYear / (offer.monthly * 12)) * 100) : saving} %` : "Bester Preis")
+        probeTier,
+        tier("monthly", "1 Monat", el("span", { text: `${euro(offer.monthly)} pro Monat` }), offer.monthly, 30, null, null),
+        tier("yearly", "12 Monate", yearlyLine, firstYear, 365, deal ? offer.yearly : null, saving >= 10 ? `Bester Preis · Spare ${deal ? Math.floor((1 - firstYear / (offer.monthly * 12)) * 100) : saving} %` : "Bester Preis")
       ]);
       tables.push(group);
       return group;
     };
     const cta = () => el("button", { type: "button", class: "abo-button start-cta", text: ctaText, onclick: () => { countDirect("direct_cta"); checkout(); } });
-    const fineText = () => (offer.trialDays > 0
+    const fineText = () => (plan === "probe" && offer.probe
+      ? `Heute zahlst du ${euro(offer.probe.amount)}. Kündige ich nicht vor Ablauf der ${offer.probe.days} Tage, kostet das Abo danach ${euro(offer.monthly)} pro Monat inkl. MwSt. und verlängert sich, bis ich kündige. Online kündbar über „Verträge hier kündigen“, ohne Anmeldung.`
+      : offer.trialDays > 0
       ? `Heute zahlst du 0,00 €. Kündige ich nicht vor Ablauf der ${offer.trialDays} Tage, kostet das Abo danach ${priceText(plan)} und verlängert sich, bis ich kündige. Online kündbar über „Verträge hier kündigen“, ohne Anmeldung.`
       : `Du zahlst ${priceText(plan)}, bis du kündigst. Online kündbar über „Verträge hier kündigen“, ohne Anmeldung.`);
     const fine = () => el("p", { class: "start-fine", "data-start-fine": "", text: fineText() });
@@ -832,15 +869,37 @@
       el("p", { class: "start-pay-title" }, [el("span", { html: icons.lock }), "Sicher bezahlen, SSL-verschlüsselt"]),
       el("ul", { role: "list", "aria-label": "Zahlungswege" }, payLogos.map(([name, svg]) => el("li", { title: name, "aria-label": name, html: svg })))
     ]);
-    const guarantee = () => el("p", { class: "start-guarantee" }, [el("span", { html: icons.shield }),
-      el("span", {}, [el("strong", { text: `${guaranteeDays} Tage Geld-zurück-Garantie` }), " ", el("a", { href: "/abo/garantie.html", text: "Bedingungen" })])]);
+    // Vertrauen am Preis (27. Nov 2026, Konzept K3+K4): Garantie und eine echte Stimme direkt unter Knopf und Kleingedrucktem.
+    // Die Garantie gibt es schon (AGB 6a, /abo/garantie.html, Kündigungsart „garantie“); hier wird sie nur sichtbar gemacht.
+    const guarantee = () => el("div", { class: "start-guarantee" }, [el("span", { class: "start-guarantee-icon", html: icons.shield }),
+      el("p", {}, [el("strong", { text: `${guaranteeDays} Tage Geld-zurück-Garantie` }),
+        el("span", { text: "Hilft es dir nicht, bekommst du dein Geld zurück. Ohne Begründung. " }),
+        el("a", { href: "/abo/garantie.html", onclick: () => track("garantie_link"), text: "Bedingungen" })])]);
+    // Eine kurze echte Stimme (stimmen.js, Vorname mit Zustimmung, Text unverändert). Keine Sterne, keine Zahlen.
+    const voiceNearPrice = () => {
+      const all = Array.isArray(window.DemenzStimmen) ? window.DemenzStimmen : [];
+      const voice = all.find((entry) => entry.name === "Timo") || all[1];
+      if (!voice) return null;
+      return el("figure", { class: "start-voice-mini" }, [
+        el("blockquote", { text: `„${voice.text}“` }),
+        el("figcaption", {}, [el("strong", { text: `${voice.name}, ${voice.rolle}` }), el("span", { text: " · Vorname mit Zustimmung" })]),
+        el("button", { type: "button", class: "abo-link-button", text: `Alle ${all.length} Stimmen lesen`, onclick: () => {
+          track("stimmen_mehr");
+          const section = document.querySelector(".start-voices");
+          const list = section?.querySelector(".start-voices-all");
+          if (list) list.open = true;
+          section?.scrollIntoView({ behavior: "smooth", block: "start" });
+        } })
+      ]);
+    };
     const scrollToPlans = () => document.querySelector(".start-tiers")?.scrollIntoView({ behavior: "smooth", block: "center" });
 
     // Uhr nur mit echtem Ende: die Reservierung des Willkommenspreises vom Server (angebot.js, an die E-Mail gebunden).
     // Läuft sie ab, verschwindet der Sonderpreis wirklich. Ohne Reservierung gibt es keine Uhr.
     for (const stop of clockStops.splice(0)) stop();
     const clock = (soft) => {
-      if (!deal) return null;
+      // Uhr nur für ein an die E-Mail gebundenes Fenster (echtes Ende). Ohne E-Mail gibt es keine Frist.
+      if (!deal?.emailBound) return null;
       const minutes = el("b", { text: "--" }), seconds = el("b", { text: "--" });
       const node = el("span", { class: `start-clock${soft ? " start-clock-soft" : ""}`, role: "timer", "aria-label": "Zeit für den Willkommenspreis" }, [
         minutes, el("i", { text: ":" }), seconds, el("small", { text: "Minuten" }), el("small"), el("small", { text: "Sekunden" })]);
@@ -851,8 +910,10 @@
 
     // Fester Kopf wie BetterMe: links die Uhr (oder die Probezeit), rechts „Plan anfordern“.
     const head = el("div", { class: "start-head" }, [
-      clock(false) || el("p", { class: "start-head-text" }, [el("strong", { text: offer.trialDays > 0 ? `${offer.trialDays} Tage kostenlos` : "Dein gewähltes Abo" }), el("span", { text: offer.trialDays > 0 ? "Heute 0,00 €" : `ab ${perDay(firstYear, 365)} pro Tag` })]),
-      el("button", { type: "button", class: "start-head-button", text: "Plan anfordern", onclick: scrollToPlans })
+      clock(false) || el("p", { class: "start-head-text" }, offer.probe
+        ? [el("strong", { text: `${offer.probe.days} Tage für ${euro(offer.probe.amount)}` }), el("span", { text: "Jederzeit kündbar" })]
+        : [el("strong", { text: offer.trialDays > 0 ? `${offer.trialDays} Tage kostenlos` : "Dein gewähltes Abo" }), el("span", { text: offer.trialDays > 0 ? "Heute 0,00 €" : `ab ${perDay(firstYear, 365)} pro Tag` })]),
+      el("button", { type: "button", class: "start-head-button", text: offer.trialDays > 0 ? "Gratis freischalten" : "Freischalten", onclick: scrollToPlans })
     ]);
 
     // Nur tatsächlich vorhandene Hilfen zeigen. Keine Vorher-/Nachher-Wirkung versprechen.
@@ -867,10 +928,10 @@
     if (answers.burden?.key === "kraft") gets.splice(3, 0, "Kleine Hilfen für dich selbst");
     const faq = [
       ["Was kostet es?", (deal
-        ? `12-Monats-Plan: ${euro(firstYear)} im ersten Jahr, danach ${euro(offer.yearly)} im Jahr. 1-Monats-Plan: ${euro(offer.monthly)} im Monat.`
-        : `${euro(offer.yearly)} im Jahr oder ${euro(offer.monthly)} im Monat, je nach Wahl.`) + (offer.trialDays > 0 ? ` In den ${offer.trialDays} Tagen zahlst du nichts.` : " Alle Preise inkl. MwSt.")],
+        ? `12 Monate: ${euro(firstYear)} im ersten Jahr, danach ${euro(offer.yearly)} im Jahr. 1 Monat: ${euro(offer.monthly)} im Monat.`
+        : `${euro(offer.yearly)} im Jahr oder ${euro(offer.monthly)} im Monat, je nach Wahl.`) + (offer.probe ? ` Probeabo: ${probeText()}.` : "") + (offer.trialDays > 0 ? ` In den ${offer.trialDays} Tagen zahlst du nichts.` : " Alle Preise inkl. MwSt.")],
       ["Was ist, wenn es uns nicht hilft?", `Dann bekommst du dein Geld zurück. Es gilt eine ${guaranteeDays} Tage Geld-zurück-Garantie ab der ersten Zahlung: Unter „Verträge hier kündigen“ die Garantie wählen, fertig. Die Bedingungen stehen auf der Seite Geld-zurück-Garantie.`],
-      ["Wie kündige ich?", `Online über „Verträge hier kündigen“ unten auf jeder Seite, ohne Anmeldung.${offer.trialDays > 0 ? " Kündigst du in der Probezeit, zahlst du nichts." : ""}`],
+      ["Wie kündige ich?", `Online über „Verträge hier kündigen“ unten auf jeder Seite, ohne Anmeldung.${offer.trialDays > 0 ? " Kündigst du in der Probezeit, zahlst du nichts." : offer.probe ? ` Kündigst du in der Probewoche, zahlst du nur die ${euro(offer.probe.amount)}.` : ""}`],
       ["Gilt das auch in der App?", "Ja. Du meldest dich in der iPhone-App mit demselben Konto an, dann ist alles freigeschaltet."],
       ["Ist das eine medizinische Beratung?", "Nein. Demenz Coach hilft bei Worten und Alltag. Es ersetzt keinen ärztlichen Rat. Im Notfall 112."],
       ["Was passiert mit meinen Antworten?", "Sie bleiben auf deinem Gerät. Wir senden sie nicht und speichern sie nicht."]
@@ -917,34 +978,44 @@
 
     // Bilder aus dem Plan wie BetterMe: echte Bildschirme in hellen Handy-Rahmen. Das mittlere Handy ist groß, die Nachbarn schauen
     // seitlich hervor, darunter Punkte, kein Text (Daniel 20. Nov: „kleiner wie bei BetterMe, ohne Text darunter“). Der Text bleibt als Alt-Text.
+    // Daniel 27. Nov: Bildschirme der aktuellen App (wie im App Store), keine alten Übungs- oder Lernplan-Bilder.
     const shotList = [
-      ["ueben-waehlen", "Antwort wählen"],
-      ["ueben-rueckmeldung", "Sofort Rückmeldung"],
-      ["ueben-geschafft", "Die Person wird ruhig"],
-      ["app-result", "Passende Sätze"],
-      ["app-plan", "Jeden Tag ein Schritt"],
-      ["app-help", "Soforthilfe"]
+      ["app-antwort", "Mama sagt: Ich will nach Hause. Die App zeigt einen ruhigen Satz und was danach hilft."],
+      ["app-schreiben", "Schreib in eigenen Worten, was gerade los ist."],
+      ["app-ziel", "Wähle, was du gerade brauchst: beruhigen, verstehen oder Tipps."],
+      ["app-antwort-persoenlich", "Deine persönliche Antwort, passend zu dem, was du schreibst."],
+      ["app-sprechen", "Oder sprich einfach ein. Ein Tipp aufs Mikrofon genügt."],
+      ["app-abend", "Unruhig am Abend: ein ruhiger Satz und ein nächster Schritt."]
     ];
     const slides = shotList.map(([file, caption], index) => el("figure", { class: index === 0 ? "is-on" : "" }, [
       el("span", { class: "start-phone" }, [el("img", { src: `/assets/angebot/${file}.webp`, width: "720", height: "1566", loading: index < 3 ? "eager" : "lazy", decoding: "async", alt: caption })])
     ]));
     const dots = shotList.map((_, index) => el("button", { type: "button", class: index === 0 ? "is-on" : "", "aria-label": `Bild ${index + 1} von ${shotList.length}` }));
     const shotsTrack = el("div", { class: "start-shots-track" }, slides);
-    const goTo = (index) => shotsTrack.scrollTo({ left: slides[index].offsetLeft - (shotsTrack.clientWidth - slides[index].offsetWidth) / 2, behavior: "smooth" });
+    // Mitte aus den sichtbaren Rechtecken berechnen, nicht aus offsetLeft: offsetLeft zählt ab einem Vorfahren und
+    // lag auf Tablet und im Layer daneben (Bild landete nicht in der Mitte). Ein getipptes Bild bleibt markiert, auch wenn
+    // es am Rand nicht ganz in die Mitte rollen kann; erst eigenes Wischen gibt die Markierung wieder frei.
+    const centerOffset = (slide) => { const t = shotsTrack.getBoundingClientRect(), r = slide.getBoundingClientRect(); return r.left + r.width / 2 - (t.left + t.width / 2); };
+    const mark = (active) => {
+      slides.forEach((slide, index) => slide.classList.toggle("is-on", index === active));
+      dots.forEach((dot, index) => dot.classList.toggle("is-on", index === active));
+    };
+    let pinned = -1;
+    const goTo = (index) => { pinned = index; mark(index); shotsTrack.scrollTo({ left: shotsTrack.scrollLeft + centerOffset(slides[index]), behavior: "smooth" }); };
+    for (const type of ["pointerdown", "wheel", "touchstart"]) shotsTrack.addEventListener(type, () => { pinned = -1; }, { passive: true });
     let shotFrame = 0;
     shotsTrack.addEventListener("scroll", () => {
+      if (pinned >= 0) return;
       cancelAnimationFrame(shotFrame);
       shotFrame = requestAnimationFrame(() => {
-        const middle = shotsTrack.scrollLeft + shotsTrack.clientWidth / 2;
         let active = 0;
-        slides.forEach((slide, index) => { if (Math.abs(slide.offsetLeft + slide.offsetWidth / 2 - middle) < Math.abs(slides[active].offsetLeft + slides[active].offsetWidth / 2 - middle)) active = index; });
-        slides.forEach((slide, index) => slide.classList.toggle("is-on", index === active));
-        dots.forEach((dot, index) => dot.classList.toggle("is-on", index === active));
+        slides.forEach((slide, index) => { if (Math.abs(centerOffset(slide)) < Math.abs(centerOffset(slides[active]))) active = index; });
+        mark(active);
       });
     }, { passive: true });
     slides.forEach((slide, index) => slide.addEventListener("click", () => goTo(index)));
     dots.forEach((dot, index) => dot.addEventListener("click", () => goTo(index)));
-    const shots = el("div", { class: "start-shots", role: "region", "aria-label": "Bilder aus dem Plan" }, [shotsTrack, el("div", { class: "start-shots-dots" }, dots)]);
+    const shots = el("div", { class: "start-shots", role: "region", "aria-label": "Bilder aus der App" }, [shotsTrack, el("div", { class: "start-shots-dots" }, dots)]);
 
     // Übungsplan für 7 Tage (nur vom Üben): je Tag eine Situation. Tag 1 ist die gerade geübte Situation und ist geschafft.
     const weekDays = [
@@ -966,85 +1037,65 @@
         el("span", { class: "start-week-mark", "aria-label": index === 0 ? "Geschafft" : "", text: index === 0 ? "✓" : "" })
       ]))) : null;
 
-    const offerBlock = () => [ticket(), table(), cta(), fine(), payments()];
-
-    // Bezahlbildschirm wie Tolan (Daniel 26. Nov 2026, Test nur mit ?ap=1): ein Bild, Überschrift, zwei Tarifkarten, Apple-Pay-Zeichen,
-    // eine Zeile Preis und Laufzeit, ein großer Knopf. Auf Geräten mit Apple Pay liegt der unsichtbare Express-Knopf von Stripe genau über
-    // unserem Knopf: Ein Tipp öffnet direkt das Apple-Pay-Fenster. Ohne Apple Pay startet derselbe Knopf die gehostete Stripe-Seite.
-    // Nicht übernommen: Presse-Logos (nicht belegt), „Jederzeit kündbar“ (der Jahresplan hat 1 Jahr Laufzeit), Probezeit-Verlängerung (kein Produkt).
-    const tolanScreen = () => {
-      const perMonth = (cents, months) => euro(Math.round(cents / months));
-      const trial = offer.trialDays > 0 ? `${offer.trialDays} Tage kostenlos` : null;
-      const planCard = (key, title, priceNode, sub, badge) => el("button", { type: "button", class: "start-tp-plan", role: "radio", "data-plan": key, "aria-checked": String(plan === key), onclick: () => select(key) }, [
-        badge ? el("span", { class: "start-tp-badge", text: badge }) : null,
-        el("span", { class: "abo-radio", "aria-hidden": "true" }),
-        el("span", { class: "start-tp-name" }, [el("strong", { text: title }), trial ? el("span", { class: "start-tp-trial", text: trial }) : null]),
-        el("span", { class: "start-tp-price" }, [el("strong", { text: priceNode }), sub ? el("span", { text: sub }) : null])
-      ]);
-      const savingText = `Spare ${deal ? Math.floor((1 - firstYear / (offer.monthly * 12)) * 100) : saving} %`;
-      const group = el("div", { class: "start-tp-plans", role: "radiogroup", "aria-label": "Tarif" }, [
-        planCard("yearly", "12-Monats-Plan", `${euro(firstYear)}/Jahr`, `${perMonth(firstYear, 12)}/Monat`, saving >= 10 ? savingText : null),
-        planCard("monthly", "1-Monats-Plan", `${euro(offer.monthly)}/Monat`, null, null)
-      ]);
-      tables.push(group);
-      const label = () => (offer.trialDays > 0 ? `Für ${euro(0)} starten` : `Für ${euro(plan === "yearly" ? firstYear : offer.monthly)} starten`);
-      const button = el("button", { type: "button", class: "abo-button start-cta start-tp-cta", "data-tp-label": "", text: label(), onclick: () => { countDirect("direct_cta"); checkout(); } });
-      const slots = { yearly: el("div", { class: "start-tp-slot", id: "start-ap-yearly", hidden: "" }), monthly: el("div", { class: "start-tp-slot", id: "start-ap-monthly", hidden: "" }) };
-      const cta = el("div", { class: "start-tp-cta-wrap" }, [button, slots.yearly, slots.monthly]);
-      // Eine Zeile wie bei Tolan, aber mit der echten Laufzeit (§ 312j BGB, PAngV): Preis inkl. MwSt. und Kündigung stehen direkt über dem Knopf.
-      const termsText = () => `${trial ? `${trial}, dann ` : ""}${priceText(plan)} ${plan === "yearly" ? "Laufzeit 1 Jahr, danach mit 1 Monat Frist kündbar." : "Jederzeit zum Monatsende kündbar."}`;
-      const note = el("p", { class: "start-tp-terms", text: termsText() });
+    // Daniel 26. Nov 2026: „Die Apple-Pay-Seite soll genau die gleiche Seite sein, nur dass statt Stripe Apple Pay sich direkt öffnet“
+    // + „unter dem Button ein Link für andere Zahlungsmöglichkeiten“. Auf Geräten mit Apple Pay liegt der unsichtbare Express-Knopf von
+    // Stripe genau über unserem Knopf (wie /hilfe/): Ein Tipp öffnet direkt das Apple-Pay-Fenster. Der Hinweistext bleibt unter dem Knopf
+    // (Daniel 26. Nov: „Zeige den Text unter dem Button“); Preise stehen in den Kacheln darüber. ?ap=1 erzwingt, ?ap=0 schaltet ab.
+    const applePayDevice = (() => { try { return window.ApplePaySession?.canMakePayments?.() === true; } catch { return false; } })();
+    const applePayHere = params.get("ap") === "1" || (params.get("ap") !== "0" && applePayDevice);
+    const applePayCta = () => {
+      const button = cta();
+      const slotKeys = offer.probe ? ["probe", "yearly", "monthly"] : ["yearly", "monthly"];
+      const slots = Object.fromEntries(slotKeys.map((key) => [key, el("div", { class: "start-tp-slot", "data-ap-slot": key, hidden: "" })]));
+      const wrap = el("div", { class: "start-tp-cta-wrap start-ap-wrap" }, [button, ...slotKeys.map((key) => slots[key])]);
+      const alt = el("button", { type: "button", class: "abo-link-button start-ap-alt", hidden: "", text: "Andere Zahlungsmöglichkeiten",
+        onclick: () => { countDirect("direct_cta"); checkout({ stripePage: true }); } });
       const ready = {};
       const mounted = {};
+      let near = false;
       const sync = () => {
-        for (const key of ["yearly", "monthly"]) slots[key].hidden = key !== plan || !ready[key];
-        button.textContent = label();
-        note.textContent = termsText();
-        const alt = cta.parentNode?.querySelector("[data-tp-alt]");
-        if (alt) alt.hidden = !ready[plan];
+        for (const key of slotKeys) slots[key].hidden = key !== plan || !ready[key];
+        alt.hidden = !ready[plan];
       };
       const mount = (key) => {
-        if (mounted[key] || !window.DemenzKasse?.mountApplePay || !config.firebase?.apiKey) return;
+        if (key === "yearly" && freePending) return; // nach der Antwort wird die Seite neu gezeichnet und Apple Pay vorbereitet
+        if (!near || mounted[key] || !window.DemenzKasse?.mountApplePay || !config.firebase?.apiKey) return;
         mounted[key] = true;
         const meta = checkoutMeta();
-        window.DemenzKasse.mountApplePay(slots[key], { plan: key, email: answers.email || undefined, offer: key === "yearly" && offer.offers ? deals?.forCheckout() : null,
-          source: meta.src, campaign: meta.campaign, track: (name) => track(name), onError: (message) => { note.textContent = message; } })
+        window.DemenzKasse.mountApplePay(slots[key], { plan: key, email: answers.email || undefined, offer: key === "yearly" && offersOK() ? deals?.forCheckout() : null,
+          ...(probeMode ? { preis: "probe" } : {}), source: meta.src, campaign: meta.campaign, track: trackApplePay, onError: () => { alt.hidden = false; } })
           .then((shown) => { if (shown) { ready[key] = true; sync(); } else mounted[key] = false; });
       };
-      applePayHooks.push(() => { sync(); setTimeout(() => { if (document.body.contains(cta)) mount(plan); }, 400); });
-      setTimeout(() => { if (document.body.contains(cta)) mount(plan); }, 400);
-      const pic = el("img", { class: "start-tp-pic", src: "/assets/zeichnungen/nach-hause-ruhig.webp", width: "480", height: "420", alt: "" });
-      const applePayMark = payLogos.find(([logo]) => logo === "Apple Pay");
-      return [
-        reservationEnded && !deal ? el("p", { class: "start-small start-center start-ended", text: "Der Willkommenspreis ist nicht mehr verfügbar. Es gilt der normale Preis." }) : null,
-        el("div", { class: "start-tp" }, [
-          pic,
-          el("h1", { class: "start-center", text: pair ? "Dein Übungsplan für Gespräche ist bereit!" : directContext ? `Hilfe bei „${directContext.title}“` : (name ? `Dein Plan für ${name} ist bereit!` : "Dein Plan ist bereit!") }),
-          el("p", { class: "start-tp-sub", text: "Sichere dir deinen Plan mit einem Tipp." }),
-          group,
-          el("span", { class: "start-tp-applepay", role: "img", "aria-label": "Apple Pay", html: applePayMark[1] }),
-          note,
-          cta,
-          // Andere Zahlart: auf Geräten mit Apple Pay fängt der unsichtbare Express-Knopf den Tipp auf den großen Knopf ab, darum gibt es hier einen eigenen Weg zur Stripe-Seite (Karte und weitere Zahlarten).
-          el("button", { type: "button", class: "abo-link-button start-tp-alt", "data-tp-alt": "", hidden: "", text: "Mit Karte oder anderer Zahlart bezahlen", onclick: () => { countDirect("direct_cta"); checkout(); } }),
-          el("button", { type: "button", class: "abo-link-button start-tp-more", text: "Mehr über deinen Plan ↓", onclick: () => document.querySelector(".start-big-title")?.scrollIntoView({ behavior: "smooth", block: "start" }) })
-        ])
-      ];
+      applePayHooks.push(() => { sync(); setTimeout(() => { if (document.body.contains(wrap)) mount(plan); }, 400); });
+      // Stripe-Sitzung erst, wenn der Knopf in die Nähe des Bildschirms kommt (der zweite Knopf unten braucht sonst sofort eigene Sitzungen).
+      const start = () => { near = true; mount(plan); };
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries) => { if (entries.some((entry) => entry.isIntersecting)) { observer.disconnect(); start(); } }, { rootMargin: "300px 0px" });
+        setTimeout(() => { if (document.body.contains(wrap)) observer.observe(wrap); }, 400);
+      } else setTimeout(start, 400);
+      return [wrap, alt];
     };
-    const tolanTop = params.get("ap") === "1" ? tolanScreen() : null;
+    // Oben (top): nach dem Kleingedruckten Garantie, Zahlungswege, eine Stimme. Unten folgt ohnehin die große Garantie-Karte.
+    // Kurze Zeile in der Lücke über dem Knopf: so steht die Garantie auch auf kleinen Handys im ersten Bild. Das Kleingedruckte bleibt direkt unter dem Knopf.
+    // Daniel, 28. Nov 2026: die grüne Zeile „30 Tage Geld-zurück-Garantie“ unter den Tarifen ist raus („nimm den hinweis raus“).
+    const offerBlock = (top) => [ticket(), table(), ...(applePayHere ? applePayCta() : [cta()]), fine(),
+      top ? guarantee() : null, payments(), top ? voiceNearPrice() : null,
+      // Wer steht dahinter (Daniel, 28. Nov 2026): kleine Karte mit Debby unter Garantie und Stimme. Nie über dem Preis.
+      top ? (window.DemenzDebby?.mini('start') ?? null) : null];
+
 
     return [
-      ...(tolanTop ? [] : [head]),
+      head,
       reservationEnded && !deal ? el("p", { class: "start-small start-center start-ended", text: "Der Willkommenspreis ist nicht mehr verfügbar. Es gilt der normale Preis." }) : null,
-      tolanTop ? null : hero,
-      tolanTop ? null : el("h1", { class: "start-center start-plan-title", text: pair ? "Dein Übungsplan für Gespräche ist bereit!" : directContext ? `Hilfe bei „${directContext.title}“` : (name ? `Dein Plan für ${name} ist bereit!` : "Dein Plan ist bereit!") }),
-      tolanTop ? null : (result ? el("p", { class: "start-result-line" }, [el("strong", { text: result.calm ? "Das hat bei dir geklappt: " : "Beim nächsten Mal: " }), result.text]) : null),
-      directMode && directContext ? el("p", { class: "start-small", text: "Wenn du fortfährst, findest du diese Situation in deiner Übersicht in diesem Browser wieder. Deine bisherigen Angaben bleiben erhalten." }) : null,
+      hero,
+      el("h1", { class: "start-center start-plan-title", text: pair ? "Dein Gesprächstraining ist bereit!" : directContext ? `Hilfe bei „${directContext.title}“` : directMode ? "Die richtigen Worte, wenn es schwierig wird" : (name ? `Deine Hilfe für Gespräche mit ${name} ist bereit!` : "Deine Hilfe für schwierige Gespräche ist bereit!") }),
+      (result ? el("p", { class: "start-result-line" }, [el("strong", { text: result.calm ? "Das hat bei dir geklappt: " : "Beim nächsten Mal: " }), result.text]) : null),
+      // 27. Nov 2026: Seit auch Werbe-Besucher direkt hier landen, ohne Angaben zu machen, kein Satz mehr über „bisherige Angaben“.
+      directMode && directContext ? el("p", { class: "start-small", text: "Mit Satzideen für diese Situation und viele weitere aus dem Alltag." }) : null,
       // Reihenfolge wie BetterMe: Titel, Promo-Code, Tarife, Knopf; die Situation folgt darunter.
-      // Mit ?ap=1 steht davor der kurze Bezahlbildschirm wie Tolan; darunter bleibt die lange Seite mit allen Hilfen und dem bisherigen Knopf.
-      ...(tolanTop ?? offerBlock()),
+      ...offerBlock(true),
       pair ? null : preview,
-      el("h2", { class: "start-section start-center start-big-title", text: "Was ist in deinem Plan enthalten" }),
+      el("h2", { class: "start-section start-center start-big-title", text: "Was du bekommst" }),
       shots,
       includedList,
       week ? el("div", { class: "start-weekcard" }, [
@@ -1060,16 +1111,16 @@
       voices(),
       el("h2", { class: "start-section start-center start-big-title", text: "Häufig gestellte Fragen" }),
       el("div", { class: "start-faq" }, faq.map(([question, answer], index) => el("details", index === 0 ? { open: "" } : {}, [el("summary", { text: question }), el("p", { text: answer })]))),
-      el("h2", { class: "start-section start-center start-big-title", text: pair ? "Ruhiger reden. Ab heute üben." : "Starte heute mit deinem Plan" }),
+      el("h2", { class: "start-section start-center start-big-title", text: pair ? "Ruhiger reden. Ab heute üben." : "Ruhiger reden. Ab heute." }),
       ...offerBlock(),
       el("div", { class: "start-guarantee-card" }, [
         el("span", { html: icons.shield }),
         el("h2", { text: `${guaranteeDays}-Tage-Geld-zurück-Garantie` }),
-        el("p", { text: `Hilft dir der Plan nicht, bekommst du dein Geld zurück. Wähle innerhalb von ${guaranteeDays} Tagen nach der ersten Zahlung unter „Verträge hier kündigen“ die Geld-zurück-Garantie. Wir erstatten den vollen Betrag, das Abo endet sofort.` }),
+        el("p", { text: `Hilft es dir nicht, bekommst du dein Geld zurück. Wähle innerhalb von ${guaranteeDays} Tagen nach der ersten Zahlung unter „Verträge hier kündigen“ die Geld-zurück-Garantie. Wir erstatten den vollen Betrag, das Abo endet sofort.` }),
         el("p", {}, ["Weitere Infos und Bedingungen findest du hier: ", el("a", { href: "/abo/garantie.html", text: "Geld-zurück-Garantie" }), "."])
       ]),
       el("p", { class: "start-small start-legal" }, [
-        `${offer.trialDays > 0 ? `Nach ${offer.trialDays} Tagen beginnt das Abo und läuft` : "Das Abo beginnt sofort und läuft"} zum gewählten Preis weiter, bis du kündigst. Der Jahresplan hat eine Laufzeit von einem Jahr und ist danach mit einer Frist von einem Monat kündbar, der Monatsplan jederzeit zum Monatsende.${deal ? " Der Sonderpreis gilt für das erste Jahr des Jahresplans." : ""} Alle Preise inklusive gesetzlicher Umsatzsteuer. Kündigen geht online ohne Anmeldung. Es gelten die `,
+        `${offer.trialDays > 0 ? `Nach ${offer.trialDays} Tagen beginnt das Abo und läuft` : offer.probe ? `Das Abo beginnt sofort. Das Probeabo kostet ${euro(offer.probe.amount)} für ${offer.probe.days} Tage und geht danach in den Monatsplan über. Jedes Abo läuft` : "Das Abo beginnt sofort und läuft"} zum gewählten Preis weiter, bis du kündigst. Der Jahresplan hat eine Laufzeit von einem Jahr und ist danach mit einer Frist von einem Monat kündbar, der Monatsplan jederzeit zum Monatsende.${deal ? " Der Sonderpreis gilt für das erste Jahr des Jahresplans." : ""} Alle Preise inklusive gesetzlicher Umsatzsteuer. Kündigen geht online ohne Anmeldung. Es gelten die `,
         el("a", { href: "/nutzungsbedingungen.html", text: "Nutzungsbedingungen" }), " und die ",
         el("a", { href: "/abo/widerruf.html", text: "Widerrufsbelehrung" }),
         ". Allgemeine Kommunikations- und Alltagshilfe, kein Medizinprodukt."
@@ -1085,7 +1136,7 @@
     const email = validEmail(answers.email) ? answers.email : validEmail(knownEmail) ? knownEmail : "";
     if (!email && !walletEmail) return;
     const { campaign, src } = checkoutMeta();
-    kasse.prepare({ plan: forPlan, email, offer: forPlan === "yearly" && offer.offers ? deals?.forCheckout() : null, source: src, campaign });
+    kasse.prepare({ plan: forPlan, email, offer: forPlan === "yearly" && offersOK() ? deals?.forCheckout() : null, ...(probeMode ? { preis: "probe" } : {}), source: src, campaign });
   }
 
   // Bilder der Angebotsseite schon im Hintergrund laden, damit sie beim Wechsel zum Plan sofort da sind.
@@ -1106,7 +1157,7 @@
     return { campaign, src };
   }
 
-  function checkout() {
+  async function checkout({ stripePage = false } = {}) {
     if (!validEmail(answers.email) && validEmail(knownEmail)) answers.email = knownEmail;
     if (!validEmail(answers.email) && !walletEmail) { emailForCheckout = true; go("email"); return; }
     track(directMode ? "direct_offer_checkout" : "quiz_checkout", "InitiateCheckout");
@@ -1131,12 +1182,13 @@
     const kasse = window.DemenzKasse;
     countDirect("direct_kasse");
     if (!kasse || !config.firebase?.apiKey) {
-      (window.top !== window ? window.top.location : location).href = `/abo/?plan=${plan}&src=${src}${campaign ? `&c=${campaign}` : ""}&weiter=1`;
+      (window.top !== window ? window.top.location : location).href = `/abo/?plan=${plan}${probeMode ? "&preis=probe" : ""}&src=${src}${campaign ? `&c=${campaign}` : ""}&weiter=1`;
       return;
     }
-    const deal = plan === "yearly" && offer.offers ? deals?.forCheckout() : null;
+    if (plan === "yearly" && freePending) await deals.settled(6000);
+    const deal = plan === "yearly" && offersOK() ? deals?.forCheckout() : null;
     history.pushState({ screen: "plan", sheet: true }, "", location.href);
-    kasse.open({ plan, email: answers.email, offer: deal, source: src, campaign, track: (name) => track(name),
+    kasse.open({ plan, email: answers.email, offer: deal, ...(probeMode ? { preis: "probe" } : {}), source: src, campaign, stripePage, track: (name) => track(name),
       onClose: () => { if (history.state?.sheet) history.back(); },
       onOfferExpired: () => { if (deal) deals.drop(deal.kind); reservationEnded = true; render("plan"); } });
   }
@@ -1200,11 +1252,19 @@
   };
   const countStep = (name) => countEvent(directMode ? "direct" : name);
   // Direkt-Angebot: Tipp auf den Hauptknopf, E-Mail, Kasse. Je Seitenaufruf höchstens einmal je Schritt (nur im Speicher).
+  // 27. Nov 2026: Im Fragebogen zählen dieselben Tipps als quiz_cta/quiz_kasse/quiz_applepay (vorher gar nicht gezählt).
   const directCounted = new Set();
   const countDirect = (step) => {
-    if (!directMode || directCounted.has(step)) return;
-    directCounted.add(step);
-    countEvent(step);
+    const name = directMode ? step : step === "direct_email" ? "" : step.replace(/^direct_/u, "quiz_");
+    if (!name || directCounted.has(name)) return;
+    directCounted.add(name);
+    countEvent(name);
+  };
+  // Stripes Apple-Pay-Knopf (kasse.js meldet Tipp und Bestätigung) zählt wie ein Kaufknopf.
+  const trackApplePay = (name) => {
+    track(name);
+    if (name === "apple_pay_quick_tap") countDirect("direct_applepay");
+    if (name === "apple_pay_quick_confirm") countDirect("direct_applepay_ok");
   };
   // Layer: die erste Frage passt ohne inneres Scrollen. Die Bilder werden so klein wie nötig (zwei Bildreihen).
   function fitLayer() {
@@ -1219,6 +1279,8 @@
   }
   if (embedded) window.addEventListener("resize", () => { if (current === "relation") fitLayer(); });
   function render(name) {
+    // Neu zeichnen derselben Seite (Willkommenspreis geladen, Angebot abgelaufen) ist kein neuer Besuch und zählt nicht doppelt.
+    const again = current === name;
     current = name;
     clearTimeout(revealTimer);
     // Die E-Mail vor der Kasse zählt nicht als Quiz-Schritt „email“.
@@ -1231,7 +1293,7 @@
       return;
     }
     if (name === "building") askAccountEmail();
-    if (!(name === "email" && emailForCheckout)) countStep(name);
+    if (!again && !(name === "email" && emailForCheckout)) countStep(name);
     const screen = $("screen");
     if (rootClasses.contains("start-pointer")) document.activeElement?.blur?.();
     screen.replaceChildren(...screens[name]().filter(Boolean));
@@ -1322,7 +1384,9 @@
     fetch(`${config.endpoint}/config`).then((response) => response.ok ? response.json() : null).then((data) => {
       if (!data?.plans) return;
       walletEmail = data.walletEmail === true;
-      offer = { yearly: data.plans.yearly.amount, monthly: data.plans.monthly.amount, currency: data.plans.yearly.currency || "eur", trialDays: data.trialDays ?? 7, offers: data.offers || null };
+      offer = { yearly: data.plans.yearly.amount, monthly: data.plans.monthly.amount, currency: data.plans.yearly.currency || "eur",
+        trialDays: probeMode ? 0 : data.trialDays ?? 7, offers: data.offers || null, probe: probeFrom(data.plans.probe) };
+      configLoaded = true;
       if (current === "plan" || current === "reveal") render(current);
     }).catch(() => {});
   }
@@ -1330,6 +1394,10 @@
   // Direkt-Angebot (z. B. vom Üben): eine schon bestätigte Konto-Adresse aus diesem Tab übernehmen, wie BetterMe nach der Anmeldung.
   readKnownEmail();
   if (directMode && validEmail(knownEmail)) answers.email = knownEmail;
+  if (directMode && !probeMode && deals && !validEmail(answers.email) && !deals.ended("intro") && !deals.current()) {
+    freeDealAsked = true; freePending = true;
+    deals.start("intro").catch(() => null).then(() => { freePending = false; if (current === "plan") render("plan"); });
+  }
   // Im Layer: Fragebogen schon fertig → Angebotsseite (Daniel, 26. Nov 2026); sonst die erste Frage.
   const resumed = directMode ? "plan" : embedded && (restoreDone() || params.get("angebot") === "1") ? "plan" : restoreProgress();
   if (embedded && resumed === "plan") completed = true;

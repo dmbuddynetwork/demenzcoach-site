@@ -73,14 +73,18 @@
       accessContractReady = value.contract === 'signup-bonus-v1';
       signupCopyStatus = accessContractReady ? value.signupCopy : undefined;
     } else if (accessContractReady && access?.verified === true && value.verified === false) {
-      void refresh().catch(() => {});
+      void loadStatus().catch(() => {}); // bewusst frisch, nicht geteilt
       return;
     }
     access = { ...value, ...(accessContractReady ? { contract: 'signup-bonus-v1', signupCopy: signupCopyStatus } : {}) };
     if (typeof exp()?.acceptAccess === 'function') exp().acceptAccess(access);
     else exp()?.accept(value.exposure);
   }
-  async function requestContext({ requestID, anonymous = true, accessContext } = {}) {
+  // 28. Nov 2026 (Daniel, erster Test auf dem iPhone): Die Anmeldung im Hintergrund (Firebase laden, anonym anmelden, Token holen)
+  // dauert auf dem Handy oft länger als 1,5 Sekunden. Dann ging die Frage ohne Ausweis raus, der Server sagte 401 und die Seite
+  // zeigte „Der Zugang konnte gerade nicht geprüft werden“. Darum warten wir bis zu 10 Sekunden und starten die Anmeldung früher (warm).
+  const authWaitMs = 10000;
+  async function requestContext({ requestID, anonymous = true, accessContext, fresh = false } = {}) {
     if (!enabled()) return {};
     // Always negotiate the new contract, even if authentication is temporarily
     // unavailable. Omitting it would silently select the legacy free path.
@@ -103,25 +107,45 @@
         const generation = authGeneration;
         if (!user) return { headers: {}, origin, generation };
         const signature = identityOf(auth);
-        const token = await user.getIdToken();
+        const token = await user.getIdToken(fresh === true);
         observeAuth(auth);
         if (identityOf(auth) !== signature || generation !== authGeneration) throw new Error('auth_changed');
         return { headers: { Authorization: `Bearer ${token}` }, origin, generation };
       };
       let pending;
-      if (anonymous) {
+      if (anonymous && !fresh) {
         headerPromise ||= readHeaders().finally(() => { if (headerPromise === pending) headerPromise = null; });
         pending = headerPromise;
       } else pending = readHeaders();
       let timer;
-      const resolved = await Promise.race([pending, new Promise((resolve) => { timer = setTimeout(() => resolve(null), 1500); })]).finally(() => clearTimeout(timer));
+      const resolved = await Promise.race([pending, new Promise((resolve) => { timer = setTimeout(() => resolve(null), authWaitMs); })]).finally(() => clearTimeout(timer));
       if (!resolved) { if (headerPromise === pending) headerPromise = null; return operation; }
       if (resolved.origin !== origin || resolved.generation !== currentGeneration()) throw new Error('auth_changed');
       if (accessContext && requestGenerations.has(accessContext)) requestGenerations.set(accessContext, resolved.generation);
       return { ...resolved.headers, ...exp()?.headers(), ...operation };
     } catch { return operation; } // Still call the server, so its free safety path runs.
   }
-  async function refresh() {
+  // Startet die anonyme Anmeldung, sobald jemand eine Situation abschickt. Bis das Ziel gewählt ist, liegt der Ausweis bereit.
+  function warm() {
+    if (!enabled()) return;
+    void requestContext({}).catch(() => {});
+  }
+  // Mehrere Teile der Seite fragen kurz nacheinander denselben Zugang ab (Test 28. Nov 2026: 2–3 Abrufe je Seite, der Server
+  // erlaubt 30 in 10 Minuten je Adresse). Gleiche Anmeldung und gleicher Seitenstand teilen sich eine laufende oder höchstens
+  // 3 Sekunden alte Abfrage. Nach Anmelden/Abmelden ändert sich die Generation, dann wird neu gefragt.
+  let statusShare = null;
+  function refresh() {
+    if (!enabled()) return Promise.resolve(null);
+    const generation = currentGeneration(), mount = mountGeneration, shared = statusShare;
+    if (shared && shared.generation === generation && shared.mount === mount && (shared.pending || Date.now() - shared.at < 3000)) return shared.promise;
+    const entry = { generation, mount, pending: true, at: 0 };
+    entry.promise = loadStatus().then(
+      (value) => { entry.pending = false; entry.at = Date.now(); return value; },
+      (error) => { if (statusShare === entry) statusShare = null; throw error; });
+    statusShare = entry;
+    return entry.promise;
+  }
+  async function loadStatus() {
     if (!enabled()) return null;
     const generation = mountGeneration;
     const context = createAccessContext();
@@ -149,7 +173,8 @@
       const value = JSON.parse(raw || 'null'); return value?.until > Date.now() && typeof value.text === 'string' ? value.text.slice(0, 200) : '';
     } catch { return ''; }
   }
-  function offerCard({ sentence = '', reason = 'payment_required', doc = root.document, value, onRetry } = {}) {
+  const signupDelay = 6000;
+  function offerCard({ sentence = '', reason = 'payment_required', doc = root.document, value, onRetry, delay = 0 } = {}) {
     if (value && !currentAccess(value)) { value = undefined; reason = 'access_unavailable'; }
     accept(value);
     const card = node(doc, 'section'); card.className = 'ki-angebot';
@@ -188,11 +213,49 @@
     if (!signup) { const login = node(doc, 'a', en ? 'Already a member? Sign in' : 'Schon Mitglied? Anmelden'); login.href = accountURL(); login.addEventListener('click', () => remember(sentence)); card.append(login); }
     card.append(node(doc, 'p', en ? 'Safety information and public guides remain free.' : 'Sicherheitshinweise und öffentliche Ratgeber bleiben kostenlos.'));
     if (signup && config.signIn?.emailLink === true) {
-      import('/abo/inline-signup.js').then(({ mountInlineSignup }) => {
+      // Daniel, 28. Nov 2026: Man soll zuerst sehen, dass es funktioniert. Nach einer Antwort kommt die Anmeldung darum erst
+      // nach 6 Sekunden als Layer über der Antwort (delay aus afterAnswer). Bis dahin steht die Karte mit dem Link „Kostenloses Konto einrichten“ unter der Antwort.
+      root.setTimeout(() => import('/abo/inline-signup.js').then(({ mountInlineSignup }) => {
         if (card.isConnected) return mountInlineSignup(card, { bonus, en, purpose: enabled() ? 'intro' : 'invitation', signupCopy: access?.signupCopy, creditActive: creditEligible, returnTo: returnPath(), onBegin: () => remember(sentence) });
-      }).catch(() => { /* The existing accessible account link remains usable. */ });
+      }).catch(() => { /* The existing accessible account link remains usable. */ }), delay);
     }
     exp()?.track(signup ? 'web_signup_shown' : 'web_paywall_shown'); return card;
+  }
+  // Daniel, 27. Nov 2026: nach der Anmeldung unbegrenzt fragen. Die Paywall kommt trotzdem, lässt sich aber wegklicken.
+  // Frequency Capping wie bei den Layern (content-invitation-policy.js): 30 Min. Pause, höchstens 3 pro 24 Std.
+  const softKey = 'demenzcoach.kiPaywallCadence.v1', softCooldown = 30 * 60000, softWindow = 24 * 3600000, softMax = 3;
+  function softCadence(now = Date.now()) {
+    try {
+      const value = JSON.parse(root.localStorage.getItem(softKey) || 'null');
+      if (value && Number.isFinite(value.startedAt) && Number.isFinite(value.lastAt) && Number.isInteger(value.count)
+        && value.startedAt <= now && value.startedAt + softWindow > now && value.lastAt <= now) return value;
+    } catch {}
+    return { startedAt: now, lastAt: 0, count: 0 };
+  }
+  function softAllowed(now = Date.now()) {
+    const value = softCadence(now);
+    return value.count < softMax && (value.lastAt === 0 || now - value.lastAt >= softCooldown);
+  }
+  function softShown(now = Date.now()) {
+    const value = softCadence(now);
+    try { root.localStorage.setItem(softKey, JSON.stringify({ startedAt: value.startedAt, lastAt: now, count: value.count + 1 })); } catch {}
+  }
+  // Daniel, 27. Nov 2026 („das ist nicht sales optimiert, nimm das raus“): keine eigene Karte, sondern unsere
+  // Angebotsseite als Layer (/start/?src=layer&embed=1&angebot=1). Schließen nur über das ×. Kurz warten, damit die Antwort zuerst sichtbar ist.
+  const softDelay = 6000;
+  function softPaywall(doc = root.document) {
+    if (en || !softAllowed()) return null;
+    root.setTimeout(async () => {
+      try {
+        if (doc.hidden || doc.querySelector('dialog[open]') || !softAllowed()) return;
+        const { openFunnelLayer } = await import('/abo/funnel-layer.js');
+        if (doc.querySelector('dialog[open]') || !softAllowed()) return;
+        const layer = openFunnelLayer({ doc, paywall: true, onClose: () => exp()?.track('web_paywall_dismissed') });
+        if (!layer) return;
+        softShown(); exp()?.track('web_paywall_shown');
+      } catch { /* Ohne Layer bleibt die Antwort einfach stehen. */ }
+    }, softDelay);
+    return null;
   }
   function afterAnswer(result, doc = root.document, { sentence = '' } = {}) {
     if (!enabled()) {
@@ -209,7 +272,8 @@
     accept(result.access);
     if (!access || result.safetyLevel !== 'standard' || result.safetyMessage) return null;
     exp()?.track('web_answer_completed');
-    if (!access.verified && !access.paid && (access.registeredAdditional > 0 || access.signupBeforePaywall === true) && (access.signupPlacement === 'after-first' || !access.remaining)) return offerCard({ reason: 'signup_required', doc, sentence });
+    if (!access.verified && !access.paid && (access.registeredAdditional > 0 || access.signupBeforePaywall === true) && (access.signupPlacement === 'after-first' || !access.remaining)) return offerCard({ reason: 'signup_required', doc, sentence, delay: signupDelay });
+    if (access.unlimited === true && access.verified && !access.paid) return softPaywall(doc);
     if (!access.paid && !access.remaining) return offerCard({ reason: 'payment_required', doc });
     const notice = node(doc, 'p', access.paid ? (en ? 'Your membership is active.' : 'Deine Mitgliedschaft ist aktiv.') : (en ? `${access.remaining} introductory answers remaining.` : `Noch ${access.remaining} Antworten zum Ausprobieren.`)); notice.className = 'ki-angebot-klein'; return notice;
   }
@@ -241,6 +305,7 @@
         return;
       }
       notice.textContent = value.paid ? (en ? 'Your membership is active.' : 'Deine Mitgliedschaft ist aktiv.')
+        : value.verified && value.unlimited === true ? (en ? 'You can keep asking for free.' : 'Du kannst weiter kostenlos fragen.')
         : value.verified ? (en ? `${value.remaining} introductory answers left, then paid membership.` : `Noch ${value.remaining} Antworten zum Ausprobieren, danach kostenpflichtige Mitgliedschaft.`)
         : value.signupBeforePaywall === true ? (en ? `${value.remaining} introductory answer(s) remaining without an account. Then a free account and paid membership.` : `${value.remaining} Antwort(en) noch ohne Konto ausprobieren. Danach kostenloses Konto und Mitgliedschaft.`)
         : (en ? `${value.remaining} introductory answer(s) remaining without an account. ${value.registeredAdditional} more with a verified account, then paid membership.` : `${value.remaining} Antwort(en) noch ohne Konto ausprobieren. ${value.registeredAdditional} weitere mit verifiziertem Konto, danach kostenpflichtige Mitgliedschaft.`);
@@ -251,7 +316,7 @@
       notice.textContent = en ? 'Access is temporarily unavailable. Safety information remains available.' : 'Der Zugang ist gerade nicht verfügbar. Sicherheitshinweise bleiben erreichbar.';
     }
   }
-  root.DemenzKiFreigabe = Object.freeze({ enabled, createAccessContext, bindAccessResult, requestContext, refresh, accept, afterAnswer, supporterCard, offerCard, takePending, mount, accountURL,
+  root.DemenzKiFreigabe = Object.freeze({ isPaid: () => access?.paid === true, enabled, warm, createAccessContext, bindAccessResult, requestContext, refresh, accept, afterAnswer, supporterCard, offerCard, takePending, mount, accountURL,
     check: async () => ({ allowed: true, reason: 'server_enforced' }), noteAnswer(result) { accept(result?.access); }, returnPath, offerURL, signInURL: accountURL() });
   root.addEventListener?.('demenz-auth-changed', () => {
     if (observedAuth) observeAuth(observedAuth); else authGeneration++;

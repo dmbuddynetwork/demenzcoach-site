@@ -31,10 +31,14 @@
   const formStartParent = form.parentNode;
   const formStartNext = form.nextSibling;
   const keepInputAtTop = document.body.dataset.translatorInputPosition === 'top';
+  // Nach dem Kauf (Daniel, 1. Dez 2026, Kaufweg Runde 3): das vorher gewählte Ziel gleich wieder beantworten, statt die
+  // Zielfrage noch einmal zu zeigen. abo/kasse.js merkt Situation + Ziel, abo/abo.js legt sie für diese Seite ab.
+  let resumeGoal = null;
   const initialPlaceholder = input.getAttribute('placeholder') ?? '';
-  // Wechselnde Beispielsätze im leeren Feld (Daniel, 26. Nov): gemeinsame Liste in /eingabe-beispiele.js, nur auf Deutsch.
+  // Wechselnde Beispielsätze im leeren Feld (Daniel, 26. Nov): gemeinsame Liste in /eingabe-beispiele.js, auf Deutsch und
+  // seit 28. Nov auch auf Englisch (eigene Liste dort, gewählt nach <html lang>). Andere Sprachen behalten den festen Platzhalter.
   const withExamples = (run) => {
-    if (ui) return;
+    if (ui && !/^en(?:-|$)/i.test(document.documentElement.lang || '')) return;
     if (window.DcBeispiele) { run(window.DcBeispiele); return; }
     const script = document.createElement('script');
     script.src = '/eingabe-beispiele.js';
@@ -42,7 +46,8 @@
     document.head.append(script);
   };
   const examplesOn = (field, on) => { if (on) delete field.dataset.dcBeispiele; else field.dataset.dcBeispiele = 'off'; };
-  withExamples((examples) => examples.attach(input, { prefix: 'Zum Beispiel: ' }));
+  // Daniel, 28. Nov: ohne „Zum Beispiel:“. Das Beispiel tippt sich selbst ins leere Feld.
+  withExamples((examples) => examples.attach(input));
   let syncChat = () => {};
   let syncHelpful = () => {};
   const setViewState = (state) => {
@@ -445,6 +450,9 @@
   const appLinkFor = (result) => (result?.campaign ? appURL.replace(/ct=[^&]+/, `ct=${result.campaign}`) : appURL);
   // E-Mail-Liste (translator-signup.js): nur sichtbar, wenn das Skript geladen ist.
   const signupBox = () => window.DemenzTranslatorSignup?.box((step) => track('translator_signup', { step }));
+  // Offener Kasten direkt unter den Sätzen (Daniel, 28. Nov 2026: Feld wurde zugeklappt kaum gesehen).
+  // Steht er schon im Ergebnis, kommt unten kein zweiter.
+  const signupUnderPhrases = () => window.DemenzTranslatorSignup?.box((step) => track('translator_signup', { step, place: 'saetze' }), { fridge: true });
   // Am Computer lässt sich die iPhone-App nicht direkt laden, und einen QR-Code nutzt die Zielgruppe nicht
   // (Daniel, 8. Nov). Dort kommt deshalb zuerst die E-Mail-Liste, dann der App-Hinweis.
   const onComputer = () => window.matchMedia?.('(min-width: 900px) and (hover: hover) and (pointer: fine)').matches === true;
@@ -468,7 +476,7 @@
       ])
     ]);
   };
-  const offers = (result, safetyHit = false, planShown = false) => [safetyHit || planShown || !result ? null : planCTA(result), ...(onComputer() ? [signupBox(), appCTA(result)] : [appCTA(result), signupBox()])];
+  const offers = (result, safetyHit = false, planShown = false, signupShown = false) => [safetyHit || planShown || !result ? null : planCTA(result), ...(onComputer() ? [signupShown ? null : signupBox(), appCTA(result)] : [appCTA(result), signupShown ? null : signupBox()])];
   const appCTA = (result) => element('aside', { className: 'article-cta translator-app-cta' }, [
     element('div', {}, [
       element('h2', { text: 'Für eure eigene Situation' }),
@@ -677,6 +685,11 @@
     arbeit: "<rect x=\"3.5\" y=\"7.5\" width=\"17\" height=\"12\" rx=\"1.5\"/><path d=\"M9 7.5V5.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2\"/><path d=\"M3.5 12.5h17\"/>",
     waschen: "<path d=\"M5 21V6a3 3 0 0 1 6 0\"/><path d=\"M8.5 9h5a2.5 2.5 0 0 0-5 0Z\"/><path d=\"M10 13v1.2M13 13v1.2M16 13v1.2M11.5 16.5v1.2M14.5 16.5v1.2\"/>",
     shield: "<path d=\"M12 3 5 6v5c0 4.4 3 8.3 7 9.5 4-1.2 7-5.1 7-9.5V6z\"/><path d=\"m9 12 2 2 4-4\"/>",
+    // Neue Ziele der KI (Daniel, 28. Nov: Fragezeichen statt passender Symbole): trösten, suchen, Aufgabe geben, lenken.
+    heart: "<path d=\"M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z\"/>",
+    search: "<circle cx=\"10.5\" cy=\"10.5\" r=\"6\"/><path d=\"m15 15 5 5\"/>",
+    hand: "<path d=\"M8 12V6a1.5 1.5 0 0 1 3 0v5M11 10.5V4.5a1.5 1.5 0 0 1 3 0v6M14 10.5V6a1.5 1.5 0 0 1 3 0v5.5M17 11.5V9.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-.6a6.4 6.4 0 0 1-4.9-2.3l-3.2-3.9a1.6 1.6 0 0 1 2.4-2.1L8 14\"/>",
+    redirect: "<path d=\"M4 19v-4.5A5.5 5.5 0 0 1 9.5 9H20\"/><path d=\"m16 5 4 4-4 4\"/>",
     gift: "<rect x=\"4\" y=\"9\" width=\"16\" height=\"11\" rx=\"1.5\"/><path d=\"M3 9h18v-.5A1.5 1.5 0 0 0 19.5 7h-15A1.5 1.5 0 0 0 3 8.5z\"/><path d=\"M12 7v13\"/><path d=\"M12 7c-1.5-3-5-3.5-5-1.2C7 7 9.5 7 12 7zm0 0c1.5-3 5-3.5 5-1.2C17 7 14.5 7 12 7z\"/>",
   };
   const goalIcon = goal => {
@@ -693,10 +706,19 @@
     if (/geld|bezahlen|finanz|money|\bpayments?\b|financ/.test(label)) return ['money', meaningIcons.geld];
     if (/schutz|sicher|safe|protect/.test(label)) return ['safety', meaningIcons.shield];
     if (/plan|vorbereit|organisier|ablauf|alltag|schritt|tipps|prepare|routine|next step|tips/.test(label)) return ['planning', goalIcons.tipps];
+    if (/trost|trosten|beruhig|trauer|comfort|reassur|griev/.test(label)) return ['comfort', meaningIcons.heart];
+    if (/\bsuch|gesucht|wiederfind|verlegt|verloren|\bsearch|\bfind\b|\blost\b/.test(label)) return ['search', meaningIcons.search];
+    if (/aufgabe|beschaftig|mithelf|helfen lassen|mitmachen|\btask|keep .*busy|\bhelp with\b/.test(label)) return ['task', meaningIcons.hand];
+    if (/lenk|einladen|umleit|spazier|gemeinsam etwas|zusammen etwas|redirect|distract|invite/.test(label)) return ['redirect', meaningIcons.redirect];
     if (/sag|sprech|gesprach|antwort|worte|satz|speak|talk|say|answer|words|sentence/.test(label)) return ['conversation', goalIcons.jetzt];
-    if (goal.id === 'verstehen') return ['understand', goalIcons.verstehen];
-    if (goal.id === 'tipps') return ['planning', goalIcons.tipps];
-    return ['question', meaningIcons.wer];
+    if (/trost|trosten|beruhig|ruhig|geborgen|beistehen|nah sein|trauer|abschied|verstorb|\btod\b|kraft|durchatmen|pause|entlast|ich selbst|mir selbst|mich selbst|fur mich|comfort|calm|reassur|griev|myself|self-care/.test(label)) return ['comfort', meaningIcons.heart];
+    // Danach der Zieltyp vom Server (act_now, prepare_talk, rephrase, understand, organize, self_care) oder vom Katalog.
+    const id = String(goal.id || '');
+    if (id === 'verstehen' || id === 'understand') return ['understand', goalIcons.verstehen];
+    if (id === 'tipps' || id === 'organize') return ['planning', goalIcons.tipps];
+    if (id === 'self_care') return ['comfort', meaningIcons.heart];
+    // Nie ein Fragezeichen: Ohne Treffer zeigt der Knopf die Sprechblase „etwas sagen“.
+    return ['conversation', goalIcons.jetzt];
   };
   const goalSvg = (paths, className = 'translator-goal-icon') => {
     const span = element('span', { className, attributes: { 'aria-hidden': 'true' } });
@@ -1271,7 +1293,7 @@
   // Rein gestalterisch: die Schritte laufen per CSS, die Antwort erscheint, sobald sie da ist.
   // quick: dieselbe Ansicht kurz auch vor bekannten Antworten (Daniel, 9. Nov: „das Ergebnis kommt sofort, das verwirrt“).
   const aiWaiting = (quick = false) => element('div', { className: quick ? 'translator-ai-wait translator-ai-wait-quick' : 'translator-ai-wait', attributes: { role: 'status' } }, [
-    element('p', { className: 'translator-ai-wait-title' }, [element('span', { className: 'translator-spinner', attributes: { 'aria-hidden': 'true' } }), tr(quick ? 'Deine Antwort wird zusammengestellt …' : 'Deine Antwort wird geschrieben …')]),
+    element('p', { className: 'translator-ai-wait-title' }, [element('span', { className: 'translator-spinner', attributes: { 'aria-hidden': 'true' } }), tr(quick ? 'Deine Antwort wird zusammengestellt …' : 'Deine Antwort wird geschrieben …').replace(/ …$/u, '\u00a0…')]),
     element('span', { className: 'translator-ai-wait-bar', attributes: { 'aria-hidden': 'true' } }),
     sceneArt(data.waitImage),
     element('ol', { className: 'translator-ai-steps', attributes: { 'aria-hidden': 'true' } }, [
@@ -1510,6 +1532,7 @@
   // hint: ein schwacher Treffer der festen Liste. Die KI antwortet passend zur Eingabe; der Treffer
   // steht als erster Vorschlag unter „Meinst du vielleicht“ und gibt der Sprechblase seine Zeichnung.
   const aiGoalBox = (text, source, onFail, { auto = false, allowHelpful = true, initialGoal = null } = {}) => {
+    if (!initialGoal && resumeGoal && resumeGoal.text === String(text).trim()) { initialGoal = { id: 'custom', label: resumeGoal.label }; auto = false; resumeGoal = null; }
     const en = ui?.lang === 'en';
     const box = element('section', { className: 'translator-ai translator-ai-goals' });
     const heading = element('h2', { className: 'translator-goal-question', text: en ? 'What would you like to achieve now?' : 'Was möchtest du jetzt erreichen?' });
@@ -1583,7 +1606,7 @@
     };
     const requestAnswer = (situation, options) => {
       const key = JSON.stringify([situation.normalize('NFC').trim(), options.formal, options.goal, options.correctionOf || '']);
-      if (answers.has(key)) return answers.get(key).then(result => { const { access, ...cached } = result; return cached; });
+      if (answers.has(key)) return answers.get(key).then(result => { const { access, ...cached } = result; ai.remember?.(cached); return cached; });
       if (!answers.has(key)) {
         const pending = Promise.resolve().then(() => ai.ask(situation, options)).catch(() => ({ kind: 'error', reason: 'unavailable' }));
         answers.set(key, pending);
@@ -1611,6 +1634,7 @@
       clearShareAddress();
       selectedKey = key;
       selectedGoal = { ...goal };
+      try { if (goal?.label) sessionStorage.setItem('demenzcoach.letztesZiel.v1', JSON.stringify({ text: String(planningText).trim().slice(0, 200), label: String(goal.label).slice(0, 160) })); } catch {}
       box.classList.add('translator-ai-goals-selected');
       choices.querySelectorAll('button').forEach(choice => choice.classList.remove('translator-goal'));
       heading.textContent = `${en ? 'Your goal' : 'Dein Ziel'}: ${goal.label}`;
@@ -1647,9 +1671,11 @@
       // Wait for the choice layout to settle; keep a warning/question's own focus.
       requestAnimationFrame(() => requestAnimationFrame(() => {
         if (!box.isConnected || selectedKey !== key || document.activeElement !== heading) return;
-        const headerBottom = document.querySelector('.e-header')?.getBoundingClientRect().bottom || 0;
-        const top = heading.getBoundingClientRect().top;
-        if (top < headerBottom) window.scrollBy({ top: top - headerBottom - 12, behavior: 'instant' });
+        // Daniel, 28. Nov: nach der Wahl sofort so scrollen, dass „Dein Ziel“ oben steht und die Lade-Animation darunter
+        // zu sehen ist. Die Antwort ersetzt die Animation an derselben Stelle.
+        const headerBottom = Math.max(0, document.querySelector('.e-header')?.getBoundingClientRect().bottom || 0);
+        const shift = heading.getBoundingClientRect().top - headerBottom - 12;
+        if (Math.abs(shift) > 4) window.scrollBy({ top: shift, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
       }));
     };
     const own = element('input', { className: 'translator-own-goal-input', attributes: { type: 'text', maxlength: '160', minlength: '3', required: '', autocomplete: 'off', placeholder: en ? 'Or: your own goal …' : 'Oder: Eigenes Ziel …' } });
@@ -1664,7 +1690,7 @@
     });
     const ownDetails = element('section', { className: 'translator-own-goal-details' }, [ownForm]);
     const waiting = aiWaiting();
-    waiting.querySelector('.translator-ai-wait-title').lastChild.textContent = en ? 'Finding goals for your situation …' : 'Ziele für deine Situation finden …';
+    waiting.querySelector('.translator-ai-wait-title').lastChild.textContent = en ? 'Finding goals for your situation\u00a0…' : 'Ziele für deine Situation finden\u00a0…';
     waiting.querySelectorAll('.translator-ai-steps li').forEach((step,index) => { step.textContent = (en ? ['Understand the situation','Find possible goals','Prepare your choices'] : ['Situation verstehen','Mögliche Ziele finden','Deine Auswahl vorbereiten'])[index]; });
     const load = async () => {
       if (busy) return;
@@ -2077,6 +2103,8 @@
       : goal === 'tipps' ? [doWithTrick, phraseBlock, meaningBlock]
         : [meaningBlock, phraseBlock, doWithTrick];
     // Unter den Sätzen dieselbe Situation, wenn es wieder ruhig ist („Danach“-Zeichnung).
+    const fridgeSignup = phraseBlock.length && !ui && !result.safetyOnly && !result.selfCare && !result.feeling && !safetyHit ? signupUnderPhrases() : null;
+    if (fridgeSignup) phraseBlock.push(fridgeSignup);
     if (phraseBlock.length && !result.safetyOnly && !result.selfCare && !safetyHit) phraseBlock.push(sceneArt(result.afterImage));
     answerCard.append(...order.flat().filter(Boolean));
     const planPlace = safetyHit || result.feeling || result.selfCare || result.safetyOnly ? '' : typedCount >= 2 ? 'wieder' : goal === 'tipps' ? 'tipps' : 'ergebnis';
@@ -2091,15 +2119,14 @@
       result.trainer ? element('a', { className: 'text-link', text: 'Diese Situation üben →', attributes: { href: result.trainer, 'data-related-link': 'gespraechstrainer' } }) : null
     ].filter(Boolean);
     if (retry) nextRows.push(retry.toggle);
-    // Mit Ziel stehen Ratgeber und Üben als Zeilen in derselben Liste statt als große unterstrichene Links.
+    // Mit Ziel: kein Block „Mehr zu dieser Situation“ mehr (Daniel, 27. Nov 2026: „macht keinen Sinn“, „Also das ausführlich
+    // lesen“). Ratgeber- und Übungs-Link fallen dort weg; nur „Hat nicht geholfen? Zweiter Versuch“ bleibt als eine klare Zeile.
+    // Weiter geht es über die anderen Ziele und das Angebot unter der Antwort.
     const deeperInList = Boolean(chosenGoal);
-    if (deeperInList) deeper.forEach((link) => { link.className = 'translator-copy'; link.textContent = link.textContent.replace(/\s*→$/, ''); });
-    if (deeperInList) nextRows.push(...deeper);
     if (nextRows.length) {
       nodes.push(element('div', { className: 'translator-next' }, [
-        chosenGoal ? element('p', { className: 'translator-next-title', text: 'Mehr zu dieser Situation' }) : null,
-        element('div', { className: 'translator-next-rows', attributes: { role: 'group', 'aria-label': 'Mehr zu dieser Situation' } }, nextRows)
-      ].filter(Boolean)));
+        element('div', { className: 'translator-next-rows', attributes: { role: 'group', 'aria-label': 'Wenn es nicht geholfen hat' } }, nextRows)
+      ]));
     }
     if (retry) nodes.push(retry.block);
 
@@ -2137,7 +2164,7 @@
       if (result.feeling) nodes.push(feelingPicker('Anderes Gefühl?'));
       nodes.push(feedbackBlock(result, retry, { askReason: !safetyHit && !safetyFirst, helpfulItem: helpfulCopy && !safetyHit && !safetyFirst && helpfulCatalog(result) ? { kind: 'catalog', language: helpfulLanguage, key: result.key, goal: validGoals.has(goal) ? goal : '' } : null }));
       if (planUp) nodes.push(planUp);
-      nodes.push(...offers(result, safetyHit, Boolean(planUp)));
+      nodes.push(...offers(result, safetyHit, Boolean(planUp), Boolean(fridgeSignup)));
     }
 
     output.replaceChildren(...nodes.filter(Boolean));
@@ -2201,6 +2228,8 @@
       return;
     }
     emptyHint.textContent = '';
+    // Für die Rückkehr nach dem Kauf (abo/kasse.js): die zuletzt gefragte Situation, nur in diesem Tab.
+    try { sessionStorage.setItem('demenzcoach.letzteSituation.v1', text.slice(0, 200)); } catch {}
     // Clear only the submitted text; later goal changes must keep a new draft.
     if (keepInputAtTop) { input.value = ''; grow(); }
     typedCount += 1;
@@ -2278,6 +2307,16 @@
       // Nach dem ersten Klick kann das Formular verrutschen. Ein zweiter Klick
       // derselben Mehrfachaktivierung darf dann keine fremde Kachel öffnen.
       if (event.detail > 1) { event.preventDefault(); return; }
+      // Kacheln auf /de/ bleiben auf der Seite (Daniel, 29. Nov 2026: „macht keinen Sinn, dass wir mehrere Seiten haben“).
+      // Erst die Zielfrage wie auf der Ratgeber-Seite, nach der Zielwahl die geprüfte Antwort mit Kauf-Block (de/verkauf.js).
+      // Schalter im <head> von /de/: html[data-tile-mode="hier"]. Ohne JavaScript bleibt der Link zur Ratgeber-Seite.
+      const tileEntry = document.documentElement.dataset.tileMode === 'hier' && chip.closest('.home-situations') ? entryByKey.get(chip.dataset.translatorKey) : null;
+      if (tileEntry && !tileEntry.safetyOnly) {
+        event.preventDefault();
+        document.dispatchEvent(new CustomEvent('demenz:home-tile', { detail: { key: tileEntry.key } }));
+        show(tileEntry, 'home_tile');
+        return;
+      }
       if (chip.tagName === 'A') {
         const route = publicByKey.get(chip.dataset.translatorKey);
         if (route) chip.href = route.goalPaths && route.selectionPath ? route.selectionPath : route.path;
@@ -2341,10 +2380,25 @@
   let signupDraftReturn = false;
   try { signupDraftReturn = sessionStorage.getItem('demenzcoach.signupDraftReturn.v1') === '1'; sessionStorage.removeItem('demenzcoach.signupDraftReturn.v1'); } catch {}
   const pendingSentence = window.DemenzKiFreigabe?.takePending();
+  let purchased = null;
+  try { purchased = JSON.parse(sessionStorage.getItem('demenzcoach.nachKaufZiel.v1') || 'null'); sessionStorage.removeItem('demenzcoach.nachKaufZiel.v1'); } catch {}
+  if (!(purchased?.until > Date.now())) purchased = null;
+  // Ruhige Zeile über dem Eingabefeld (Daniel, 1. Dez 2026): der Kauf hat geklappt. Keine eigene Erfolgsseite.
+  if (purchased && form) {
+    const en = ui?.lang === 'en' || document.documentElement.lang === 'en';
+    const note = element('p', { className: 'translator-access-note', attributes: { role: 'status' }, text: en ? 'Your access is active. Write what is happening.' : 'Dein Zugang ist aktiv. Schreib, was passiert.' });
+    form.before(note);
+  }
   if (pendingSentence) {
     input.value = pendingSentence;
     grow();
-    if (signupDraftReturn) input.focus({ preventScroll: true }); else form.requestSubmit();
+    if (signupDraftReturn) input.focus({ preventScroll: true });
+    else {
+      const label = typeof purchased?.label === 'string' ? purchased.label.trim() : '';
+      if (label && String(purchased.text || '').trim() === pendingSentence.trim()) resumeGoal = { text: pendingSentence.trim(), label };
+      form.requestSubmit();
+      resumeGoal = null;
+    }
   }
 
   // Beim Drucken alle aufklappbaren Abschnitte zeigen.
@@ -2393,7 +2447,7 @@
     const field = element('input', { className: 'translator-chat-input', attributes: { type: 'text', maxlength: input.maxLength > 0 ? String(input.maxLength) : '200', autocomplete: 'off', enterkeyhint: 'send', placeholder: en ? 'What happened?' : 'Was ist passiert?', 'aria-label': en ? 'Your situation' : 'Deine Situation' } });
     const send = element('button', { className: 'translator-chat-send', text: en ? 'Find an answer' : 'Antwort finden', attributes: { type: 'submit' } });
     const chatForm = element('form', { className: 'translator-chat-form' }, [field, send]);
-    withExamples((examples) => examples.attach(field, { prefix: 'z. B. ', maxChars: innerWidth < 480 ? 29 : 44 }));
+    withExamples((examples) => examples.attach(field, { prefix: /^en(?:-|$)/i.test(document.documentElement.lang || '') ? 'e.g. ' : 'z. B. ', maxChars: innerWidth < 480 ? 29 : 44 }));
     // Unter einer Antwort (Daniel, 26. Nov): eine Eingabezeile „Frag weiter …“ im ChatGPT-Stil und daneben ein runder
     // Knopf „+“ für eine neue Situation. Ein Tipp auf „+“ wechselt zu „Was ist passiert?“, derselbe Knopf zeigt dann „×“ (zurück).
     const plusIcon = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
@@ -2528,4 +2582,12 @@
     addEventListener('resize', syncChat, { passive: true });
     syncChat();
   }
+})();
+
+// Kauf-Block auf deutschen Situationsseiten (Kaufweg-Test, Daniel, 1. Dez 2026): wie unter Antworten auf /de/, Kasse sofort,
+// gleicher Willkommenspreis. Vorher nur „Persönliche Hilfe ansehen“ weit unten (→ /start/). abo/kauf-block.js setzt den Block.
+(() => {
+  if (!/^\/de\/demenz-uebersetzer\/[a-z0-9-]+\.html$/.test(location.pathname)) return;
+  const key = String(document.body?.dataset.translatorInitialSituation || location.pathname.split('/').pop().replace(/\.html$/, '')).replace(/[^a-z0-9_-]/g, '').slice(0, 30);
+  import('/abo/kauf-block.js?v=20261201a').then(() => window.DemenzKaufBlock?.place({ source: `sit_${key}` })).catch(() => {});
 })();

@@ -172,6 +172,8 @@ body.einfach .translator-answer :is(p, .translator-meaning) { margin: 0; }
 body.einfach .translator-phrases { display: grid; gap: 12px; margin: 0; padding: 0; }
 body.einfach .translator-phrase { margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; }
 body.einfach .translator-phrase q { display: block; font-weight: 700; color: var(--e-text); quotes: "„" "“"; }
+html[lang^="en"] body.einfach .translator-phrase q { quotes: "“" "”"; }
+html:not([lang^="de"]):not([lang^="en"]) body.einfach .translator-phrase q { quotes: auto; }
 body.einfach :is(blockquote, .phrase-list > p) { margin: 0 0 12px !important; padding: 0 !important; background: none !important; border: 0 !important; font-weight: 700; }
 body.einfach .translator-personal { padding: 0 !important; background: none !important; border: 0 !important; }
 body.einfach .translator-personal-body { display: grid; gap: 12px; margin-top: 12px; padding: 16px; background: var(--e-card); border: 1px solid var(--e-line); border-radius: var(--e-radius); }
@@ -206,6 +208,10 @@ body.einfach .translator-app-visual > img { display: none; }
 body.einfach .translator-signup-form { display: grid; gap: 12px; }
 body.einfach .translator-signup input { width: 100%; min-height: 56px; padding: 12px 16px; border: 1px solid var(--e-line); border-radius: 14px; background: #fff; }
 body.einfach .translator-signup .button { width: 100%; }
+/* Offener Listen-Kasten direkt unter den Sätzen (28. Nov 2026). */
+body.einfach .translator-signup-fridge { margin-block: 20px 8px; border-color: var(--e-purple, #6b4fd8) !important; border-width: 2px !important; }
+body.einfach .translator-signup-fridge .translator-signup-title { margin: 0; font-size: 1.25rem; line-height: 1.3; color: var(--e-text); }
+body.einfach .translator-signup-fridge label { font-size: 1.0625rem; line-height: 1.45; font-weight: 400 !important; color: var(--e-muted) !important; }
 body.einfach :is(.translator-signup-done, .translator-signup-confirmed) { padding: 20px; background: var(--e-card); border: 1px solid var(--e-line); border-radius: var(--e-radius); }
 
 /* ---------- App-Abschnitt der Startseite (wie das erste App-Store-Bild) ---------- */
@@ -886,7 +892,7 @@ body.einfach .translator-phrase-menu > * { display: inline-flex; flex: 1 1 140px
 body.einfach .translator-phrase-menu > *::after { content: none !important; }
 body.einfach .translator-phrase-menu .translator-menu-save span:first-child { font-size: 1.35rem; line-height: 1; }
 body.einfach .translator-phrase-menu .translator-menu-save[aria-pressed="true"] { background: var(--e-lav) !important; color: var(--e-purple) !important; }
-body.einfach .translator-phrases:has(> .translator-phrase-tappable)::before { content: "Tippe auf einen Satz, um ihn zu merken oder zu teilen."; display: block; margin: -4px 0 2px; color: var(--e-muted, #5d5a6b); font-size: var(--e-small, .95rem); font-weight: 500; }
+/* Daniel, 28. Nov 2026: Hinweis „Tippe auf einen Satz, um ihn zu merken oder zu teilen.“ entfernt. */
 /* Kurzer Hinweis nach dem Merken. */
 .translator-saved-toast { position: fixed; z-index: 70; left: 16px; right: 16px; bottom: calc(96px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; justify-content: space-between; gap: 14px; width: fit-content; max-width: 480px; margin: 0 auto; padding: 14px 18px; background: #24203f; color: #fff; border-radius: 14px; box-shadow: 0 10px 30px rgba(20, 16, 50, .3); font-weight: 700; animation: e-toast-in .3s ease-out both; }
 .translator-saved-toast span { white-space: nowrap; }
@@ -1092,3 +1098,19 @@ body.einfach[data-translator-state="goal"] > .translator-chat { display: none !i
   body.einfach .translator-answer .translator-goal-row .translator-goal-chosen { flex: 1 1 100%; font-size: 1.25rem !important; line-height: 1.3 !important; }
   body.einfach .translator-answer .translator-goal-row .translator-goal-change { margin-left: 30px; padding: 4px 6px; font-size: 1rem; }
 }
+/* 28. Nov 2026: Auf schmalen Handys stehen Ziel-Knöpfe untereinander. Zwei nebeneinander brachen Wörter mitten im Wort. */
+@media(max-width:560px){ body.einfach .translator-other-goals .translator-ai-goal-choice, body.einfach .translator-ai-goals-selected > .translator-ai-goal-choices button { flex-basis:100%; } }
+/* Daniel, 28. Nov: Beim Laden der Ziele nur die Ladekarte zeigen. Frage und Status-Zeile erst mit den Zielen. */
+body.einfach .translator-ai-goals[data-goal-state="loading"] .translator-goal-question { display: none !important; }
+body.einfach .translator-ai-goals[data-goal-state="loading"] .translator-ai-status { position: absolute !important; width: 1px; height: 1px; margin: -1px !important; padding: 0 !important; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Häufige Fragen auf den Situations-Seiten (gleich wie /de/, de/faq-allgemein.js, 28. Nov 2026). */
+body.einfach .situation-faq { margin: 24px 0; text-align: start; }
+body.einfach .situation-faq h2 { margin: 0 0 12px; font-size: 1.5rem; }
+body.einfach .situation-faq details { border-top: 1px solid var(--e-line); }
+body.einfach .situation-faq details:last-child { border-bottom: 1px solid var(--e-line); }
+body.einfach .situation-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 12px 0; font-weight: 700; cursor: pointer; list-style: none; }
+body.einfach .situation-faq summary::-webkit-details-marker { display: none; }
+body.einfach .situation-faq summary::after { content: "+"; flex: 0 0 auto; font-size: 1.5rem; line-height: 1; color: var(--e-purple); }
+body.einfach .situation-faq details[open] summary::after { content: "–"; }
+body.einfach .situation-faq summary:focus-visible { outline: 3px solid var(--e-purple); outline-offset: 3px; border-radius: 4px; }
+body.einfach .situation-faq details p { margin: 0 0 16px; }

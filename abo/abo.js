@@ -1,6 +1,6 @@
 // Web-Kasse: Angebot wählen, mit demselben Firebase-Konto wie die App anmelden, über Stripe bezahlen.
 // Netzwerk nur zu unserem Backend (DEMENZ_ABO_CONFIG.endpoint), zu Firebase Auth und zu Stripe.
-import { createPaymentStatusController, paymentStatusText } from "./payment-status.js";
+import { createPaymentStatusController, paymentStatusText, paymentStatusTextEn } from "./payment-status.js";
 import { emailAccountURL } from "./email-auth.js";
 import { createHostedCheckoutRedirect, reserveCheckoutWindow } from "./checkout-redirect.js";
 const redirectHostedCheckout = createHostedCheckoutRedirect((url, attempt) => {
@@ -11,8 +11,13 @@ const config = window.DEMENZ_ABO_CONFIG;
 const firebaseVersion = "12.16.0";
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
+// Rückkehr von der englischen Kasse (/en/, 28. Nov 2026): die Erfolgsseite spricht Englisch.
+const EN = params.get("lang") === "en";
+const t = (de, en) => (EN ? en : de);
 const state = {
-  plan: params.get("plan") === "monthly" ? "monthly" : "yearly",
+  // Probewochen-Modus (?preis=probe, 27. Nov 2026): plan=probe bleibt die Probewoche; Monat und Jahr dann ohne Gratis-Tage.
+  preis: params.get("preis") === "probe" ? "probe" : "",
+  plan: params.get("plan") === "monthly" ? "monthly" : params.get("plan") === "probe" && params.get("preis") === "probe" ? "probe" : "yearly",
   source: (params.get("src") || "abo").replace(/[^a-z0-9_-]/giu, "").slice(0, 40),
   // Kampagne aus der Anzeige (utm_campaign über den Fragebogen): landet im Stripe-Abo, damit der Wert je Anzeige messbar ist.
   campaign: (params.get("c") || params.get("utm_campaign") || "").toLowerCase().replace(/[^a-z0-9_-]/gu, "").slice(0, 60),
@@ -56,7 +61,7 @@ const track = (name, values = {}, marketing = null) => {
   try { if (marketing) window.DemenzConsent?.trackMarketing?.(marketing.event, marketing.values, marketing.eventID ? { eventID: marketing.eventID } : {}); } catch { /* */ }
 };
 
-const euro = (cents, currency = "eur") => new Intl.NumberFormat("de-DE", { style: "currency", currency: currency.toUpperCase() }).format(cents / 100);
+const euro = (cents, currency = "eur") => new Intl.NumberFormat(EN ? "en-US" : "de-DE", { style: "currency", currency: currency.toUpperCase() }).format(cents / 100);
 const dateText = (date) => new Intl.DateTimeFormat("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" }).format(date);
 
 async function api(path, { method = "GET", body, token } = {}) {
@@ -85,6 +90,31 @@ async function api(path, { method = "GET", body, token } = {}) {
 
 // Kurze Störungen (Netz, Zeitüberschreitung, Serverfehler) versuchen wir selbst noch zweimal, bevor wir den Kunden stören.
 const isTransient = (problem) => problem?.code === "network" || problem?.code === "timeout" || problem?.status >= 500;
+// Kassenfehler zählen (28. Nov 2026, backend/client-error-counter.mjs im App-Repo): nur Art und Seitenpfad, nie Text,
+// Konto oder Kennung. Darum ohne Einwilligung. Je Seitenaufruf jede Art einmal, insgesamt höchstens 8.
+const checkoutFaults = new Set();
+const faultName = (problem) => [problem?.status, problem?.code].filter(Boolean).join("_").toLowerCase().replace(/[^a-z0-9_]+/gu, "_").slice(0, 36) || "error";
+function reportCheckoutFault(kind) {
+  if (checkoutFaults.has(kind) || checkoutFaults.size >= 8) return;
+  checkoutFaults.add(kind);
+  const gate = config.translatorGate?.endpoint || "https://europe-west1-dementica-df17b.cloudfunctions.net/api/v1/translator-web";
+  try {
+    fetch(gate.replace(/\/v1\/translator-web$/u, "/v1/client-error"), { method: "POST", headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify({ kind, page: location.pathname }), keepalive: true }).catch(() => {});
+  } catch { /* Zählen darf nie etwas kaputt machen */ }
+}
+// Neue Konten: Jahr und Monat holen ihre Sitzung gleichzeitig. Ein kurzer Konflikt (502/409, Netz) bekommt einen zweiten Versuch
+// nach 1,5 s, bevor Apple Pay verschwindet (Kassenfehler 502 vom 28. Nov 2026).
+async function sessionWithRetry(post) {
+  try { return await post(); } catch (problem) {
+    if (problem?.code === "already_subscribed" || problem?.status === 429 || !(isTransient(problem) || problem?.status === 409)) throw problem;
+    reportCheckoutFault(`checkout_session_${faultName(problem)}`);
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    const session = await post();
+    reportCheckoutFault("checkout_session_retry_ok");
+    return session;
+  }
+}
 async function apiWithRetry(path, options) {
   for (let tries = 0; ; tries++) {
     try { return await api(path, options); } catch (problem) {
@@ -101,6 +131,12 @@ async function apiWithRetry(path, options) {
 function renderPlans() {
   for (const button of document.querySelectorAll("[data-plan]")) {
     button.setAttribute("aria-checked", String(button.dataset.plan === state.plan));
+  }
+  const probe = state.offer?.plans?.probe;
+  if (state.preis === "probe") {
+    $("trial-note").hidden = !(state.plan === "probe" && probe);
+    if (probe) $("trial-note").textContent = `${probe.days} Tage für ${euro(probe.amount, probe.currency)}, danach ${euro(probe.monthly, probe.currency)} pro Monat inkl. MwSt.`;
+    return renderQuick();
   }
   const trialDays = state.offer?.trialDays ?? 7;
   $("trial-note").hidden = trialDays === 0;
@@ -194,6 +230,8 @@ function hideQuick() {
   $("plan-next").textContent = "Weiter";
 }
 function renderQuick() {
+  // Probewoche: Apple Pay läuft hier nicht (kein Platz dafür), der Weiter-Knopf führt auf Stripes Seite.
+  if (state.plan === "probe") { $("quick-pay").hidden = true; return; }
   if (!quick.enabled || quick.dead || !state.offer || !quickSupported()) return;
   $("quick-pay").hidden = false;
   $("plan-next").textContent = "Mit Karte oder PayPal weiter";
@@ -214,13 +252,14 @@ async function mountQuick(plan) {
     const token = await user.getIdToken();
     const deal = plan === "yearly" && currentDeal() ? window.DemenzAngebot.forCheckout() : null;
     await window.DemenzTeller?.ready;
-    const session = await api("/session", {
+    const session = await sessionWithRetry(() => api("/session", {
       method: "POST",
       token,
       body: { plan, termsVersion: state.offer?.textVersions?.terms, source: state.source, campaign: state.campaign,
         ...window.DemenzTeller?.attribution(),
-        ...(state.offer?.walletEmail === true ? { emailLater: true } : {}), ...(deal ? { offer: deal } : {}) }
-    });
+        ...(state.offer?.walletEmail === true ? { emailLater: true } : {}), ...(deal ? { offer: deal } : {}),
+        ...(state.preis ? { preis: state.preis } : {}) }
+    }));
     if (!session.clientSecret) throw new Error("no_client_secret");
     await loadStripe();
     const stripe = window.Stripe(state.offer.publishableKey, { locale: "de" });
@@ -247,6 +286,7 @@ async function mountQuick(plan) {
     express.mount($(`quick-slot-${plan}`));
   } catch (error) {
     delete quick.slots[plan];
+    if (error?.code !== "already_subscribed") reportCheckoutFault(`checkout_quick_${faultName(error)}`);
     // Rate-Limit, bereits ein Abo oder ein Fehler: still auf den normalen Weg zurück, nichts blockieren.
     hideQuick();
     if (error?.code === "already_subscribed") show("already");
@@ -303,6 +343,7 @@ function emailReturn() {
   if (params.get("status") === "fertig") return `/abo/${location.search}`;
   const query = new URLSearchParams({ plan: state.plan, src: state.source, weiter: "1" });
   if (state.campaign) query.set("c", state.campaign);
+  if (state.preis) query.set("preis", state.preis);
   return `/abo/?${query}`;
 }
 function refreshEmailEntry() {
@@ -355,7 +396,7 @@ async function startCheckout(email, preparedWindow) {
       body: { plan: attempt.plan, checkoutMode: "hosted", hostedFallback: true, termsVersion: state.offer?.textVersions?.terms, source: state.source, campaign: state.campaign,
         ...window.DemenzTeller?.attribution(),
         ...window.DemenzConsent?.metaContext?.(),
-        ...(deal ? { offer: deal } : {}), ...(email ? { email } : {}) }
+        ...(deal ? { offer: deal } : {}), ...(email ? { email } : {}), ...(state.preis ? { preis: state.preis } : {}) }
     });
     if (!currentAttempt(attempt)) throw new Error("checkout_attempt_changed");
     if (redirectHostedCheckout(session, { attempt, isCurrent: () => currentAttempt(attempt) })) {
@@ -429,14 +470,16 @@ async function offerAccountLink() {
 }
 
 // --- Abo verwalten (Stripe-Kundenportal) ----------------------------------------------------------
+// Ohne eigenes Abo an diesem Zugang (anderes Gerät, anderer Browser) öffnet der E-Mail-Login des Portals (Daniel, 27. Nov 2026).
 async function openPortal() {
   try {
     await ensureFirebase();
-    if (!state.user) return show("account");
+    if (!state.user) { location.href = config.portalLoginURL; return; }
     const { url } = await api("/portal", { method: "POST", token: await state.user.getIdToken() });
     location.href = url;
   } catch {
-    fail("Die Abo-Verwaltung öffnet gerade nicht. Kündigen geht immer über „Verträge hier kündigen“ unten.");
+    if (config.portalLoginURL) { location.href = config.portalLoginURL; return; }
+    fail(t("Die Abo-Verwaltung öffnet gerade nicht. Kündigen geht immer über „Verträge hier kündigen“ unten.", "Subscription management is not opening right now. You can always cancel through “Cancel contracts here” below."));
   }
 }
 $("manage-button").addEventListener("click", openPortal);
@@ -459,14 +502,17 @@ async function offerYearlySwitch() {
     card.className = "abo-card abo-upgrade";
     const title = document.createElement("p");
     title.innerHTML = "<strong></strong>";
-    title.firstChild.textContent = saving >= 10 ? `Jahresabo statt Monat: spare ${saving} %` : "Lieber das Jahresabo?";
+    title.firstChild.textContent = saving >= 10 ? t(`Jahresabo statt Monat: spare ${saving} %`, `Yearly instead of monthly: save ${saving}%`) : t("Lieber das Jahresabo?", "Prefer the yearly plan?");
     const text = document.createElement("p");
     text.className = "abo-muted";
-    text.textContent = yearly ? `${euro(yearly.amount, yearly.currency)} im Jahr statt ${euro(monthly.amount * 12, monthly.currency)} bei monatlicher Zahlung, jeweils inkl. MwSt. Den Preis für den Wechsel siehst du vor der Bestätigung.` : "Den Preis für den Wechsel siehst du vor der Bestätigung.";
+    text.textContent = yearly
+      ? t(`${euro(yearly.amount, yearly.currency)} im Jahr statt ${euro(monthly.amount * 12, monthly.currency)} bei monatlicher Zahlung, jeweils inkl. MwSt. Den Preis für den Wechsel siehst du vor der Bestätigung.`,
+        `${euro(yearly.amount, yearly.currency)} a year instead of ${euro(monthly.amount * 12, monthly.currency)} when paying monthly, incl. VAT. You see the price for the switch before you confirm.`)
+      : t("Den Preis für den Wechsel siehst du vor der Bestätigung.", "You see the price for the switch before you confirm.");
     const button = document.createElement("button");
     button.type = "button";
     button.className = "abo-button";
-    button.textContent = "Zum Jahresabo wechseln";
+    button.textContent = t("Zum Jahresabo wechseln", "Switch to yearly");
     button.addEventListener("click", async () => {
       button.disabled = true;
       track("upgrade_yearly_click", { source: state.source });
@@ -475,7 +521,7 @@ async function offerYearlySwitch() {
         location.href = url;
       } catch {
         button.disabled = false;
-        fail("Der Wechsel geht gerade nicht. Du kannst ihn später unter „Abo verwalten“ machen.");
+        fail(t("Der Wechsel geht gerade nicht. Du kannst ihn später unter „Abo verwalten“ machen.", "The switch is not possible right now. You can do it later under “Manage subscription”."));
       }
     });
     card.append(title, text, button);
@@ -494,31 +540,100 @@ function translatorReturn() {
     const link = document.createElement("a");
     link.className = "abo-button";
     link.href = path;
-    link.textContent = /gespraeche-ueben|practice-conversations/u.test(path) ? "Zurück zum Üben" : "Zurück zum Übersetzer";
+    link.textContent = /gespraeche-ueben|practice-conversations/u.test(path) ? t("Zurück zum Üben", "Back to practice") : t("Zurück zum Übersetzer", "Back to the translator");
     const first = $(section).querySelector(".abo-button");
     first?.classList.add("abo-button-light");
     $(section).insertBefore(link, first);
   }
 }
 
+// Englische Erfolgsseite: feste Texte der Seite tauschen, Links auf die englischen Rechtstexte.
+function localizeEnglish() {
+  if (!EN) return;
+  document.documentElement.lang = "en";
+  document.title = "Dementia Coach Premium";
+  const text = (selector, value) => { const node = document.querySelector(selector); if (node) node.textContent = value; };
+  const link = (selector, href, value) => { const node = document.querySelector(selector); if (node) { node.href = href; node.textContent = value; } };
+  text(".abo-brand span", "Dementia Coach");
+  document.querySelector(".abo-brand")?.setAttribute("href", "/en/");
+  text("#manage-button", "Manage subscription");
+  text("#payment-status-signin", "Sign in with the email you paid with");
+  text("#payment-status-portal-login", "Manage subscription");
+  text("#payment-status-manage", "Check payment status in subscription management");
+  text("#payment-status-retry", "Check status again");
+  const plan = $("done-plan")?.querySelectorAll("p");
+  if (plan?.length === 2) {
+    plan[0].replaceChildren(Object.assign(document.createElement("strong"), { textContent: "Your personal help is ready." }), " Describe the situation on your mind and get the right words.");
+    plan[1].textContent = "With a confirmed email login you can open your membership again later on the website.";
+  }
+  const linkCard = $("link-card")?.querySelectorAll("p");
+  if (linkCard?.length === 2) {
+    linkCard[0].replaceChildren(Object.assign(document.createElement("strong"), { textContent: "Secure your email login" }));
+    linkCard[1].textContent = "Link a confirmed email address to this login, so you can get back to your membership later. No newsletter is ordered.";
+  }
+  text("#email-link-after", "Set up email login");
+  link("#done-plan-link", "/en/", "Go to your personal help");
+  text("#app-store-link", "For iPhone: get Dementia Coach");
+  // Die Kündigungsseite gibt es nur auf Deutsch; der Pflichtknopf bleibt erreichbar.
+  link(".abo-footer .abo-cancel-link", "/abo/kuendigen.html", "Cancel contracts here");
+  link(".abo-footer .abo-portal-link", config.portalLoginURL || "https://billing.stripe.com/p/login/dRmbJ17QQ8TP85s79Z1ZS00", "Manage subscription");
+  link('.abo-footer a[href="widerruf.html"]', "/terms-en.html#abo-web", "Withdrawal");
+  link('.abo-footer a[href="/nutzungsbedingungen.html"]', "/terms-en.html", "Terms of Use");
+  link('.abo-footer a[href="/datenschutz.html"]', "/privacy-en.html", "Privacy");
+  link('.abo-footer a[href="/impressum.html"]', "/imprint-en.html", "Imprint");
+  text(".abo-footer p", "General communication and everyday help for family carers. Not a medical device and no substitute for medical advice. In an emergency, call your local emergency number (911, 999 or 112).");
+}
+
 // --- Start ---------------------------------------------------------------------------------------
+localizeEnglish();
 $("app-store-link").href = config.appStoreURL;
 translatorReturn();
+// Nach dem Kauf direkt zum Ergebnis (Daniel, 28. Nov 2026: „Zeige keine extra Seite, wo auf die Trial/Payment hingewiesen wird“).
+// Ziel und Situation hat abo/kasse.js vor der Zahlung gemerkt. Die Übersetzer-Seite beantwortet die Situation sofort (demenzCoachKiOffen).
+function afterPurchaseTarget() {
+  const safe = (path) => typeof path === "string" && /^\/[A-Za-z0-9/_.-]{0,120}$/u.test(path) && !path.startsWith("//") && !path.startsWith("/abo/index") && path !== "/abo/";
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem("demenzcoach.nachKauf.v1") || "null"); } catch { /* */ }
+  if (saved && !(saved.until > Date.now())) saved = null;
+  let path = safe(saved?.path) ? saved.path : "";
+  if (!path) { try { const back = String(JSON.parse(localStorage.getItem("demenzCoachKi") || "{}").returnTo || ""); if (safe(back)) path = back; } catch { /* */ } }
+  return { path: path || (EN ? "/en/" : "/de/"), text: typeof saved?.text === "string" ? saved.text.slice(0, 200) : "", goal: typeof saved?.goal === "string" ? saved.goal.slice(0, 160) : "" };
+}
+function goToResult() {
+  const { path, text, goal } = afterPurchaseTarget();
+  try { localStorage.removeItem("demenzcoach.nachKauf.v1"); } catch { /* */ }
+  try { if (text) sessionStorage.setItem("demenzCoachKiOffen", JSON.stringify({ text, until: Date.now() + 900000 })); } catch { /* */ }
+  // Für die Übersetzer-Seite (Kaufweg Runde 3, Daniel 1. Dez 2026): Zeile „Dein Zugang ist aktiv“ und das gewählte Ziel.
+  try { sessionStorage.setItem("demenzcoach.nachKaufZiel.v1", JSON.stringify({ text, label: goal, until: Date.now() + 900000 })); } catch { /* */ }
+  // Kurz warten, damit die Messung (Probezeit/Kauf) noch abgeht, dann ohne Zwischenseite weiter. replace: „Zurück“ führt nicht hierher.
+  setTimeout(() => location.replace(path), 500);
+}
+
 if (params.get("status") === "fertig") {
+  document.documentElement.classList.add("abo-quiet");
+  if (EN) $("abo-quiet-text").textContent = "One moment …";
   show("done");
   let portalAvailable = false;
   let metaTrialSent = false;
+  let trialFee = 0;
+  // Still nachprüfen: Stripe meldet die Zahlung manchmal erst nach ein, zwei Sekunden. Erst wenn das nicht reicht, zeigt die Seite den Stand.
+  let quietTries = 0;
+  const reveal = () => document.documentElement.classList.remove("abo-quiet");
   const checkStatus = createPaymentStatusController({
     sessionID: params.get("session_id"),
     loadStatus: async (sessionID) => {
       await ensureFirebase();
-      if (!state.user) throw new Error("sign_in_required");
+      // Kein Konto in diesem Browser (27. Nov 2026: Daniels Kauf, Erfolgsseite ohne das Kauf-Gastkonto): ein Gastkonto anlegen.
+      // Der Server bindet es nur, wenn die Sitzung bezahlt ist und dies der erste Aufruf der Erfolgsseite ist.
+      if (!state.user) state.user = (await state.firebase.signInAnonymously(state.auth)).user;
       const token = await state.user.getIdToken();
       portalAvailable = true;
       // Das eigene Firebase-Gastkonto sichern, unabhängig vom Zahlungsstatus.
       // Es wird keine Kundenzuordnung aus einer öffentlichen Session übernommen.
       if (!state.user.emailVerified && $("link-card").hidden) await offerAccountLink();
-      return api(`/session-status?session_id=${encodeURIComponent(sessionID)}`, { token });
+      const status = await api(`/session-status?session_id=${encodeURIComponent(sessionID)}`, { token });
+      trialFee = Number.isInteger(status?.trialFee) && status.trialFee > 0 ? status.trialFee : 0;
+      return status;
     },
     render: (outcome) => {
       // Probezeit läuft = StartTrial im Pixel (nur mit Werbe-Einwilligung). Gleiche event_id wie der Server, Meta zählt einmal.
@@ -527,17 +642,32 @@ if (params.get("status") === "fertig") {
         track("trial_started", { source: state.source }, { event: "StartTrial", values: { currency: "EUR", value: 0 }, eventID: `st_${params.get("session_id")}` });
       }
       const active = ["paid", "trialing", "no_payment_due"].includes(outcome);
-      const [title, text] = paymentStatusText[outcome];
+      if (outcome === "checking" || active) return; // Laden bleibt; aktiv = Weiterleitung über activate
+      if (["unverified", "legacy"].includes(outcome) && quietTries < 6) {
+        quietTries += 1;
+        setTimeout(checkStatus, 1500);
+        return;
+      }
+      // Nur echte Ausnahmen bleiben sichtbar: Zahlung offen/abgelehnt, Kauf mit anderem Konto, Prüfung dauerhaft unmöglich.
+      reveal();
+      // Bezahlte Probewoche (27. Nov 2026): heute wurde der Probepreis berechnet, nicht „nichts“.
+      const [title, text] = outcome === "trialing" && trialFee
+        ? t(["Deine Probewoche ist aktiv", `Deine Probewoche hat begonnen. Heute wurden ${euro(trialFee, "eur")} berechnet. Eine Vertragsbestätigung kommt per E-Mail.`],
+          ["Your trial week has started", `Your trial week is active. You were charged ${euro(trialFee, "eur")} today. A contract confirmation is on its way by email.`])
+        : (EN ? paymentStatusTextEn : paymentStatusText)[outcome];
       $("done-title").textContent = title;
       $("done-status").textContent = text;
       $("done-plan").hidden = !active;
       $("done-plan-link").hidden = !active;
       $("app-store-link").hidden = !active;
-      $("payment-status-manage").hidden = !portalAvailable || active || outcome === "checking";
+      $("payment-status-manage").hidden = !portalAvailable || active || outcome === "checking" || outcome === "elsewhere";
+      $("payment-status-signin").hidden = outcome !== "elsewhere";
+      $("payment-status-portal-login").hidden = outcome !== "elsewhere";
+      if (outcome === "elsewhere") $("payment-status-signin").href = emailAccountURL(location.pathname + location.search, location.origin, "signin");
       $("payment-status-retry").hidden = active;
       $("payment-status-retry").disabled = outcome === "checking";
     },
-    activate: () => { offerYearlySwitch(); }
+    activate: () => { goToResult(); }
   });
   $("payment-status-retry").addEventListener("click", checkStatus);
   checkStatus();

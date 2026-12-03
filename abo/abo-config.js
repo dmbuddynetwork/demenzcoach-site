@@ -12,6 +12,8 @@ window.DEMENZ_ABO_CONFIG = Object.freeze({
   // Anmeldung mit Apple erst anzeigen, wenn die Apple-Services-ID in Firebase eingerichtet ist (docs/WEB_CHECKOUT.md, Schritt 3).
   // Web sign-in uses email links. Enable emailLink only after provider/domain preflight; no SMS UI.
   signIn: Object.freeze({ apple: false, emailLink: true, funnelAfterEmail: true, google: true, offerAfterAnswer: true }),
+  // Eigene Anmelde-Mail über Brevo statt Firebase-Standardtext (Daniel, 28. Nov 2026). false = wieder Firebase-Mail.
+  signInMail: Object.freeze({ enabled: true, endpoint: "https://europe-west1-dementica-df17b.cloudfunctions.net/api/v1/web-auth/sign-in-email" }),
   // Server-side normal-answer introduction. Enable only after backend/auth readiness checks.
   // GrowthBook is evaluated on the backend, never trusted for browser entitlements.
   translatorGate: Object.freeze({
@@ -21,6 +23,9 @@ window.DEMENZ_ABO_CONFIG = Object.freeze({
   }),
   // Answer links: backend creation must be enabled and approved first (docs/WEB_SNAPSHOT_LINKS.md in the app repo).
   snapshotLinks: Object.freeze({ enabled: true, mode: 'auto' }),
+  // Stripe-Kundenportal mit E-Mail-Login (Daniel, 27. Nov 2026: „Login-Link überall“). Kunde gibt die Kauf-E-Mail ein
+  // und bekommt einen Link per E-Mail. Öffentlich, kein Geheimnis. Gleicher Link in shared-navigation.js, den Abo-Fußzeilen und der Vertragsmail.
+  portalLoginURL: "https://billing.stripe.com/p/login/dRmbJ17QQ8TP85s79Z1ZS00",
   appStoreURL: "https://apps.apple.com/app/apple-store/id6790763941?pt=120702089&ct=web_abo&mt=8"
 });
 

@@ -26,7 +26,9 @@
 .translator-result .article-cta { margin: 28px 0 0; }
 .translator-phrase { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 10px; padding: 14px 16px; background: var(--ivory); border-left: 4px solid var(--sage); border-radius: 0 12px 12px 0; }
 .translator-phrase q { font-family: var(--serif); font-size: 1.15rem; quotes: "„" "“"; }
-html[lang="en"] .translator-phrase q { quotes: "“" "”"; }
+html[lang^="en"] .translator-phrase q { quotes: "“" "”"; }
+/* Andere Sprachen: Anführungszeichen der Seitensprache (Test 28. Nov 2026: /en/ hat lang="en-US" und zeigte „…“). */
+html:not([lang^="de"]):not([lang^="en"]) .translator-phrase q { quotes: auto; }
 .translator-phrase-mood { flex-wrap: wrap; row-gap: 4px; background: var(--sage-soft); border-left-color: var(--sage-dark); }
 .translator-mood-lead { flex-basis: 100%; font-size: .8rem; font-weight: 700; color: var(--sage-dark); }
 .translator-phrase-example { flex-wrap: wrap; row-gap: 4px; }
@@ -511,3 +513,6 @@ body[data-page-type="translator-tool"] .translator-section { padding-top: 32px; 
 .translator-snapshot-url { width: 100%; min-height: 44px; margin-top: 6px; padding: 0 12px; font: inherit; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink-dark); }
 .translator-snapshot-result label span { display: block; font-weight: 700; }
 .translator-snapshot-until, .translator-snapshot-status { margin: 8px 0 0; color: var(--muted); font-size: .92rem; }
+/* Nach dem Kauf (Kaufweg Runde 3, 1. Dez 2026): ruhige Zeile über dem Eingabefeld, keine Erfolgsseite. */
+.translator-access-note { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 0 12px; padding: 10px 14px; border-radius: 12px; background: #e3f3ea; color: #1f5e3f; font-weight: 600; text-align: center; }
+.translator-access-note::before { content: "✓"; font-weight: 700; }

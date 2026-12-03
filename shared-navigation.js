@@ -36,6 +36,8 @@ export function mountSharedNavigation(doc = document) {
   if (!menu) { menu = doc.createElement('details'); menu.className = 'e-menu'; const summary = doc.createElement('summary'); summary.textContent = en ? 'Menu' : 'Menü'; menu.append(summary); }
   menu.classList.add('dc-navigation-menu');
   const summary = menu.querySelector('summary');
+  // Drei ruhige Striche vor „Menü“ (27. Nov 2026, hochwertiger Kopf). Das Wort bleibt sichtbar: für Menschen über 60 klarer als nur ein Symbol.
+  if (summary && !summary.querySelector('.dc-menu-icon')) { const icon = doc.createElement('span'); icon.className = 'dc-menu-icon'; icon.setAttribute('aria-hidden', 'true'); icon.append(doc.createElement('i'), doc.createElement('i'), doc.createElement('i')); summary.prepend(icon); }
   const oldNav = container.querySelector(':scope > nav');
   container.querySelector(':scope > .menu-button')?.remove();
   oldNav?.querySelector('.language-switch')?.remove();
@@ -52,6 +54,8 @@ export function mountSharedNavigation(doc = document) {
   const pageLanguage = doc.documentElement.lang.split('-')[0];
   const homePath = `/${languages.includes(pageLanguage) ? pageLanguage : 'de'}/`;
   if (![...items.querySelectorAll('a')].some(a => a.getAttribute('href') === homePath)) { const home = doc.createElement('a'); home.href = homePath; home.textContent = en ? 'Everyday help' : 'Zur Alltagshilfe'; items.prepend(home); }
+  // „Abo verwalten“ im Menü: Stripe-Kundenportal mit E-Mail-Login, für alle Web-Käufer (Daniel, 27. Nov 2026). Link wie in /abo/abo-config.js.
+  if (!items.querySelector('.dc-navigation-portal')) { const portal = doc.createElement('a'); portal.className = 'dc-navigation-portal'; portal.href = 'https://billing.stripe.com/p/login/dRmbJ17QQ8TP85s79Z1ZS00'; portal.textContent = en ? 'Manage subscription' : 'Abo verwalten'; items.append(portal); }
   const label = doc.createElement('label'); label.className = 'dc-navigation-language'; label.textContent = en ? 'Language' : 'Sprache';
   const select = doc.createElement('select'); select.setAttribute('aria-label', label.textContent);
   for (const item of languageDestinations(doc)) {
@@ -87,18 +91,21 @@ export function mountSharedNavigation(doc = document) {
     if (draft && !host.confirm(en ? 'Change page? Your unsent text is not automatically transferred.' : 'Seite wechseln? Deine ungesendete Eingabe wird nicht automatisch übernommen.')) return;
     host.location.assign(select.value);
   });
+  // Auf dem Handy steht „Anmelden“ im Menü statt in der Kopfleiste (Daniel, 26. Nov). Der Menü-Eintrag löst denselben Klick aus.
+  const menuAccount = doc.createElement('button'); menuAccount.type = 'button'; menuAccount.className = 'dc-navigation-menu-account'; menuAccount.textContent = account.textContent;
+  menuAccount.addEventListener('click', () => { menu.open = false; account.click(); });
+  items.prepend(menuAccount);
   label.append(select); items.append(label, change, status);
-  // Sichtbarer App-Store-Knopf in der Kopfleiste (Daniel, 26. Nov: „damit man sieht, dass es eine iOS-App ist“).
-  // Nur in der normalen Seiten-Kopfleiste, nicht im Fragebogen oder in der Kasse. Auf Android gibt es die App nicht.
-  const userAgent = host.navigator?.userAgent || '';
-  const store = container.matches('.e-header .e-wrap') && !/Android/i.test(userAgent) ? doc.createElement('a') : null;
-  if (store) {
-    store.className = 'dc-navigation-store'; store.dataset.storeLink = 'nav-badge';
-    store.href = 'https://apps.apple.com/app/apple-store/id6790763941?pt=120702089&ct=web_nav_badge&mt=8';
-    store.setAttribute('aria-label', en ? 'Download on the App Store' : 'Im App Store laden');
-    store.innerHTML = '<svg aria-hidden="true" focusable="false" viewBox="0 0 384 512" width="18" height="18"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span class="dc-navigation-store-text"><small>' + (en ? 'Download on the' : 'Laden im') + '</small> App Store</span>';
+  // Der App-Store-Knopf im Kopf (26. Nov) entfällt mit dem Landingpage-Kopf (27. Nov). „Zur App“ steht unten bei den Einstellungen und in der Fußzeile.
+  // Kopf wie eine Landingpage (Daniel, 27. Nov 2026: „mach es wie eine Landingpage … das Logo zentriert lieber und clean“,
+  // dann: „aber biete kleines dezentes icon für menü an“). Auf normalen Seiten: Logo in der Mitte, rechts nur ein kleines Menü-Symbol.
+  // „Anmelden“ steht im Menü. Der Konto-Link bleibt unsichtbar im Kopf, weil der Menü-Eintrag seinen Klick auslöst.
+  if (container.matches('.e-header .e-wrap')) {
+    container.classList.add('dc-landing-head');
+    if (summary) { summary.setAttribute('aria-label', en ? 'Menu' : 'Menü'); summary.title = en ? 'Menu' : 'Menü'; }
   }
-  dock.append(...[store, account, menu].filter(Boolean)); container.append(dock); if (oldNav) oldNav.remove();
+  dock.append(account, menu); container.append(dock);
+  if (oldNav) oldNav.remove();
   // Markenname bleibt einzeilig: erst „App“ weglassen, dann nur das Logo zeigen (Daniel, 26. Nov: „nicht zweizeilig“).
   const brandText = container.querySelector('.e-brand > span');
   if (brandText && !brandText.querySelector('.dc-brand-app')) {
@@ -128,8 +135,9 @@ export function mountSharedNavigation(doc = document) {
       account.dataset.accountState = signed ? 'signed-in' : 'signed-out';
       account.textContent = signed ? (user.emailVerified ? (en ? '✓ Signed in' : '✓ Angemeldet') : (en ? 'Verify account' : 'Konto bestätigen')) : (en ? 'Sign in' : 'Anmelden');
       account.setAttribute('aria-label', signed ? (en ? 'Your account, signed in' : 'Dein Konto, angemeldet') : account.textContent);
+      menuAccount.textContent = account.textContent;
       fitBrand();
-    } catch { if (request === version) { account.dataset.accountState = 'unknown'; account.textContent = en ? 'Account' : 'Konto'; fitBrand(); } }
+    } catch { if (request === version) { account.dataset.accountState = 'unknown'; account.textContent = en ? 'Account' : 'Konto'; menuAccount.textContent = account.textContent; fitBrand(); } }
   };
   account.addEventListener('click', async event => {
     if (currentAuth?.currentUser?.isAnonymous === false) return;

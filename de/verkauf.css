@@ -1,0 +1,431 @@
+/* Verkaufs-Startseite, Arm b (Daniel, 27. Nov 2026, Aufbau wie Propstage). Nur aktiv mit html.home-b.
+   Zielgruppe 60+: große Schrift, ruhige Flächen, warmes Weiß, keine Verläufe. Eine Spalte; Bilder und Überschriften bis ~1000 px,
+   Preis und Kaufknöpfe schmal (~600 px). */
+html:not(.home-b) .hs, html:not(.home-b) .hs-hero-cta { display: none !important; }
+html.home-b #plan, html.home-b #app { display: none !important; }
+
+.hs { --hs-ink: #1f1b2e; --hs-muted: #5b5668; --hs-line: rgba(31, 27, 46, .1); --hs-purple: #47408c; --hs-purple-dark: #362f6e; --hs-lav: #f2eff8; --hs-green: #1f6b3f;
+  margin: 8px calc(50% - 50vw) 0; color: var(--hs-ink); }
+.hs-hero-cta { --hs-ink: #1f1b2e; --hs-muted: #5b5668; --hs-purple: #47408c; --hs-purple-dark: #362f6e; --hs-green: #1f6b3f;
+  display: grid; justify-items: center; gap: 10px; max-width: 600px; margin: 18px auto 26px; text-align: center; }
+.hs-section { padding: 64px 16px; }
+.hs-band { background: #fff; border-block: 1px solid var(--hs-line); }
+.hs-wrap { max-width: 1000px; margin: 0 auto; }
+.hs-narrow { max-width: 600px; text-align: center; }
+body.einfach .hs h2, body.einfach .hs-more-title { margin: 0 0 12px; font-size: clamp(1.75rem, 4.5vw, 2.25rem) !important; line-height: 1.2 !important; font-weight: 800; letter-spacing: -.01em; text-align: center; color: var(--hs-ink); }
+body.einfach .hs h3 { margin: 0 0 6px; font-size: 1.25rem !important; line-height: 1.3 !important; font-weight: 700; color: var(--hs-ink); }
+body.einfach .hs p, body.einfach .hs li, body.einfach .hs summary { font-size: 1.1875rem; line-height: 1.5; }
+.hs-sub { max-width: 640px; margin: 0 auto 32px; text-align: center; color: var(--hs-muted); }
+.hs-quiet { margin: 20px auto 0; max-width: 640px; text-align: center; color: var(--hs-muted); }
+body.einfach .hs .hs-quiet, body.einfach .hs .hs-legal, body.einfach .hs-note { font-size: 1rem !important; }
+.hs-ico { display: inline-grid; place-items: center; flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: #e6f2ea; color: var(--hs-green); }
+.hs-ico svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Kaufknopf */
+.hs-btn { display: flex; align-items: center; justify-content: center; width: 100%; max-width: 420px; min-height: 60px; margin: 0 auto; padding: 14px 24px; border: 0; border-radius: 999px;
+  background: var(--hs-purple); color: #fff !important; font: inherit; font-size: 1.25rem !important; font-weight: 700; cursor: pointer; box-shadow: 0 6px 16px -8px rgba(71, 64, 140, .7); }
+.hs-btn:hover { background: var(--hs-purple-dark); }
+.hs-btn:focus-visible, .hs-link:focus-visible, .hs-case:focus-visible { outline: 3px solid #7c65d3; outline-offset: 3px; }
+.hs-note { margin: 0; color: var(--hs-muted); }
+.hs-link { border: 0; background: none; padding: 8px; color: var(--hs-purple); font: inherit; text-decoration: underline; cursor: pointer; }
+.hs-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin: 6px 0 0; padding: 0; list-style: none; }
+.hs-chips li { display: inline-flex; align-items: center; gap: 8px; color: var(--hs-ink); font-weight: 600; }
+body.einfach .hs-chips li { font-size: 1rem !important; }
+.hs-chips .hs-ico { width: 22px; height: 22px; background: #e6f2ea; color: var(--hs-green); }
+.hs-chips .hs-ico svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* 1. Schritte: abwechselnd links/rechts wie Propstage, auf dem Handy untereinander */
+.hs-steps { display: grid; gap: 48px; margin: 0; padding: 0; list-style: none; }
+.hs-steps li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 40px; }
+.hs-steps li:nth-child(even) img { order: 2; }
+.hs-steps img { justify-self: center; width: min(280px, 70vw); height: auto; border-radius: 28px; box-shadow: 0 0 0 1px var(--hs-line), 0 24px 48px -24px rgba(31, 27, 46, .35); }
+.hs-step-no { display: inline-block; margin: 0 0 10px !important; padding: 4px 12px; border-radius: 999px; background: var(--hs-lav); color: var(--hs-purple); font-weight: 700; }
+body.einfach .hs .hs-step-no { font-size: .9375rem !important; }
+
+/* 2. Statt / Lieber */
+.hs-swap { display: grid; gap: 16px; max-width: 720px; margin: 0 auto; padding: 0; list-style: none; }
+.hs-swap li { display: grid; gap: 0; border-radius: 20px; overflow: hidden; box-shadow: 0 0 0 1px var(--hs-line); background: #fff; }
+.hs-swap p { display: grid; gap: 4px; margin: 0; padding: 16px 20px; }
+.hs-before { color: var(--hs-muted); background: #faf9f7; }
+.hs-before span:last-child { text-decoration: line-through; text-decoration-color: rgba(163, 50, 42, .55); }
+.hs-after { color: var(--hs-ink); font-weight: 700; }
+.hs-tag { display: block; text-decoration: none; font-weight: 700; color: var(--hs-muted); }
+body.einfach .hs .hs-tag { font-size: .875rem !important; text-transform: uppercase; letter-spacing: .06em; }
+.hs-after .hs-tag { color: var(--hs-green); }
+
+/* 3. Stimmen */
+.hs-voices { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.hs-voice { margin: 0; padding: 22px; border-radius: 20px; background: var(--hs-bg-soft, #faf9f7); box-shadow: 0 0 0 1px var(--hs-line); }
+.hs-voice blockquote, .hs-voice-mini blockquote { margin: 0 0 12px; }
+.hs-voice figcaption, .hs-voice-mini figcaption { color: var(--hs-muted); font-weight: 700; }
+
+/* 4. Drei Wege */
+.hs-ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.hs-way { display: flex; flex-direction: column; gap: 4px; padding: 24px; border-radius: 20px; background: #fff; box-shadow: 0 0 0 1px var(--hs-line); }
+.hs-way.is-ours { box-shadow: 0 0 0 2px var(--hs-purple), 0 18px 40px -20px rgba(71, 64, 140, .45); }
+.hs-way-time { margin: 0 0 12px !important; font-size: 2rem !important; line-height: 1.1 !important; font-weight: 800; color: var(--hs-muted); }
+.hs-way.is-ours .hs-way-time { color: var(--hs-purple); }
+.hs-way ul { display: grid; gap: 10px; margin: 0 0 20px; padding: 0; list-style: none; flex: 1; }
+.hs-way li { display: flex; gap: 10px; align-items: flex-start; }
+.hs-way:not(.is-ours) .hs-ico { background: #f6e9e7; color: #a3322a; }
+.hs-way .hs-btn { font-size: 1.125rem !important; min-height: 56px; }
+
+/* 5. Viele Situationen */
+.hs-cases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.hs-case { display: grid; grid-template-rows: 170px auto; height: 100%; border-radius: 20px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px var(--hs-line); color: var(--hs-ink); text-decoration: none; }
+.hs-case:hover { box-shadow: 0 0 0 2px var(--hs-purple); }
+.hs-case img { width: 100%; height: 170px; object-fit: contain; padding: 14px; background: #faf9f7; }
+.hs-case > span { display: grid; gap: 4px; padding: 16px 18px 20px; }
+.hs-case strong { font-size: 1.1875rem; }
+.hs-case span span { color: var(--hs-muted); }
+
+/* 6./10. Aufruf */
+.hs-cta-band { background: var(--hs-lav); }
+.hs-cta-band .hs-sub, .hs-final .hs-sub { margin-bottom: 24px; }
+.hs-cta-band .hs-note, .hs-final .hs-note { margin-top: 10px; }
+.hs-final img { width: 200px; height: auto; margin: 0 auto 16px; }
+
+/* 7. Preis */
+.hs-plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 720px; margin: 0 auto; align-items: stretch; }
+.hs-plan { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 28px 22px 22px; border-radius: 22px; background: #fff; box-shadow: 0 0 0 1px var(--hs-line); }
+.hs-plan.is-best { box-shadow: 0 0 0 2px var(--hs-purple), 0 18px 40px -20px rgba(71, 64, 140, .45); }
+.hs-plan-badge { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); margin: 0 !important; padding: 5px 14px; border-radius: 999px; background: var(--hs-purple); color: #fff; font-weight: 700; white-space: nowrap; }
+body.einfach .hs .hs-plan-badge { font-size: .9375rem !important; }
+.hs-plan-price { margin: 4px 0 0 !important; }
+.hs-plan-price strong { font-size: 2.25rem; line-height: 1; font-weight: 800; }
+.hs-plan-then { margin: 0 0 14px !important; color: var(--hs-muted); }
+.hs-plan .hs-btn { max-width: none; }
+.hs-plan:not(.is-best) .hs-btn { background: #fff; color: var(--hs-purple) !important; box-shadow: inset 0 0 0 2px var(--hs-purple); }
+.hs-plan:not(.is-best) .hs-btn:hover { background: var(--hs-lav); }
+.hs-plan-terms { margin: 8px 0 12px !important; color: var(--hs-muted); text-align: center; }
+body.einfach .hs .hs-plan-terms { font-size: 1rem !important; }
+.hs-cta-wrap { position: relative; }
+.hs-ap-slot { position: absolute; inset: 0; opacity: 0; overflow: hidden; border-radius: 999px; z-index: 2; }
+.hs-ap-alt { display: block; margin: 2px auto 0; }
+.hs-checks { display: grid; gap: 10px; margin: 6px 0 0; padding: 16px 0 0; border-top: 1px solid var(--hs-line); list-style: none; }
+.hs-checks li { display: flex; gap: 10px; align-items: flex-start; }
+.hs-guarantee { display: flex; gap: 14px; align-items: center; max-width: 600px; margin: 28px auto 0; padding: 18px 20px; border-radius: 18px; background: #eef6f0; }
+.hs-guarantee p { margin: 0; }
+.hs-guarantee strong { display: block; }
+.hs-seal { display: grid; place-items: center; flex: 0 0 auto; width: 52px; height: 52px; border-radius: 50%; background: #fff; color: var(--hs-green); box-shadow: 0 0 0 2px #cfe5d6; }
+.hs-seal svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.hs-voice-mini { max-width: 600px; margin: 16px auto 0; padding: 18px 20px; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px var(--hs-line); }
+.hs-legal { max-width: 600px; margin: 20px auto 0; color: var(--hs-muted); }
+.hs-legal a { color: inherit; }
+
+/* 8. Vorteile */
+.hs-perks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 32px; max-width: 840px; margin: 0 auto; padding: 0; list-style: none; }
+.hs-perks li { display: flex; gap: 14px; align-items: flex-start; }
+.hs-perks p { margin: 0; color: var(--hs-muted); }
+
+/* 9. Fragen */
+.hs-faq { display: grid; gap: 10px; max-width: 720px; margin: 0 auto; }
+.hs-faq details { border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px var(--hs-line); }
+.hs-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; padding: 14px 20px; font-weight: 700; cursor: pointer; list-style: none; }
+.hs-faq summary::-webkit-details-marker { display: none; }
+.hs-faq summary::after { content: "+"; flex: 0 0 auto; font-size: 1.5rem; line-height: 1; color: var(--hs-purple); }
+.hs-faq details[open] summary::after { content: "–"; }
+.hs-faq details p { margin: 0; padding: 0 20px 18px; color: var(--hs-muted); }
+
+.hs-more-title { margin: 56px 0 20px !important; }
+
+@media (max-width: 760px) {
+  .hs-section { padding: 48px 16px; }
+  .hs-steps li { grid-template-columns: 1fr; gap: 20px; text-align: center; }
+  .hs-steps li:nth-child(even) img { order: 0; }
+  .hs-ways, .hs-plans, .hs-perks { grid-template-columns: 1fr; }
+  .hs-plans { gap: 28px; }
+  .hs-cases { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .hs-case { grid-template-rows: 120px auto; }
+  .hs-case img { height: 120px; padding: 10px; }
+  .hs-case > span { padding: 12px 14px 16px; }
+  body.einfach .hs .hs-case span span { font-size: 1rem !important; }
+}
+@media print { .hs, .hs-hero-cta { display: none !important; } }
+html.home-b body { overflow-x: clip; }
+
+/* Gegen die globalen Regeln von einfach.css (body.einfach ul/img/a/p/blockquote). */
+.hs [hidden], .hs-hero-cta [hidden] { display: none !important; }
+body.einfach .hs ul, body.einfach .hs ol, body.einfach .hs-hero-cta ul { padding-left: 0; }
+body.einfach .hs .hs-swap p { margin: 0; }
+body.einfach .hs .hs-case, body.einfach .hs .hs-case * { color: inherit; text-decoration: none; }
+body.einfach .hs .hs-case span span { color: var(--hs-muted); }
+body.einfach .hs .hs-case img { height: 170px; }
+body.einfach .hs .hs-voice blockquote, body.einfach .hs .hs-voice-mini blockquote { font-weight: 400; }
+body.einfach .hs .hs-plan p, body.einfach .hs .hs-way p, body.einfach .hs-hero-cta p { margin-bottom: 0; }
+.hs-plans { margin-top: 36px; }
+@media (max-width: 760px) {
+  .hs-steps img { width: min(210px, 60vw); }
+  body.einfach .hs .hs-case img { height: 120px; }
+}
+body.einfach .hs .hs-sub { margin: 0 auto 32px; }
+body.einfach .hs .hs-quiet { margin: 20px auto 0; }
+body.einfach .hs .hs-plan-price strong { font-size: 2.25rem !important; line-height: 1.1 !important; }
+@media (max-width: 760px) { .hs-voices .hs-voice:nth-child(n+4) { display: none; } }
+body.einfach .hs .hs-legal { margin: 20px auto 0; }
+
+/* 28. Nov: Beispiel-Antworten mit Zeichnungen, Alltagstricks, Zeichnungen zu den Stimmen, Preis pro Tag. */
+.hs-ex-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 760px; margin: 0 auto 22px; }
+.hs-ex-tabs button { min-height: 48px; padding: 10px 18px; border: 0; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1.5px rgba(71, 64, 140, .35);
+  color: var(--hs-purple); font: inherit; font-size: 1.0625rem; font-weight: 700; cursor: pointer; }
+.hs-ex-tabs button[aria-selected="true"] { background: var(--hs-purple); color: #fff; box-shadow: none; }
+.hs-ex-tabs button:focus-visible { outline: 3px solid #7c65d3; outline-offset: 3px; }
+.hs-example { max-width: 680px; margin: 0 auto; padding: 24px; border-radius: 24px; background: #fff; box-shadow: 0 0 0 1px var(--hs-line), 0 18px 40px -28px rgba(31, 27, 46, .35); }
+.hs-ex-head { display: grid; grid-template-columns: 140px 1fr; align-items: center; gap: 18px; margin-bottom: 18px; }
+.hs-ex-head img { width: 140px; height: 140px; object-fit: contain; }
+body.einfach .hs .hs-ex-label { margin: 18px 0 8px; color: var(--hs-muted); font-size: .9375rem !important; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.hs-ex-head .hs-ex-label { margin-top: 0 !important; }
+body.einfach .hs .hs-ex-says { margin: 0; padding: 14px 18px; border-radius: 18px; background: #faf9f7; box-shadow: 0 0 0 1px var(--hs-line); font-size: 1.3125rem !important; font-weight: 700; }
+.hs-ex-phrases { display: grid; gap: 10px; margin: 0; list-style: none; }
+body.einfach .hs .hs-ex-phrases li { position: relative; padding: 14px 18px; border-radius: 18px 18px 18px 6px; background: var(--hs-lav); color: var(--hs-ink); font-weight: 600; }
+body.einfach .hs .hs-ex-todo { margin: 0; }
+.hs-ex-trick { display: grid; grid-template-columns: 120px 1fr; align-items: center; gap: 16px; margin: 22px 0 6px; padding: 16px; border-radius: 18px; background: #faf9f7; box-shadow: 0 0 0 1px var(--hs-line); }
+.hs-ex-trick img { width: 120px; height: 100px; object-fit: contain; }
+body.einfach .hs .hs-ex-trick .hs-ex-label { margin-top: 0; }
+body.einfach .hs .hs-ex-trick p:last-child { margin: 0; }
+.hs-example > .hs-link { display: inline-block; margin-top: 8px; padding-left: 0; }
+.hs-ex-try { display: grid; justify-items: center; gap: 4px; margin: 26px auto 0 !important; }
+.hs-ex-try .hs-quiet { margin: 0 !important; }
+.hs-btn-light { background: #fff; color: var(--hs-purple) !important; box-shadow: inset 0 0 0 2px var(--hs-purple); }
+.hs-btn-light:hover { background: var(--hs-lav); }
+
+.hs-tricks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; list-style: none; }
+.hs-trick { display: grid; grid-template-rows: 160px auto; height: 100%; border-radius: 20px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px var(--hs-line); }
+.hs-trick:hover { box-shadow: 0 0 0 2px var(--hs-purple); }
+.hs-trick:focus-visible { outline: 3px solid #7c65d3; outline-offset: 3px; }
+body.einfach .hs .hs-trick, body.einfach .hs .hs-trick * { color: inherit; text-decoration: none; }
+body.einfach .hs .hs-trick img { width: 100%; height: 160px; object-fit: contain; padding: 14px; background: #faf9f7; }
+.hs-trick > span { display: grid; gap: 4px; padding: 16px 18px 20px; }
+.hs-trick strong { font-size: 1.1875rem; }
+body.einfach .hs .hs-trick span span { color: var(--hs-muted); }
+.hs-center { margin: 20px 0 0 !important; text-align: center; }
+
+.hs-voice { display: flex; flex-direction: column; }
+body.einfach .hs .hs-voice-img { display: block; width: 100%; height: 150px; margin: 0 0 14px; object-fit: contain; }
+.hs-voice-mini { display: grid; grid-template-columns: 96px 1fr; column-gap: 16px; align-items: center; }
+body.einfach .hs .hs-voice-mini .hs-voice-img { grid-row: span 2; width: 96px; height: 96px; margin: 0; }
+.hs-voice-mini:not(:has(img)) { display: block; }
+body.einfach .hs .hs-plan-day { margin: 4px 0 0; color: var(--hs-green); font-size: 1rem !important; font-weight: 700; }
+
+@media (max-width: 760px) {
+  .hs-example { padding: 18px; border-radius: 20px; }
+  .hs-ex-head { grid-template-columns: 96px 1fr; gap: 12px; }
+  .hs-ex-head img { width: 96px; height: 110px; }
+  body.einfach .hs .hs-ex-says { font-size: 1.1875rem !important; }
+  .hs-ex-trick { grid-template-columns: 84px 1fr; gap: 12px; padding: 12px; }
+  .hs-ex-trick img { width: 84px; height: 84px; }
+  .hs-tricks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .hs-trick { grid-template-rows: 116px auto; }
+  body.einfach .hs .hs-trick img { height: 116px; padding: 10px; }
+  .hs-trick > span { padding: 12px 14px 16px; }
+  body.einfach .hs .hs-trick span span { font-size: 1rem !important; }
+  body.einfach .hs .hs-voice-img { height: 130px; }
+}
+.hs-trick > span, .hs-case > span { align-content: start; }
+
+/* 28. Nov (2): größere Schrift auf dem Computer und Bewegung beim Scrollen. */
+@media (min-width: 761px) {
+  body.einfach .hs p, body.einfach .hs li, body.einfach .hs summary { font-size: 1.3125rem; }
+  body.einfach .hs h3 { font-size: 1.5rem !important; }
+  body.einfach .hs h2, body.einfach .hs-more-title { font-size: clamp(2rem, 3.6vw, 2.75rem) !important; }
+  body.einfach .hs .hs-sub { font-size: 1.375rem; }
+  .hs-steps img { width: min(320px, 70vw); }
+  body.einfach .hs .hs-steps h3 { font-size: 1.875rem !important; }
+  body.einfach .hs .hs-steps p:not(.hs-step-no) { font-size: 1.4375rem; }
+  body.einfach .hs .hs-step-no { font-size: 1.0625rem !important; }
+  body.einfach .hs .hs-ex-says { font-size: 1.5rem !important; }
+  body.einfach .hs .hs-case strong, body.einfach .hs .hs-trick strong { font-size: 1.3125rem; }
+  body.einfach .hs .hs-case span span, body.einfach .hs .hs-trick span span { font-size: 1.125rem; }
+}
+@media (max-width: 760px) {
+  body.einfach .hs p, body.einfach .hs li, body.einfach .hs summary { font-size: 1.25rem; }
+  body.einfach .hs .hs-steps h3 { font-size: 1.4375rem !important; }
+}
+
+html.hs-anim [data-hs-reveal] { opacity: 0; transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--hs-i, 0) * 120ms); }
+html.hs-anim [data-hs-reveal="up"] { transform: translateY(28px); }
+html.hs-anim [data-hs-reveal="pop"] { transform: translateY(18px) scale(.94); }
+html.hs-anim [data-hs-reveal="side"] img { transform: translateX(-40px) rotate(-2deg); transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
+html.hs-anim .hs-steps li:nth-child(even)[data-hs-reveal="side"] img { transform: translateX(40px) rotate(2deg); }
+html.hs-anim [data-hs-reveal="side"] > div { transform: translateY(20px); transition: transform .8s ease .15s; }
+html.hs-anim [data-hs-reveal].is-in { opacity: 1; transform: none; }
+html.hs-anim [data-hs-reveal="side"].is-in img, html.hs-anim [data-hs-reveal="side"].is-in > div { transform: none; }
+/* Handy-Bilder schweben leicht, nachdem sie hereingeglitten sind. */
+html.hs-anim .hs-steps li.is-in img { animation: hs-float 6s ease-in-out 1s infinite; }
+html.hs-anim .hs-steps li:nth-child(2).is-in img { animation-delay: 2s; }
+html.hs-anim .hs-steps li:nth-child(3).is-in img { animation-delay: 3s; }
+@keyframes hs-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+/* Zeichnungen wackeln kurz, wenn die Karte erscheint, und heben sich beim Zeigen leicht. */
+html.hs-anim .is-in > .hs-case img, html.hs-anim .is-in > .hs-trick img, html.hs-anim .hs-voice.is-in .hs-voice-img, html.hs-anim .hs-final img.is-in { animation: hs-wiggle 1.1s ease .5s both; }
+@keyframes hs-wiggle { 0% { rotate: 0deg; } 25% { rotate: -3deg; } 55% { rotate: 2.5deg; } 80% { rotate: -1deg; } 100% { rotate: 0deg; } }
+.hs-case img, .hs-trick img { transition: scale .35s ease; }
+.hs-case:hover img, .hs-trick:hover img { scale: 1.06; }
+/* Beispiel-Antwort: Sätze erscheinen nacheinander wie Nachrichten. */
+html.hs-anim .hs-example.is-playing .hs-ex-says, html.hs-anim .hs-example.is-playing .hs-ex-phrases li, html.hs-anim .hs-example.is-playing .hs-ex-trick { animation: hs-bubble .55s cubic-bezier(.2, .8, .2, 1.2) both; }
+html.hs-anim .hs-example.is-playing .hs-ex-phrases li:nth-child(1) { animation-delay: .5s; }
+html.hs-anim .hs-example.is-playing .hs-ex-phrases li:nth-child(2) { animation-delay: 1.1s; }
+html.hs-anim .hs-example.is-playing .hs-ex-phrases li:nth-child(3) { animation-delay: 1.7s; }
+html.hs-anim .hs-example.is-playing .hs-ex-trick { animation-delay: 2.3s; }
+html.hs-anim .hs-example.is-playing .hs-ex-head img { animation: hs-wiggle 1.1s ease .2s both; }
+@keyframes hs-bubble { from { opacity: 0; transform: translateY(14px) scale(.96); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  html.hs-anim [data-hs-reveal] { opacity: 1 !important; transform: none !important; }
+  html.hs-anim * { animation: none !important; transition: none !important; }
+}
+
+/* 28. Nov (3): Demo-Handys statt Bildschirmfotos. */
+.hs-phone { justify-self: center; position: relative; width: min(320px, 78vw); aspect-ratio: 9 / 18.5; padding: 12px; border-radius: 46px; background: #1f1b2e;
+  box-shadow: 0 0 0 2px #3a3550, 0 30px 60px -28px rgba(31, 27, 46, .55); }
+.hs-ph-bar { position: absolute; inset: 12px 12px auto; z-index: 2; display: flex; align-items: center; justify-content: space-between; height: 40px; padding: 0 26px; color: #1f1b2e; font-size: 13px; font-weight: 700; }
+.hs-ph-island { width: 92px; height: 26px; border-radius: 999px; background: #1f1b2e; }
+.hs-ph-icons { font-size: 9px; letter-spacing: 1px; }
+.hs-ph-screen { display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 54px 16px 16px; overflow: hidden; border-radius: 36px; background: #f7f6fb; text-align: left; }
+body.einfach .hs .hs-ph-screen p { margin: 0; font-size: 15px; line-height: 1.35; }
+body.einfach .hs .hs-ph-title { font-size: 22px !important; font-weight: 800; line-height: 1.2 !important; color: #1f1b2e; }
+body.einfach .hs .hs-ph-head { text-align: center; font-size: 14px !important; font-weight: 700; color: #1f1b2e; }
+.hs-ph-input { min-height: 104px; padding: 12px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 2px var(--hs-purple); }
+body.einfach .hs .hs-ph-field { display: inline; font-size: 16px !important; color: #1f1b2e; }
+.hs-ph-caret { display: inline-block; width: 2px; height: 18px; margin-left: 1px; vertical-align: -3px; background: var(--hs-purple); animation: hs-caret 1s steps(1) infinite; }
+@keyframes hs-caret { 50% { opacity: 0; } }
+body.einfach .hs .hs-ph-small { font-size: 13px !important; color: var(--hs-muted); }
+.hs-ph-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.hs-ph-chips span { padding: 6px 10px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--hs-line); color: var(--hs-purple); font-size: 12.5px; font-weight: 600; }
+body.einfach .hs .hs-ph-btn { margin-top: auto; padding: 13px; border-radius: 14px; background: var(--hs-purple); color: #fff; text-align: center; font-weight: 700; font-size: 16px !important;
+  opacity: .45; transition: opacity .3s, transform .2s; }
+body.einfach .hs .hs-ph-btn.is-shown { opacity: 1; }
+.hs-ph-btn.is-pressed { animation: hs-press .5s ease .2s; }
+@keyframes hs-press { 50% { transform: scale(.95); } }
+body.einfach .hs .hs-ph-btn-light { margin-top: 0; background: #fff; color: var(--hs-purple); box-shadow: inset 0 0 0 2px var(--hs-purple); opacity: 0; }
+body.einfach .hs .hs-ph-label { font-size: 12.5px !important; font-weight: 700; color: var(--hs-muted); }
+body.einfach .hs .hs-ph-heard { align-self: flex-start; padding: 10px 14px; border-radius: 16px 16px 16px 4px; background: #fff; box-shadow: 0 0 0 1px var(--hs-line); font-weight: 700; font-size: 16px !important; }
+.hs-ph-card { display: grid; gap: 6px; padding: 14px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px var(--hs-line), 0 8px 18px -12px rgba(31, 27, 46, .3); }
+body.einfach .hs .hs-ph-say { font-weight: 700; font-size: 16px !important; color: #1f1b2e; min-height: 1.35em; }
+.hs-ph-card.is-old { opacity: .55; }
+.hs-ph-screen .hs-ph-card:not(.is-old), .hs-ph-mine, .hs-ph-dots, .hs-ph-btn-light { opacity: 0; transform: translateY(10px); transition: opacity .4s ease, transform .4s ease; }
+.hs-ph-screen .is-shown { opacity: 1 !important; transform: none !important; }
+body.einfach .hs .hs-ph-mine { align-self: flex-end; max-width: 80%; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: var(--hs-purple); color: #fff; font-size: 15px !important; }
+.hs-ph-dots { display: flex !important; gap: 5px; align-self: flex-start; padding: 10px 14px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px var(--hs-line); }
+.hs-ph-dots span { width: 7px; height: 7px; border-radius: 50%; background: var(--hs-purple); animation: hs-dot 1s ease-in-out infinite; }
+.hs-ph-dots span:nth-child(2) { animation-delay: .15s; } .hs-ph-dots span:nth-child(3) { animation-delay: .3s; }
+@keyframes hs-dot { 0%, 100% { opacity: .3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
+.hs-ph-screen .hs-ph-dots:not(.is-shown) { display: none !important; }
+.hs-ph-screen .hs-ph-mine:not(.is-shown) { display: none; }
+.hs-ph-chat { display: flex; align-items: center; gap: 8px; margin-top: auto; padding: 8px 8px 8px 14px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--hs-line); }
+body.einfach .hs .hs-ph-chat-field { flex: 1; min-height: 1.35em; font-size: 15px !important; color: #1f1b2e; }
+.hs-ph-send { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--hs-purple); color: #fff; font-weight: 800; }
+html.hs-anim .hs-steps li.is-in .hs-phone { animation: hs-float 6s ease-in-out 1s infinite; }
+html.hs-anim [data-hs-reveal="side"] .hs-phone { transform: translateX(-40px) rotate(-2deg); transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
+html.hs-anim .hs-steps li:nth-child(even)[data-hs-reveal="side"] .hs-phone { transform: translateX(40px) rotate(2deg); }
+html.hs-anim [data-hs-reveal="side"].is-in .hs-phone { transform: none; }
+.hs-steps li:nth-child(even) .hs-phone { order: 2; }
+@media (max-width: 760px) { .hs-steps li:nth-child(even) .hs-phone { order: 0; } .hs-phone { width: min(290px, 76vw); } }
+html.hs-anim .hs-steps li:nth-child(n)[data-hs-reveal="side"].is-in .hs-phone, html.hs-anim .hs-steps li:nth-child(n)[data-hs-reveal="side"].is-in img { transform: none; }
+/* Demo-Handys: feste kleine Schrift, auch gegen die großen Seitenregeln. */
+body.einfach .hs .hs-ph-next { font-size: 14px !important; line-height: 1.35 !important; color: #3d3a4a; }
+body.einfach .hs .hs-ph-chips span { font-size: 12.5px !important; line-height: 1.3 !important; }
+/* Daniel, 28. Nov: erster Bildschirm für Erstbesucher (60+). Ruhig, wenig Text, großer beschrifteter Knopf unter dem Feld. */
+html.home-b body.einfach #translator-form .translator-input-row { padding: 0 12px 12px; }
+html.home-b body.einfach #translator-form #translator-input { min-height: 96px; padding: 18px 12px 10px; }
+html.home-b body.einfach #translator-form .translator-input-row .button {
+  position: static; display: flex; width: 100% !important; height: 60px; min-height: 60px; gap: 10px; padding: 0 20px; border-radius: 16px;
+  font-size: 1.25rem !important; font-weight: 700; line-height: 1.2;
+}
+html.home-b body.einfach #translator-form .translator-input-row .button::before { content: none; }
+html.home-b body.einfach #translator-form .translator-input-row .button > span { display: inline !important; font-size: 1.25rem !important; }
+html.home-b body.einfach #translator-form .translator-input-row .button::after {
+  content: "" !important; display: block; width: 22px; height: 22px; background: #fff;
+  -webkit-mask: var(--e-send-arrow) center / contain no-repeat; mask: var(--e-send-arrow) center / contain no-repeat; transform: rotate(90deg);
+}
+html.home-b body.einfach[data-translator-input-position="top"] #translator-form .translator-form-intro { margin: 0 0 16px !important; font-size: 1.25rem !important; line-height: 1.45 !important; color: var(--e-text, #1f1d29) !important; }
+html.home-b body.einfach[data-translator-input-position="top"] #translator-form .translator-privacy,
+html.home-b body.einfach[data-translator-input-position="top"] #translator-form .translator-privacy * { font-size: .6875rem !important; line-height: 1.35 !important; }
+html.home-b body.einfach[data-translator-input-position="top"] #translator-form .translator-privacy { margin: 8px 0 0 !important; text-align: center; }
+html.home-b body.einfach .home-situations { margin-top: 28px; }
+html.home-b body.einfach .e-home h1 { text-wrap: balance; }
+/* Daniel, 28. Nov: am Computer ist der Knopf über die ganze Breite zu breit. Ab 720 px schmal und rechts im Feld. */
+@media (min-width: 720px) {
+  html.home-b body.einfach #translator-form .translator-input-row .button { width: auto !important; min-width: 260px; margin-left: auto; padding: 0 32px; }
+}
+/* Hinweis auf die iPhone-App im Preis- und Schlussblock (Daniel, 28. Nov). */
+.hs-app { display: flex; align-items: center; gap: 14px; max-width: 600px; margin: 28px auto 0; padding: 14px 16px; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px var(--hs-line, #e4e1ea); color: var(--hs-ink, #1f1b2e); text-align: left; text-decoration: none; }
+.hs-app:hover { box-shadow: 0 0 0 2px var(--hs-purple, #47408c); }
+.hs-app img { flex: 0 0 56px; width: 56px; height: 56px; border-radius: 13px; }
+.hs-app-text { display: grid; gap: 2px; flex: 1 1 auto; min-width: 0; }
+body.einfach .hs .hs-app-text strong { font-size: 1.125rem !important; line-height: 1.3 !important; }
+body.einfach .hs .hs-app-text span { font-size: .9375rem !important; line-height: 1.35 !important; color: var(--hs-muted, #5b5668); }
+body.einfach .hs .hs-app-btn { flex: 0 0 auto; padding: 10px 16px; border-radius: 999px; background: #111; color: #fff; font-size: .9375rem !important; font-weight: 700; white-space: nowrap; }
+@media (max-width: 520px) { .hs-app { flex-wrap: wrap; } body.einfach .hs .hs-app-btn { flex: 1 1 100%; text-align: center; padding: 12px 16px; } }
+.hs-final .hs-app { margin-top: 24px; }
+body.einfach .hs .hs-app, body.einfach .hs .hs-app * { text-decoration: none !important; }
+/* Mehr Kaufstellen (Daniel, 28. Nov): kleiner Knopf unter Schritten, Beispielen, Stimmen; Kauf-Block unter jeder Antwort. */
+.hs-mini-cta { display: grid; justify-items: center; gap: 8px; max-width: 600px; margin: 36px auto 0; text-align: center; }
+.hs-mini-cta .hs-btn { width: 100%; }
+body.einfach .hs-mini-cta .hs-note, body.einfach .hs-answer-buy .hs-note { margin: 0 !important; font-size: .9375rem !important; color: #5b5668; }
+.hs-answer-buy { --hs-purple: #47408c; --hs-purple-dark: #362f6e; --hs-ink: #1f1b2e; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; box-sizing: border-box; max-width: 100%; gap: 8px; margin: 28px 0 8px; padding: 22px 18px; border-radius: 22px; background: #fff; box-shadow: 0 0 0 2px var(--hs-purple), 0 14px 30px -20px rgba(31, 27, 46, .45); text-align: center; }
+body.einfach .hs-answer-buy .hs-answer-buy-kicker { margin: 0 !important; color: var(--hs-purple); font-size: .9375rem !important; font-weight: 700; }
+body.einfach .hs-answer-buy h3 { margin: 0 !important; font-size: 1.375rem !important; line-height: 1.25 !important; text-wrap: balance; }
+body.einfach .hs-answer-buy .hs-answer-buy-price { display: grid; justify-items: center; gap: 2px; margin: 4px 0 0 !important; font-size: 1.0625rem !important; }
+body.einfach .hs-answer-buy .hs-answer-buy-price strong { font-size: 1.375rem; }
+body.einfach .hs-answer-buy .hs-plan-day { margin: 0 !important; font-size: .9375rem !important; color: #1f6b3f; font-weight: 600; }
+.hs-answer-buy .hs-btn { width: 100%; max-width: 420px; margin-top: 6px; box-sizing: border-box; }
+.hs-answer-buy > * { max-width: 100%; min-width: 0; }
+body.einfach .hs-answer-buy .hs-answer-buy-seal { display: inline-flex; align-items: center; gap: 8px; margin: 2px 0 0 !important; font-size: .9375rem !important; font-weight: 600; }
+.hs-answer-buy .hs-ico { width: 22px; height: 22px; color: #1f6b3f; }
+.hs-answer-buy .hs-ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.hs-answer-buy .hs-answer-buy-price strong, .hs-answer-buy .hs-answer-buy-price span { white-space: nowrap; }
+/* Kauf-Block unter der Antwort: Knopf direkt unter dem Nutzen, Preis klein darunter (Daniel 28 Nov). */
+body.einfach .hs-answer-buy h3 { margin: 0 0 4px !important; }
+body.einfach .hs-answer-buy .hs-answer-buy-list { display: grid; gap: 8px; margin: 0 0 6px !important; padding: 0 !important; list-style: none; text-align: left; justify-self: center; }
+body.einfach .hs-answer-buy .hs-answer-buy-list li { display: flex; align-items: center; gap: 10px; margin: 0 !important; padding: 0 !important; font-size: 1.0625rem !important; line-height: 1.35; color: var(--hs-ink); }
+body.einfach .hs-answer-buy .hs-answer-buy-list li::before { content: none !important; }
+.hs-answer-buy .hs-answer-buy-list .hs-ico { flex: 0 0 26px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: #e7f4ec; color: #1f6b3f; }
+.hs-answer-buy .hs-answer-buy-list .hs-ico svg { width: 16px; height: 16px; stroke-width: 2.6; }
+.hs-answer-buy .hs-answer-buy-voice { display: flex; align-items: center; gap: 12px; margin: 10px 0 0; padding: 12px 14px; border-radius: 16px; background: #f6f4fb; text-align: left; width: 100%; box-sizing: border-box; }
+.hs-answer-buy .hs-answer-buy-voice img { flex: 0 0 56px; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; background: #fff; }
+body.einfach .hs-answer-buy .hs-answer-buy-voice blockquote { margin: 0 !important; padding: 0 !important; border: 0 !important; font-size: .9375rem !important; line-height: 1.4 !important; color: var(--hs-ink); font-style: normal; }
+body.einfach .hs-answer-buy .hs-answer-buy-voice figcaption { margin-top: 4px; font-size: .8125rem !important; font-weight: 600; color: #5b5668; }
+body.einfach .hs-answer-buy .hs-note { font-size: .875rem !important; line-height: 1.4 !important; }
+body.einfach .hs-answer-buy .hs-answer-buy-seal { font-size: .875rem !important; color: #3d3850; }
+body.einfach .hs-answer-buy .hs-answer-buy-voice blockquote { font-weight: 500 !important; }
+/* Apple Pay auf allen Jahres-Knöpfen: Hülle so breit wie der Knopf vorher. */
+.hs-mini-cta > .hs-cta-wrap, .hs-answer-buy > .hs-cta-wrap { width: 100%; }
+.hs-answer-buy > .hs-cta-wrap { max-width: 420px; }
+.hs-answer-buy > .hs-cta-wrap .hs-btn { max-width: none; }
+.hs-ap-alt[hidden] { display: none !important; }
+body.einfach .hs-ap-alt { font-size: .9375rem !important; line-height: 1.4 !important; }
+
+/* Kassen-Fenster (abo/kasse.js) auf /de/ und /en/. Die Regeln standen nur in abo/abo.css und hilfe/hilfe.css. Ohne sie lag das
+   Fenster ungestaltet am Seitenende und die Seite sprang beim Kauf-Tipp dorthin (Test 28. Nov 2026). */
+.start-noscroll { overflow: hidden; }
+.kasse { position: fixed; inset: 0; z-index: 200; display: flex; align-items: flex-end; justify-content: center; background: rgba(28, 27, 31, .45); }
+.kasse-card { box-sizing: border-box; width: 100%; max-width: 560px; max-height: 94vh; overflow-y: auto; background: #f6f5f2; color: #1c1b1f;
+  border-radius: 20px 20px 0 0; padding: 18px 16px calc(18px + env(safe-area-inset-bottom, 0px)); font-size: 1rem; line-height: 1.45; text-align: left; }
+.kasse-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 10px; }
+.kasse-head h2 { margin: 0; font-size: 1.125rem; line-height: 1.3; }
+.kasse-head h2:focus { outline: none; }
+.kasse-close { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #ece9f7; color: #47408c; font-size: 1.75rem; line-height: 1; cursor: pointer; }
+.kasse-loading { margin: 0 0 14px; color: #55525e; }
+.kasse-help { display: block; margin-top: 14px; text-align: center; color: #55525e; }
+.kasse-card .abo-error { margin: 0 0 12px; color: #b3261e; font-weight: 700; }
+.kasse-card .abo-error[hidden], .kasse-loading[hidden] { display: none; }
+.kasse-card .abo-muted { font-size: .875rem; overflow-wrap: anywhere; margin: 12px 0; color: #55525e; }
+.kasse-card .abo-button { box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; border: 0;
+  border-radius: 999px; background: #47408c; color: #fff; font: inherit; font-size: 1.0625rem; font-weight: 700; text-decoration: none; cursor: pointer; margin-top: 12px; }
+@media (min-width: 640px) { .kasse { align-items: center; } .kasse-card { border-radius: 20px; } }
+
+/* Einwilligungs-Fenster auf dem Handy flacher (29. Nov 2026): nur Frage, zwei Zeilen Text, zwei gleich große Knöpfe.
+   „Ganzen Text lesen“ klappt den vollen Text auf. Ablehnen und Erlauben sehen gleich aus (keine Lenkung). */
+.hs-consent-links { display: none; }
+@media (max-width: 600px) {
+  body.einfach .consent-banner.hs-consent-short { gap: 6px; padding: 12px 14px; }
+  body.einfach .hs-consent-short .consent-copy strong { display: block; line-height: 1.3; }
+  body.einfach .hs-consent-short:not(.is-open) .consent-copy > p:not(.hs-consent-links) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  body.einfach .hs-consent-short:not(.is-open) .consent-copy > p:not(.hs-consent-links) a { display: none; }
+  body.einfach .hs-consent-short .hs-consent-links { display: flex; flex-wrap: wrap; gap: 0 20px; align-items: center; margin: 2px 0 0; font-size: var(--e-small) !important; }
+  body.einfach .hs-consent-short.is-open .hs-consent-links a { display: none; }
+  body.einfach .hs-consent-short .hs-consent-more { min-height: 36px; padding: 0; background: none; border: 0; color: var(--e-purple, #47408c); font: inherit; font-size: var(--e-small) !important; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  body.einfach .hs-consent-short .hs-consent-links a { display: inline-flex; align-items: center; min-height: 36px; font-size: var(--e-small) !important; }
+  body.einfach .hs-consent-short .consent-actions { grid-template-columns: 1fr 1fr; }
+  body.einfach .hs-consent-short .consent-button { min-height: 48px; }
+  body.einfach .hs-consent-short .consent-choose { min-height: 36px; margin-top: -2px; }
+}
