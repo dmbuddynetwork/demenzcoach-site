@@ -29,3 +29,10 @@ jobs:
         run: node scripts/validate-seo.mjs .
       - name: "Spinoff-Framework: Marken und Kern-Fallbacks prüfen"
         run: node framework/brand-check.mjs
+      - name: "Spinoff-Worker: bauen und Schnelltest"
+        env:
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          (cd spinoff && npx --yes wrangler@4 dev --local --port 8899 > /tmp/spinoff-dev.log 2>&1 &)
+          for i in $(seq 1 60); do curl -s -o /dev/null http://localhost:8899/ && break; sleep 2; done
+          SPINOFF_URL=http://localhost:8899 node framework/spinoff-smoke.mjs || (tail -40 /tmp/spinoff-dev.log; exit 1)

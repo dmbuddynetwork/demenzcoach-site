@@ -1,0 +1,161 @@
+// Spinoff-Worker (Spinoff-Framework Schritt 3, Daniel 3. Dez 2026: „Spinoffs zuerst, SaaS-fähig“).
+// Eine Worker-Instanz bedient alle Spinoff-Domains. Die Marke kommt aus der Domain (brands/<id>/brand.json).
+// dementiacoachapp.com läuft NICHT hierüber, sondern weiter über ../cloudflare-worker.js.
+//
+// Drei Arten von Antworten:
+// 1. Vorlagen (templates/*.html) mit Marken-Werten gefüllt: Startseite, Angebot, Impressum, 404, robots.txt.
+// 2. Gemeinsame Kern-Seiten aus dem Repo (Kündigen, Widerruf, Garantie, Konto, Datenschutz, Nutzungsbedingungen)
+//    mit Marken-Umschreibung: Name, Domain, Kontakt, Portal-Link, Farben, SITE_BRAND.
+// 3. Gemeinsame Kern-Skripte und -Stile (Kasse, Anmeldung, KI-Client) unverändert aus dem Repo.
+// Alles andere (Demenz-Inhalte) gibt es auf Spinoff-Domains nicht: 404.
+import { BRANDS } from "./brands.js";
+import layoutTemplate from "./templates/layout.html";
+import homeTemplate from "./templates/home.html";
+import offerTemplate from "./templates/angebot.html";
+import imprintTemplate from "./templates/impressum.html";
+import notFoundTemplate from "./templates/404.html";
+
+const byHost = new Map();
+for (const brand of BRANDS) {
+  for (const host of [brand.domain, `www.${brand.domain}`, ...(brand.previewHosts || [])]) byHost.set(host, brand);
+}
+
+// Vorschau ohne eigene Domain (workers.dev, localhost): ?marke=<id> wählt die Marke und merkt sie im Cookie.
+export function brandFor(url, cookieHeader = "") {
+  const exact = byHost.get(url.hostname);
+  const preview = url.hostname.endsWith(".workers.dev") || url.hostname === "localhost" || url.hostname === "127.0.0.1";
+  if (!preview) return exact || null;
+  const wanted = url.searchParams.get("marke") || /(?:^|;\s*)marke=([a-z0-9-]+)/u.exec(cookieHeader)?.[1];
+  return BRANDS.find((brand) => brand.id === wanted) || exact || BRANDS[0] || null;
+}
+
+// Gemeinsame Kern-Dateien, die Spinoffs unverändert bekommen.
+const CORE_ASSET = /^\/(?:abo\/[a-z0-9-]+\.(?:js|css)|demenz-uebersetzer\/translator-ai\.js|core\/spinoff\/[a-z0-9-]+\.(?:js|css|svg))$/u;
+// Gemeinsame Kern-Seiten mit Marken-Umschreibung. Schlüssel = Adresse auf der Spinoff-Domain, Wert = Datei im Repo.
+const CORE_PAGES = {
+  "/abo/kuendigen.html": "/abo/kuendigen.html",
+  "/abo/kuendigung-bestaetigen.html": "/abo/kuendigung-bestaetigen.html",
+  "/abo/widerruf.html": "/abo/widerruf.html",
+  "/abo/garantie.html": "/abo/garantie.html",
+  "/abo/konto.html": "/abo/konto.html",
+  "/abo/email-link.html": "/abo/email-link.html",
+  "/datenschutz.html": "/datenschutz.html",
+  "/nutzungsbedingungen.html": "/nutzungsbedingungen.html"
+};
+
+const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/gu, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const lookup = (context, key) => key.split(".").reduce((node, part) => (node == null ? undefined : node[part]), context);
+// {{a.b}} = Text (escaped), {{{a.b}}} = fertiges HTML aus diesem Worker.
+export function fill(template, context) {
+  return template
+    .replace(/\{\{\{\s*([\w.]+)\s*\}\}\}/gu, (_, key) => String(lookup(context, key) ?? ""))
+    .replace(/\{\{\s*([\w.]+)\s*\}\}/gu, (_, key) => escapeHTML(lookup(context, key)));
+}
+
+// Öffentliche Marken-Werte für den Browser (window.SITE_BRAND). Nur was ohnehin öffentlich ist.
+export function publicBrand(brand) {
+  const { id, status, name, domain, origin, languages, defaultLanguage, contact, theme, pricing, backend, firebaseWeb, stripe, app, analytics, storagePrefix } = brand;
+  return { id, status, name, domain, origin, languages, defaultLanguage, contact, theme, pricing, backend, firebaseWeb, stripe, app, analytics, storagePrefix };
+}
+const brandScript = (brand) => `<script>window.SITE_BRAND=${JSON.stringify(publicBrand(brand)).replace(/</gu, "\\u003c")};</script>`;
+
+const themeStyle = (theme = {}) => {
+  const map = { background: ["--bg", "--paper"], card: ["--card"], text: ["--ink", "--text"], muted: ["--muted", "--ink-2"], line: ["--line"],
+    primary: ["--primary", "--purple"], primaryDark: ["--primary-dark", "--purple-dark"], primarySoft: ["--primary-soft", "--lav"], success: ["--success"], danger: ["--danger", "--error"] };
+  const lines = Object.entries(map).flatMap(([key, names]) => (/^#[0-9a-f]{6}$/iu.test(theme[key] || "") ? names.map((name) => `${name}:${theme[key]}`) : []));
+  return `<style>:root{${lines.join(";")}}</style>`;
+};
+
+const draftBanner = (brand) => brand.status === "live" ? ""
+  : `<div class="sp-draft" role="note">Testseite: keine echten Käufe. Texte und Rechtliches sind Entwurf.</div>`;
+
+const list = (items, render) => (items || []).map(render).join("");
+
+function context(brand, extra = {}) {
+  const t = brand.texts || {};
+  const year = new Date().getUTCFullYear();
+  return {
+    brand, t, year,
+    name: brand.name?.de || brand.id,
+    lang: brand.defaultLanguage || "de",
+    priceYearlyFirst: brand.pricing?.yearly?.firstYear || brand.pricing?.yearly?.regular,
+    priceYearly: brand.pricing?.yearly?.regular,
+    priceMonthly: brand.pricing?.monthly?.regular,
+    examplesHTML: list(t.examples, (text) => `<li><button type="button" class="sp-example">${escapeHTML(text)}</button></li>`),
+    benefitsHTML: list(t.benefits, (text) => `<li>${escapeHTML(text)}</li>`),
+    faqHTML: list(t.faq, ([q, a]) => `<details class="sp-faq"><summary>${escapeHTML(q)}</summary><p>${escapeHTML(a)}</p></details>`),
+    portalHTML: brand.stripe?.portalLoginURL ? `<a href="${escapeHTML(brand.stripe.portalLoginURL)}">Abo verwalten</a>` : "",
+    ...extra
+  };
+}
+
+function page(brand, { title, description, body, status = 200, extraHead = "" }) {
+  const ctx = context(brand, { title, description });
+  const html = fill(layoutTemplate, {
+    ...ctx,
+    robots: brand.status === "live" ? "index,follow" : "noindex,nofollow",
+    headHTML: themeStyle(brand.theme) + brandScript(brand) + extraHead,
+    draftHTML: draftBanner(brand),
+    bodyHTML: fill(body, ctx)
+  });
+  return new Response(html, { status, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=60", "X-Robots-Tag": brand.status === "live" ? "all" : "noindex" } });
+}
+
+// Kern-Seite aus dem Repo holen und auf die Marke umschreiben.
+export function rewriteCorePage(html, brand) {
+  const name = brand.name?.de || brand.id;
+  const replacements = [
+    [/https:\/\/billing\.stripe\.com\/p\/login\/[A-Za-z0-9]+/gu, brand.stripe?.portalLoginURL || "/abo/kuendigen.html"],
+    [/demenzcoachapp@gmail\.com|debby@dementiacoachapp\.com/gu, brand.contact?.email || ""],
+    [/https:\/\/(?:www\.)?dementiacoachapp\.com/gu, brand.origin],
+    [/dementiacoachapp\.com/gu, brand.domain],
+    [/Demenz Coach|Dementia Coach/gu, name],
+    [/DEMENZ COACH/gu, name.toUpperCase()],
+    [/href="\/de\/"/gu, 'href="/"'],
+    [/\/assets\/lovable-logo\.jpg/gu, "/core/spinoff/logo.svg"]
+  ];
+  let out = html;
+  for (const [pattern, value] of replacements) out = out.replace(pattern, value);
+  // SITE_BRAND vor allen Skripten, Farben am Ende des Kopfs (gewinnen gegen abo.css).
+  const head = brandScript(brand) + (brand.status === "live" ? "" : '<meta name="robots" content="noindex,nofollow">');
+  out = out.replace(/<head([^>]*)>/iu, `<head$1>${head}`);
+  out = out.replace(/<\/head>/iu, `${themeStyle(brand.theme)}</head>`);
+  if (brand.status !== "live") out = out.replace(/<body([^>]*)>/iu, `<body$1><div class="sp-draft" role="note" style="background:#fff4d6;color:#6b4a00;padding:8px 16px;text-align:center;font:600 15px/1.4 system-ui">Testseite: keine echten Käufe. Texte und Rechtliches sind Entwurf.</div>`);
+  return out;
+}
+
+async function corePage(request, env, brand, file) {
+  const assetURL = new URL(file, request.url);
+  const response = await env.ASSETS.fetch(new Request(assetURL, { headers: request.headers }));
+  if (!response.ok) return response;
+  return new Response(rewriteCorePage(await response.text(), brand), {
+    status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=60" }
+  });
+}
+
+export async function handle(request, env) {
+  const url = new URL(request.url);
+  const brand = brandFor(url, request.headers.get("Cookie") || "");
+  if (!brand) return new Response("Unbekannte Domain", { status: 404 });
+  if (url.hostname === `www.${brand.domain}`) return Response.redirect(`${brand.origin}${url.pathname}${url.search}`, 301);
+  if (!["GET", "HEAD"].includes(request.method)) return new Response("Methode nicht erlaubt", { status: 405 });
+
+  let response;
+  const path = url.pathname;
+  if (CORE_ASSET.test(path)) return env.ASSETS.fetch(request);
+  if (CORE_PAGES[path]) response = await corePage(request, env, brand, CORE_PAGES[path]);
+  else if (path === "/" || path === "/index.html") response = page(brand, { title: `${brand.texts?.headline || brand.name.de} | ${brand.name.de}`, description: brand.texts?.subline || brand.topic?.de, body: homeTemplate });
+  else if (path === "/angebot/" || path === "/angebot") response = page(brand, { title: `Angebot | ${brand.name.de}`, description: brand.texts?.offerHeadline, body: offerTemplate });
+  else if (path === "/impressum.html") response = page(brand, { title: `Impressum | ${brand.name.de}`, description: `Impressum von ${brand.name.de}`, body: imprintTemplate });
+  else if (path === "/robots.txt") response = new Response(brand.status === "live" ? `User-agent: *\nAllow: /\n` : `User-agent: *\nDisallow: /\n`, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+  else response = page(brand, { title: `Seite nicht gefunden | ${brand.name.de}`, description: "", body: notFoundTemplate, status: 404 });
+
+  const wanted = url.searchParams.get("marke");
+  if (wanted && wanted === brand.id) {
+    response = new Response(response.body, response);
+    response.headers.append("Set-Cookie", `marke=${brand.id}; Path=/; Max-Age=86400; SameSite=Lax; Secure`);
+  }
+  return response;
+}
+
+export default { fetch: handle };

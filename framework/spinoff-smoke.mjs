@@ -1,0 +1,36 @@
+#!/usr/bin/env node
+// Schnelltest des Spinoff-Workers gegen einen laufenden Server.
+//   cd spinoff && npx wrangler dev --local --port 8899   (zweites Terminal:)
+//   SPINOFF_URL=http://localhost:8899 node framework/spinoff-smoke.mjs
+// Prüft je Marke aus spinoff/brands.js: Seiten antworten, Marken-Name steht drin, kein „Demenz“ auf Vorlagen-Seiten,
+// Demenz-Inhalte gibt es nicht (404), Test-Marken sind noindex.
+import fs from "node:fs";
+const base = (process.env.SPINOFF_URL || "http://localhost:8899").replace(/\/$/u, "");
+const ids = [...fs.readFileSync(new URL("../spinoff/brands.js", import.meta.url), "utf8").matchAll(/\.\.\/brands\/([a-z0-9-]+)\/brand\.json/gu)].map((m) => m[1]);
+const problems = [];
+for (const id of ids) {
+  const brand = JSON.parse(fs.readFileSync(new URL(`../brands/${id}/brand.json`, import.meta.url), "utf8"));
+  const get = async (path) => { const r = await fetch(`${base}${path}${path.includes("?") ? "&" : "?"}marke=${id}`); return { status: r.status, text: await r.text(), headers: r.headers }; };
+  for (const path of ["/", "/angebot/", "/impressum.html"]) {
+    const r = await get(path);
+    if (r.status !== 200) problems.push(`${id} ${path}: Status ${r.status}`);
+    if (!r.text.includes(brand.name.de)) problems.push(`${id} ${path}: Marken-Name fehlt`);
+    if (/Demenz|Dementia/u.test(r.text)) problems.push(`${id} ${path}: enthält „Demenz“`);
+    if (!r.text.includes("window.SITE_BRAND=")) problems.push(`${id} ${path}: SITE_BRAND fehlt`);
+    if (brand.status !== "live" && !r.text.includes("noindex")) problems.push(`${id} ${path}: Testmarke ohne noindex`);
+  }
+  for (const path of ["/abo/kuendigen.html", "/abo/widerruf.html", "/abo/garantie.html"]) {
+    const r = await get(path);
+    if (r.status !== 200 || !r.text.includes(brand.name.de) || /Demenz Coach/u.test(r.text)) problems.push(`${id} ${path}: Kern-Seite nicht auf die Marke umgeschrieben`);
+  }
+  for (const path of ["/de/", "/demenz-uebersetzer/", "/alltagstricks/"]) {
+    const r = await get(path);
+    if (r.status !== 404) problems.push(`${id} ${path}: Demenz-Inhalt erreichbar (Status ${r.status})`);
+  }
+  for (const path of ["/abo/kasse.js", "/abo/abo-config.js", "/core/spinoff/site.js", "/core/spinoff/site.css"]) {
+    const r = await get(path);
+    if (r.status !== 200) problems.push(`${id} ${path}: Kern-Datei fehlt (Status ${r.status})`);
+  }
+}
+if (problems.length) { console.error(problems.map((p) => `- ${p}`).join("\n")); process.exit(1); }
+console.log(`Spinoff-Schnelltest ok: ${ids.length} Marke(n) (${ids.join(", ")}).`);

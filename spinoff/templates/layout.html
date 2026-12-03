@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <meta name="robots" content="{{robots}}">
+  <meta name="theme-color" content="{{brand.theme.background}}">
+  <link rel="icon" href="/core/spinoff/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/core/spinoff/site.css">
+  {{{headHTML}}}
+</head>
+<body>
+  {{{draftHTML}}}
+  <header class="sp-header"><a class="sp-brand" href="/"><img src="/core/spinoff/logo.svg" width="32" height="32" alt=""><span>{{name}}</span></a></header>
+  <main class="sp-main">
+    {{{bodyHTML}}}
+  </main>
+  <footer class="sp-footer">
+    <nav aria-label="Rechtliches">
+      <a href="/impressum.html">Impressum</a>
+      <a href="/datenschutz.html">Datenschutz</a>
+      <a href="/nutzungsbedingungen.html">Nutzungsbedingungen</a>
+      <a href="/abo/widerruf.html">Widerruf</a>
+      <a href="/abo/kuendigen.html">Abo kündigen</a>
+      {{{portalHTML}}}
+    </nav>
+    <p>© {{year}} {{brand.legal.provider}} · Keine medizinische Beratung.</p>
+  </footer>
+  <script src="/abo/abo-config.js"></script>
+  <script src="/demenz-uebersetzer/translator-ai.js"></script>
+  <script type="module" src="/core/spinoff/site.js"></script>
+</body>
+</html>
