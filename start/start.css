@@ -629,3 +629,5 @@ body[data-screen="plan"]:has(.dz-title-short) .dz-points { margin: 12px auto 10p
 .dz-lock-button { min-height: 52px; padding: 0 28px; border: 0; border-radius: 999px; background: var(--purple); color: #fff;
   font: 700 1.0625rem/1 var(--sans); cursor: pointer; box-shadow: 0 6px 18px rgba(71, 64, 140, .25); }
 .dz-lock-button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.dz-ticket strong { white-space: nowrap; }
+@media (max-width: 380px) { .dz-ticket { font-size: .9375rem; gap: 8px; padding: 10px 12px; } }
