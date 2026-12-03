@@ -9,5 +9,6 @@ node_modules
 scripts
 docs
 README.md
-brands
-framework
+/brands
+/framework
+/spinoff

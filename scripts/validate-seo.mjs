@@ -23,6 +23,8 @@ const walk = (directory, prefix = "") => {
     if (entry.name.startsWith(".")) continue;
     // vorschau/: nicht indexierte Testversionen (noindex), eigenes Layout, nicht Teil der Live-Seiten.
     if (!prefix && entry.name === "vorschau") continue;
+    // spinoff/: Vorlagen des Spinoff-Workers (andere Domains), werden nicht als Demenz-Seiten ausgeliefert (.assetsignore).
+    if (!prefix && entry.name === "spinoff") continue;
     // teller/ und plate/ (EN): Landingpages für Social-Media-Traffic (noindex), eigenes Layout.
     if (!prefix && (entry.name === "teller" || entry.name === "plate")) continue;
     // weihnachten/: kurze Reel-Adresse, leitet nur auf /de/weihnachten-mit-demenz/ weiter (noindex).

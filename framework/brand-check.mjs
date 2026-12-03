@@ -60,6 +60,14 @@ for (const id of fs.readdirSync(brandsDir).sort()) {
   brands.set(id, brand);
 }
 const demenz = brands.get("demenz");
+// Spinoff-Marken: brauchen Texte für die Vorlagen und einen Eintrag in spinoff/brands.js.
+const registrySource = fs.existsSync(path.join(root, "spinoff/brands.js")) ? fs.readFileSync(path.join(root, "spinoff/brands.js"), "utf8") : "";
+for (const [id, brand] of brands) {
+  if (id === "demenz") continue;
+  if (!brand.texts) fail(`brands/${id}: Feld "texts" fehlt (Spinoff-Vorlagen brauchen es)`);
+  if (!registrySource.includes(`../brands/${id}/brand.json`)) fail(`brands/${id}: fehlt in spinoff/brands.js`);
+  if (brand.domain === demenz?.domain) fail(`brands/${id}: Domain gehört Demenz Coach`);
+}
 if (!demenz) fail("brands/demenz/brand.json fehlt (Standard-Marke)");
 
 // ---------- 2. + 3. Feste Werte nur als Fallback ----------
