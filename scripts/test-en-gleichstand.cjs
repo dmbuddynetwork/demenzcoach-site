@@ -32,11 +32,11 @@ const shots = process.env.EN_SHOTS || '';
       assert.equal(await p.evaluate(() => [...document.querySelectorAll('[data-hs-buy]')].filter(b => { const r = b.getBoundingClientRect(); return r.height && r.top < innerHeight; }).length), 0, 'erster Bildschirm ohne Kaufknopf');
       await shot('1-oben');
       await p.locator('.hs-mini-cta').first().waitFor({ state: 'attached' });
-      assert.equal(await p.locator('.hs-mini-cta [data-hs-buy]').count(), 3, 'Kaufknopf unter Schritten, Beispielen, Stimmen');
-      assert.match(await p.locator('.hs-mini-cta [data-hs-buy]').first().innerText(), /^Try 7 days free$|^Start now$/);
+      assert.equal(await p.locator('.hs-mini-cta [data-hs-buy]:not(.hs-link)').count(), 3, 'Kaufknopf unter Schritten, Beispielen, Stimmen');
+      assert.match(await p.locator('.hs-mini-cta [data-hs-buy]:not(.hs-link)').first().innerText(), /^Try 7 days free$|^Start now$/);
       const apps = await p.locator('a.hs-app').count();
       assert.equal(apps, view.n === 'android' ? 0 : 2, 'iPhone-Hinweis nur außerhalb von Android');
-      if (apps) assert.match(await p.locator('a.hs-app').first().getAttribute('href'), /ct=web_en_home_preise/);
+      if (apps) { assert.match(await p.locator('a.hs-app').first().getAttribute('href'), /ct=web_en_home_preise/); assert.match(await p.locator('a.hs-app').first().innerText(), /Dementia Coach\s+5\.0 · App Store/); assert.equal(await p.locator('a.hs-app .hs-app-star-row svg').count(), 10); }
       await p.locator('.hs-mini-cta').first().scrollIntoViewIfNeeded(); await p.evaluate(() => scrollBy(0, -260)); await shot('2-kaufknopf-schritte');
       if (apps) { await p.locator('a.hs-app').first().scrollIntoViewIfNeeded(); await p.evaluate(() => scrollBy(0, -300)); await shot('3-iphone-hinweis'); }
       cases.push(`${view.n}: Umbrüche, 3 Kaufknöpfe, iPhone-Hinweis ${apps}`);
@@ -47,7 +47,7 @@ const shots = process.env.EN_SHOTS || '';
       await p.locator('.translator-goal').first().waitFor(); await shot('4-ziele'); await p.locator('.translator-goal').first().click();
       const buyBox = p.locator('.hs-answer-buy'); await buyBox.first().waitFor({ timeout: 15000 });
       const text = await buyBox.first().innerText();
-      assert.match(text, /Get answers like this whenever you need them[\s\S]*€[\d.]+ a month[\s\S]*a day[\s\S]*30-day money-back guarantee/);
+      assert.match(text, /Get answers like this whenever you need them[\s\S]*Try 7 days free[\s\S]*€[\d.]+ a year[\s\S]*30-day money-back guarantee/); // Aufbau seit #223: Nutzen, Knopf, Preis klein darunter
       assert.doesNotMatch(text, /im Monat|Garantie/);
       assert.equal(await p.getByText('Link löschen').count() + await p.getByText('Delete link').count(), 0);
       await buyBox.first().scrollIntoViewIfNeeded(); await p.evaluate(() => scrollBy(0, -200)); await shot('5-antwort-kaufblock');
