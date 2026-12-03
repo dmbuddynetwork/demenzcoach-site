@@ -69,7 +69,7 @@
   const feelingHash = ui?.feelingHash ?? 'gefuehl-';
   const entryByKey = new Map(data.entries.map((entry) => [entry.key, entry]));
   const toolURL = data.toolURL;
-  const appURL = ui?.appURL ?? 'https://apps.apple.com/app/apple-store/id6790763941?pt=120702089&ct=seo_de_translator&mt=8';
+  const appURL = ui?.appURL ?? `${globalThis.SITE_BRAND?.app?.appStoreURL || 'https://apps.apple.com/app/apple-store/id6790763941'}?pt=${globalThis.SITE_BRAND?.app?.appStoreProviderToken || '120702089'}&ct=seo_de_translator&mt=8`;
   // Only routes emitted by the successful current app build are public app states.
   const routeLanguage = ui?.lang === 'en' ? 'en' : 'de';
   const publicRoutes = (data.generatorRoutes || []).filter(route => route.language === routeLanguage && entryByKey.has(route.key) && /^\/(?!\/)[^?&#]*$/.test(route.path));
@@ -2372,6 +2372,22 @@
     openFromHash();
   }
   window.addEventListener('hashchange', openFromHash);
+  // Anzeigen-Direktlink (Daniel, 1. Dez 2026: zu wenige Besucher tippen überhaupt einen Satz ein).
+  // /de/?moment=<Situations-Schlüssel> öffnet die Situation wie ein Kachel-Tipp: Zielfrage, geprüfte Antwort, Kauf-Block.
+  // Bewusst nicht ?situation=: diesen Parameter leitet der Worker auf die Ratgeber-Seite um (dort keine Werbe-Kennung).
+  // Nur auf /de/ (html[data-tile-mode="hier"]), nur feste Schlüssel, nie Sicherheitsfälle. Die Werbe-Kennung hat der
+  // <head> von /de/ schon gemerkt; die Adresse ist hier bereits geleert.
+  const momentEntry = document.documentElement.dataset.tileMode === 'hier' && !linkedEntry && !validLegacyState
+    ? entryByKey.get(String(params.get('moment') || '').toLowerCase()) : null;
+  if (momentEntry && !momentEntry.safetyOnly) {
+    // de/verkauf.js (Modul) hört auf das Ereignis; Module laufen vor DOMContentLoaded.
+    const openMoment = () => {
+      document.dispatchEvent(new CustomEvent('demenz:home-tile', { detail: { key: momentEntry.key, via: 'link' } }));
+      show(momentEntry, 'home_moment');
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', openMoment, { once: true });
+    else openMoment();
+  }
   renderSaved();
   renderHelpful();
 

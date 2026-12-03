@@ -1,0 +1,90 @@
+{
+  "$schema": "../../framework/brand-schema.json",
+  "schemaVersion": 1,
+  "id": "beispiel",
+  "status": "test",
+  "name": { "de": "Muster Coach" },
+  "topic": {
+    "de": "Ruhige Sätze für schwierige Gespräche im Alltag (Platzhalter-Thema für Tests)"
+  },
+  "audience": "Testmarke, kein echtes Thema",
+  "domain": "muster-coach.example",
+  "origin": "https://muster-coach.example",
+  "previewHosts": ["localhost", "127.0.0.1"],
+  "languages": ["de"],
+  "defaultLanguage": "de",
+  "contact": { "email": "debby@dementiacoachapp.com" },
+  "legal": {
+    "provider": "Freyheits UG (haftungsbeschränkt) i. G.",
+    "representative": "Deborah Frey",
+    "address": "Richard-Sorge-Str. 33, 10249 Berlin, Deutschland",
+    "paymentEntity": "VIRAL GROWTH Ventures GmbH",
+    "nonMedical": true,
+    "draft": true
+  },
+  "theme": {
+    "background": "#f5f7f6",
+    "card": "#ffffff",
+    "text": "#1b1f1d",
+    "muted": "#525a56",
+    "line": "#d3dbd7",
+    "primary": "#1f6a5a",
+    "primaryDark": "#164d41",
+    "primarySoft": "#e3f0ec",
+    "success": "#1f6b3f",
+    "danger": "#a3322a"
+  },
+  "pricing": {
+    "currency": "EUR",
+    "trialDays": 7,
+    "yearly": { "firstYear": "49,99", "regular": "69,99" },
+    "monthly": { "regular": "12,99" },
+    "moneyBackDays": 30
+  },
+  "backend": {
+    "region": "europe-west1",
+    "firebaseProject": "dementica-df17b",
+    "apiBase": "https://europe-west1-dementica-df17b.cloudfunctions.net/api",
+    "translatorEndpoint": "https://europe-west1-dementica-df17b.cloudfunctions.net/api/v1/translator-web",
+    "checkoutEndpoint": "https://europe-west1-dementica-df17b.cloudfunctions.net/webCheckout/v1/web-checkout",
+    "contactEndpoint": "https://europe-west1-dementica-df17b.cloudfunctions.net/contactForm/v1/contact"
+  },
+  "firebaseWeb": {
+    "apiKey": "AIzaSyCluQdOJVa-tMvWnHj6AAajwD0x-FVJFKk",
+    "authDomain": "dementica-df17b.firebaseapp.com",
+    "projectId": "dementica-df17b",
+    "appId": "1:394782501413:web:74292ff25798f54db02dcc"
+  },
+  "stripe": { "portalLoginURL": "" },
+  "app": {},
+  "analytics": { "ga4": "", "metaPixel": "", "tiktokPixel": "" },
+  "storagePrefix": "mustercoach",
+  "texts": {
+    "headline": "Was sagst du jetzt?",
+    "subline": "Beschreibe die Situation in einem Satz. Du bekommst ruhige Sätze und einen nächsten Schritt.",
+    "inputLabel": "Was ist gerade los?",
+    "inputPlaceholder": "Zum Beispiel: Mein Kollege unterbricht mich ständig im Meeting.",
+    "examples": [
+      "Mein Kollege unterbricht mich ständig.",
+      "Meine Schwester ist beleidigt, weil ich abgesagt habe.",
+      "Der Nachbar parkt immer vor meiner Einfahrt."
+    ],
+    "askButton": "Sätze zeigen",
+    "goalQuestion": "Was möchtest du erreichen?",
+    "answerSay": "Sag ruhig:",
+    "answerDo": "Danach:",
+    "offerTeaser": "Unbegrenzt Antworten, jederzeit.",
+    "offerButton": "Angebot ansehen",
+    "offerHeadline": "Hilfe für jedes schwierige Gespräch",
+    "benefits": [
+      "Ruhige Sätze in Sekunden, für jede Situation",
+      "Nächster Schritt statt langer Ratgeber",
+      "Jederzeit online kündbar"
+    ],
+    "faq": [
+      ["Kann ich jederzeit kündigen?", "Ja. Online, ohne Anmeldung, über den Link „Abo kündigen“ unten auf jeder Seite."],
+      ["Gibt es eine Garantie?", "Ja. 30 Tage Geld zurück nach der ersten Zahlung."]
+    ],
+    "productName": "Muster Coach Premium"
+  }
+}

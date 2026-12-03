@@ -6,7 +6,7 @@
 // Der Server (Demenz Coach, Firebase) prüft Notfälle, fragt OpenAI ohne
 // Speicherung (store: false) und gibt nur geprüfte, kurze Antworten zurück.
 (function (root) {
-  const endpoint = 'https://europe-west1-dementica-df17b.cloudfunctions.net/api/v1/translator-web';
+  const endpoint = root.SITE_BRAND?.backend?.translatorEndpoint || 'https://europe-west1-dementica-df17b.cloudfunctions.net/api/v1/translator-web';
   const outcomesContract = 'outcomes-v1';
   // Englische Seiten (<html lang="en">) bitten um eine englische Antwort. Deutsch schickt kein Sprachfeld.
   const language = typeof document !== 'undefined' && /^en(?:-|$)/i.test(document.documentElement?.lang || '') ? 'en' : '';

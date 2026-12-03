@@ -140,10 +140,10 @@ const mobileLayout = window.matchMedia('(max-width: 720px)');
 //   und nur, wenn unten Pixel-IDs eingetragen sind; sonst fragt der Banner nur nach Statistik.
 // Ohne Einwilligung lädt nichts davon. Eingetippte Texte gehen nie an diese Dienste.
 // Meta-Datensatz „Demenz Coach Web“ (Viral Growth Ventures GmbH, angelegt 20. Nov 2026). Die ID ist öffentlich.
-const marketingPixelIDs = { meta: '1159455413225262', tiktok: '' };
+const marketingPixelIDs = { meta: globalThis.SITE_BRAND?.analytics?.metaPixel ?? '1159455413225262', tiktok: globalThis.SITE_BRAND?.analytics?.tiktokPixel ?? '' };
 
 const websiteAnalytics = (() => {
-  const measurementID = 'G-5NRN1EMJDC';
+  const measurementID = globalThis.SITE_BRAND?.analytics?.ga4 ?? 'G-5NRN1EMJDC';
   const consentKey = 'demenzcoach.analyticsConsent.v1';
   const marketingKey = 'demenzcoach.marketingConsent.v1';
   const marketingOnPage = document.body?.hasAttribute('data-marketing-pixels') === true

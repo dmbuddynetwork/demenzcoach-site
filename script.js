@@ -34,7 +34,7 @@ document.addEventListener('keydown', (event) => {
 });
 
 const websiteAnalytics = (() => {
-  const measurementID = 'G-5NRN1EMJDC';
+  const measurementID = globalThis.SITE_BRAND?.analytics?.ga4 ?? 'G-5NRN1EMJDC';
   const consentKey = 'demenzcoach.analyticsConsent.v1';
   let tagLoaded = false;
 

@@ -1,0 +1,20 @@
+<section class="sp-hero">
+  <h1>{{t.offerHeadline}}</h1>
+  <ul class="sp-benefits">{{{benefitsHTML}}}</ul>
+</section>
+<section class="sp-plans" aria-label="Angebote">
+  <div class="sp-plan sp-plan-main">
+    <h2>Jahresplan</h2>
+    <p class="sp-price"><strong>{{priceYearlyFirst}} €</strong> im ersten Jahr</p>
+    <p class="sp-small">{{brand.pricing.trialDays}} Tage kostenlos testen. Danach {{priceYearlyFirst}} € im ersten Jahr, dann {{priceYearly}} € pro Jahr. Jederzeit online kündbar.</p>
+    <button type="button" class="sp-button" data-plan="yearly">Jahresplan starten</button>
+  </div>
+  <div class="sp-plan">
+    <h2>Monatlich</h2>
+    <p class="sp-price"><strong>{{priceMonthly}} €</strong> pro Monat</p>
+    <p class="sp-small">Monatlich kündbar.</p>
+    <button type="button" class="sp-button sp-button-light" data-plan="monthly">Monatlich starten</button>
+  </div>
+  <p class="sp-small">{{brand.pricing.moneyBackDays}} Tage Geld-zurück-Garantie (<a href="/abo/garantie.html">Bedingungen</a>). Preise inkl. MwSt.</p>
+</section>
+<section class="sp-faqs">{{{faqHTML}}}</section>
