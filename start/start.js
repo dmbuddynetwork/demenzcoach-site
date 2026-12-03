@@ -123,12 +123,13 @@
   // Gratis-Tage, die Probewoche geht danach in den Monatsplan über. Die Kasse sendet preis="probe" mit; der Server braucht dafür den
   // Tarif „probe“ (Kassen-Thread). Bis dahin nur über den Link mit ?preis=probe zu sehen.
   const probeMode = params.get("preis") === "probe";
-  // Test der Angebotsseite (Daniel, 3. Dez 2026, Karte: „B: Knopf früher“): 50 % heutige Seite, 50 % Entwurf B.
+  // Test der Angebotsseite (Daniel, 3. Dez 2026: erst Karte „B: Knopf früher“, dann „stelle es live und teste es mit dem Schloss“):
+  // 50 % heutige Seite, 50 % Entwurf A mit verschwommener Antwort und Schloss.
   // Nur Direkt-Angebot auf eigener Seite (nicht im Layer, nicht vom Üben, nicht mit Probeabo). Zufall je Seitenaufruf,
   // nichts wird im Browser gespeichert (wie der Zähler). ?entwurf=… erzwingt eine Fassung und zählt nicht als Testgruppe.
   const testWay = !forcedDraft && params.get("entwurf") !== "heute" && directMode && !embedded && !probeMode && source !== "simulator"
-    ? (Math.random() < 0.5 ? "b" : "heute") : "";
-  if (testWay === "b") draft = "b";
+    ? (Math.random() < 0.5 ? "a" : "heute") : "";
+  if (testWay === "a") draft = "a";
   const probeFrom = (data) => (probeMode ? { amount: Number.isInteger(data?.amount) ? data.amount : 100, days: Number.isInteger(data?.days) ? data.days : 7 } : null);
   let plan = params.get("plan") === "monthly" ? "monthly" : probeMode && params.get("plan") === "probe" ? "probe" : "yearly";
   let offer = { yearly: 6999, monthly: 1299, currency: "eur", trialDays: probeMode ? 0 : 7, offers: null, probe: probeFrom(null) };
@@ -1105,7 +1106,7 @@
           el("div", { class: "dz-lock" }, [
             el("span", { class: "dz-lock-icon", html: icons.lock }),
             el("strong", { text: "2 weitere Sätze, warum es hilft und ein Tipp" }),
-            el("button", { type: "button", class: "dz-lock-button", text: "Freischalten", onclick: () => { track("entwurf_a_lock"); scrollToPlans(); } })
+            el("button", { type: "button", class: "dz-lock-button", text: "Freischalten", onclick: () => { track("entwurf_a_lock"); if (testWay === "a" && !directCounted.has("testa_lock")) { directCounted.add("testa_lock"); countEvent("testa_lock"); } scrollToPlans(); } })
           ])
         ])
       ])
@@ -1370,7 +1371,7 @@
         credentials: "omit", referrerPolicy: "no-referrer", headers: { "Content-Type": "text/plain" } }).catch(() => {});
     } catch { /* Zählen darf den Fragebogen nie stören */ }
   };
-  // Testgruppe zusätzlich zählen (testheute_* / testb_*); die bisherigen Summen bleiben unverändert.
+  // Testgruppe zusätzlich zählen (testheute_* / testa_*); die bisherigen Summen bleiben unverändert.
   const countTest = (step) => { if (directMode && testWay) countEvent(step.replace(/^direct_/u, `test${testWay}_`)); };
   const countStep = (name) => { countEvent(directMode ? "direct" : name); countTest("direct_view"); };
   // Direkt-Angebot: Tipp auf den Hauptknopf, E-Mail, Kasse. Je Seitenaufruf höchstens einmal je Schritt (nur im Speicher).
