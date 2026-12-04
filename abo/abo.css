@@ -71,19 +71,25 @@ legend { font-weight: 700; margin: 0 0 8px; padding: 0; }
 @media print { .abo-top, .abo-footer, .abo-noprint { display: none !important; } body { background: #fff; } }
 
 /* Cookie-Hinweis und "Datenschutz-Einstellungen" (lovable-home.js) im Stil der Website (einfach.css), damit sie auf /start/ und /abo/ nicht ungestaltet erscheinen. */
-.consent-banner { position: fixed; z-index: 50; left: 12px; right: 12px; bottom: 12px; display: flex; flex-direction: column; gap: 12px; max-width: 720px; margin: 0 auto; padding: 16px; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 8px 32px rgba(28, 27, 31, .16); font-size: .9375rem; }
+.consent-banner { position: fixed; z-index: 50; left: 8px; right: 8px; bottom: 8px; display: flex; flex-direction: column; gap: 8px; max-width: 720px; margin: 0 auto; padding: 14px; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 32px rgba(28, 27, 31, .16); font-size: .85rem; }
 .consent-banner[hidden] { display: none; }
 .consent-copy p { margin: 4px 0 0; color: var(--ink-2); }
-.consent-copy a { color: var(--purple); }
+.consent-copy a { color: var(--purple); font-weight: 600; text-decoration: none; }
+.consent-copy a::after { content: " ›"; }
+.consent-banner:focus { outline: none; }
+.consent-copy strong { display: block; font-size: .95rem; line-height: 1.3; }
+.consent-copy .consent-lead { margin-top: 4px; color: var(--ink); font-size: .82rem; line-height: 1.4; }
+.consent-copy .consent-fine { margin-top: 5px; color: var(--ink-2); font-size: .72rem; line-height: 1.4; }
 .consent-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.consent-button { min-height: 52px; padding: 8px 12px; border-radius: 14px; font: inherit; font-weight: 700; cursor: pointer; }
+.consent-button { min-height: 48px; padding: 8px 12px; border-radius: 12px; font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; }
 .consent-decline, .consent-accept, .consent-save { background: var(--purple); color: #fff; border: 0; }
 .consent-choices { display: grid; gap: 8px; }
 .consent-choices[hidden] { display: none; }
 .consent-choice { display: flex; align-items: center; gap: 12px; min-height: 48px; cursor: pointer; }
 .consent-choice input { width: 24px; height: 24px; flex: 0 0 auto; accent-color: var(--purple); }
-.consent-choose, .consent-settings { min-height: 44px; padding: 8px 12px; background: none; border: 0; color: var(--ink-2); text-decoration: underline; cursor: pointer; font: inherit; font-size: .9375rem; }
+.consent-choose, .consent-settings { min-height: 44px; padding: 8px 12px; background: none; border: 0; color: var(--ink-2); text-decoration: underline; cursor: pointer; font: inherit; font-size: .8rem; }
 .consent-settings { display: block; margin: 0 auto 24px; }
+.consent-banner .consent-choose { min-height: 36px; padding: 4px 8px; }
 .consent-settings[hidden] { display: none; }
 @media (min-width: 720px) { .consent-banner:not(:has(.consent-choose)) { flex-direction: row; align-items: center; } .consent-actions { flex: 0 0 auto; } }
 @media print { .consent-banner, .consent-settings { display: none !important; } }
@@ -120,3 +126,24 @@ html.abo-quiet .abo-quiet-loader { display: flex; flex-direction: column; align-
 .abo-spinner { width: 42px; height: 42px; border-radius: 50%; border: 4px solid #e4e0ef; border-top-color: #47408c; animation: abo-spin 0.9s linear infinite; }
 @keyframes abo-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .abo-spinner { animation-duration: 2.5s; } }
+
+/* Einwilligung als Fenster in der Mitte (4. Dez 2026): Seite dahinter abgedunkelt, Ja und Nein gleich. */
+.consent-backdrop { position: fixed; inset: 0; z-index: 1000; background: rgba(28, 27, 31, .45); }
+.consent-backdrop[hidden] { display: none; }
+html.consent-open { overflow: hidden; }
+.consent-banner.consent-modal { z-index: 1001; top: 50%; bottom: auto; left: 16px; right: 16px; max-width: 420px; max-height: calc(100dvh - 32px); overflow: auto; transform: translateY(-50%); flex-direction: column !important; align-items: stretch !important; gap: 12px; padding: 20px; border-radius: 18px; padding-bottom: 10px; box-shadow: 0 16px 48px rgba(28, 27, 31, .28); }
+.consent-modal .consent-face { display: flex; align-items: center; gap: 10px; margin: 0 0 10px !important; font-size: .78rem !important; color: inherit; opacity: .8; }
+.consent-modal .consent-face span { font-size: .78rem; }
+.consent-modal .consent-face img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex: 0 0 auto; }
+.consent-modal .consent-actions { position: static; grid-template-columns: 1fr 1fr; min-width: 0 !important; }
+.consent-modal .consent-choose { align-self: center; }
+
+/* 4. Dez 2026, Seiten für Angehörige und 60+ (AOK, Alzheimer Forschung, Curendo, Pflegehilfe): Knöpfe untereinander, volle Breite,
+   Zustimmen voll gefärbt mit Haken, „Nur Notwendiges“ gleich groß als Rahmen-Knopf, „Einstellungen“ als Link darunter. */
+.consent-modal .consent-actions { display: grid; grid-template-columns: 1fr !important; gap: 10px; }
+.consent-modal .consent-button { min-height: 52px; font-size: 1rem; font-weight: 700; border-radius: 12px; }
+.consent-modal .consent-accept { background: var(--purple); color: #fff; border: 2px solid var(--purple); box-shadow: 0 4px 14px rgba(71, 64, 140, .35); }
+.consent-modal .consent-decline { background: transparent; color: var(--purple); border: 2px solid var(--purple); }
+.consent-modal .consent-check { font-weight: 800; margin-right: 4px; }
+.consent-modal .consent-face img { width: 40px; height: 40px; border-radius: 10px; }
+.consent-modal .consent-face span { font-weight: 700; opacity: 1; }

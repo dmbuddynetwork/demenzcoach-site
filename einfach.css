@@ -236,23 +236,27 @@ body.einfach ul, body.einfach ol { padding-left: 1.3em; }
 body.einfach :is(.e-moments, .e-checks, .translator-phrases) { padding-left: 0; }
 
 /* ---------- Einwilligungs-Banner (aus site.js / lovable-home.js) ---------- */
-body.einfach .consent-banner { position: fixed; z-index: 50; left: 8px; right: 8px; bottom: max(8px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 8px; max-width: 960px; max-height: calc(100dvh - 24px - env(safe-area-inset-bottom)); overflow: auto; margin: 0 auto; padding: 12px; background: var(--e-card); color: var(--e-text); border: 1px solid var(--e-line); border-radius: 12px; box-shadow: 0 3px 16px rgba(28, 27, 31, .07); }
+body.einfach .consent-banner { position: fixed; z-index: 50; left: 8px; right: 8px; bottom: max(8px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 8px; max-width: 960px; max-height: calc(100dvh - 24px - env(safe-area-inset-bottom)); overflow: auto; margin: 0 auto; padding: 14px; background: var(--e-card); color: var(--e-text); border: 1px solid var(--e-line); border-radius: 14px; box-shadow: 0 8px 32px rgba(28, 27, 31, .16); }
 body.einfach .consent-banner[hidden] { display: none; }
 body.einfach .consent-copy { min-width: 0; }
 body.einfach .consent-copy strong { font-size: 1rem !important; }
-body.einfach .consent-copy p { margin: 3px 0 0; color: var(--e-muted); font-size: var(--e-small) !important; }
-body.einfach .consent-copy p a { font-size: var(--e-small) !important; }
+body.einfach .consent-copy p { margin: 3px 0 0; color: var(--e-muted); font-size: .72rem !important; line-height: 1.4; }
+body.einfach .consent-copy p a { font-size: .72rem !important; }
+body.einfach .consent-banner:focus { outline: none; }
+body.einfach .consent-copy strong { display: block; font-size: .9rem !important; line-height: 1.3; }
+body.einfach .consent-copy .consent-lead { margin-top: 3px; color: var(--e-text); font-size: .8rem !important; }
+body.einfach .consent-copy .consent-fine { margin-top: 4px; }
 body.einfach .consent-copy a { color: var(--e-purple); font-weight: 600; text-decoration: none; }
 body.einfach .consent-banner .consent-actions { position: sticky; bottom: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.5rem), 1fr)); gap: 8px; min-width: 0; background: var(--e-card); }
-body.einfach .consent-button { min-height: 48px; padding: 8px 12px; border-radius: 10px; font-size: 1rem !important; font-weight: 600 !important; overflow-wrap: anywhere; cursor: pointer; }
+body.einfach .consent-button { min-height: 48px; padding: 8px 12px; border-radius: 12px; font-size: .9rem !important; font-weight: 600 !important; overflow-wrap: anywhere; cursor: pointer; }
 /* Ablehnen und Erlauben gleich gestaltet (keine Wahl optisch bevorzugt). */
-body.einfach :is(.consent-decline, .consent-accept, .consent-save) { background: var(--e-card); color: var(--e-purple); border: 1px solid var(--e-purple); }
-body.einfach .consent-button:hover { background: var(--e-lav); }
+body.einfach :is(.consent-decline, .consent-accept, .consent-save) { background: var(--e-purple); color: #fff; border: 0; }
+body.einfach .consent-button:hover { filter: brightness(1.08); }
 body.einfach .consent-choices { display: grid; gap: 8px; }
 body.einfach .consent-choices[hidden] { display: none; }
 body.einfach .consent-choice { display: flex; align-items: center; gap: 12px; min-height: 48px; cursor: pointer; }
 body.einfach .consent-choice input { width: 24px; height: 24px; flex: 0 0 auto; accent-color: var(--e-purple); }
-body.einfach .consent-choose { min-height: 44px; padding: 4px 8px; background: none; border: 0; color: var(--e-muted); text-decoration: underline; cursor: pointer; font-size: var(--e-small) !important; }
+body.einfach .consent-choose { min-height: 36px; padding: 4px 8px; background: none; border: 0; color: var(--e-muted); text-decoration: underline; cursor: pointer; font-size: .78rem !important; }
 body.einfach .consent-settings { display: block; margin: 0 auto 24px; padding: 8px 12px; min-height: 44px; background: none; border: 0; color: var(--e-muted); text-decoration: underline; cursor: pointer; font-size: var(--e-small) !important; }
 body.einfach .consent-settings[hidden] { display: none; }
 @media (min-width: 900px) { body.einfach .consent-banner:not(:has(.consent-choose)) { flex-direction: row; align-items: center; } body.einfach .consent-copy { flex: 1; } body.einfach .consent-actions { flex: 0 0 auto; min-width: 224px; } }
@@ -1110,3 +1114,24 @@ body.einfach .situation-faq summary::after { content: "+"; flex: 0 0 auto; font-
 body.einfach .situation-faq details[open] summary::after { content: "–"; }
 body.einfach .situation-faq summary:focus-visible { outline: 3px solid var(--e-purple); outline-offset: 3px; border-radius: 4px; }
 body.einfach .situation-faq details p { margin: 0 0 16px; }
+
+/* Einwilligung als Fenster in der Mitte (4. Dez 2026): Seite dahinter abgedunkelt, Ja und Nein gleich. */
+.consent-backdrop { position: fixed; inset: 0; z-index: 1000; background: rgba(28, 27, 31, .45); }
+.consent-backdrop[hidden] { display: none; }
+html.consent-open { overflow: hidden; }
+body.einfach .consent-banner.consent-modal { z-index: 1001; top: 50%; bottom: auto; left: 16px; right: 16px; max-width: 420px; max-height: calc(100dvh - 32px); overflow: auto; transform: translateY(-50%); flex-direction: column !important; align-items: stretch !important; gap: 12px; padding: 20px; border-radius: 18px; padding-bottom: 10px; box-shadow: 0 16px 48px rgba(28, 27, 31, .28); }
+body.einfach .consent-modal .consent-copy p.consent-face { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-size: .78rem !important; color: var(--e-muted); }
+body.einfach .consent-modal .consent-face span { font-size: .78rem !important; }
+body.einfach .consent-modal .consent-face img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex: 0 0 auto; }
+body.einfach .consent-modal .consent-actions { position: static; grid-template-columns: 1fr 1fr; min-width: 0 !important; }
+body.einfach .consent-modal .consent-choose { align-self: center; }
+
+/* 4. Dez 2026, Seiten für Angehörige und 60+ (AOK, Alzheimer Forschung, Curendo, Pflegehilfe): Knöpfe untereinander, volle Breite,
+   Zustimmen voll gefärbt mit Haken, „Nur Notwendiges“ gleich groß als Rahmen-Knopf, „Einstellungen“ als Link darunter. */
+body.einfach .consent-modal .consent-actions { display: grid; grid-template-columns: 1fr !important; gap: 10px; }
+body.einfach .consent-modal .consent-button { min-height: 52px; font-size: 1rem !important; font-weight: 700 !important; border-radius: 12px; }
+body.einfach .consent-modal .consent-accept { background: var(--e-purple) !important; color: #fff !important; border: 2px solid var(--e-purple) !important; box-shadow: 0 4px 14px rgba(71, 64, 140, .35); }
+body.einfach .consent-modal .consent-decline { background: transparent !important; color: var(--e-purple) !important; border: 2px solid var(--e-purple) !important; }
+body.einfach .consent-modal .consent-check { font-weight: 800; margin-right: 4px; }
+body.einfach .consent-modal .consent-face img { width: 40px; height: 40px; border-radius: 10px; }
+body.einfach .consent-modal .consent-face span { font-weight: 700; opacity: 1; }

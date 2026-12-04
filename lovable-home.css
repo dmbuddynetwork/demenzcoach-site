@@ -559,9 +559,12 @@ blockquote { margin: 24px auto 26px; font-size: clamp(2.2rem, 4.2vw, 4.2rem); }
 }
 .consent-banner[hidden] { display: none; }
 .consent-copy { max-width: 610px; }
-.consent-copy strong { font-family: var(--serif); font-size: 1.35rem; }
-.consent-copy p { margin: 5px 0 0; color: #d7e1d9; font-size: .9rem; line-height: 1.5; }
+.consent-copy strong { font-family: var(--serif); font-size: 1.05rem; }
+.consent-copy p { margin: 4px 0 0; color: #d7e1d9; font-size: .75rem; line-height: 1.45; }
 .consent-copy a { color: white; text-underline-offset: 3px; }
+.consent-banner:focus { outline: none; }
+.consent-copy .consent-lead { color: white; font-size: .82rem; }
+.consent-copy .consent-fine { font-size: .7rem; }
 .consent-actions { display: flex; flex: 0 0 auto; gap: 10px; }
 .consent-button, .consent-settings {
   min-height: 44px;
@@ -999,3 +1002,24 @@ blockquote { margin: 24px auto 26px; font-size: clamp(2.2rem, 4.2vw, 4.2rem); }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 .consent-banner:has(.consent-choose) { flex-direction: column; align-items: stretch; }
+
+/* Einwilligung als Fenster in der Mitte (4. Dez 2026): Seite dahinter abgedunkelt, Ja und Nein gleich. */
+.consent-backdrop { position: fixed; inset: 0; z-index: 1000; background: rgba(28, 27, 31, .45); }
+.consent-backdrop[hidden] { display: none; }
+html.consent-open { overflow: hidden; }
+.consent-banner.consent-modal { z-index: 1001; top: 50%; bottom: auto; left: 16px; right: 16px; max-width: 420px; max-height: calc(100dvh - 32px); overflow: auto; transform: translateY(-50%); flex-direction: column !important; align-items: stretch !important; gap: 12px; padding: 20px; border-radius: 18px; padding-bottom: 10px; box-shadow: 0 16px 48px rgba(28, 27, 31, .28); }
+.consent-modal .consent-face { display: flex; align-items: center; gap: 10px; margin: 0 0 10px !important; font-size: .78rem !important; color: inherit; opacity: .8; }
+.consent-modal .consent-face span { font-size: .78rem; }
+.consent-modal .consent-face img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex: 0 0 auto; }
+.consent-modal .consent-actions { display: grid; grid-template-columns: 1fr 1fr; min-width: 0 !important; }
+.consent-modal .consent-choose { align-self: center; }
+
+/* 4. Dez 2026, Seiten für Angehörige und 60+ (AOK, Alzheimer Forschung, Curendo, Pflegehilfe): Knöpfe untereinander, volle Breite,
+   Zustimmen voll gefärbt mit Haken, „Nur Notwendiges“ gleich groß als Rahmen-Knopf, „Einstellungen“ als Link darunter. */
+.consent-modal .consent-actions { display: grid; grid-template-columns: 1fr !important; gap: 10px; }
+.consent-modal .consent-button { min-height: 52px; font-size: 1rem !important; font-weight: 700 !important; border-radius: 12px; }
+.consent-modal .consent-accept { background: #47408c !important; color: #fff !important; border: 2px solid #47408c !important; box-shadow: 0 4px 14px rgba(71, 64, 140, .35); }
+.consent-modal .consent-decline { background: transparent !important; color: #47408c !important; border: 2px solid #47408c !important; }
+.consent-modal .consent-check { font-weight: 800; margin-right: 4px; }
+.consent-modal .consent-face img { width: 40px; height: 40px; border-radius: 10px; }
+.consent-modal .consent-face span { font-weight: 700; opacity: 1; }

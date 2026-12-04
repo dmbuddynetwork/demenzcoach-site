@@ -364,33 +364,42 @@ const websiteAnalytics = (() => {
   return { clearSessionChoices, startStatistics, stopStatistics, deny, denyMarketing, grant, grantMarketing, askMarketing, loadPixels, loadTag, marketingOnPage, metaContext, readConsent, readMarketing, track, trackMarketing };
 })();
 
+// Banner-Text (4. Dez 2026, Daniel: „Akzeptieren viel besser sichtbar … Wordings übernehmen“ von Seiten für Angehörige und 60+):
+// Aufbau und Wortlaut wie Alzheimer Forschung Initiative, AOK, Deutsche Alzheimer Gesellschaft, Curendo, Pflegehilfe:
+// Titel „Ihre Privatsphäre ist uns wichtig“, Zustimmen voll gefärbt mit Haken oben, „Nur Notwendiges“ gleich groß als Rahmen-Knopf
+// direkt darunter (Ablehnen bleibt auf der ersten Ebene, gleich groß, klar lesbar). Nichts ist vorausgewählt.
+const tiktokActive = Boolean(marketingPixelIDs.tiktok);
 const fallbackAnalyticsCopy = usesEnglish
   ? {
-      title: 'May we count visits?',
-      marketingTitle: 'May we count visits and measure ads?',
-      text: 'With your permission, Google Analytics counts which pages are used and how. What you type is never sent. Data may be transferred to the USA. You can change your choice at any time under “Privacy settings”.',
-      marketingText: 'With your permission, Google Analytics counts which pages are used, and Meta (Facebook, Instagram) and TikTok measure which of our ads work. When you order, we also report the trial and first payment to Meta, with your email only as a hash. What you type is never sent. Data may be transferred to the USA. You can change your choice at any time under “Privacy settings”.',
-      decline: 'Decline',
-      accept: 'Allow',
-      acceptAll: 'Allow all',
-      choose: 'Choose individually',
+      title: 'Your privacy matters to us',
+      marketingTitle: 'Your privacy matters to us',
+      lead: 'With your consent, we see which pages help caregivers. This helps us reach more families. We would be glad if you agree. What you type stays with you.',
+      marketingLead: 'With your consent, we see which pages and ads help caregivers. This helps us reach more families. We would be glad if you agree. What you type stays with you.',
+      text: 'We use Google Analytics for this. Data may be transferred to the USA. You can change your choice at any time under “Privacy settings”.',
+      marketingText: `We use Google Analytics and Meta (Facebook, Instagram)${tiktokActive ? ' and TikTok' : ''} for this. When you order, we also report the trial and first payment to Meta, with your email only as a hash. Data may be transferred to the USA. You can change your choice at any time under “Privacy settings”.`,
+      decline: 'Only necessary',
+      accept: 'Accept all',
+      acceptAll: 'Accept all',
+      choose: 'Settings',
       statistics: 'Count visits (Google Analytics)',
-      marketing: 'Measure ads (Meta, TikTok)',
+      marketing: `Measure ads (Meta${tiktokActive ? ', TikTok' : ''})`,
       save: 'Save choice',
       privacy: 'Privacy policy',
       settings: 'Privacy settings'
     }
   : {
-      title: 'Dürfen wir Besuche zählen?',
-      marketingTitle: 'Dürfen wir Besuche zählen und Werbung messen?',
-      text: 'Mit deiner Einwilligung zählt Google Analytics, welche Seiten wie genutzt werden. Was du eintippst, wird nie übertragen. Dabei können Daten in die USA gehen. Du kannst das jederzeit unter „Datenschutz-Einstellungen“ ändern.',
-      marketingText: 'Mit deiner Einwilligung zählt Google Analytics, welche Seiten genutzt werden, und Meta (Facebook, Instagram) und TikTok messen, welche unserer Anzeigen wirken. Bei einer Bestellung melden wir Meta auch Probezeit und erste Zahlung, die E-Mail nur als Prüfsumme. Was du eintippst, wird nie übertragen. Dabei können Daten in die USA gehen. Du kannst das jederzeit unter „Datenschutz-Einstellungen“ ändern.',
-      decline: 'Ablehnen',
-      accept: 'Erlauben',
-      acceptAll: 'Alle erlauben',
-      choose: 'Einzeln auswählen',
+      title: 'Deine Privatsphäre ist uns wichtig',
+      marketingTitle: 'Deine Privatsphäre ist uns wichtig',
+      lead: 'Mit deiner Zustimmung sehen wir, welche Seiten Angehörigen helfen. So erreichen wir mehr Familien. Wir freuen uns, wenn du zustimmst. Was du eintippst, bleibt bei dir.',
+      marketingLead: 'Mit deiner Zustimmung sehen wir, welche Seiten und Anzeigen Angehörigen helfen. So erreichen wir mehr Familien. Wir freuen uns, wenn du zustimmst. Was du eintippst, bleibt bei dir.',
+      text: 'Dafür nutzen wir Google Analytics. Dabei können Daten in die USA gehen. Du kannst das jederzeit unter „Datenschutz-Einstellungen“ ändern.',
+      marketingText: `Dafür nutzen wir Google Analytics und Meta (Facebook, Instagram)${tiktokActive ? ' und TikTok' : ''}. Bei einer Bestellung melden wir Meta auch Probezeit und erste Zahlung, die E-Mail nur als Prüfsumme. Dabei können Daten in die USA gehen. Du kannst das jederzeit unter „Datenschutz-Einstellungen“ ändern.`,
+      decline: 'Nur Notwendiges',
+      accept: 'Alle akzeptieren',
+      acceptAll: 'Alle akzeptieren',
+      choose: 'Einstellungen',
       statistics: 'Besuche zählen (Google Analytics)',
-      marketing: 'Werbung messen (Meta, TikTok)',
+      marketing: `Werbung messen (Meta${tiktokActive ? ', TikTok' : ''})`,
       save: 'Auswahl speichern',
       privacy: 'Datenschutzerklärung',
       settings: 'Datenschutz-Einstellungen'
@@ -447,19 +456,28 @@ if (!tellerContext && websiteAnalytics.readConsent() === 'granted') {
 }
 const tellerLanguage = document.documentElement.lang.split('-')[0];
 const tellerConsentCopy = localizedSiteCopy.analytics?.tellerText ?? tellerConsentTexts[tellerLanguage];
+// Nutzen-Zeile nur, wenn die Sprache eine hat (Deutsch, Englisch); übersetzte Seiten zeigen ihren bisherigen Text.
+const consentLead = localizedSiteCopy.analytics?.text ? '' : (websiteAnalytics.askMarketing ? analyticsCopy.marketingLead : analyticsCopy.lead);
 const consentText = baseConsentText + (tellerContext && tellerConsentCopy ? ` ${tellerConsentCopy}` : '');
 // Absolute Adresse, damit der Link auch in Unterordnern wie /start/ oder /ratgeber/ stimmt.
 const privacyURL = new URL(localizedSiteCopy.privacyURL ?? (usesEnglish ? 'privacy-en.html' : 'datenschutz.html'), `${location.origin}/`).pathname;
 
 const consentBanner = document.createElement('section');
-consentBanner.className = 'consent-banner';
+// 4. Dez 2026 (Daniel: „Schau dir an wie andere den gestalten und nimm die beste Version“): Fenster in der Mitte mit
+// abgedunkelter Seite statt Leiste unten (Doctolib, Freeletics, pflege.de; Didomi 2026: Vollbild 77 % statt 70 % Zustimmung),
+// Logo oben wie AOK, gesundheit.de, Feierabend.de. Zustimmen und „Nur Notwendiges“ gleich groß, nichts vorausgewählt.
+consentBanner.className = 'consent-banner consent-modal';
 consentBanner.hidden = true;
-consentBanner.setAttribute('role', 'region');
+consentBanner.setAttribute('role', 'dialog');
+consentBanner.setAttribute('aria-modal', 'true');
 consentBanner.setAttribute('aria-labelledby', 'consent-title');
+consentBanner.tabIndex = -1;
 consentBanner.innerHTML = `
   <div class="consent-copy">
+    <p class="consent-face"><img src="/assets/lovable-logo.jpg" alt="" width="40" height="40"><span>Demenz Coach</span></p>
     <strong id="consent-title">${websiteAnalytics.askMarketing ? analyticsCopy.marketingTitle : analyticsCopy.title}</strong>
-    <p>${consentText} <a href="${privacyURL}">${analyticsCopy.privacy}</a></p>
+    ${consentLead ? `<p class="consent-lead">${consentLead}</p>` : ''}
+    <p${consentLead ? ' class="consent-fine"' : ''}>${consentText} <a href="${privacyURL}">${analyticsCopy.privacy}</a></p>
   </div>
   <div class="consent-choices" hidden>
     <label class="consent-choice"><input type="checkbox" name="statistics"> <span>${analyticsCopy.statistics}</span></label>
@@ -467,11 +485,15 @@ consentBanner.innerHTML = `
     <button class="consent-button consent-save" type="button">${analyticsCopy.save}</button>
   </div>
   <div class="consent-actions">
+    <button class="consent-button consent-accept" type="button"><span class="consent-check" aria-hidden="true">✓</span> ${websiteAnalytics.askMarketing ? analyticsCopy.acceptAll : analyticsCopy.accept}</button>
     <button class="consent-button consent-decline" type="button">${analyticsCopy.decline}</button>
-    <button class="consent-button consent-accept" type="button">${websiteAnalytics.askMarketing ? analyticsCopy.acceptAll : analyticsCopy.accept}</button>
   </div>
   ${websiteAnalytics.askMarketing ? `<button class="consent-choose" type="button" aria-expanded="false">${analyticsCopy.choose}</button>` : ''}`;
 document.body.appendChild(consentBanner);
+const consentBackdrop = document.createElement('div');
+consentBackdrop.className = 'consent-backdrop';
+consentBackdrop.hidden = true;
+document.body.insertBefore(consentBackdrop, consentBanner);
 
 const consentSettingsButton = document.createElement('button');
 consentSettingsButton.className = 'consent-settings';
@@ -484,12 +506,17 @@ const consentChooseButton = consentBanner.querySelector('.consent-choose');
 
 const showConsentBanner = () => {
   consentBanner.hidden = false;
+  consentBackdrop.hidden = false;
+  document.documentElement.classList.add('consent-open');
   consentSettingsButton.hidden = true;
-  consentBanner.querySelector('.consent-decline').focus();
+  // Fokus auf den Banner selbst, nicht auf einen Knopf: ein Fokusring würde eine Wahl hervorheben.
+  consentBanner.focus({ preventScroll: true });
 };
 
 const hideConsentBanner = () => {
   consentBanner.hidden = true;
+  consentBackdrop.hidden = true;
+  document.documentElement.classList.remove('consent-open');
   consentChoices.hidden = true;
   consentChooseButton?.setAttribute('aria-expanded', 'false');
   if (consentChooseButton) consentChooseButton.hidden = false;
@@ -499,7 +526,26 @@ const hideConsentBanner = () => {
   else consentSettingsButton.focus({ preventScroll: true });
 };
 
-const applyConsent = (statistics, marketing) => {
+// Zustimmungsrate ohne Einwilligung messen (Daniel, 3. Dez 2026: „wir wollen ja sofort tracken“): wie abo/zaehler.js nur
+// Summen je Tag und Schritt (consent_shown, consent_yes, consent_no, consent_custom). Keine Kennung, nichts im Browser gespeichert.
+// Nur der automatisch gezeigte Banner zählt, nicht das erneute Öffnen über „Datenschutz-Einstellungen“.
+let consentAutoShown = false;
+const countConsent = (step) => {
+  if (!consentAutoShown && step !== 'consent_shown') return;
+  try {
+    if (window.DemenzZaehler) { if (!window.DemenzZaehler.test) window.DemenzZaehler.count(step); return; }
+    const params = new URLSearchParams(location.search);
+    if ([params.get('src'), params.get('utm_source')].some(value => String(value || '').trim().toLowerCase() === 'test')) return;
+    try { if (localStorage.getItem('demenzcoach.internal.v1') === '1') return; } catch { /* privater Modus */ }
+    if (!/^https:$/.test(location.protocol) || !/dementiacoachapp\.com$/.test(location.hostname)) return;
+    fetch(`${globalThis.SITE_BRAND?.backend?.apiBase || 'https://europe-west1-dementica-df17b.cloudfunctions.net/api'}/v1/quiz-count`, { method: 'POST', body: JSON.stringify({ step }),
+      keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer', headers: { 'Content-Type': 'text/plain' } }).catch(() => {});
+  } catch { /* Zählen darf die Seite nie stören */ }
+};
+
+const applyConsent = (statistics, marketing, step) => {
+  countConsent(step);
+  consentAutoShown = false;
   if (statistics) websiteAnalytics.grant();
   else websiteAnalytics.deny();
   if (websiteAnalytics.askMarketing) {
@@ -511,8 +557,8 @@ const applyConsent = (statistics, marketing) => {
   hideConsentBanner();
 };
 
-consentBanner.querySelector('.consent-decline').addEventListener('click', () => applyConsent(false, false));
-consentBanner.querySelector('.consent-accept').addEventListener('click', () => applyConsent(true, true));
+consentBanner.querySelector('.consent-decline').addEventListener('click', () => applyConsent(false, false, 'consent_no'));
+consentBanner.querySelector('.consent-accept').addEventListener('click', () => applyConsent(true, true, 'consent_yes'));
 consentChooseButton?.addEventListener('click', () => {
   consentChoices.querySelector('[name="statistics"]').checked = websiteAnalytics.readConsent() === 'granted';
   consentChoices.querySelector('[name="marketing"]').checked = websiteAnalytics.readMarketing() === 'granted';
@@ -523,7 +569,8 @@ consentChooseButton?.addEventListener('click', () => {
 });
 consentBanner.querySelector('.consent-save').addEventListener('click', () => applyConsent(
   consentChoices.querySelector('[name="statistics"]').checked,
-  consentChoices.querySelector('[name="marketing"]').checked
+  consentChoices.querySelector('[name="marketing"]').checked,
+  'consent_custom'
 ));
 
 consentSettingsButton.addEventListener('click', showConsentBanner);
@@ -566,6 +613,8 @@ const embeddedInLayer = (() => { try { return window.parent !== window && new UR
 if (!embeddedInLayer && (websiteAnalytics.readConsent() === null
   || (websiteAnalytics.askMarketing && websiteAnalytics.readMarketing() === null))) {
   showConsentBanner();
+  consentAutoShown = true;
+  countConsent('consent_shown');
 }
 
 // Messung: Karte „Persönliche Hilfe“ gesehen (einmal je Seite, zu mindestens 30 % im Bild).
