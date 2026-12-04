@@ -1,7 +1,8 @@
-/* Demenz Coach Club (4. Dez 2026). Eigener Stil: Lila, warmes Weiß, ruhige Karten, gut lesbar für 60+. Keine Grafik-Elemente von Joy. */
+/* Demenz Coach Club (4. Dez 2026). Eigene Bildsprache: die Satz-Karte (Moment → Satz), ruhige Serifen-Überschriften, Lila + Aprikose auf warmem Weiß. Gut lesbar für 60+. */
 :root {
   --bg: #f6f5f2; --card: #fff; --soft: #ecebe5; --line: #d9d6df; --ink: #1c1b1f; --ink-2: #55525e;
-  --head: #2e2870; --purple: #47408c; --purple-dark: #362f6e; --lav: #ece9f7; --wa: #e8f3ec;
+  --head: #2e2870; --purple: #47408c; --purple-dark: #362f6e; --lav: #ece9f7; --wa: #e8f3ec; --apricot: #f6d7bd; --apricot-ink: #8a4a1f;
+  --serif: ui-serif, "Iowan Old Style", Charter, "Palatino Linotype", Georgia, serif;
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --small: 1.0625rem; --body: 1.25rem;
 }
@@ -11,8 +12,9 @@ html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 main { overflow-x: clip; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 var(--body)/1.5 var(--font); overflow-x: hidden; overflow-wrap: anywhere; }
 h1, h2, h3, p, ul { margin: 0; }
-h1, h2 { color: var(--head); font-weight: 800; letter-spacing: -.01em; line-height: 1.12; }
-h1 { font-size: clamp(2.5rem, 8vw, 3.75rem); }
+h1, h2 { color: var(--head); font-family: var(--serif); font-weight: 700; letter-spacing: -.01em; line-height: 1.12; }
+h1 { font-size: clamp(2.75rem, 9vw, 4.25rem); }
+mark { background: none; color: inherit; box-shadow: inset 0 -.32em 0 var(--apricot); padding: 0 .05em; }
 h2 { font-size: clamp(1.875rem, 5vw, 2.5rem); }
 h3 { color: var(--head); font-size: 1.375rem; line-height: 1.25; }
 img { max-width: 100%; height: auto; }
@@ -36,42 +38,55 @@ button { font: inherit; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--head); font-weight: 800; font-size: 1.25rem; text-decoration: none; white-space: nowrap; }
 .brand img { border-radius: 10px; }
 
-/* Einstieg: Text, darunter Foto mit Chat daneben */
-.hero { max-width: 1100px; margin: 0 auto; padding: 24px 16px 40px; display: grid; gap: 36px; }
+/* Einstieg: Text links, rechts der Weg vom Moment zum Satz */
+.hero { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; display: grid; gap: 36px; }
 .eyebrow { color: var(--purple); font-size: var(--small); font-weight: 700; margin-bottom: 12px; }
 .lead { margin: 20px 0 28px; max-width: 36ch; }
 .note { margin-top: 12px; color: var(--ink-2); font-size: var(--small); max-width: 440px; }
-.hero-art { display: grid; grid-template-columns: 1fr; gap: 16px; }
-.photo { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 30%; border-radius: 24px; }
-.phone { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
-.phone-logo { display: flex; align-items: center; gap: 8px; color: var(--head); font-weight: 800; font-size: 1.0625rem; padding-bottom: 8px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
-.phone-logo img { border-radius: 8px; }
-.bub { max-width: 88%; padding: 12px 14px; border-radius: 18px; font-size: var(--small); line-height: 1.45; }
-.me { align-self: flex-end; background: var(--purple); color: #fff; border-bottom-right-radius: 6px; }
-.ai { align-self: flex-start; background: var(--lav); color: var(--ink); border-bottom-left-radius: 6px; }
-@media (min-width: 900px) {
-  .hero { grid-template-columns: 1fr 1fr; align-items: start; padding-top: 48px; }
-  .photo { aspect-ratio: 16 / 10; }
-}
+.hero-art { display: flex; flex-direction: column; gap: 12px; max-width: 480px; width: 100%; justify-self: center; }
+.tag { font-size: .9375rem; font-weight: 700; color: var(--ink-2); margin-bottom: 6px; }
+.moment { align-self: flex-end; max-width: 86%; background: var(--card); border: 1px solid var(--line); border-radius: 20px 20px 6px 20px; padding: 14px 16px; font-size: var(--small); line-height: 1.45; }
+.flow { color: var(--purple); font-size: .9375rem; font-weight: 700; display: flex; align-items: center; gap: 8px; padding-left: 8px; }
+.flow span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--lav); }
+
+/* Die Satz-Karte: unser Kern-Element */
+.satz { position: relative; margin: 0; background: var(--card); border-radius: 24px; padding: 22px 22px 20px 26px; border-left: 6px solid var(--purple); box-shadow: 0 14px 36px rgba(46,40,112,.12); }
+.satz::before { content: "„"; position: absolute; right: 18px; top: -18px; font: 700 5rem/1 var(--serif); color: var(--apricot); }
+.satz .tag { color: var(--purple); }
+.satz blockquote { margin: 0; font: 600 1.5rem/1.35 var(--serif); color: var(--head); }
+.satz-why { margin-top: 12px; color: var(--ink-2); font-size: .9375rem; line-height: 1.4; }
+.human { display: flex; align-items: center; gap: 12px; background: var(--wa); border-radius: 18px; padding: 12px 14px; font-size: var(--small); line-height: 1.4; }
+.human img { border-radius: 50%; flex: 0 0 48px; }
+@media (min-width: 900px) { .hero { grid-template-columns: 1.05fr 1fr; align-items: center; padding-top: 56px; padding-bottom: 72px; } }
 
 /* Abschnitte */
-.wrap { max-width: 1012px; margin: 0 auto; padding: 56px 16px; }
-.wrap > h2 + .text, .split .text, .band .wrap > h2 + .text { margin-top: 16px; }
+.wrap { max-width: 1012px; margin: 0 auto; padding: 64px 16px; }
+.wrap > h2 + .text, .split .text { margin-top: 16px; }
 .text { max-width: 60ch; }
 .band { background: var(--soft); }
 
-/* Beispiele nach Themen */
-.rows { margin: 28px 0 36px; display: grid; gap: 14px; }
-.row { background: var(--card); border-radius: 20px; padding: 16px 18px; display: grid; gap: 10px; }
-.row-label { color: var(--head); font-weight: 800; font-size: var(--small); }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chips span { background: var(--lav); color: var(--ink); border-radius: 999px; padding: 8px 16px; font-size: var(--small); line-height: 1.35; }
+/* So einfach geht es */
+.steps { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 16px; }
+@media (min-width: 820px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+.steps li { background: var(--card); border-radius: 20px; padding: 22px; }
+.num { display: block; font: 700 2.75rem/1 var(--serif); color: var(--purple); margin-bottom: 10px; }
+.steps p { color: var(--ink-2); font-size: var(--small); margin-top: 6px; line-height: 1.45; }
 
-/* Was Demenz Coach für dich tut */
+/* Beispiele nach Themen */
+.topics { display: grid; gap: 14px; margin: 28px 0 36px; }
+@media (min-width: 720px) { .topics { grid-template-columns: 1fr 1fr; } }
+.topic { background: var(--card); border-radius: 20px; padding: 20px 22px; }
+.topic h3 { font-family: var(--serif); margin-bottom: 10px; }
+.topic ul { list-style: none; padding: 0; display: grid; gap: 8px; }
+.topic li { position: relative; padding-left: 26px; font-size: var(--small); line-height: 1.4; }
+.topic li::before { content: "“"; position: absolute; left: 0; top: -4px; font: 700 1.75rem/1 var(--serif); color: var(--purple); }
+
+/* Was Demenz Coach dir abnimmt */
 .lists { display: grid; gap: 16px; margin-top: 28px; }
 @media (min-width: 820px) { .lists { grid-template-columns: repeat(3, 1fr); } }
-.list { background: var(--card); border-radius: 20px; padding: 22px; }
-.list-icon { font-size: 2rem; line-height: 1; margin-bottom: 10px; }
+.list { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px; }
+.ico { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--apricot); margin-bottom: 14px; }
+.ico svg { width: 26px; height: 26px; fill: none; stroke: var(--apricot-ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .list h3 { margin-bottom: 10px; }
 .list ul { padding-left: 22px; display: grid; gap: 8px; font-size: var(--small); line-height: 1.4; }
 .list li::marker { color: var(--purple); }
@@ -79,7 +94,7 @@ button { font: inherit; }
 /* Deborah per WhatsApp */
 .split { display: grid; gap: 28px; align-items: center; }
 @media (min-width: 820px) { .split { grid-template-columns: 1fr 1fr; } }
-.wa { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.wa { background: var(--card); border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
 .wa-day { align-self: center; font-size: .9375rem; color: var(--ink-2); }
 .wb { max-width: 88%; padding: 12px 14px; border-radius: 18px; font-size: var(--small); line-height: 1.45; }
 .wb-me { align-self: flex-end; background: var(--purple); color: #fff; border-bottom-right-radius: 6px; }
@@ -88,11 +103,12 @@ button { font: inherit; }
 .wb-who { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: .9375rem; color: var(--ink-2); margin-bottom: 4px; }
 .wb-who img { border-radius: 50%; width: 28px; height: 28px; }
 
-/* Wer dahinter steht */
-.person { display: grid; gap: 24px; align-items: center; }
-.person img { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; }
-.person h2 { margin-bottom: 14px; }
-@media (min-width: 720px) { .person { grid-template-columns: 220px 1fr; } .person img { width: 220px; height: 220px; } }
+/* Ein Wort von Deborah */
+.letter { display: grid; gap: 24px; align-items: center; }
+.letter img { width: 168px; height: 168px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 8px var(--lav); }
+.letter blockquote { margin: 0; font: 500 1.5rem/1.45 var(--serif); color: var(--head); max-width: 34ch; }
+.sign { margin-top: 14px; font: italic 600 1.375rem var(--serif); color: var(--purple); }
+@media (min-width: 720px) { .letter { grid-template-columns: 230px 1fr; } .letter img { width: 210px; height: 210px; } }
 
 /* Fragen */
 .faq h2 { margin-bottom: 20px; }
@@ -104,13 +120,13 @@ details p { padding: 0 0 18px; color: var(--ink-2); max-width: 65ch; }
 .closer { max-width: 1100px; margin: 0 16px 56px; padding: 32px 24px; background: var(--purple); color: #fff; border-radius: 28px; display: grid; gap: 24px; align-items: center; }
 @media (min-width: 1132px) { .closer { margin: 0 auto 56px; } }
 .closer h2 { color: #fff; }
-.closer p { margin: 12px 0 24px; }
-.closer-photo { width: 100%; max-width: 360px; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 45%; border-radius: 20px; justify-self: center; }
+.closer p { margin: 12px 0 24px; max-width: 40ch; }
+.closer-photo { width: 100%; max-width: 360px; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 32%; border-radius: 20px; justify-self: center; }
 @media (min-width: 820px) { .closer { grid-template-columns: 1.2fr 1fr; padding: 48px; } }
 
 /* Fuß */
 .foot { max-width: 1100px; margin: 0 auto; padding: 8px 16px 48px; }
-.foot-claim { color: var(--head); font-weight: 800; font-size: 1.375rem; line-height: 1.3; max-width: 26ch; }
+.foot-claim { color: var(--head); font-family: var(--serif); font-weight: 700; font-size: 1.5rem; line-height: 1.3; max-width: 26ch; }
 .foot nav { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 16px 0; }
 .foot nav a { color: var(--ink); font-size: var(--small); min-height: 44px; display: inline-flex; align-items: center; }
 .foot-small { color: var(--ink-2); font-size: .9375rem; }
@@ -125,7 +141,7 @@ details p { padding: 0 0 18px; color: var(--ink-2); max-width: 65ch; }
 .bar { height: 6px; background: var(--line); border-radius: 3px; margin: 10px 0 22px; overflow: hidden; }
 .bar span { display: block; height: 100%; width: 20%; background: var(--purple); transition: width .25s; }
 .sheet fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
-.sheet legend { color: var(--head); font-weight: 800; font-size: 1.625rem; line-height: 1.2; padding: 0; }
+.sheet legend { color: var(--head); font-family: var(--serif); font-weight: 700; font-size: 1.75rem; line-height: 1.2; padding: 0; }
 .sheet-sub { color: var(--ink-2); margin: 6px 0 20px; }
 .choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .choice-1 { grid-template-columns: 1fr; }
@@ -150,7 +166,7 @@ details p { padding: 0 0 18px; color: var(--ink-2); max-width: 65ch; }
 .status { margin-top: 14px; font-size: var(--small); color: #b42318; }
 .status[data-state="sending"] { color: var(--ink-2); }
 .sheet-done { text-align: center; padding-top: 36px; }
-.sheet-done h2 { font-size: 1.875rem; }
+.sheet-done h2 { font-size: 2rem; }
 .sheet-done p { margin: 12px 0 24px; }
 .sheet-done .link { margin-top: 12px; }
 body.sheet-open { overflow: hidden; }
