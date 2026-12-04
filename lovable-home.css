@@ -1002,3 +1002,14 @@ blockquote { margin: 24px auto 26px; font-size: clamp(2.2rem, 4.2vw, 4.2rem); }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 .consent-banner:has(.consent-choose) { flex-direction: column; align-items: stretch; }
+
+/* Einwilligung als Fenster in der Mitte (4. Dez 2026): Seite dahinter abgedunkelt, Ja und Nein gleich. */
+.consent-backdrop { position: fixed; inset: 0; z-index: 1000; background: rgba(28, 27, 31, .45); }
+.consent-backdrop[hidden] { display: none; }
+html.consent-open { overflow: hidden; }
+.consent-banner.consent-modal { z-index: 1001; top: 50%; bottom: auto; left: 16px; right: 16px; max-width: 420px; max-height: calc(100dvh - 32px); overflow: auto; transform: translateY(-50%); flex-direction: column !important; align-items: stretch !important; gap: 12px; padding: 20px; border-radius: 18px; padding-bottom: 10px; box-shadow: 0 16px 48px rgba(28, 27, 31, .28); }
+.consent-modal .consent-face { display: flex; align-items: center; gap: 10px; margin: 0 0 10px !important; font-size: .78rem !important; color: inherit; opacity: .8; }
+.consent-modal .consent-face span { font-size: .78rem; }
+.consent-modal .consent-face img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex: 0 0 auto; }
+.consent-modal .consent-actions { display: grid; grid-template-columns: 1fr 1fr; min-width: 0 !important; }
+.consent-modal .consent-choose { align-self: center; }

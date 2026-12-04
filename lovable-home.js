@@ -461,13 +461,18 @@ const consentText = baseConsentText + (tellerContext && tellerConsentCopy ? ` ${
 const privacyURL = new URL(localizedSiteCopy.privacyURL ?? (usesEnglish ? 'privacy-en.html' : 'datenschutz.html'), `${location.origin}/`).pathname;
 
 const consentBanner = document.createElement('section');
-consentBanner.className = 'consent-banner';
+// 4. Dez 2026 (Daniel: „Schau dir an wie andere den gestalten und nimm die beste Version“): Fenster in der Mitte mit
+// abgedunkelter Seite statt Leiste unten (Doctolib, Freeletics, pflege.de; Didomi 2026: Vollbild 77 % statt 70 % Zustimmung),
+// Nutzen-Frage (Zalando) und ein Gesicht (Deborah). Ja und Nein bleiben gleich groß und gleich gestaltet, nichts vorausgewählt.
+consentBanner.className = 'consent-banner consent-modal';
 consentBanner.hidden = true;
-consentBanner.setAttribute('role', 'region');
+consentBanner.setAttribute('role', 'dialog');
+consentBanner.setAttribute('aria-modal', 'true');
 consentBanner.setAttribute('aria-labelledby', 'consent-title');
 consentBanner.tabIndex = -1;
 consentBanner.innerHTML = `
   <div class="consent-copy">
+    ${consentLead ? `<p class="consent-face"><img src="/assets/debby/debby-rund-192.webp" alt="" width="48" height="48"><span>Deborah · Demenz Coach</span></p>` : ''}
     <strong id="consent-title">${websiteAnalytics.askMarketing ? analyticsCopy.marketingTitle : analyticsCopy.title}</strong>
     ${consentLead ? `<p class="consent-lead">${consentLead}</p>` : ''}
     <p${consentLead ? ' class="consent-fine"' : ''}>${consentText} <a href="${privacyURL}">${analyticsCopy.privacy}</a></p>
@@ -483,6 +488,10 @@ consentBanner.innerHTML = `
   </div>
   ${websiteAnalytics.askMarketing ? `<button class="consent-choose" type="button" aria-expanded="false">${analyticsCopy.choose}</button>` : ''}`;
 document.body.appendChild(consentBanner);
+const consentBackdrop = document.createElement('div');
+consentBackdrop.className = 'consent-backdrop';
+consentBackdrop.hidden = true;
+document.body.insertBefore(consentBackdrop, consentBanner);
 
 const consentSettingsButton = document.createElement('button');
 consentSettingsButton.className = 'consent-settings';
@@ -495,6 +504,8 @@ const consentChooseButton = consentBanner.querySelector('.consent-choose');
 
 const showConsentBanner = () => {
   consentBanner.hidden = false;
+  consentBackdrop.hidden = false;
+  document.documentElement.classList.add('consent-open');
   consentSettingsButton.hidden = true;
   // Fokus auf den Banner selbst, nicht auf einen Knopf: ein Fokusring würde eine Wahl hervorheben.
   consentBanner.focus({ preventScroll: true });
@@ -502,6 +513,8 @@ const showConsentBanner = () => {
 
 const hideConsentBanner = () => {
   consentBanner.hidden = true;
+  consentBackdrop.hidden = true;
+  document.documentElement.classList.remove('consent-open');
   consentChoices.hidden = true;
   consentChooseButton?.setAttribute('aria-expanded', 'false');
   if (consentChooseButton) consentChooseButton.hidden = false;
