@@ -10,8 +10,8 @@
   <link rel="canonical" href="https://dementiacoachapp.com/hilfe/club/">
   <link rel="icon" href="/assets/lovable-logo.jpg">
   <link rel="stylesheet" href="/hilfe/hilfe.css">
-  <link rel="stylesheet" href="club.css?v=20261204d">
-  <script src="club.js?v=20261204d" defer></script>
+  <link rel="stylesheet" href="club.css?v=20261204e">
+  <script src="club.js?v=20261204e" defer></script>
 </head>
 <body data-marketing-pixels>
   <!-- Demenz Coach Club (Daniel 4. Dez 2026). Aufbau und Ablauf nach dem Vorbild joy.co (Ideen sind frei).
@@ -30,19 +30,31 @@
       <div class="hero-text">
         <p class="eyebrow">Demenz Coach Club · für Angehörige</p>
         <h1>Was sage ich <mark>jetzt</mark>?</h1>
-        <p class="lead">Schreib uns, was gerade passiert. In Sekunden bekommst du einen Satz, der beruhigt. Und wenn es zu viel wird, schreibt dir Deborah. Sie ist Altenpflegerin.</p>
-        <button type="button" class="btn btn-wide" data-open="start">Platz sichern</button>
-        <a class="btn btn-wide btn-line" href="/de/?src=club">Heute schon die KI testen</a>
-        <p class="note">Eine Antwort ist kostenlos. Der Club mit Deborah startet bald.</p>
+        <p class="lead">Schreib uns den Moment. Du bekommst in Sekunden den Satz, der beruhigt.</p>
+        <button type="button" class="btn btn-wide" data-open="start" id="club-hero-btn">Platz sichern</button>
+        <p class="note">Kostenlos eintragen. Oder <a href="/de/?src=club">heute schon die KI testen</a>.</p>
       </div>
-      <div class="hero-art" aria-label="Beispiel">
-        <div class="moment"><p class="tag">Du schreibst</p><p>Mama packt ihren Koffer. Sie will zu ihrer Mutter.</p></div>
-        <p class="flow" aria-hidden="true"><span>↓</span> Demenz Coach antwortet in Sekunden</p>
-        <figure class="satz">
-          <figcaption class="tag">Das kannst du sagen</figcaption>
-          <blockquote>Du denkst gerade an deine Mutter. Erzähl mir von ihr. Packen können wir nachher zusammen.</blockquote>
-          <p class="satz-why">Warum es hilft: Du nimmst das Gefühl ernst, ohne zu streiten.</p>
-        </figure>
+      <div class="hero-art">
+        <!-- Echte Sätze aus dem geprüften Katalog (de/index.html: mutter, nachhause, waschen) -->
+        <div class="ex" data-ex>
+          <div class="moment"><p class="tag">Du schreibst</p><p>Mama fragt jeden Abend nach ihrer Mutter.</p></div>
+          <p class="flow" aria-hidden="true"><span>↓</span> Demenz Coach antwortet in Sekunden</p>
+          <figure class="satz"><figcaption class="tag">Das kannst du sagen</figcaption><blockquote>Du denkst gerade an deine Mutter. Erzähl mir von ihr.</blockquote><p class="satz-why">Warum es hilft: Du nimmst die Sehnsucht auf, statt die Todesnachricht zu wiederholen.</p></figure>
+        </div>
+        <div class="ex" data-ex hidden>
+          <div class="moment"><p class="tag">Du schreibst</p><p>Papa steht mit Jacke an der Tür. Er will nach Hause.</p></div>
+          <p class="flow" aria-hidden="true"><span>↓</span> Demenz Coach antwortet in Sekunden</p>
+          <figure class="satz"><figcaption class="tag">Das kannst du sagen</figcaption><blockquote>Du möchtest nach Hause. Erzähl mir, wie es da ist.</blockquote><p class="satz-why">Warum es hilft: „Zuhause“ meint oft ein Gefühl von Sicherheit, keinen Ort.</p></figure>
+        </div>
+        <div class="ex" data-ex hidden>
+          <div class="moment"><p class="tag">Du schreibst</p><p>Mama will seit Tagen nicht duschen.</p></div>
+          <p class="flow" aria-hidden="true"><span>↓</span> Demenz Coach antwortet in Sekunden</p>
+          <figure class="satz"><figcaption class="tag">Das kannst du sagen</figcaption><blockquote>Möchtest du lieber jetzt oder nach dem Kaffee?</blockquote><p class="satz-why">Warum es hilft: Eine Wahl statt Druck. Sie entscheidet selbst.</p></figure>
+        </div>
+        <div class="ex-nav">
+          <p class="ex-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></p>
+          <button type="button" class="ex-next" id="club-ex-next">Nächstes Beispiel <span aria-hidden="true">→</span></button>
+        </div>
         <div class="human"><img src="/assets/debby/debby-rund-192.webp" width="48" height="48" alt=""><p>Mehr Hilfe nötig? <strong>Deborah schreibt dir per WhatsApp.</strong></p></div>
       </div>
     </section>
@@ -135,6 +147,8 @@
       <img class="closer-photo" src="/assets/debby/debby-heute.webp" width="438" height="548" alt="" aria-hidden="true">
     </section>
   </main>
+
+  <div class="sticky" id="club-sticky" hidden><button type="button" class="btn btn-wide" data-open="leiste">Platz sichern</button></div>
 
   <footer class="foot">
     <p class="foot-claim">Demenz Coach. Damit du weißt, was du sagen kannst.</p>

@@ -129,5 +129,30 @@
       show("error", "Das hat leider nicht geklappt. Bitte schreib an " + mail + ".");
     }).then(function () { send.disabled = false; });
   });
+
+  // Beispiele im Einstieg: Tippen zeigt das nächste (kein Automatik-Wechsel, 60+ brauchen Ruhe)
+  var examples = Array.prototype.slice.call(document.querySelectorAll("[data-ex]"));
+  var exDots = Array.prototype.slice.call(document.querySelectorAll(".ex-dots i"));
+  var exNext = document.getElementById("club-ex-next");
+  var exAt = 0;
+  if (exNext && examples.length) exNext.addEventListener("click", function () {
+    exAt = (exAt + 1) % examples.length;
+    examples.forEach(function (ex, i) { ex.hidden = i !== exAt; });
+    exDots.forEach(function (dot, i) { dot.classList.toggle("on", i === exAt); });
+  });
+
+  // Feste Leiste unten (Handy): nur wenn weder der Einstiegs-Knopf noch der Schluss-Kasten zu sehen ist
+  var sticky = document.getElementById("club-sticky");
+  var heroBtn = document.getElementById("club-hero-btn");
+  var closer = document.querySelector(".closer");
+  if (sticky && heroBtn && closer && "IntersectionObserver" in window) {
+    var seen = { hero: true, closer: false };
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { seen[e.target === heroBtn ? "hero" : "closer"] = e.isIntersecting; });
+      sticky.hidden = seen.hero || seen.closer || !done.hidden;
+    });
+    io.observe(heroBtn);
+    io.observe(closer);
+  }
   update();
 })();
