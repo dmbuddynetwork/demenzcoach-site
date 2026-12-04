@@ -364,21 +364,23 @@ const websiteAnalytics = (() => {
   return { clearSessionChoices, startStatistics, stopStatistics, deny, denyMarketing, grant, grantMarketing, askMarketing, loadPixels, loadTag, marketingOnPage, metaContext, readConsent, readMarketing, track, trackMarketing };
 })();
 
-// Banner-Text (26. Nov 2026, „besser konvertieren“): kurze Nutzen-Zeile vorn, Pflichtangaben klein darunter.
-// Rechtlich: Ja und Nein sehen gleich aus, kein Knopf ist vorausgewählt oder hervorgehoben.
+// Banner-Text (4. Dez 2026, Daniel: „Akzeptieren viel besser sichtbar … Wordings übernehmen“ von Seiten für Angehörige und 60+):
+// Aufbau und Wortlaut wie Alzheimer Forschung Initiative, AOK, Deutsche Alzheimer Gesellschaft, Curendo, Pflegehilfe:
+// Titel „Ihre Privatsphäre ist uns wichtig“, Zustimmen voll gefärbt mit Haken oben, „Nur Notwendiges“ gleich groß als Rahmen-Knopf
+// direkt darunter (Ablehnen bleibt auf der ersten Ebene, gleich groß, klar lesbar). Nichts ist vorausgewählt.
 const tiktokActive = Boolean(marketingPixelIDs.tiktok);
 const fallbackAnalyticsCopy = usesEnglish
   ? {
-      title: 'Will you help us improve this site?',
-      marketingTitle: 'Will you help more families find us?',
-      lead: 'With your yes, we see which pages help caregivers. What you type stays with you.',
-      marketingLead: 'With your yes, we see which ads bring caregivers to us. What you type stays with you.',
+      title: 'Your privacy matters to us',
+      marketingTitle: 'Your privacy matters to us',
+      lead: 'With your consent, we see which pages help caregivers. This helps us reach more families. We would be glad if you agree. What you type stays with you.',
+      marketingLead: 'With your consent, we see which pages and ads help caregivers. This helps us reach more families. We would be glad if you agree. What you type stays with you.',
       text: 'We use Google Analytics for this. Data may be transferred to the USA. You can change your choice at any time under “Privacy settings”.',
       marketingText: `We use Google Analytics and Meta (Facebook, Instagram)${tiktokActive ? ' and TikTok' : ''} for this. When you order, we also report the trial and first payment to Meta, with your email only as a hash. Data may be transferred to the USA. You can change your choice at any time under “Privacy settings”.`,
-      decline: 'No, thanks',
-      accept: 'Yes, gladly',
-      acceptAll: 'Yes, gladly',
-      choose: 'Choose individually',
+      decline: 'Only necessary',
+      accept: 'Accept all',
+      acceptAll: 'Accept all',
+      choose: 'Settings',
       statistics: 'Count visits (Google Analytics)',
       marketing: `Measure ads (Meta${tiktokActive ? ', TikTok' : ''})`,
       save: 'Save choice',
@@ -386,16 +388,16 @@ const fallbackAnalyticsCopy = usesEnglish
       settings: 'Privacy settings'
     }
   : {
-      title: 'Hilfst du uns, die Seite zu verbessern?',
-      marketingTitle: 'Hilfst du uns, mehr Familien zu erreichen?',
-      lead: 'Mit deinem Ja sehen wir, welche Seiten Angehörigen helfen. Was du eintippst, bleibt bei dir.',
-      marketingLead: 'Mit deinem Ja sehen wir, welche Anzeigen Angehörige zu uns bringen. Was du eintippst, bleibt bei dir.',
+      title: 'Deine Privatsphäre ist uns wichtig',
+      marketingTitle: 'Deine Privatsphäre ist uns wichtig',
+      lead: 'Mit deiner Zustimmung sehen wir, welche Seiten Angehörigen helfen. So erreichen wir mehr Familien. Wir freuen uns, wenn du zustimmst. Was du eintippst, bleibt bei dir.',
+      marketingLead: 'Mit deiner Zustimmung sehen wir, welche Seiten und Anzeigen Angehörigen helfen. So erreichen wir mehr Familien. Wir freuen uns, wenn du zustimmst. Was du eintippst, bleibt bei dir.',
       text: 'Dafür nutzen wir Google Analytics. Dabei können Daten in die USA gehen. Du kannst das jederzeit unter „Datenschutz-Einstellungen“ ändern.',
       marketingText: `Dafür nutzen wir Google Analytics und Meta (Facebook, Instagram)${tiktokActive ? ' und TikTok' : ''}. Bei einer Bestellung melden wir Meta auch Probezeit und erste Zahlung, die E-Mail nur als Prüfsumme. Dabei können Daten in die USA gehen. Du kannst das jederzeit unter „Datenschutz-Einstellungen“ ändern.`,
-      decline: 'Nein, danke',
-      accept: 'Ja, gern',
-      acceptAll: 'Ja, gern',
-      choose: 'Einzeln auswählen',
+      decline: 'Nur Notwendiges',
+      accept: 'Alle akzeptieren',
+      acceptAll: 'Alle akzeptieren',
+      choose: 'Einstellungen',
       statistics: 'Besuche zählen (Google Analytics)',
       marketing: `Werbung messen (Meta${tiktokActive ? ', TikTok' : ''})`,
       save: 'Auswahl speichern',
@@ -463,7 +465,7 @@ const privacyURL = new URL(localizedSiteCopy.privacyURL ?? (usesEnglish ? 'priva
 const consentBanner = document.createElement('section');
 // 4. Dez 2026 (Daniel: „Schau dir an wie andere den gestalten und nimm die beste Version“): Fenster in der Mitte mit
 // abgedunkelter Seite statt Leiste unten (Doctolib, Freeletics, pflege.de; Didomi 2026: Vollbild 77 % statt 70 % Zustimmung),
-// Nutzen-Frage (Zalando) und ein Gesicht (Deborah). Ja und Nein bleiben gleich groß und gleich gestaltet, nichts vorausgewählt.
+// Logo oben wie AOK, gesundheit.de, Feierabend.de. Zustimmen und „Nur Notwendiges“ gleich groß, nichts vorausgewählt.
 consentBanner.className = 'consent-banner consent-modal';
 consentBanner.hidden = true;
 consentBanner.setAttribute('role', 'dialog');
@@ -472,7 +474,7 @@ consentBanner.setAttribute('aria-labelledby', 'consent-title');
 consentBanner.tabIndex = -1;
 consentBanner.innerHTML = `
   <div class="consent-copy">
-    ${consentLead ? `<p class="consent-face"><img src="/assets/debby/debby-rund-192.webp" alt="" width="48" height="48"><span>Deborah · Demenz Coach</span></p>` : ''}
+    <p class="consent-face"><img src="/assets/lovable-logo.jpg" alt="" width="40" height="40"><span>Demenz Coach</span></p>
     <strong id="consent-title">${websiteAnalytics.askMarketing ? analyticsCopy.marketingTitle : analyticsCopy.title}</strong>
     ${consentLead ? `<p class="consent-lead">${consentLead}</p>` : ''}
     <p${consentLead ? ' class="consent-fine"' : ''}>${consentText} <a href="${privacyURL}">${analyticsCopy.privacy}</a></p>
@@ -483,7 +485,7 @@ consentBanner.innerHTML = `
     <button class="consent-button consent-save" type="button">${analyticsCopy.save}</button>
   </div>
   <div class="consent-actions">
-    <button class="consent-button consent-accept" type="button">${websiteAnalytics.askMarketing ? analyticsCopy.acceptAll : analyticsCopy.accept}</button>
+    <button class="consent-button consent-accept" type="button"><span class="consent-check" aria-hidden="true">✓</span> ${websiteAnalytics.askMarketing ? analyticsCopy.acceptAll : analyticsCopy.accept}</button>
     <button class="consent-button consent-decline" type="button">${analyticsCopy.decline}</button>
   </div>
   ${websiteAnalytics.askMarketing ? `<button class="consent-choose" type="button" aria-expanded="false">${analyticsCopy.choose}</button>` : ''}`;

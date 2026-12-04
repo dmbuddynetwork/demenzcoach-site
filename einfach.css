@@ -1125,3 +1125,13 @@ body.einfach .consent-modal .consent-face span { font-size: .78rem !important; }
 body.einfach .consent-modal .consent-face img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex: 0 0 auto; }
 body.einfach .consent-modal .consent-actions { position: static; grid-template-columns: 1fr 1fr; min-width: 0 !important; }
 body.einfach .consent-modal .consent-choose { align-self: center; }
+
+/* 4. Dez 2026, Seiten für Angehörige und 60+ (AOK, Alzheimer Forschung, Curendo, Pflegehilfe): Knöpfe untereinander, volle Breite,
+   Zustimmen voll gefärbt mit Haken, „Nur Notwendiges“ gleich groß als Rahmen-Knopf, „Einstellungen“ als Link darunter. */
+body.einfach .consent-modal .consent-actions { display: grid; grid-template-columns: 1fr !important; gap: 10px; }
+body.einfach .consent-modal .consent-button { min-height: 52px; font-size: 1rem !important; font-weight: 700 !important; border-radius: 12px; }
+body.einfach .consent-modal .consent-accept { background: var(--e-purple) !important; color: #fff !important; border: 2px solid var(--e-purple) !important; box-shadow: 0 4px 14px rgba(71, 64, 140, .35); }
+body.einfach .consent-modal .consent-decline { background: transparent !important; color: var(--e-purple) !important; border: 2px solid var(--e-purple) !important; }
+body.einfach .consent-modal .consent-check { font-weight: 800; margin-right: 4px; }
+body.einfach .consent-modal .consent-face img { width: 40px; height: 40px; border-radius: 10px; }
+body.einfach .consent-modal .consent-face span { font-weight: 700; opacity: 1; }
