@@ -1,4 +1,5 @@
 // Demenz Coach Club: Warteliste als Blatt in 5 Schritten, 1:1 wie joy.co. Nichts wird im Browser gespeichert.
+// 4. Dez 12:38: Schritt 5 = Plan wählen (Gratis/Quartal/Jahr), Preis-Knöpfe wählen den Plan vor. Heute wird nichts bezahlt.
 // Senden über das bestehende Kontaktformular (contactForm, Thema „sonstiges“): kommt als E-Mail bei uns an.
 (function () {
   "use strict";
@@ -24,6 +25,13 @@
     var box = form.querySelector('.choice[data-name="' + name + '"]');
     return Array.prototype.slice.call(box.querySelectorAll('button[aria-pressed="true"]')).map(function (b) { return b.textContent.trim(); });
   }
+  function plan() {
+    var on = form.querySelector('.choice[data-name="plan"] button[aria-pressed="true"]');
+    return on ? on.getAttribute("data-plan") : "";
+  }
+  function setPlan(id) {
+    form.querySelectorAll('.choice[data-name="plan"] button').forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-plan") === id ? "true" : "false"); });
+  }
   function val(name) { return String(form.elements[name] ? form.elements[name].value : "").trim(); }
   function contactOk() { return val("name").length >= 2 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val("email")); }
   function ready() {
@@ -31,6 +39,7 @@
     if (current === 1) return picked("wohnen").length > 0;
     if (current === 2) return contactOk();
     if (current === 3) return picked("hilfe").length > 0;
+    if (current === 4) return plan() !== "";
     return true;
   }
   function update() {
@@ -51,6 +60,7 @@
   }
   function open(where) {
     source = where || "";
+    if (source.indexOf("preis-") === 0) setPlan(source.slice(6));
     opener = document.activeElement;
     sheet.hidden = false;
     document.body.classList.add("sheet-open");
@@ -96,6 +106,7 @@
     if (!contactOk()) { go(2); show("error", "Bitte gib deinen Vornamen und deine E-Mail ein."); return; }
     var lines = [
       "Warteliste Demenz Coach Club (/hilfe/club/, Knopf: " + (source || "?") + ")",
+      "Plan: " + (plan() || "-") + " (heute nichts bezahlt)",
       "Rolle: " + picked("rolle").join(", "),
       "Wohnt: " + (picked("wohnen").join(", ") || "übersprungen") + (form.elements.diagnose.checked ? " · Diagnose noch offen" : ""),
       "Nachname: " + (val("last") || "-"),

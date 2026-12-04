@@ -181,3 +181,36 @@ details p { padding: 0 0 20px; color: var(--ink-2); max-width: 65ch; }
 .sheet-done h2 { font-size: 2rem; }
 .sheet-done p { margin: 12px 0 28px; }
 body.sheet-open { overflow: hidden; }
+
+/* Neu 4. Dez 12:38 (Joy-Punkte 5, 6, 9, 10): WhatsApp, So einfach geht es, Preise, Plan-Wahl, Familie einladen */
+.wa-tag { background: #25d366; color: #fff; font-size: .75rem; font-weight: 800; border-radius: 999px; padding: 2px 8px; letter-spacing: .02em; }
+.how { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 16px; }
+@media (min-width: 820px) { .how { grid-template-columns: repeat(4, 1fr); } }
+.how li { display: flex; gap: 16px; background: var(--soft); border-radius: 24px; padding: 22px; }
+@media (min-width: 820px) { .how li { flex-direction: column; } }
+.how-n { flex: 0 0 44px; width: 44px; height: 44px; border-radius: 50%; background: var(--purple); color: #fff; font-weight: 800; display: grid; place-items: center; }
+.how h3 { font-size: 1.25rem; margin-bottom: 6px; }
+.how p { font-size: var(--small); color: var(--ink-2); line-height: 1.4; }
+.prices { display: grid; gap: 16px; margin-top: 32px; align-items: start; }
+@media (min-width: 820px) { .prices { grid-template-columns: repeat(3, 1fr); } }
+.price { position: relative; background: var(--card); border: 2px solid var(--line); border-radius: 24px; padding: 26px 22px 22px; display: flex; flex-direction: column; }
+.price-pop { border-color: var(--purple); box-shadow: 0 18px 40px rgba(46,40,112,.14); }
+.price-badge { position: absolute; top: -15px; left: 22px; background: var(--purple); color: #fff; font-size: .875rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; border-radius: 999px; padding: 4px 14px; }
+.price-name { color: var(--purple); font-weight: 800; text-transform: uppercase; letter-spacing: .04em; font-size: 1rem; }
+.price-sum { color: var(--head); font-weight: 800; font-size: 2.5rem; line-height: 1.1; margin-top: 6px; }
+.price-per { color: var(--ink-2); font-size: var(--small); margin-bottom: 16px; }
+.price ul { list-style: none; padding: 0; display: grid; gap: 10px; margin-bottom: 22px; }
+.price li { position: relative; padding-left: 30px; font-size: var(--small); line-height: 1.35; }
+.price li::before { content: "✓"; position: absolute; left: 0; color: var(--purple); font-weight: 800; }
+.price .btn { margin-top: auto; }
+.price .btn-line { margin-top: auto; }
+.price-small { color: var(--ink-2); font-size: .9375rem; margin-top: 18px; }
+.plans button { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; }
+.plans b { color: var(--head); font-size: 1.125rem; }
+.plans em { font-style: normal; background: var(--purple); color: #fff; font-size: .75rem; text-transform: uppercase; border-radius: 999px; padding: 2px 8px; margin-left: 6px; vertical-align: 2px; }
+.plans span { color: var(--ink-2); font-weight: 400; }
+.plans + .almost { margin-top: 18px; }
+.done-family { font-weight: 700; color: var(--head); margin: 0 0 14px !important; }
+.btn-wa { background: #25d366; color: #0b3d1f; margin-bottom: 12px; }
+.btn-wa:hover { background: #1fb457; }
+.sheet-done .btn { margin-left: auto; margin-right: auto; }
