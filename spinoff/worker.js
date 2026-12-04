@@ -59,7 +59,9 @@ export function fill(template, context) {
 // Öffentliche Marken-Werte für den Browser (window.SITE_BRAND). Nur was ohnehin öffentlich ist.
 export function publicBrand(brand) {
   const { id, status, name, domain, origin, languages, defaultLanguage, contact, theme, pricing, backend, firebaseWeb, stripe, app, analytics, storagePrefix } = brand;
-  return { id, status, name, domain, origin, languages, defaultLanguage, contact, theme, pricing, backend, firebaseWeb, stripe, app, analytics, storagePrefix };
+  // Nur die Texte, die das Skript im Browser braucht (Hilfenummern, Hinweis bei fremdem Thema).
+  const texts = { safetyNote: brand.texts?.safetyNote || "", offTopic: brand.texts?.offTopic || "" };
+  return { id, status, name, domain, origin, languages, defaultLanguage, contact, theme, pricing, backend, firebaseWeb, stripe, app, analytics, storagePrefix, texts };
 }
 const brandScript = (brand) => `<script>window.SITE_BRAND=${JSON.stringify(publicBrand(brand)).replace(/</gu, "\\u003c")};</script>`;
 

@@ -150,6 +150,8 @@
         "why": "Eine offene Frage lässt ihnen die Entscheidung. Erst zuhören, dann planen."
       }
     ],
-    "askHeadline": "Deine eigene Situation"
+    "askHeadline": "Deine eigene Situation",
+    "safetyNote": "Bei akuter Gefahr: 112. Ärztlicher Bereitschaftsdienst: 116 117. Telefonseelsorge, rund um die Uhr: 0800 111 0 111.",
+    "offTopic": "Dabei kann ich hier nicht helfen. Beschreibe bitte eine Situation mit deiner Mutter oder deinem Vater."
   }
 }

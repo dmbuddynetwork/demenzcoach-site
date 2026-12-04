@@ -150,6 +150,8 @@
         "why": "Wer die Kontrolle zurückgibt, bekommt eher eine Chance. Druck führt meist zu mehr Abstand."
       }
     ],
-    "askHeadline": "Deine eigene Situation"
+    "askHeadline": "Deine eigene Situation",
+    "safetyNote": "Telefonseelsorge, rund um die Uhr und kostenlos: 0800 111 0 111 oder 0800 111 0 222. Bei akuter Gefahr: 112.",
+    "offTopic": "Dabei kann ich hier nicht helfen. Beschreibe bitte eine Situation mit deinem erwachsenen Kind."
   }
 }

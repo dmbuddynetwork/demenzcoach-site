@@ -150,6 +150,8 @@
         "why": "Das Kind soll nicht zwischen euch stehen. Es braucht Sicherheit, keine Erklärung des Streits."
       }
     ],
-    "askHeadline": "Deine eigene Nachricht"
+    "askHeadline": "Deine eigene Nachricht",
+    "safetyNote": "Bei Gefahr: Polizei 110. Hilfetelefon Gewalt gegen Frauen, rund um die Uhr: 116 016. Elterntelefon, kostenlos: 0800 111 0 550.",
+    "offTopic": "Dabei kann ich hier nicht helfen. Beschreibe bitte eine Nachricht oder Situation mit dem anderen Elternteil."
   }
 }

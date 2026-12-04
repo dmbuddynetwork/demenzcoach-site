@@ -54,3 +54,6 @@ h2 { font-size: 1.3rem; margin: 0; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 .sp-own { display: flex; flex-direction: column; gap: 12px; }
 .sp-own h2 { margin: 8px 0 0; font-size: 1.25rem; }
+.sp-alert { background: #fdecea; border: 2px solid var(--danger); border-radius: 14px; padding: 14px 16px; color: var(--text); font-weight: 600; }
+.sp-alert p { margin: 0; }
+.sp-alert p + p { margin-top: 8px; }
