@@ -82,11 +82,15 @@
   "storagePrefix": "brueckensaetze",
   "texts": {
     "headline": "Was schreibe ich, wenn mein Kind schweigt?",
-    "subline": "Tippe auf eine Situation. Du bekommst Worte, die die Tür offen halten, ohne Druck.",
-    "inputLabel": "Was ist gerade los?",
-    "inputPlaceholder": "Zum Beispiel: Mein Kollege unterbricht mich ständig im Meeting.",
-    "examples": [],
-    "askButton": "Sätze zeigen",
+    "subline": "Tippe auf eine Situation oder beschreibe deine eigene. Du bekommst Worte, die die Tür offen halten, ohne Druck.",
+    "inputLabel": "Was ist gerade los mit deinem Kind?",
+    "inputPlaceholder": "Zum Beispiel: Meine Tochter hat seit Ostern nicht mehr angerufen.",
+    "examples": [
+      "Mein Sohn hat meinen Anruf weggedrückt.",
+      "Meine Tochter kommt Weihnachten nicht.",
+      "Ich habe etwas Falsches gesagt, jetzt ist Funkstille."
+    ],
+    "askButton": "Worte zeigen",
     "goalQuestion": "Was möchtest du erreichen?",
     "answerSay": "Sag ruhig:",
     "answerDo": "Danach:",
@@ -145,6 +149,9 @@
         "avoid": "Über Schwiegertochter oder Schwiegersohn klagen oder Rechte einfordern.",
         "why": "Wer die Kontrolle zurückgibt, bekommt eher eine Chance. Druck führt meist zu mehr Abstand."
       }
-    ]
+    ],
+    "askHeadline": "Deine eigene Situation",
+    "safetyNote": "Telefonseelsorge, rund um die Uhr und kostenlos: 0800 111 0 111 oder 0800 111 0 222. Bei akuter Gefahr: 112.",
+    "offTopic": "Dabei kann ich hier nicht helfen. Beschreibe bitte eine Situation mit deinem erwachsenen Kind."
   }
 }

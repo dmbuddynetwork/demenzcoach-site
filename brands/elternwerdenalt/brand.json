@@ -82,10 +82,14 @@
   "storagePrefix": "elternwerdenalt",
   "texts": {
     "headline": "Wie sage ich es meinen Eltern?",
-    "subline": "Tippe auf eine Situation. Du bekommst Sätze, die Sorge zeigen und keinen Streit auslösen.",
-    "inputLabel": "Was ist gerade los?",
-    "inputPlaceholder": "Zum Beispiel: Mein Kollege unterbricht mich ständig im Meeting.",
-    "examples": [],
+    "subline": "Tippe auf eine Situation oder beschreibe deine eigene. Du bekommst Sätze, die Sorge zeigen und keinen Streit auslösen.",
+    "inputLabel": "Worüber möchtest du mit deinen Eltern reden?",
+    "inputPlaceholder": "Zum Beispiel: Mama steigt immer noch allein auf die Leiter.",
+    "examples": [
+      "Papa will sein Haus nicht verkaufen.",
+      "Mama ruft mich fünfmal am Tag an.",
+      "Meine Eltern wollen keinen Notrufknopf."
+    ],
     "askButton": "Sätze zeigen",
     "goalQuestion": "Was möchtest du erreichen?",
     "answerSay": "Sag ruhig:",
@@ -145,6 +149,9 @@
         "avoid": "Fertige Pläne oder Prospekte mitbringen.",
         "why": "Eine offene Frage lässt ihnen die Entscheidung. Erst zuhören, dann planen."
       }
-    ]
+    ],
+    "askHeadline": "Deine eigene Situation",
+    "safetyNote": "Bei akuter Gefahr: 112. Ärztlicher Bereitschaftsdienst: 116 117. Telefonseelsorge, rund um die Uhr: 0800 111 0 111.",
+    "offTopic": "Dabei kann ich hier nicht helfen. Beschreibe bitte eine Situation mit deiner Mutter oder deinem Vater."
   }
 }

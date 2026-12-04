@@ -33,6 +33,11 @@ for (const id of ids) {
     if (!home.text.includes(`data-tile="${tile.key}"`)) problems.push(`${id} /: Kachel ${tile.key} fehlt`);
     if (!home.text.includes(`data-tile-answer="${tile.key}"`)) problems.push(`${id} /: Antwort zu ${tile.key} fehlt`);
   }
+  // Kacheln plus eigene Frage an die KI: Eingabefeld, Beispiele und KI-Client stehen auf der Startseite.
+  if (brand.texts?.tiles?.length && brand.texts?.askHeadline) {
+    if (!home.text.includes('id="sp-ask"') || !home.text.includes("sp-own") || !home.text.includes("/demenz-uebersetzer/translator-ai.js")) problems.push(`${id} /: freie KI-Frage unter den Kacheln fehlt`);
+    for (const example of brand.texts.examples || []) if (!home.text.includes(example)) problems.push(`${id} /: Beispiel fehlt: ${example}`);
+  }
   if (brand.pricing?.comingSoon === true) {
     for (const path of ["/", "/angebot/"]) {
       const r = path === "/" ? home : await get(path);
@@ -43,7 +48,10 @@ for (const id of ids) {
   }
   if (brand.pricing?.comingSoon === true) {
     const privacy = await get("/datenschutz.html");
-    if (privacy.status !== 200 || !privacy.text.includes("Anonyme Zählung") || /Demenz|Stripe|OpenAI/u.test(privacy.text)) problems.push(`${id} /datenschutz.html: Rauchtest-Datenschutz fehlt oder nennt fremde Dienste`);
+    // Mit freier KI-Frage (texts.askHeadline) nennt der Datenschutz OpenAI; ohne KI darf er das nicht.
+    const ai = Boolean(brand.texts?.askHeadline);
+    if (privacy.status !== 200 || !privacy.text.includes("Anonyme Zählung") || /Demenz|Stripe/u.test(privacy.text) || /OpenAI/u.test(privacy.text) !== ai) problems.push(`${id} /datenschutz.html: Rauchtest-Datenschutz fehlt oder nennt fremde Dienste`);
+    if (ai && (!privacy.text.includes("KI-Antworten") || privacy.text.includes("keine künstliche Intelligenz"))) problems.push(`${id} /datenschutz.html: KI-Abschnitt fehlt`);
     if (home.text.includes("/abo/kuendigen.html")) problems.push(`${id} /: Abo-Links im Fuß, obwohl es keine Kasse gibt`);
   }
   if (["live", "rauchtest"].includes(brand.status) === home.text.includes("sp-draft")) problems.push(`${id} /: Test-Banner falsch (Status ${brand.status})`);
