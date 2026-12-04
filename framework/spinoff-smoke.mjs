@@ -33,7 +33,23 @@ for (const id of ids) {
     if (!home.text.includes(`data-tile="${tile.key}"`)) problems.push(`${id} /: Kachel ${tile.key} fehlt`);
     if (!home.text.includes(`data-tile-answer="${tile.key}"`)) problems.push(`${id} /: Antwort zu ${tile.key} fehlt`);
   }
-  if (brand.pricing?.comingSoon === true) {
+  const links = brand.stripe?.paymentLinks || {};
+  const presale = brand.pricing?.comingSoon === true && [links.yearly, links.monthly].every((link) => /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9_-]+$/u.test(link || ""));
+  if (presale) {
+    // Vormerkung über Stripe: Hinweis „Heute 0 €“, Links im SITE_BRAND, Kündigen im Fuß, Stripe im Datenschutz.
+    for (const path of ["/", "/angebot/"]) {
+      const r = path === "/" ? home : await get(path);
+      if (brand.texts?.tiles?.length || path !== "/") {
+        if (!r.text.includes('data-presale="true"') || !r.text.includes("sp-presale") || !r.text.includes(links.yearly)) problems.push(`${id} ${path}: Vormerkung fehlt`);
+      }
+    }
+    if (!home.text.includes("/abo/kuendigen.html")) problems.push(`${id} /: Vormerkung ohne „Abo kündigen“ im Fuß`);
+    const privacy = await get("/datenschutz.html");
+    if (privacy.status !== 200 || !privacy.text.includes("Zahlung über Stripe") || /Demenz|OpenAI/u.test(privacy.text)) problems.push(`${id} /datenschutz.html: Stripe fehlt im Rauchtest-Datenschutz`);
+    const imprint = await get("/impressum.html");
+    if (brand.legal?.paymentEntity && !imprint.text.includes("Zahlungsabwicklung")) problems.push(`${id} /impressum.html: Zahlungsabwicklung fehlt`);
+  }
+  if (brand.pricing?.comingSoon === true && !presale) {
     for (const path of ["/", "/angebot/"]) {
       const r = path === "/" ? home : await get(path);
       if (brand.texts?.tiles?.length || path !== "/") {
@@ -41,7 +57,7 @@ for (const id of ids) {
       }
     }
   }
-  if (brand.pricing?.comingSoon === true) {
+  if (brand.pricing?.comingSoon === true && !presale) {
     const privacy = await get("/datenschutz.html");
     if (privacy.status !== 200 || !privacy.text.includes("Anonyme Zählung") || /Demenz|Stripe|OpenAI/u.test(privacy.text)) problems.push(`${id} /datenschutz.html: Rauchtest-Datenschutz fehlt oder nennt fremde Dienste`);
     if (home.text.includes("/abo/kuendigen.html")) problems.push(`${id} /: Abo-Links im Fuß, obwohl es keine Kasse gibt`);

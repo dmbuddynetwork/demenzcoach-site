@@ -1,4 +1,4 @@
-<section class="sp-plans" aria-label="Angebote" data-coming-soon="{{comingSoon}}">
+<section class="sp-plans" aria-label="Angebote" data-coming-soon="{{comingSoon}}" data-presale="{{presale}}">
   <div class="sp-plan sp-plan-main">
     <h2>Jahresplan</h2>
     <p class="sp-price"><strong>{{priceYearlyFirst}} €</strong> {{yearlyIntro}}</p>
@@ -11,6 +11,7 @@
     <p class="sp-small">Monatlich kündbar.</p>
     <button type="button" class="sp-button sp-button-light" data-plan="monthly">Monatlich starten</button>
   </div>
+  {{{presaleHTML}}}
   <p class="sp-soon" role="status" hidden>{{t.comingSoon}}</p>
   <p class="sp-small">{{brand.pricing.moneyBackDays}} Tage Geld-zurück-Garantie (<a href="/abo/garantie.html">Bedingungen</a>). Preise inkl. MwSt.</p>
 </section>

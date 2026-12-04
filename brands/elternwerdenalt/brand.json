@@ -45,7 +45,7 @@
   },
   "pricing": {
     "currency": "EUR",
-    "trialDays": 7,
+    "trialDays": 30,
     "yearly": {
       "firstYear": "49,99",
       "regular": "69,99"
@@ -71,7 +71,11 @@
     "appId": "1:394782501413:web:74292ff25798f54db02dcc"
   },
   "stripe": {
-    "portalLoginURL": ""
+    "portalLoginURL": "",
+    "paymentLinks": {
+      "yearly": "",
+      "monthly": ""
+    }
   },
   "app": {},
   "analytics": {

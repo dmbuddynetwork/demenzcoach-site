@@ -77,6 +77,14 @@ const draftBanner = (brand) => !showsBanner(brand) ? ""
 
 const list = (items, render) => (items || []).map(render).join("");
 
+// Rauchtest mit Stripe-Vormerkung (Daniel 4. Dez 2026: „Stripe bei den Rauchtests verbinden“): comingSoon-Marke mit
+// Zahlungslinks für beide Pläne. Kauf-Knopf führt zum Stripe-Zahlungslink: Karte hinterlegen, heute 0 €,
+// erste Abbuchung nach pricing.trialDays. Ohne beide Links bleibt es beim Startet-bald-Hinweis.
+const STRIPE_LINK = /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9_-]+$/u;
+export const isPresale = (brand) => brand.pricing?.comingSoon === true
+  && STRIPE_LINK.test(brand.stripe?.paymentLinks?.yearly || "") && STRIPE_LINK.test(brand.stripe?.paymentLinks?.monthly || "");
+const noCheckout = (brand) => brand.pricing?.comingSoon === true && !isPresale(brand);
+
 function context(brand, extra = {}) {
   const t = brand.texts || {};
   const year = new Date().getUTCFullYear();
@@ -96,14 +104,28 @@ function context(brand, extra = {}) {
     benefitsHTML: list(t.benefits, (text) => `<li>${escapeHTML(text)}</li>`),
     faqHTML: list(t.faq, ([q, a]) => `<details class="sp-faq"><summary>${escapeHTML(q)}</summary><p>${escapeHTML(a)}</p></details>`),
     portalHTML: brand.stripe?.portalLoginURL ? `<a href="${escapeHTML(brand.stripe.portalLoginURL)}">Abo verwalten</a>` : "",
-    comingSoon: brand.pricing?.comingSoon === true ? "true" : "false",
+    comingSoon: noCheckout(brand) ? "true" : "false",
+    presale: isPresale(brand) ? "true" : "false",
+    presaleHTML: isPresale(brand)
+      ? `<p class="sp-presale"><strong>Heute 0 €.</strong> ${escapeHTML(brand.name?.de || brand.id)} startet in den nächsten Wochen. Du hinterlegst nur deine Zahlungsart. Die erste Zahlung kommt frühestens nach ${escapeHTML(brand.pricing?.trialDays)} Tagen. Vorher jederzeit online kündbar.</p>`
+      : "",
     // Ohne Kasse (Rauchtest): keine Abo-Links im Fuß, keine Zahlungsabwicklung im Impressum.
-    legalLinksHTML: brand.pricing?.comingSoon === true
+    // Vormerkung über Stripe: Widerruf und Kündigen (§ 312k BGB) gehören dazu, Nutzungsbedingungen der App nicht.
+    legalLinksHTML: noCheckout(brand)
       ? `<a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a>`
+      : isPresale(brand)
+      ? `<a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="/abo/widerruf.html">Widerruf</a><a href="/abo/kuendigen.html">Abo kündigen</a>`
       : `<a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="/nutzungsbedingungen.html">Nutzungsbedingungen</a><a href="/abo/widerruf.html">Widerruf</a><a href="/abo/kuendigen.html">Abo kündigen</a>`
         + (brand.stripe?.portalLoginURL ? `<a href="${escapeHTML(brand.stripe.portalLoginURL)}">Abo verwalten</a>` : ""),
-    paymentHTML: brand.pricing?.comingSoon === true || !brand.legal?.paymentEntity ? ""
+    paymentHTML: noCheckout(brand) || !brand.legal?.paymentEntity ? ""
       : `<p><strong>Zahlungsabwicklung</strong><br>${escapeHTML(brand.legal.paymentEntity)}</p>`,
+    // Datenschutz im Rauchtest: mit Vormerkung zusätzlich Stripe.
+    privacyWhatHTML: isPresale(brand)
+      ? `<p>${escapeHTML(brand.name?.de || brand.id)} zeigt fertige Beispiel-Antworten zum Antippen. Es gibt keine Eingabefelder, keine Anmeldung und keine künstliche Intelligenz auf dieser Seite. Über die Kauf-Knöpfe kannst du dir das Angebot vormerken: Du hinterlegst bei unserem Zahlungsdienst Stripe deine Zahlungsart, heute wird nichts abgebucht.</p>`
+      : `<p>${escapeHTML(brand.name?.de || brand.id)} zeigt fertige Beispiel-Antworten zum Antippen. Es gibt keine Eingabefelder, keine Anmeldung und keinen Kauf. Der Kauf-Knopf zeigt nur einen Hinweis, dass das Angebot bald startet. Es gibt keine künstliche Intelligenz auf dieser Seite.</p>`,
+    privacyStripeHTML: isPresale(brand)
+      ? `<h2>Zahlung über Stripe</h2><p>Tippst du auf einen Kauf-Knopf, wechselst du auf eine Seite von Stripe Payments Europe, Ltd. (1 Grand Canal Street Lower, Dublin 2, Irland). Dort gibst du deine E-Mail-Adresse, deine Zahlungsart und gegebenenfalls deine Rechnungsadresse ein. Stripe und wir verarbeiten diese Daten, um das Abo anzulegen, die Zahlung nach der kostenlosen Zeit abzuwickeln, dich über den Start zu informieren und Kündigungen zu bearbeiten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Vertrag). Stripe kann Daten auch in den USA verarbeiten und ist nach dem EU-US Data Privacy Framework zertifiziert. Belege und Vertragsdaten bewahren wir so lange auf, wie Steuer- und Handelsrecht es verlangen (bis zu 10 Jahre). Mehr dazu: <a href="https://stripe.com/de/privacy">stripe.com/de/privacy</a>.</p>`
+      : "",
     ...extra
   };
 }

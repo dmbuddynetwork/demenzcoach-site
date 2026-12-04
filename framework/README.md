@@ -27,6 +27,7 @@ alles andere                  gemeinsamer Kern und Demenz-Inhalte
 
 - `texts.tiles[]` = Kacheln mit fester Antwort (`key`, `label`, `situation`, `sayNow[1–3]`, `avoid`, `why`). Dann zeigt die Startseite Kacheln statt KI-Eingabe, danach das Angebot.
 - `pricing.comingSoon: true` + `texts.comingSoon`: Kauf-Knöpfe öffnen nur diesen Hinweis. Keine Kasse, kein Stripe, keine E-Mail.
+- Vormerkung über Stripe: zusätzlich `stripe.paymentLinks.yearly` und `.monthly` (Stripe-Zahlungslinks `https://buy.stripe.com/…`, Abo mit `pricing.trialDays` Tagen gratis). Dann führt der Kauf-Knopf zum Zahlungslink (heute 0 €, Karte hinterlegen). Der Fuß zeigt Widerruf und „Abo kündigen“, Impressum die Zahlungsabwicklung, der Datenschutz einen Stripe-Abschnitt. Fehlt ein Link, bleibt es beim Hinweis.
 - Status `rauchtest`: kein Test-Banner, aber `noindex`. Nur mit `comingSoon` erlaubt (brand-check).
 - Zähler: Browser sendet `POST /c/<event>` (`view`, `tile`, `cta`, `ask`, `answer`) mit `key` und `utm_content`. Der Worker schreibt anonym (kein Cookie, keine IP) in Workers Analytics Engine, Datensatz `spinoff_events`.
   Auswertung: `SELECT blob1 AS marke, blob2 AS ereignis, blob3 AS key, blob4 AS utm_content, SUM(_sample_interval) AS anzahl FROM spinoff_events WHERE timestamp > NOW() - INTERVAL '7' DAY GROUP BY 1,2,3,4`.

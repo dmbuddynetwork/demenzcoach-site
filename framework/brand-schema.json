@@ -199,6 +199,18 @@
       "properties": {
         "portalLoginURL": {
           "type": "string"
+        },
+        "paymentLinks": {
+          "type": "object",
+          "description": "Rauchtest mit Vormerkung: Stripe-Zahlungslinks (https://buy.stripe.com/…) je Plan. Mit comingSoon und beiden Links führt der Kauf-Knopf dorthin (Karte hinterlegen, heute 0 €, erste Abbuchung nach trialDays).",
+          "properties": {
+            "yearly": {
+              "type": "string"
+            },
+            "monthly": {
+              "type": "string"
+            }
+          }
         }
       }
     },

@@ -107,6 +107,15 @@ function offerPage() {
         if (note) { note.hidden = false; note.scrollIntoView({ behavior: "smooth", block: "center" }); }
         return;
       }
+      // Rauchtest mit Vormerkung: Stripe-Zahlungslink der Marke (heute 0 €). Anzeigen-Kennungen gehen mit.
+      const link = plans?.dataset.presale === "true" && window.SITE_BRAND?.stripe?.paymentLinks?.[button.dataset.plan];
+      if (link) {
+        const target = new URL(link);
+        const here = new URLSearchParams(location.search);
+        for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"]) if (here.get(key)) target.searchParams.set(key, here.get(key).slice(0, 100));
+        location.href = target.toString();
+        return;
+      }
       button.disabled = true;
       try {
         const kasse = await import("/abo/kasse.js");
