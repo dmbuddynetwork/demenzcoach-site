@@ -327,6 +327,64 @@
           "type": "string",
           "minLength": 10,
           "description": "Hinweis, wenn pricing.comingSoon=true und jemand auf Kaufen tippt."
+        },
+        "claims": {
+          "type": "object",
+          "description": "„Was steht euch zu?“: feste Beträge zum Aufklappen plus Knopf (im Rauchtest nur Startet-bald). Nur Information, keine Beratung.",
+          "required": [
+            "headline",
+            "items"
+          ],
+          "properties": {
+            "headline": {
+              "type": "string",
+              "minLength": 3
+            },
+            "intro": {
+              "type": "string"
+            },
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "type": "object",
+                "required": [
+                  "key",
+                  "label",
+                  "amount",
+                  "note"
+                ],
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9_-]{1,40}$"
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 3
+                  },
+                  "amount": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "note": {
+                    "type": "string",
+                    "minLength": 3
+                  }
+                }
+              }
+            },
+            "button": {
+              "type": "string"
+            },
+            "comingSoon": {
+              "type": "string"
+            },
+            "footnote": {
+              "type": "string"
+            }
+          }
         }
       },
       "additionalProperties": true
