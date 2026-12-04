@@ -2,8 +2,9 @@
 // Senden über das bestehende Kontaktformular (contactForm, Thema „sonstiges“): kommt als E-Mail bei uns an.
 (function () {
   "use strict";
-  var endpoint = "https://europe-west1-dementica-df17b.cloudfunctions.net/contactForm/v1/contact";
-  var mail = "debby@dementiacoachapp.com";
+  var brand = window.SITE_BRAND || {};
+  var endpoint = (brand.backend && brand.backend.contactEndpoint) || "https://europe-west1-dementica-df17b.cloudfunctions.net/contactForm/v1/contact"; // SITE_BRAND-Fallback
+  var mail = (brand.contact && brand.contact.email) || "debby@dementiacoachapp.com"; // SITE_BRAND-Fallback
   var form = document.getElementById("club-form");
   if (!form) return;
   var steps = Array.prototype.slice.call(form.querySelectorAll("fieldset[data-step]"));
