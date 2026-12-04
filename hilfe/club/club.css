@@ -1,0 +1,70 @@
+/* Demenz Coach Club (4. Dez 2026). Baut auf /hilfe/hilfe.css auf: gleiche Farben, Schriftgrößen, Knöpfe. Eine Spalte, Preise schmal. */
+.lp-hero .lp-btn { max-width: 420px; margin: 0 auto; }
+
+/* Beispiel-Unterhaltung wie ein Messenger */
+.club-chat { margin-top: 32px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px; text-align: left; }
+.club-chat-day { align-self: center; font-size: var(--small); color: var(--ink-2); }
+.club-bub { max-width: 88%; padding: 12px 14px; border-radius: 18px; font-size: var(--small); line-height: 1.45; }
+.club-me { align-self: flex-end; background: var(--purple); color: #fff; border-bottom-right-radius: 6px; }
+.club-ai { align-self: flex-start; background: var(--lav); color: var(--ink); border-bottom-left-radius: 6px; }
+.club-human { align-self: flex-start; background: #e8f3ec; color: var(--ink); border-bottom-left-radius: 6px; }
+.club-who { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: .9375rem; color: var(--ink-2); margin-bottom: 4px; }
+.club-who img { border-radius: 50%; width: 28px; height: 28px; }
+
+/* Themen */
+.club-topics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.club-topics > div { background: var(--bg); border-radius: 16px; padding: 14px 16px; }
+.club-topics h3 { color: var(--purple); margin-bottom: 6px; }
+.club-topics ul { list-style: none; padding: 0; font-size: var(--small); }
+.club-topics li + li { margin-top: 6px; }
+@media (max-width: 520px) { .club-topics { grid-template-columns: 1fr; } }
+
+/* Hilfe-Leiter */
+.club-steps { list-style: none; padding: 0; display: grid; gap: 12px; }
+.club-steps li { display: grid; grid-template-columns: 48px 1fr; gap: 14px; align-items: start; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+.club-n { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--purple); color: #fff; font-weight: 700; }
+.club-steps p { color: var(--ink-2); font-size: var(--small); margin-top: 2px; }
+
+/* Coach */
+.club-coach { display: grid; grid-template-columns: 200px 1fr; gap: 24px; align-items: center; }
+.club-coach img { border-radius: 50%; width: 200px; height: 200px; object-fit: cover; }
+.club-coach p + p { margin-top: 12px; }
+@media (max-width: 560px) { .club-coach { grid-template-columns: 1fr; } .club-coach img { width: 160px; height: 160px; margin: 0 auto; } }
+
+/* Preise: schmal, untereinander */
+.club-plans { display: grid; gap: 14px; max-width: 600px; }
+.club-plan { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; }
+.club-pop { border: 3px solid var(--purple); padding-top: 26px; }
+.club-badge { position: absolute; top: -14px; left: 18px; background: var(--purple); color: #fff; font-size: var(--small); font-weight: 700; padding: 2px 12px; border-radius: 999px; }
+.club-price { font-size: var(--title); font-weight: 700; line-height: 1.2; margin-top: 4px; }
+.club-price span { font-size: var(--small); font-weight: 400; color: var(--ink-2); }
+.club-per { color: var(--ink-2); font-size: var(--small); }
+.club-plan ul { margin-top: 10px; padding-left: 22px; font-size: var(--small); }
+.club-plan li + li { margin-top: 4px; }
+.club-after { margin-top: 20px; max-width: 600px; }
+
+/* Fragen */
+details { border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; padding: 16px 0; font-weight: 700; min-height: 44px; }
+details p { padding: 0 0 16px; color: var(--ink-2); }
+
+/* Warteliste */
+.club-form fieldset { border: 0; padding: 0; margin: 0; }
+.club-form legend { font-size: var(--body); font-weight: 700; margin-bottom: 14px; padding: 0; }
+.club-hint { margin: -8px 0 12px; }
+.club-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.club-choice button { min-height: 64px; padding: 10px 12px; border: 2px solid transparent; border-radius: 16px; background: var(--lav); color: var(--lav-ink); font: 700 var(--small)/1.3 var(--font); cursor: pointer; }
+.club-choice button[aria-pressed="true"] { background: var(--purple); color: #fff; }
+@media (max-width: 340px) { .club-choice { grid-template-columns: 1fr; } }
+.club-form label { display: block; font-weight: 700; font-size: var(--small); margin: 14px 0 6px; }
+.club-form input[type="email"], .club-form input[name="name"] { width: 100%; min-height: 56px; padding: 12px 14px; border: 2px solid var(--line); border-radius: 14px; font: 400 var(--body) var(--font); background: var(--card); color: var(--ink); }
+.club-form .club-check { display: flex; gap: 12px; align-items: flex-start; font-weight: 400; margin-top: 18px; }
+.club-check input { width: 26px; height: 26px; flex: 0 0 26px; margin-top: 2px; accent-color: var(--purple); }
+.club-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.club-nav { display: flex; gap: 16px; align-items: center; margin-top: 22px; }
+.club-nav .lp-btn { flex: 1; border: 0; font: 700 var(--body) var(--font); cursor: pointer; }
+.club-nav .lp-btn:disabled { background: var(--line); color: var(--ink-2); cursor: default; }
+.club-status { margin-top: 14px; font-size: var(--small); color: #b42318; }
+.club-status[data-state="sending"] { color: var(--ink-2); }
+.club-done { background: #e8f3ec; border-radius: 20px; padding: 22px; }
+.club-done p { margin: 8px 0 18px; }
