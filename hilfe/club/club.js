@@ -1,4 +1,4 @@
-// Demenz Coach Club: Warteliste als Blatt in 5 Schritten, 1:1 wie joy.co. Nichts wird im Browser gespeichert.
+// Demenz Coach Club: Warteliste als Fenster in 5 Schritten. Nichts wird im Browser gespeichert.
 // Senden über das bestehende Kontaktformular (contactForm, Thema „sonstiges“): kommt als E-Mail bei uns an.
 (function () {
   "use strict";
@@ -9,7 +9,8 @@
   var form = document.getElementById("club-form");
   if (!sheet || !form) return;
   var steps = Array.prototype.slice.call(form.querySelectorAll("fieldset[data-step]"));
-  var dots = Array.prototype.slice.call(form.querySelectorAll(".steps-dots i"));
+  var stepText = document.getElementById("club-step");
+  var bar = document.getElementById("club-bar");
   var back = document.getElementById("club-back");
   var skip = document.getElementById("club-skip");
   var next = document.getElementById("club-next");
@@ -35,10 +36,11 @@
   }
   function update() {
     steps.forEach(function (step, i) { step.hidden = i !== current; });
-    dots.forEach(function (dot, i) { dot.classList.toggle("on", i === current); });
+    stepText.textContent = "Schritt " + (current + 1) + " von " + steps.length;
+    bar.style.width = ((current + 1) / steps.length * 100) + "%";
     var last = current === steps.length - 1;
     back.hidden = current === 0;
-    skip.hidden = !(current === 1 || current === 3); // wie joy.co: Lage und Hilfe darf man überspringen
+    skip.hidden = !(current === 1 || current === 3); // Lage und Hilfe darf man überspringen
     next.hidden = last;
     send.hidden = !last;
     next.disabled = !ready();
