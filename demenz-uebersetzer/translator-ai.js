@@ -7,6 +7,8 @@
 // Speicherung (store: false) und gibt nur geprüfte, kurze Antworten zurück.
 (function (root) {
   const endpoint = root.SITE_BRAND?.backend?.translatorEndpoint || 'https://europe-west1-dementica-df17b.cloudfunctions.net/api/v1/translator-web';
+  // Spinoff-Marke für gemeinsame Vorschau-Adressen (workers.dev mit ?marke=). Eigene Domains bestimmt der Server selbst. Demenz sendet nichts.
+  const brandQuery = root.SITE_BRAND?.id && root.SITE_BRAND.id !== 'demenz' ? `&brand=${encodeURIComponent(root.SITE_BRAND.id)}` : '';
   const outcomesContract = 'outcomes-v1';
   // Englische Seiten (<html lang="en">) bitten um eine englische Antwort. Deutsch schickt kein Sprachfeld.
   const language = typeof document !== 'undefined' && /^en(?:-|$)/i.test(document.documentElement?.lang || '') ? 'en' : '';
@@ -98,7 +100,7 @@
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 30000);
     try {
-      const send = async (fresh = false) => fetch(endpoint + '?response_contract=clarification-v1&goal_contract=' + outcomesContract, {
+      const send = async (fresh = false) => fetch(endpoint + '?response_contract=clarification-v1&goal_contract=' + outcomesContract + brandQuery, {
         method: 'POST',
         mode: 'cors',
         credentials: 'omit',
@@ -199,7 +201,7 @@
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 30000);
     try {
-      const response = await fetch(`${endpoint}/goals?goal_contract=${outcomesContract}`, { method: 'POST', mode: 'cors', credentials: 'omit',
+      const response = await fetch(`${endpoint}/goals?goal_contract=${outcomesContract}${brandQuery}`, { method: 'POST', mode: 'cors', credentials: 'omit',
         referrerPolicy: 'no-referrer', headers: { 'Content-Type': 'application/json', ...snapshotHeaders(snapshot) },
         body: JSON.stringify(bodyFor(textValue, { formal, previous })), signal: controller.signal });
       if (response.ok) reportSnapshot(snapshot, response);

@@ -76,6 +76,8 @@ const draftBanner = (brand) => !showsBanner(brand) ? ""
   : `<div class="sp-draft" role="note">Testseite: keine echten Käufe. Texte und Rechtliches sind Entwurf.</div>`;
 
 const list = (items, render) => (items || []).map(render).join("");
+// KI auf der Startseite: freie Frage ohne Kacheln, oder Kacheln plus freie Frage (texts.askHeadline).
+export const usesAI = (brand) => !brand.texts?.tiles?.length || Boolean(brand.texts?.askHeadline);
 
 function context(brand, extra = {}) {
   const t = brand.texts || {};
@@ -104,9 +106,22 @@ function context(brand, extra = {}) {
         + (brand.stripe?.portalLoginURL ? `<a href="${escapeHTML(brand.stripe.portalLoginURL)}">Abo verwalten</a>` : ""),
     paymentHTML: brand.pricing?.comingSoon === true || !brand.legal?.paymentEntity ? ""
       : `<p><strong>Zahlungsabwicklung</strong><br>${escapeHTML(brand.legal.paymentEntity)}</p>`,
+    privacyWhatHTML: usesAI(brand)
+      ? `<p>${escapeHTML(brand.name?.de || brand.id)} zeigt fertige Beispiel-Antworten zum Antippen. Du kannst auch deine eigene Situation in ein Feld schreiben; dann erstellt eine künstliche Intelligenz (KI) Vorschläge (siehe „KI-Antworten“). Es gibt keine Anmeldung und keinen Kauf. Der Kauf-Knopf zeigt nur einen Hinweis, dass das Angebot bald startet.</p>`
+      : `<p>${escapeHTML(brand.name?.de || brand.id)} zeigt fertige Beispiel-Antworten zum Antippen. Es gibt keine Eingabefelder, keine Anmeldung und keinen Kauf. Der Kauf-Knopf zeigt nur einen Hinweis, dass das Angebot bald startet. Es gibt keine künstliche Intelligenz auf dieser Seite.</p>`,
+    privacyAIHTML: usesAI(brand) ? privacyAI : "",
+    privacyLead: usesAI(brand)
+      ? "Kurz gesagt: Die Seite setzt keine Cookies und fragt keine Daten von dir ab. Was du selbst ins Feld schreibst, geht für die Antwort an eine KI und wird von uns nicht gespeichert. Wir zählen nur anonym, welche Teile der Seite genutzt werden."
+      : "Kurz gesagt: Diese Seite fragt keine Daten von dir ab. Sie setzt keine Cookies. Wir zählen nur anonym, welche Teile der Seite genutzt werden.",
     ...extra
   };
 }
+
+// Datenschutz-Abschnitt für die KI-Antworten. Gleicher Server und gleiche Regeln wie die Demenz-Website (datenschutz.html, „KI-Ziele und Antworten“).
+const privacyAI = `<h2>KI-Antworten</h2>
+<p>Schreibst du deine eigene Situation ins Feld und tippst auf den Knopf, senden wir deinen Text (höchstens 200 Zeichen) an unseren Server bei Google Cloud (Firebase Functions, Region europe-west1, Belgien). Von dort geht er an die Schnittstelle der Firma OpenAI (USA), die Zielvorschläge und Antwort formuliert. Wählst du ein Ziel, senden wir dieses Ziel (höchstens 160 Zeichen) zusammen mit dem Text für die Antwort. Wir senden mit „store: false“; OpenAI nutzt die Daten nicht zum Training. Getrennte Sicherheits- und Missbrauchsprotokolle kann OpenAI nach eigenen Regeln bis zu 30 Tage aufbewahren.</p>
+<p>Wir speichern deinen Text und die Antwort nicht und werten sie nicht aus. Es gibt keine Antwort-Links und keine öffentliche Beispielsammlung. Zum Schutz vor Missbrauch zählen wir kurzzeitig Anfragen pro IP-Adresse (nur im Arbeitsspeicher, höchstens eine Stunde) und geben an OpenAI statt der IP-Adresse nur ein daraus gebildetes pseudonymes Kennzeichen weiter. Server-Protokolle bei Google Cloud speichern wir in der Regel höchstens 30 Tage.</p>
+<p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Beantwortung deiner Anfrage). OpenAI ist nach dem EU-US Data Privacy Framework zertifiziert; zusätzlich gelten Standardvertragsklauseln. Bitte schreibe keine Namen, Adressen, Telefonnummern oder Angaben zur Gesundheit ins Feld; beschreibe nur die Lage. Die Antworten erstellt eine KI automatisch. Sie sind Vorschläge, keine Beratung.</p>`;
 
 // Feste Antworten (texts.tiles): Kachel antippen, Antwort steht sofort da. Keine KI, alles schon im HTML.
 function tileHTML(t) {
@@ -129,6 +144,8 @@ function homeBody(brand) {
   ctx.plansHTML = fill(plansTemplate, ctx);
   if (!ctx.t.tiles?.length) return fill(homeTemplate, { ...ctx, mainHTML: fill(askTemplate, ctx) });
   const withTiles = { ...ctx, t: { tilesQuestion: "Wähle deine Situation:", ...ctx.t }, ...tileHTML(ctx.t) };
+  // texts.askHeadline: unter den Kacheln zusätzlich die eigene Situation frei an die KI (gleiches Backend wie Demenz).
+  withTiles.askHTML = usesAI(brand) ? `<section class="sp-own" aria-labelledby="sp-own-title"><h2 id="sp-own-title">${escapeHTML(ctx.t.askHeadline)}</h2>${fill(askTemplate, withTiles)}</section>` : "";
   return fill(homeTemplate, { ...withTiles, mainHTML: fill(tilesTemplate, withTiles) });
 }
 

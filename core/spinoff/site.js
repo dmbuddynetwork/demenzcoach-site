@@ -19,6 +19,9 @@ function askPage() {
   if (!form) return;
   const input = $("#sp-input"), button = $("#sp-ask-button"), result = $("#sp-result"), teaser = $("#sp-teaser");
   const ai = window.DemenzTranslatorAI;
+  // Kachel-Seite: Angebot steht schon unten auf der Seite (#sp-offer). Sonst Hinweis mit Link zur Angebotsseite.
+  const offer = $("#sp-offer");
+  const showOffer = () => { if (offer) offer.hidden = false; else teaser.hidden = false; };
   const words = result.dataset;
   const show = (...nodes) => { result.replaceChildren(...nodes); result.hidden = false; result.scrollIntoView({ behavior: "smooth", block: "start" }); };
   const busy = (on) => { button.disabled = on; button.textContent = on ? "Einen Moment …" : form.dataset.label; };
@@ -28,11 +31,11 @@ function askPage() {
     if (answer?.kind === "answer" && Array.isArray(answer.phrases)) {
       const nodes = [el("p", "sp-label", words.say || "Sag ruhig:"), ...answer.phrases.map((phrase) => el("p", "sp-bubble", `„${phrase}“`))];
       if (answer.nextStep) nodes.push(el("p", "sp-label", words.do || "Danach:"), el("p", "sp-next", answer.nextStep));
-      show(...nodes); teaser.hidden = false; count("answer"); return;
+      show(...nodes); showOffer(); count("answer"); return;
     }
     if (answer?.kind === "self_support" && Array.isArray(answer.steps)) {
       show(...answer.steps.map((step) => el("p", "sp-next", step)), ...(answer.nextStep ? [el("p", "sp-next", answer.nextStep)] : []));
-      teaser.hidden = false; return;
+      showOffer(); return;
     }
     if (answer?.kind === "clarification" && answer.question) { show(el("p", "sp-bubble", answer.question)); input.focus(); return; }
     if (answer?.kind === "safety") {

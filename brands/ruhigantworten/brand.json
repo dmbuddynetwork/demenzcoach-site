@@ -82,13 +82,17 @@
   "storagePrefix": "ruhigantworten",
   "texts": {
     "headline": "Was schreibe ich meinem Ex zurück?",
-    "subline": "Tippe auf eine Situation. Du bekommst eine kurze, ruhige Antwort, die den Streit beendet.",
-    "inputLabel": "Was ist gerade los?",
-    "inputPlaceholder": "Zum Beispiel: Mein Kollege unterbricht mich ständig im Meeting.",
-    "examples": [],
-    "askButton": "Sätze zeigen",
+    "subline": "Tippe auf eine Situation oder schreib, was dein Ex geschickt hat. Du bekommst eine kurze, ruhige Antwort, die den Streit beendet.",
+    "inputLabel": "Was hat dein Ex geschrieben, oder was ist los?",
+    "inputPlaceholder": "Zum Beispiel: Sie schreibt, ich soll die Kinder am Wochenende gar nicht holen.",
+    "examples": [
+      "Er schreibt, ich sei eine schlechte Mutter.",
+      "Sie will die Übergabe schon wieder verschieben.",
+      "Er antwortet nie wegen der Schulsachen."
+    ],
+    "askButton": "Antwort zeigen",
     "goalQuestion": "Was möchtest du erreichen?",
-    "answerSay": "Sag ruhig:",
+    "answerSay": "So kannst du antworten:",
     "answerDo": "Danach:",
     "offerTeaser": "Für jede Nachricht die passende ruhige Antwort.",
     "offerButton": "Angebot ansehen",
@@ -145,6 +149,7 @@
         "avoid": "Den anderen Elternteil schlecht machen oder das Kind ausfragen.",
         "why": "Das Kind soll nicht zwischen euch stehen. Es braucht Sicherheit, keine Erklärung des Streits."
       }
-    ]
+    ],
+    "askHeadline": "Deine eigene Nachricht"
   }
 }
