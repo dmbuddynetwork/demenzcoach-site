@@ -20,7 +20,7 @@ const storage = {
 
 // Arm je Gerät fest (zufällig 50/50). ?schloss=a|b legt ihn für diesen Aufruf fest und zählt dann nicht.
 export function chooseArm({ params = new URLSearchParams(location.search), random = Math.random } = {}) {
-  const forced = params.get('schloss');
+  const forced = params.get('schloss') || document.documentElement.dataset.schloss;
   if (forced === 'a' || forced === 'b') return { arm: forced, forced: true };
   const saved = storage.get(armKey);
   if (saved === 'a' || saved === 'b') return { arm: saved, forced: false };

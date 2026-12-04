@@ -1,0 +1,150 @@
+{
+  "$schema": "../../framework/brand-schema.json",
+  "schemaVersion": 1,
+  "id": "brueckensaetze",
+  "status": "rauchtest",
+  "name": {
+    "de": "Brückensätze"
+  },
+  "topic": {
+    "de": "Worte für Eltern, wenn das erwachsene Kind schweigt oder auf Abstand geht"
+  },
+  "audience": "Eltern 55–75 mit erwachsenen Kindern auf Abstand",
+  "domain": "brueckensaetze.de",
+  "origin": "https://brueckensaetze.de",
+  "previewHosts": [
+    "localhost",
+    "127.0.0.1"
+  ],
+  "languages": [
+    "de"
+  ],
+  "defaultLanguage": "de",
+  "contact": {
+    "email": "debby@dementiacoachapp.com"
+  },
+  "legal": {
+    "provider": "Freyheits UG (haftungsbeschränkt) i. G.",
+    "representative": "Deborah Frey",
+    "address": "Richard-Sorge-Str. 33, 10249 Berlin, Deutschland",
+    "paymentEntity": "VIRAL GROWTH Ventures GmbH",
+    "nonMedical": true,
+    "draft": true
+  },
+  "theme": {
+    "background": "#faf7f5",
+    "card": "#ffffff",
+    "text": "#1b1f24",
+    "muted": "#535b66",
+    "line": "#d5dbe2",
+    "primary": "#8a4a32",
+    "primaryDark": "#6b3825",
+    "primarySoft": "#f6e9e3",
+    "success": "#1f6b3f",
+    "danger": "#a3322a"
+  },
+  "pricing": {
+    "currency": "EUR",
+    "trialDays": 7,
+    "yearly": {
+      "firstYear": "69,99",
+      "regular": "69,99"
+    },
+    "monthly": {
+      "regular": "12,99"
+    },
+    "moneyBackDays": 30,
+    "comingSoon": true
+  },
+  "backend": {
+    "region": "europe-west1",
+    "firebaseProject": "dementica-df17b",
+    "apiBase": "https://europe-west1-dementica-df17b.cloudfunctions.net/api",
+    "translatorEndpoint": "https://europe-west1-dementica-df17b.cloudfunctions.net/api/v1/translator-web",
+    "checkoutEndpoint": "https://europe-west1-dementica-df17b.cloudfunctions.net/webCheckout/v1/web-checkout",
+    "contactEndpoint": "https://europe-west1-dementica-df17b.cloudfunctions.net/contactForm/v1/contact"
+  },
+  "firebaseWeb": {
+    "apiKey": "AIzaSyCluQdOJVa-tMvWnHj6AAajwD0x-FVJFKk",
+    "authDomain": "dementica-df17b.firebaseapp.com",
+    "projectId": "dementica-df17b",
+    "appId": "1:394782501413:web:74292ff25798f54db02dcc"
+  },
+  "stripe": {
+    "portalLoginURL": ""
+  },
+  "app": {},
+  "analytics": {
+    "ga4": "",
+    "metaPixel": "",
+    "tiktokPixel": ""
+  },
+  "storagePrefix": "brueckensaetze",
+  "texts": {
+    "headline": "Was schreibe ich, wenn mein Kind schweigt?",
+    "subline": "Tippe auf eine Situation. Du bekommst Worte, die die Tür offen halten, ohne Druck.",
+    "inputLabel": "Was ist gerade los?",
+    "inputPlaceholder": "Zum Beispiel: Mein Kollege unterbricht mich ständig im Meeting.",
+    "examples": [],
+    "askButton": "Sätze zeigen",
+    "goalQuestion": "Was möchtest du erreichen?",
+    "answerSay": "Sag ruhig:",
+    "answerDo": "Danach:",
+    "offerTeaser": "Für jeden schweren Moment die passenden Worte.",
+    "offerButton": "Angebot ansehen",
+    "offerHeadline": "Worte, die Türen öffnen",
+    "benefits": [
+      "Passende Nachricht in Sekunden",
+      "Ohne Vorwurf, ohne Druck",
+      "Für Geburtstag, Feiertage und Funkstille",
+      "Jederzeit online kündbar"
+    ],
+    "faq": [
+      [
+        "Kann ich jederzeit kündigen?",
+        "Ja. Online, ohne Anmeldung, über den Link „Abo kündigen“ unten auf jeder Seite."
+      ],
+      [
+        "Gibt es eine Garantie?",
+        "Ja. 30 Tage Geld zurück nach der ersten Zahlung."
+      ]
+    ],
+    "productName": "Brückensätze Premium",
+    "comingSoon": "Danke! Brückensätze startet in Kürze. Heute kannst du noch nicht kaufen. Die Antworten oben bleiben für dich frei.",
+    "tiles": [
+      {
+        "key": "geburtstag",
+        "label": "Geburtstag ohne Antwort",
+        "situation": "Du hast deiner Tochter zum Geburtstag geschrieben. Keine Antwort.",
+        "sayNow": [
+          "Ich hoffe, du hattest einen schönen Tag.",
+          "Ich denke an dich. Du musst nicht antworten."
+        ],
+        "avoid": "Nachhaken („Hast du meine Nachricht nicht gesehen?“).",
+        "why": "Ohne Erwartung fühlt sich die Nachricht sicher an. So bleibt die Tür offen."
+      },
+      {
+        "key": "schweigen",
+        "label": "Wochen ohne Nachricht",
+        "situation": "Dein Sohn meldet sich seit Wochen nicht.",
+        "sayNow": [
+          "Ich vermisse dich.",
+          "Ich bin da, wenn du reden magst. Ganz ohne Druck."
+        ],
+        "avoid": "„Warum meldest du dich nie?“ oder Schuldgefühle machen.",
+        "why": "Vorwürfe vergrößern den Abstand. Wärme ohne Forderung macht die Rückkehr leichter."
+      },
+      {
+        "key": "enkel",
+        "label": "Enkel sehen",
+        "situation": "Du möchtest deine Enkel sehen, aber dein Kind blockt ab.",
+        "sayNow": [
+          "Ich respektiere eure Entscheidung.",
+          "Wenn ihr mögt, freue ich mich über ein kurzes Treffen. Ihr bestimmt Ort und Zeit."
+        ],
+        "avoid": "Über Schwiegertochter oder Schwiegersohn klagen oder Rechte einfordern.",
+        "why": "Wer die Kontrolle zurückgibt, bekommt eher eine Chance. Druck führt meist zu mehr Abstand."
+      }
+    ]
+  }
+}

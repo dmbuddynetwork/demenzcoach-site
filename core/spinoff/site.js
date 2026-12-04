@@ -4,7 +4,15 @@
 // Kasse: gemeinsames Modul /abo/kasse.js (Stripe), Werte aus window.SITE_BRAND über /abo/abo-config.js.
 const $ = (selector) => document.querySelector(selector);
 const el = (tag, className, text) => { const node = document.createElement(tag); if (className) node.className = className; if (text != null) node.textContent = text; return node; };
-const count = (name) => { try { window.DemenzZaehler?.count?.(name); } catch { /* Zählen stört nie */ } };
+// Anonyme Zähler je Marke (POST /c/<event> im Spinoff-Worker): kein Cookie, keine Kennung.
+const utmContent = (() => { try { return new URLSearchParams(location.search).get("utm_content") || ""; } catch { return ""; } })();
+const track = (event, key = "") => {
+  try {
+    const body = JSON.stringify({ key, utm_content: utmContent, path: location.pathname });
+    if (!navigator.sendBeacon?.(`/c/${event}`, body)) fetch(`/c/${event}`, { method: "POST", body, keepalive: true }).catch(() => {});
+  } catch { /* Zählen stört nie */ }
+};
+const count = (name) => track(name);
 
 function askPage() {
   const form = $("#sp-ask");
@@ -20,7 +28,7 @@ function askPage() {
     if (answer?.kind === "answer" && Array.isArray(answer.phrases)) {
       const nodes = [el("p", "sp-label", words.say || "Sag ruhig:"), ...answer.phrases.map((phrase) => el("p", "sp-bubble", `„${phrase}“`))];
       if (answer.nextStep) nodes.push(el("p", "sp-label", words.do || "Danach:"), el("p", "sp-next", answer.nextStep));
-      show(...nodes); teaser.hidden = false; count("spinoff_answer"); return;
+      show(...nodes); teaser.hidden = false; count("answer"); return;
     }
     if (answer?.kind === "self_support" && Array.isArray(answer.steps)) {
       show(...answer.steps.map((step) => el("p", "sp-next", step)), ...(answer.nextStep ? [el("p", "sp-next", answer.nextStep)] : []));
@@ -43,7 +51,7 @@ function askPage() {
     const text = input.value.trim();
     if (text.length < 3) { input.focus(); return; }
     if (!ai) { render({ kind: "error" }); return; }
-    count("spinoff_question");
+    count("ask");
     busy(true);
     let goals;
     try { goals = await ai.askGoals?.(text); } catch { goals = null; } finally { busy(false); }
@@ -65,12 +73,40 @@ function askPage() {
   }
 }
 
+// Feste Antworten: Kachel antippen, Antwort zeigen, danach das Angebot.
+function tilesPage() {
+  const tiles = document.querySelectorAll(".sp-tile");
+  if (!tiles.length) return;
+  const offer = $("#sp-offer");
+  for (const tile of tiles) {
+    tile.addEventListener("click", () => {
+      const key = tile.dataset.tile;
+      for (const other of tiles) other.setAttribute("aria-expanded", String(other === tile));
+      let shown;
+      for (const answer of document.querySelectorAll("[data-tile-answer]")) {
+        answer.hidden = answer.dataset.tileAnswer !== key;
+        if (!answer.hidden) shown = answer;
+      }
+      if (offer) offer.hidden = false;
+      track("tile", key);
+      shown?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+}
+
 function offerPage() {
   const buttons = document.querySelectorAll("[data-plan]");
   if (!buttons.length) return;
   for (const button of buttons) {
     button.addEventListener("click", async () => {
-      count(`spinoff_buy_${button.dataset.plan}`);
+      track("cta", button.dataset.plan);
+      // Rauchtest (pricing.comingSoon): ehrlicher Hinweis statt Kasse. Kein Stripe, keine E-Mail.
+      const plans = button.closest(".sp-plans");
+      if (plans?.dataset.comingSoon === "true") {
+        const note = plans.querySelector(".sp-soon");
+        if (note) { note.hidden = false; note.scrollIntoView({ behavior: "smooth", block: "center" }); }
+        return;
+      }
       button.disabled = true;
       try {
         const kasse = await import("/abo/kasse.js");
@@ -83,5 +119,7 @@ function offerPage() {
   }
 }
 
+track("view", location.pathname === "/" ? "home" : location.pathname.replace(/[^a-z0-9]+/gu, "-").replace(/^-|-$/gu, "").slice(0, 40));
 askPage();
+tilesPage();
 offerPage();

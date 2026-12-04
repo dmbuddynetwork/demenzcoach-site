@@ -311,3 +311,16 @@ test('list confirmation link opens the thank-you page', async () => {
   assert.equal(listConfirmedTarget(new Request('https://dementiacoachapp.com/de/demenz-uebersetzer/wo-bin-ich.html?bestaetigt')), null);
   assert.equal(listConfirmedTarget(new Request('https://dementiacoachapp.com/demenz-uebersetzer/?bestaetigt', { method: 'POST' })), null);
 });
+
+// Kurz-Adresse der Gratis-Liste (3. Dez 2026): /liste leitet mit Quelle pdf auf /de/.
+test("Kurz-Adresse /liste leitet mit Quelle pdf auf /de/", async () => {
+  for (const path of ["/liste", "/liste/", "/Liste?x=1"]) {
+    const response = await request(path);
+    assert.equal(response.status, 302, path);
+    const target = new URL(response.headers.get("Location"));
+    assert.equal(target.origin + target.pathname, "https://dementiacoachapp.com/de/", path);
+    assert.deepEqual(Object.fromEntries(target.searchParams), { src: "pdf", utm_source: "liste", utm_medium: "print", utm_campaign: "liste_pdf" }, path);
+  }
+  const other = await request("/liste-danke/");
+  assert.notEqual(other.headers.get("Location")?.includes("src=pdf"), true);
+});

@@ -1,0 +1,12 @@
+<form class="sp-ask" id="sp-ask" novalidate>
+  <label for="sp-input">{{t.inputLabel}}</label>
+  <textarea id="sp-input" name="text" maxlength="200" rows="3" placeholder="{{t.inputPlaceholder}}" required></textarea>
+  <button type="submit" class="sp-button" id="sp-ask-button">{{t.askButton}}</button>
+  <ul class="sp-examples" aria-label="Beispiele">{{{examplesHTML}}}</ul>
+</form>
+<section class="sp-result" id="sp-result" aria-live="polite" hidden
+  data-goal-question="{{t.goalQuestion}}" data-say="{{t.answerSay}}" data-do="{{t.answerDo}}"></section>
+<section class="sp-teaser" id="sp-teaser" hidden>
+  <p>{{t.offerTeaser}}</p>
+  <a class="sp-button" href="/angebot/">{{t.offerButton}}</a>
+</section>
