@@ -43,19 +43,33 @@ for (const id of ids) {
   }
   // Feste Antworten: jede Kachel und jede Antwort steht schon im HTML. Startet-bald-Marken haben den Hinweis.
   const home = await get("/");
-  for (const tile of brand.texts?.tiles || []) {
+  // Startseite im Demenz-Look (texts.sales): Eingabe, KI-Kacheln, Verkaufs-Daten, Demenz-Stile, eigene Bilder.
+  const sales = brand.texts?.sales;
+  if (sales) {
+    if (!home.text.includes('id="translator-form"') || !home.text.includes('id="sp-sales"') || !home.text.includes("/core/spinoff/verkauf.js") || !home.text.includes("/core/spinoff/sales.js")) problems.push(`${id} /: Demenz-Aufbau (Eingabe, Verkaufs-Daten, Skripte) fehlt`);
+    for (const tile of sales.tiles) if (!home.text.includes(`data-sp-tile="${tile.key}"`)) problems.push(`${id} /: KI-Kachel ${tile.key} fehlt`);
+    for (const file of ["/translator.css", "/einfach.css", "/de/homepage.css", "/de/verkauf.css", "/core/spinoff/sales.css", "/core/spinoff/verkauf.js", "/core/spinoff/sales.js", `/core/spinoff/marken/${id}/${sales.tiles[0].img}.webp`, `/core/spinoff/marken/${id}/logo-192.png`]) {
+      if ((await get(file)).status !== 200) problems.push(`${id} ${file}: nicht ausgeliefert`);
+    }
+    if (!home.text.includes('"@type":"FAQPage"') || !home.text.includes(`/core/spinoff/marken/${id}/og.png`)) problems.push(`${id} /: FAQ-Daten oder Vorschaubild fehlen`);
+    if ((await get(`/core/spinoff/marken/${id}/og.png`)).status !== 200) problems.push(`${id}: Vorschaubild nicht ausgeliefert`);
+    if ((await get(`/brands/${id}/brand.json`)).status !== 404) problems.push(`${id} /brands/${id}/brand.json: darf nicht ausgeliefert werden`);
+    const other = ids.find((otherId) => otherId !== id);
+    if (other && (await get(`/core/spinoff/marken/${other}/logo-192.png`)).status !== 404) problems.push(`${id}: Bilder einer fremden Marke erreichbar`);
+  }
+  for (const tile of sales ? [] : brand.texts?.tiles || []) {
     if (!home.text.includes(`data-tile="${tile.key}"`)) problems.push(`${id} /: Kachel ${tile.key} fehlt`);
     if (!home.text.includes(`data-tile-answer="${tile.key}"`)) problems.push(`${id} /: Antwort zu ${tile.key} fehlt`);
   }
   // Kacheln plus eigene Frage an die KI: Eingabefeld, Beispiele und KI-Client stehen auf der Startseite.
-  if (brand.texts?.tiles?.length && brand.texts?.askHeadline) {
+  if (!sales && brand.texts?.tiles?.length && brand.texts?.askHeadline) {
     if (!home.text.includes('id="sp-ask"') || !home.text.includes("sp-own") || !home.text.includes("/demenz-uebersetzer/translator-ai.js")) problems.push(`${id} /: freie KI-Frage unter den Kacheln fehlt`);
     for (const example of brand.texts.examples || []) if (!home.text.includes(example)) problems.push(`${id} /: Beispiel fehlt: ${example}`);
   }
   if (brand.pricing?.comingSoon === true) {
     for (const path of ["/", "/angebot/"]) {
       const r = path === "/" ? home : await get(path);
-      if (brand.texts?.tiles?.length || path !== "/") {
+      if ((brand.texts?.tiles?.length && !sales) || path !== "/") {
         if (!r.text.includes('data-coming-soon="true"') || !r.text.includes("sp-soon")) problems.push(`${id} ${path}: Startet-bald-Hinweis fehlt`);
       }
     }
