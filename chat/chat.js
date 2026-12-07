@@ -224,12 +224,47 @@
     const says = tile && tileSays[tile.dataset.translatorKey];
     if (!says || event.metaKey || event.ctrlKey || event.shiftKey) return;
     event.preventDefault();
-    document.getElementById('chat-box')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (phone.matches) enterFull(); else document.getElementById('chat-box')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     zaehler.once('chat_tile'); track('chat_tile', { tile: tile.dataset.translatorKey.slice(0, 30) });
     if (!busy) ask(`„${says}“ Was sage ich da?`);
   }, true);
   // „Mit deiner Situation ausprobieren“ und andere Knöpfe der Seite führen zum Chat.
-  window.DemenzChat = { focus() { document.getElementById('chat-box')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => field.focus({ preventScroll: true }), 450); } };
+  window.DemenzChat = { focus() { if (phone.matches) { enterFull(); field.focus({ preventScroll: true }); return; } document.getElementById('chat-box')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => field.focus({ preventScroll: true }), 450); } };
+
+  // ---------- Vollbild auf dem Handy ----------
+  const box = document.getElementById('chat-box');
+  const closeButton = document.getElementById('chat-close');
+  const phone = matchMedia('(max-width: 720px)');
+  const isFull = () => document.documentElement.classList.contains('cb-full');
+  const fit = () => {
+    if (!isFull() || !window.visualViewport) return;
+    box.style.height = `${Math.round(visualViewport.height)}px`;
+    box.style.top = `${Math.round(visualViewport.offsetTop)}px`;
+  };
+  function enterFull() {
+    if (!phone.matches || isFull() || !box) return;
+    document.documentElement.classList.add('cb-full');
+    closeButton.hidden = false;
+    try { history.pushState({ ...(history.state || {}), chatFull: true }, ''); } catch { /* ohne Verlauf */ }
+    fit(); scrollDown();
+    track('chat_fullscreen');
+  }
+  function leaveFull({ fromHistory = false } = {}) {
+    if (!isFull()) return;
+    document.documentElement.classList.remove('cb-full');
+    closeButton.hidden = true;
+    box.style.height = ''; box.style.top = '';
+    field.blur();
+    if (!fromHistory && history.state?.chatFull) history.back();
+    box.scrollIntoView({ block: 'start' });
+  }
+  closeButton?.addEventListener('click', () => leaveFull());
+  window.addEventListener('popstate', () => leaveFull({ fromHistory: true }));
+  window.visualViewport?.addEventListener('resize', () => { fit(); if (isFull()) scrollDown(); });
+  window.visualViewport?.addEventListener('scroll', fit);
+  field.addEventListener('focus', enterFull);
+  log.addEventListener('click', (event) => { if (!event.target.closest('a, button')) enterFull(); });
+  phone.addEventListener?.('change', () => { if (!phone.matches) leaveFull(); });
 
   // ---------- Start ----------
   const restored = load();
