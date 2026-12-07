@@ -18,6 +18,9 @@ import offerTemplate from "./templates/angebot.html";
 import imprintTemplate from "./templates/impressum.html";
 import notFoundTemplate from "./templates/404.html";
 import privacySmokeTemplate from "./templates/datenschutz-rauchtest.html";
+// Startseite im Demenz-Look (Daniel, 7. Dez 2026: „mindestens genauso optimiert wie die Demenz Coach App“), wenn texts.sales da ist.
+import salesLayoutTemplate from "./templates/sales-layout.html";
+import salesHomeTemplate from "./templates/sales-home.html";
 
 const byHost = new Map();
 for (const brand of BRANDS) {
@@ -34,7 +37,10 @@ export function brandFor(url, cookieHeader = "") {
 }
 
 // Gemeinsame Kern-Dateien, die Spinoffs unverändert bekommen.
-const CORE_ASSET = /^\/(?:abo\/[a-z0-9-]+\.(?:js|css)|demenz-uebersetzer\/translator-ai\.js|core\/spinoff\/[a-z0-9-]+\.(?:js|css|svg))$/u;
+// Dazu die vier Stil-Dateien der Demenz-Startseite: Spinoffs bekommen denselben Look, nur mit Marken-Farben.
+const CORE_ASSET = /^\/(?:abo\/[a-z0-9-]+\.(?:js|css)|demenz-uebersetzer\/translator-ai\.js|core\/spinoff\/[a-z0-9-]+\.(?:js|css|svg)|translator\.css|einfach\.css|de\/homepage\.css|de\/verkauf\.css)$/u;
+// Bilder und Logo der Marke (core/spinoff/marken/<id>/). Nur die eigene Marke; brands/ (brand.json) ist nie öffentlich.
+const BRAND_IMAGE = /^\/core\/spinoff\/marken\/([a-z0-9-]+)\/[a-z0-9-]+\.(?:webp|png)$/u;
 // Gemeinsame Kern-Seiten mit Marken-Umschreibung. Schlüssel = Adresse auf der Spinoff-Domain, Wert = Datei im Repo.
 const CORE_PAGES = {
   "/abo/kuendigen.html": "/abo/kuendigen.html",
@@ -68,6 +74,10 @@ const brandScript = (brand) => `<script>window.SITE_BRAND=${JSON.stringify(publi
 const themeStyle = (theme = {}) => {
   const map = { background: ["--bg", "--paper"], card: ["--card"], text: ["--ink", "--text"], muted: ["--muted", "--ink-2"], line: ["--line"],
     primary: ["--primary", "--purple"], primaryDark: ["--primary-dark", "--purple-dark"], primarySoft: ["--primary-soft", "--lav"], success: ["--success"], danger: ["--danger", "--error"] };
+  // Gleiche Farben auch für den Demenz-Look (einfach.css: --e-*).
+  const look = { background: ["--e-bg"], card: ["--e-card"], text: ["--e-text"], muted: ["--e-muted"], line: ["--e-line"],
+    primary: ["--e-purple"], primaryDark: ["--e-purple-dark", "--e-lav-text"], primarySoft: ["--e-lav"], danger: ["--e-red"] };
+  for (const [key, names] of Object.entries(look)) map[key] = [...(map[key] || []), ...names];
   const lines = Object.entries(map).flatMap(([key, names]) => (/^#[0-9a-f]{6}$/iu.test(theme[key] || "") ? names.map((name) => `${name}:${theme[key]}`) : []));
   return `<style>:root{${lines.join(";")}}</style>`;
 };
@@ -151,6 +161,22 @@ function homeBody(brand) {
   return fill(homeTemplate, { ...withTiles, mainHTML: fill(tilesTemplate, withTiles) });
 }
 
+// Startseite im Demenz-Look: Kopf, Eingabe und Kacheln wie /de/, die Verkaufs-Abschnitte baut core/spinoff/verkauf.js
+// aus texts.sales (eingebettet als JSON). Die Kacheln fragen die KI (core/spinoff/sales.js), wie bei Demenz.
+export const usesSalesHome = (brand) => Boolean(brand.texts?.sales?.tiles?.length);
+function salesHomeBody(brand) {
+  const s = brand.texts.sales;
+  const dims = s.dims || {};
+  const tilesHTML = list(s.tiles, (tile) => {
+    const [width, height] = dims[tile.img] || [480, 480];
+    return `<li><a class="e-tile" href="#top" data-sp-tile="${escapeHTML(tile.key)}" data-situation="${escapeHTML(tile.situation)}">`
+      + `<img src="/core/spinoff/marken/${escapeHTML(brand.id)}/${escapeHTML(tile.img)}.webp" width="${Number(width)}" height="${Number(height)}" alt="" decoding="async">`
+      + `<span>${escapeHTML(tile.label)}</span></a></li>`;
+  });
+  const salesJSON = JSON.stringify({ ...s, comingSoon: brand.pricing?.comingSoon === true ? brand.texts.comingSoon || "" : "" }).replace(/</gu, "\\u003c");
+  return fill(salesHomeTemplate, { ...context(brand), s, tilesHTML, salesJSON });
+}
+
 // Anonyme Zähler je Marke (Rauchtest): POST /c/<event>. Kein Cookie, keine IP, keine Kennung.
 // Ziel: Cloudflare Workers Analytics Engine, Datensatz spinoff_events (Bindung EVENTS in wrangler.jsonc).
 export const COUNTER_EVENTS = new Set(["view", "tile", "cta", "ask", "answer"]);
@@ -167,9 +193,9 @@ export async function countEvent(request, env, brand, event) {
   return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
 }
 
-function page(brand, { title, description, body, status = 200, extraHead = "", extra = {} }) {
+function page(brand, { title, description, body, status = 200, extraHead = "", extra = {}, layout = layoutTemplate }) {
   const ctx = context(brand, { title, description, ...extra });
-  const html = fill(layoutTemplate, {
+  const html = fill(layout, {
     ...ctx,
     robots: brand.status === "live" ? "index,follow" : "noindex,nofollow",
     headHTML: themeStyle(brand.theme) + brandScript(brand) + extraHead,
@@ -223,9 +249,23 @@ export async function handle(request, env) {
   let response;
   const path = url.pathname;
   if (CORE_ASSET.test(path)) return env.ASSETS.fetch(request);
+  const image = BRAND_IMAGE.exec(path);
+  if (image) return image[1] === brand.id ? env.ASSETS.fetch(request) : new Response("Nicht gefunden", { status: 404 });
   // Rauchtest ohne Kasse: eigene kurze Datenschutz-Seite (keine KI, kein Konto, kein Kauf, anonyme Zähler).
   if (path === "/datenschutz.html" && brand.pricing?.comingSoon === true) response = page(brand, { title: `Datenschutz | ${brand.name.de}`, description: `Datenschutz von ${brand.name.de}`, body: privacySmokeTemplate });
   else if (CORE_PAGES[path]) response = await corePage(request, env, brand, CORE_PAGES[path]);
+  else if ((path === "/" || path === "/index.html") && usesSalesHome(brand)) {
+    const s = brand.texts.sales;
+    // Vorschaubild beim Teilen (core/spinoff/marken/<id>/og.png, 1200×630) und Fragen als FAQPage-Daten für Google.
+    const faqJSONLD = s.faq?.length ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage",
+      mainEntity: s.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }).replace(/</gu, "\\u003c")}</script>` : "";
+    // Vorschau ohne eigene Domain: Links und Bild zeigen auf die Adresse, unter der die Seite gerade läuft.
+    // Auf workers.dev braucht der geteilte Link ?marke=<id>, sonst landet er bei der ersten Marke.
+    const pageOrigin = url.origin;
+    const pageURL = byHost.get(url.hostname) === brand ? `${pageOrigin}/` : `${pageOrigin}/?marke=${brand.id}`;
+    const ogImage = `${pageOrigin}/core/spinoff/marken/${brand.id}/og.png`;
+    response = page(brand, { title: `${s.h1.join(" ")} | ${brand.name.de}`, description: brand.texts?.subline || brand.topic?.de, body: salesHomeBody(brand), layout: salesLayoutTemplate, extra: { faqJSONLD, ogImage, pageURL } });
+  }
   else if (path === "/" || path === "/index.html") response = page(brand, { title: `${brand.texts?.headline || brand.name.de} | ${brand.name.de}`, description: brand.texts?.subline || brand.topic?.de, body: homeBody(brand) });
   else if (path === "/angebot/" || path === "/angebot") response = page(brand, { title: `Angebot | ${brand.name.de}`, description: brand.texts?.offerHeadline, body: offerTemplate, extra: { plansHTML: fill(plansTemplate, context(brand)) } });
   else if (path === "/impressum.html") response = page(brand, { title: `Impressum | ${brand.name.de}`, description: `Impressum von ${brand.name.de}`, body: imprintTemplate });

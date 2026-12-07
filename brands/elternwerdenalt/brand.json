@@ -152,6 +152,373 @@
     ],
     "askHeadline": "Deine eigene Situation",
     "safetyNote": "Bei akuter Gefahr: 112. Ärztlicher Bereitschaftsdienst: 116 117. Telefonseelsorge, rund um die Uhr: 0800 111 0 111.",
-    "offTopic": "Dabei kann ich hier nicht helfen. Beschreibe bitte eine Situation mit deiner Mutter oder deinem Vater."
+    "offTopic": "Dabei kann ich hier nicht helfen. Beschreibe bitte eine Situation mit deiner Mutter oder deinem Vater.",
+    "sales": {
+      "h1": [
+        "Eltern werden alt?",
+        "Wie sage ich es ihnen?"
+      ],
+      "formLabel": "Worüber möchtest du mit deinen Eltern reden?",
+      "formIntro": [
+        "Schreib, was dich sorgt.",
+        "Du bekommst passende Sätze."
+      ],
+      "placeholders": [
+        "Papa fährt nachts noch Auto.",
+        "Mama will keine Hilfe.",
+        "Papa vergisst seine Tabletten."
+      ],
+      "button": "Sätze finden",
+      "tiles": [
+        {
+          "key": "auto",
+          "label": "Papa soll nicht mehr fahren",
+          "img": "auto",
+          "situation": "Mein Vater fährt noch Auto, auch nachts. Ich habe Angst um ihn."
+        },
+        {
+          "key": "hilfe",
+          "label": "Mama will keine Hilfe",
+          "img": "hilfe",
+          "situation": "Meine Mutter schleppt schwere Einkäufe und lehnt jede Hilfe ab."
+        },
+        {
+          "key": "umzug",
+          "label": "Über einen Umzug reden",
+          "img": "umzug",
+          "situation": "Das Haus meiner Eltern wird zu groß. Ich will über einen Umzug sprechen."
+        },
+        {
+          "key": "tabletten",
+          "label": "Tabletten vergessen",
+          "img": "tabletten",
+          "situation": "Mein Vater vergisst seine Tabletten und will keine Hilfe."
+        },
+        {
+          "key": "sturz",
+          "label": "Angst vor einem Sturz",
+          "img": "sturz",
+          "situation": "Meine Mutter steigt immer noch allein auf die Leiter."
+        },
+        {
+          "key": "anrufe",
+          "label": "Ruft ständig an",
+          "img": "anrufe",
+          "situation": "Meine Mutter ruft mich fünfmal am Tag an."
+        }
+      ],
+      "demo": {
+        "question": "Was sorgt dich gerade?",
+        "chips": [
+          "Autofahren",
+          "Keine Hilfe",
+          "Umzug",
+          "Tabletten"
+        ],
+        "typed": "Papa vergisst seine Tabletten und will keine Hilfe.",
+        "button": "Sätze finden →",
+        "heardLabel": "Papa sagt:",
+        "says": "Ich brauche keine Hilfe.",
+        "answerLabel": "Sag ruhig:",
+        "answer": "Papa, du entscheidest. Wollen wir eine Wochen-Tablettenbox ausprobieren?",
+        "next": "Sprich die Vergesslichkeit auch beim Hausarzt an.",
+        "ask": "Er sagt sofort nein.",
+        "replyLabel": "Versuch es so:",
+        "reply": "„Gut. Darf ich in zwei Wochen noch mal fragen?“",
+        "practice": "Gespräch üben"
+      },
+      "stepsSub": "Drei Schritte. Ohne Vorwissen.",
+      "steps": [
+        [
+          "Beschreibe, was dich sorgt",
+          "In deinen Worten. Zum Beispiel: „Papa fährt nachts noch Auto.“"
+        ],
+        [
+          "Lies, was du sagen kannst",
+          "Sorge zeigen, Stolz schützen. Dazu ein Schritt für danach."
+        ],
+        [
+          "Frag nach",
+          "Passt es nicht? Frag weiter, bis es passt."
+        ]
+      ],
+      "examplesSub": "Drei echte Antworten. Tippe auf eine Situation.",
+      "heardLabel": "Deine Sorge",
+      "sayLabel": "Das kannst du sagen",
+      "doLabel": "Das kannst du tun",
+      "examples": [
+        {
+          "tab": "Autofahren",
+          "img": "auto",
+          "says": "Papa fährt nachts noch Auto.",
+          "phrases": [
+            "Papa, ich mache mir Sorgen, wenn du nachts Auto fährst. Wollen wir ausprobieren, ob ich dich bei einer Fahrt begleiten kann?",
+            "Papa, ich habe Angst um dich, wenn du nachts fährst. Wollen wir für eine Fahrt einen Fahrdienst ausprobieren?"
+          ],
+          "todo": "Sucht nach dem Gespräch gemeinsam eine Fahrt aus, für die ihr eine andere Lösung ausprobiert.",
+          "trick": [
+            "Fester Anruf-Termin",
+            "Ein fester Termin für Anrufe gibt beiden Sicherheit.",
+            "trick-anruftermin"
+          ]
+        },
+        {
+          "tab": "Keine Hilfe",
+          "img": "hilfe",
+          "says": "Mama schleppt schwere Taschen.",
+          "phrases": [
+            "Mama, ich mache mir Sorgen wegen der schweren Taschen. Wollen wir ausprobieren, dass ich sie dir einmal trage?",
+            "Mama, ich möchte dich beim Einkaufen unterstützen. Wollen wir einen Einkaufstrolley ausprobieren?"
+          ],
+          "todo": "Nimm beim nächsten Besuch eine Einkaufstasche mit Rollen mit und zeig sie ihr.",
+          "trick": [
+            "Haltegriff im Bad",
+            "Ein Griff an der Wand gibt Halt und sieht nicht nach Pflege aus.",
+            "trick-haltegriff"
+          ]
+        },
+        {
+          "tab": "Tabletten",
+          "img": "tabletten",
+          "says": "Papa vergisst seine Tabletten.",
+          "phrases": [
+            "Papa, ich mache mir Sorgen wegen deiner Tabletten. Wollen wir eine Wochen-Tablettenbox ausprobieren?",
+            "Papa, du entscheidest selbst. Wäre eine Erinnerung am Handy etwas, das du ausprobieren möchtest?"
+          ],
+          "todo": "Notiere dir nach dem Gespräch, welchen Vorschlag dein Vater ausprobieren möchte. Sprich die Vergesslichkeit auch in der Hausarztpraxis an.",
+          "trick": [
+            "Wochen-Tablettenbox",
+            "Sieben Fächer zeigen auf einen Blick, ob die Tablette genommen ist.",
+            "trick-pillendose"
+          ]
+        }
+      ],
+      "swapSub": "Verbote verletzen den Stolz. Ein Satz, der Sorge zeigt und die Wahl lässt, wird eher angenommen.",
+      "swap": [
+        [
+          "Du bist zu alt zum Autofahren!",
+          "Papa, ich mache mir Sorgen, wenn du nachts fährst. Wollen wir etwas ausprobieren?"
+        ],
+        [
+          "Du schaffst das nicht mehr allein.",
+          "Du hast immer so viel für uns getragen. Darf ich dir diesmal helfen?"
+        ],
+        [
+          "Ihr müsst aus dem Haus raus.",
+          "Ich möchte, dass ihr euch noch lange wohlfühlt. Was wäre euch wichtig?"
+        ]
+      ],
+      "waysSub": "Was dich jeder Weg kostet, bevor du weißt, was du sagen kannst.",
+      "ways": [
+        [
+          "Es einfach ansprechen",
+          "Minuten",
+          [
+            "Klingt schnell nach Vorwurf",
+            "Eltern machen dicht",
+            "Das Thema ist für Monate tot"
+          ]
+        ],
+        [
+          "Ratgeber lesen",
+          "Tage",
+          [
+            "Gutes Wissen, viel zu lesen",
+            "Der passende Satz fehlt",
+            "Fragen kannst du nicht stellen"
+          ]
+        ],
+        [
+          "Eltern werden alt",
+          "Sekunden",
+          [
+            "Ein Satz für genau eure Lage",
+            "Nachfragen, bis es passt",
+            "Ein Schritt für danach"
+          ]
+        ]
+      ],
+      "situationsSub": "Für die Gespräche, die am schwersten sind. Tippe eins an.",
+      "situations": [
+        [
+          "auto",
+          "Papa soll nicht mehr fahren",
+          "Sorge zeigen statt verbieten."
+        ],
+        [
+          "hilfe",
+          "Mama will keine Hilfe",
+          "Hilfe als Geschenk anbieten."
+        ],
+        [
+          "umzug",
+          "Über einen Umzug reden",
+          "Erst fragen, dann planen."
+        ],
+        [
+          "tabletten",
+          "Tabletten vergessen",
+          "Eine Lösung zum Ausprobieren."
+        ],
+        [
+          "sturz",
+          "Angst vor einem Sturz",
+          "Sicherheit ohne Bevormundung."
+        ],
+        [
+          "anrufe",
+          "Ruft ständig an",
+          "Freundlich Grenzen setzen."
+        ]
+      ],
+      "tricksSub": "Kleine Hilfen, die den Alltag sicherer machen.",
+      "tricks": [
+        [
+          "trick-pillendose",
+          "Wochen-Tablettenbox",
+          "Sieben Fächer zeigen auf einen Blick, ob die Tablette genommen ist."
+        ],
+        [
+          "trick-haltegriff",
+          "Haltegriff im Bad",
+          "Ein Griff an der Wand gibt Halt und sieht nicht nach Pflege aus."
+        ],
+        [
+          "trick-notruf",
+          "Hausnotruf",
+          "Ein Knopf am Handgelenk holt Hilfe, auch wenn das Telefon weit weg ist."
+        ],
+        [
+          "trick-telefon",
+          "Telefon mit großen Tasten",
+          "Große Tasten und Fotos statt Nummern machen Anrufe leicht."
+        ],
+        [
+          "trick-anruftermin",
+          "Fester Anruf-Termin",
+          "Ein fester Termin für Anrufe gibt beiden Sicherheit."
+        ],
+        [
+          "trick-nachtlicht",
+          "Licht in der Nacht",
+          "Ein kleines Licht im Flur hilft auf dem Weg ins Bad."
+        ]
+      ],
+      "band": [
+        "Beim nächsten Besuch hast du einen Satz",
+        "Du musst nicht alles auf einmal lösen. Aber du kannst gut anfangen."
+      ],
+      "features": [
+        "Passende Sätze in Sekunden",
+        "Sorge zeigen, Stolz schützen",
+        "Auto, Hilfe, Umzug und mehr",
+        "Nachfragen, bis es passt",
+        "Auf Handy, Tablet und Computer"
+      ],
+      "perks": [
+        [
+          "Online kündbar",
+          "In wenigen Schritten. Kein Anruf nötig."
+        ],
+        [
+          "Geld-zurück-Garantie",
+          "30 Tage. Hilft es dir nicht, bekommst du dein Geld zurück."
+        ],
+        [
+          "Eure Lage",
+          "Jede Antwort geht von deinen Worten aus, nicht von einem Lehrbuch."
+        ],
+        [
+          "Überall dabei",
+          "Im Browser auf Handy, Tablet und Computer."
+        ]
+      ],
+      "faq": [
+        [
+          "Ist das kostenlos?",
+          "Die Antworten auf dieser Seite sind kostenlos und ohne Anmeldung. Für unbegrenzte Antworten gibt es bald ein Abo. Die ersten 7 Tage sind dann kostenlos."
+        ],
+        [
+          "Schreibt das eine KI?",
+          "Ja. Eine KI schreibt die Sätze. KI heißt künstliche Intelligenz. Sie folgt festen Regeln: Sorge zeigen, die Wahl lassen, keine Vorwürfe. Prüfe jeden Satz mit deinem Gefühl. Du kennst deine Eltern am besten."
+        ],
+        [
+          "Ersetzt das eine Beratung?",
+          "Nein. Eltern werden alt hilft dir bei den Worten. Es ersetzt keine Pflegeberatung und keinen ärztlichen Rat. Kostenlose Pflegeberatung bekommst du bei der Pflegekasse oder einem Pflegestützpunkt."
+        ],
+        [
+          "Was passiert mit meinem Text?",
+          "Dein Text geht nur für die Antwort an die KI. Wir speichern ihn nicht. Schreib bitte keine Namen oder Adressen hinein."
+        ],
+        [
+          "Was mache ich im Notfall?",
+          "Bei akuter Gefahr ruf die 112. Den ärztlichen Bereitschaftsdienst erreichst du unter 116 117."
+        ],
+        [
+          "Wie kündige ich?",
+          "Online über einen Link unten auf jeder Seite, ohne Anruf. Kündigst du in der Probezeit, zahlst du nichts."
+        ]
+      ],
+      "final": [
+        "final",
+        "Eine Tochter lacht mit ihrem Vater auf einer Parkbank",
+        "Fang heute an. In Ruhe.",
+        "Probiere Eltern werden alt aus. Die erste Antwort ist kostenlos."
+      ],
+      "dims": {
+        "anrufe": [
+          480,
+          480
+        ],
+        "auto": [
+          480,
+          454
+        ],
+        "final": [
+          480,
+          463
+        ],
+        "hilfe": [
+          480,
+          473
+        ],
+        "sturz": [
+          480,
+          480
+        ],
+        "tabletten": [
+          480,
+          463
+        ],
+        "trick-anruftermin": [
+          600,
+          525
+        ],
+        "trick-haltegriff": [
+          600,
+          347
+        ],
+        "trick-nachtlicht": [
+          544,
+          600
+        ],
+        "trick-notruf": [
+          600,
+          351
+        ],
+        "trick-pillendose": [
+          600,
+          369
+        ],
+        "trick-telefon": [
+          432,
+          600
+        ],
+        "umzug": [
+          480,
+          448
+        ]
+      }
+    }
   }
 }

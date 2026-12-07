@@ -1,0 +1,34 @@
+/* Spinoff-Startseite im Demenz-Look (Daniel, 7. Dez 2026). Der Look kommt 1:1 aus /translator.css, /einfach.css,
+   /de/homepage.css und /de/verkauf.css. Hier stehen nur die Marken-Farben (aus brand.json theme, vom Worker als
+   --e-* und --primary* gesetzt) und die wenigen Stellen, an denen die Demenz-Dateien Lila fest eingetragen haben. */
+body.einfach.sp-sales .hs,
+body.einfach.sp-sales .hs-answer-buy {
+  --hs-purple: var(--e-purple);
+  --hs-purple-dark: var(--e-purple-dark);
+  --hs-lav: var(--e-lav);
+}
+body.einfach.sp-sales .hs-btn { box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--e-purple) 70%, transparent); }
+body.einfach.sp-sales .hs-way.is-ours,
+body.einfach.sp-sales .hs-plan.is-best { box-shadow: 0 0 0 2px var(--e-purple), 0 18px 40px -20px color-mix(in srgb, var(--e-purple) 45%, transparent); }
+body.einfach.sp-sales .hs-ex-tabs button { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--e-purple) 35%, transparent); }
+body.einfach.sp-sales .hs-btn:focus-visible,
+body.einfach.sp-sales .hs-link:focus-visible,
+body.einfach.sp-sales .hs-case:focus-visible,
+body.einfach.sp-sales .hs-ex-tabs button:focus-visible,
+body.einfach.sp-sales .hs-trick:focus-visible { outline-color: var(--e-purple); }
+body.einfach.sp-sales .translator-ai-goal-choice[aria-pressed=true] { background: var(--e-purple); color: #fff; border-color: var(--e-purple); }
+
+/* Logo der Marke im Kopf: rund wie das Demenz-Logo. */
+body.einfach.sp-sales .e-brand img { border-radius: 10px; }
+
+/* Rauchtest: Hinweis nach dem Kauf-Tipp („startet bald“). Ruhig, gut lesbar, in Markenfarbe. */
+.sp-soon-note {
+  margin: 12px auto 0; max-width: 520px; padding: 14px 16px; border-radius: 14px;
+  background: var(--e-lav); color: var(--e-lav-text, var(--e-text)); font-weight: 600; line-height: 1.45; text-align: center;
+}
+.sp-soon-note[hidden] { display: none; }
+.sp-again { margin: 20px 0 0; text-align: center; }
+
+/* Sicherheitshinweis mit festen Hilfenummern der Marke. */
+body.einfach.sp-sales .safety-note p { margin: 0 0 8px; }
+body.einfach.sp-sales .safety-note p:last-child { margin-bottom: 0; }
