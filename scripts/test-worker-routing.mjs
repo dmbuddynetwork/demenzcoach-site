@@ -21,7 +21,8 @@ const assetPaths = new Set([
   "/intern/index.html",
   "/intern/kampagnen/index.html",
   "/intern/kampagnen/kampagnen.json",
-  "/404.html"
+  "/404.html",
+  "/whatsapp/kaufen/index.html"
 ]);
 
 const env = {
@@ -323,4 +324,20 @@ test("Kurz-Adresse /liste leitet mit Quelle pdf auf /de/", async () => {
   }
   const other = await request("/liste-danke/");
   assert.notEqual(other.headers.get("Location")?.includes("src=pdf"), true);
+});
+
+// Kurz-Link für Debbys Kaufseite (7. Dez 2026): /k/<Kauf-Kennung> liefert die Kaufseite direkt aus (keine Umleitung).
+test("WhatsApp-Kurz-Link /k/<Kennung> liefert die Kaufseite", async () => {
+  const ref = "AbCdEfGhIjKlMnOpQrStUv";
+  for (const p of [`/k/${ref}`, `/k/${ref}/`, `/k/${ref}/jahr`, `/k/${ref}/quartal`, "/k", "/k/", "/k/kurz"]) {
+    const res = await request(p);
+    assert.equal(res.status, 200, p);
+    assert.equal(await res.text(), "asset:/whatsapp/kaufen/index.html", p);
+    assert.equal(res.headers.get("x-robots-tag"), "noindex", p);
+  }
+  for (const p of ["/k/%3Cscript%3E", `/k/${ref}/x/y`, `/k/${ref}/monat`, "/kontakt.html", "/k/" + "a".repeat(65)]) {
+    const res = await request(p);
+    assert.notEqual(await res.clone().text(), "asset:/whatsapp/kaufen/index.html", p);
+  }
+  assert.equal((await request(`/k/${ref}`, "POST")).status === 200 && (await (await request(`/k/${ref}`, "POST")).text()) === "asset:/whatsapp/kaufen/index.html", false);
 });

@@ -124,6 +124,11 @@ export const listePdfTarget = (request) => {
   return target.toString();
 };
 
+// Kurz-Link für Debbys Kaufseite (Daniel, 7. Dez 2026: kein Preis im Chat, Entscheidung auf der Paywall). /k/<Kauf-Kennung>
+// liefert direkt die Kaufseite /whatsapp/kaufen/ aus (keine Umleitung: schneller, und WhatsApp zeigt die Vorschau-Karte der Seite).
+// Die Seite liest die Kennung selbst aus der Adresse. /k/<Kennung>/jahr wählt das Jahr vor. Andere /k/-Adressen: 404.
+export const isWhatsappBuyPath = (pathname) => /^\/k(?:\/[A-Za-z0-9_-]{0,64})?(?:\/(?:quartal|jahr))?\/?$/.test(pathname);
+
 // Verwaltung (/intern/…): nur mit Passwort. Das Passwort steht als Secret INTERN_PASSWORD im Cloudflare-Worker, nie im Repo.
 // Fehlt das Secret oder ist es zu kurz, bleibt alles gesperrt (503), nie offen. Nur die Geräte-Markierung /intern/ ist frei,
 // sie speichert nur ein Merkzeichen im eigenen Browser. Antworten werden nie zwischengespeichert und nie indexiert.
@@ -161,6 +166,14 @@ export default {
     const url = new URL(request.url);
     const blocked = await internGate(request, env);
     if (blocked) return blocked;
+    if (isWhatsappBuyPath(url.pathname) && ['GET', 'HEAD'].includes(request.method)) {
+      const page = await env.ASSETS.fetch(new URL('/whatsapp/kaufen/index.html', url.origin), request);
+      const headers = new Headers(page.headers);
+      headers.set('Cache-Control', 'public, max-age=300');
+      headers.set('X-Robots-Tag', 'noindex');
+      headers.set('Referrer-Policy', 'no-referrer');
+      return new Response(page.body, { status: page.status, headers });
+    }
     const reel = reelTarget(request) || listePdfTarget(request);
     if (reel) {
       return new Response(null, { status: 302, headers: { Location: reel, 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer', 'X-Robots-Tag': 'noindex' } });
