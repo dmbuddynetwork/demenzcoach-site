@@ -2,7 +2,7 @@
   "$schema": "../../framework/brand-schema.json",
   "schemaVersion": 1,
   "id": "wissenszwilling",
-  "status": "draft",
+  "status": "rauchtest",
   "layout": "saas",
   "name": {
     "de": "Wissenszwilling"
@@ -51,7 +51,8 @@
       "regular": "99"
     },
     "founderSeats": 20,
-    "foundersLink": ""
+    "foundersLink": "",
+    "comingSoon": true
   },
   "backend": {
     "region": "europe-west1",
@@ -157,6 +158,7 @@
         "Warum nur 20 Plätze?",
         "Wir richten jede KI persönlich ein. Mehr schaffen wir in der ersten Runde nicht gut. Danach öffnen wir die nächste Runde."
       ]
-    ]
+    ],
+    "comingSoon": "Die erste Runde startet bald. Schreib uns, dann reservieren wir dir einen Gründer-Platz."
   }
 }

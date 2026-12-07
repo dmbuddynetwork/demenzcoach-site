@@ -179,7 +179,9 @@ export function saasHome(brand) {
       + `<p class="label">Lieber nicht</p><p class="avoid">„${escapeHTML(item.avoid)}“</p>`
       + `<p class="label">Nächster Schritt</p><p style="margin:0">${escapeHTML(item.next)}</p></article>`),
     ctaHref: escapeHTML(founders || mail(`Gründer-Platz ${ctx.name}`)),
-    talkHref: escapeHTML(mail(`Demo ${ctx.name}`))
+    talkHref: escapeHTML(mail(`Demo ${ctx.name}`)),
+    // Ohne Stripe-Link: ehrlich sagen, dass der Knopf nur reserviert.
+    reserveNoteHTML: founders ? "" : `<p class="wait" style="margin-top:10px">Der Knopf öffnet eine E-Mail. Du reservierst nur, es wird noch nichts bezahlt. Wir melden uns persönlich bei dir.</p>`
   });
   return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=60", "X-Robots-Tag": brand.status === "live" ? "all" : "noindex" } });
 }
