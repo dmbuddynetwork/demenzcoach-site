@@ -90,3 +90,10 @@
 .xm-faq details[open] summary::after { content: "–"; }
 .xm-faq details p { color: var(--ink-2); padding-bottom: 16px; }
 .xm-more { margin-top: 24px; text-align: center; font-size: var(--small); }
+
+/* SEO 7. Dez: Beschäftigung + passende Situationen */
+.xm-links-title { margin: 32px 0 8px; font-size: 1.125rem; }
+.xm-links { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.xm-links a { display: block; padding: 12px 16px; border-radius: 12px; background: #fff; border: 1px solid #d6d3dc; color: #2e2870; font-weight: 600; text-decoration: none; }
+.xm-links a:hover, .xm-links a:focus-visible { border-color: #47408c; }
+.xm-moments .xm-tricks, .xm-moments .xm-links, .xm-links-title { text-align: left; }
