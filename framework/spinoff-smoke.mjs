@@ -37,6 +37,8 @@ for (const id of ids) {
     for (const file of ["/translator.css", "/einfach.css", "/de/homepage.css", "/de/verkauf.css", "/core/spinoff/sales.css", "/core/spinoff/verkauf.js", "/core/spinoff/sales.js", `/core/spinoff/marken/${id}/${sales.tiles[0].img}.webp`, `/core/spinoff/marken/${id}/logo-192.png`]) {
       if ((await get(file)).status !== 200) problems.push(`${id} ${file}: nicht ausgeliefert`);
     }
+    if (!home.text.includes('"@type":"FAQPage"') || !home.text.includes(`/core/spinoff/marken/${id}/og.png`)) problems.push(`${id} /: FAQ-Daten oder Vorschaubild fehlen`);
+    if ((await get(`/core/spinoff/marken/${id}/og.png`)).status !== 200) problems.push(`${id}: Vorschaubild nicht ausgeliefert`);
     if ((await get(`/brands/${id}/brand.json`)).status !== 404) problems.push(`${id} /brands/${id}/brand.json: darf nicht ausgeliefert werden`);
     const other = ids.find((otherId) => otherId !== id);
     if (other && (await get(`/core/spinoff/marken/${other}/logo-192.png`)).status !== 404) problems.push(`${id}: Bilder einer fremden Marke erreichbar`);

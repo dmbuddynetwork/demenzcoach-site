@@ -256,7 +256,15 @@ export async function handle(request, env) {
   else if (CORE_PAGES[path]) response = await corePage(request, env, brand, CORE_PAGES[path]);
   else if ((path === "/" || path === "/index.html") && usesSalesHome(brand)) {
     const s = brand.texts.sales;
-    response = page(brand, { title: `${s.h1.join(" ")} | ${brand.name.de}`, description: brand.texts?.subline || brand.topic?.de, body: salesHomeBody(brand), layout: salesLayoutTemplate });
+    // Vorschaubild beim Teilen (core/spinoff/marken/<id>/og.png, 1200×630) und Fragen als FAQPage-Daten für Google.
+    const faqJSONLD = s.faq?.length ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage",
+      mainEntity: s.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }).replace(/</gu, "\\u003c")}</script>` : "";
+    // Vorschau ohne eigene Domain: Links und Bild zeigen auf die Adresse, unter der die Seite gerade läuft.
+    // Auf workers.dev braucht der geteilte Link ?marke=<id>, sonst landet er bei der ersten Marke.
+    const pageOrigin = url.origin;
+    const pageURL = byHost.get(url.hostname) === brand ? `${pageOrigin}/` : `${pageOrigin}/?marke=${brand.id}`;
+    const ogImage = `${pageOrigin}/core/spinoff/marken/${brand.id}/og.png`;
+    response = page(brand, { title: `${s.h1.join(" ")} | ${brand.name.de}`, description: brand.texts?.subline || brand.topic?.de, body: salesHomeBody(brand), layout: salesLayoutTemplate, extra: { faqJSONLD, ogImage, pageURL } });
   }
   else if (path === "/" || path === "/index.html") response = page(brand, { title: `${brand.texts?.headline || brand.name.de} | ${brand.name.de}`, description: brand.texts?.subline || brand.topic?.de, body: homeBody(brand) });
   else if (path === "/angebot/" || path === "/angebot") response = page(brand, { title: `Angebot | ${brand.name.de}`, description: brand.texts?.offerHeadline, body: offerTemplate, extra: { plansHTML: fill(plansTemplate, context(brand)) } });
