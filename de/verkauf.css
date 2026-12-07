@@ -362,7 +362,7 @@ body.einfach .hs .hs-app, body.einfach .hs .hs-app * { text-decoration: none !im
 .hs-mini-cta .hs-btn { width: 100%; }
 body.einfach .hs-mini-cta .hs-note, body.einfach .hs-answer-buy .hs-note { margin: 0 !important; font-size: .9375rem !important; color: #5b5668; }
 .hs-answer-buy { --hs-purple: #47408c; --hs-purple-dark: #362f6e; --hs-ink: #1f1b2e; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; box-sizing: border-box; max-width: 100%; gap: 8px; margin: 28px 0 8px; padding: 22px 18px; border-radius: 22px; background: #fff; box-shadow: 0 0 0 2px var(--hs-purple), 0 14px 30px -20px rgba(31, 27, 46, .45); text-align: center; }
-body.einfach .hs-answer-buy .hs-answer-buy-kicker { margin: 0 !important; color: var(--hs-purple); font-size: .9375rem !important; font-weight: 700; }
+body.einfach .hs-answer-buy .hs-answer-buy-kicker { margin: 0 !important; color: var(--hs-purple); font-size: 1.0625rem !important; line-height: 1.35 !important; font-weight: 700; text-wrap: balance; }
 body.einfach .hs-answer-buy h3 { margin: 0 !important; font-size: 1.375rem !important; line-height: 1.25 !important; text-wrap: balance; }
 body.einfach .hs-answer-buy .hs-answer-buy-price { display: grid; justify-items: center; gap: 2px; margin: 4px 0 0 !important; font-size: 1.0625rem !important; }
 body.einfach .hs-answer-buy .hs-answer-buy-price strong { font-size: 1.375rem; }

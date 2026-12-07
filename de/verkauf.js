@@ -333,8 +333,21 @@ function mount() {
     if (!voice) return null;
     return el('figure', { class: 'hs-answer-buy-voice' }, [el('img', { src: '/assets/stimmen/stimme-timo.webp', width: 492, height: 560, alt: '', loading: 'lazy', decoding: 'async' }), el('div', {}, [el('blockquote', { text: `„${voice.text}“` }), el('figcaption', { text: `${voice.name}, ${voice.rolle}` })])]);
   };
-  const answerBuy = () => el('aside', { class: 'hs-answer-buy', 'aria-label': 'Demenz Coach freischalten' }, [
-    el('h3', { text: 'Hol dir solche Antworten, wann immer du sie brauchst' }),
+  // Kauf-Block nennt die Situation (Daniel, 7. Dez 2026: „setze die Empfehlungen um“). 7 Tage nach dem Kachel-Start
+  // stellten 54 von 216 Besuchern eine erste Frage, aber niemand tippte auf den allgemeinen Block. Der Satz kommt aus der
+  // Sprechblase über der geprüften Antwort; er zählt nur, wenn er im Katalog steht (nie Entlastung oder Notfall).
+  let catalog = null;
+  const situationSays = () => {
+    const strip = text => String(text || '').trim().replace(/^[„“"]+|[“”"]+$/g, '').trim().replace(/[.!?…]+$/, '');
+    const said = strip(document.querySelector('#translator-result .translator-said-bubble')?.textContent);
+    if (!said) return '';
+    try { catalog ||= JSON.parse(document.getElementById('translator-data')?.textContent || '{}').entries || []; } catch { catalog = []; }
+    const entry = catalog.find(item => strip(item.says) === said);
+    return entry && !entry.safetyOnly && !entry.selfCare && !entry.feeling ? said : '';
+  };
+  const answerBuy = (says = situationSays()) => el('aside', { class: 'hs-answer-buy', 'aria-label': 'Demenz Coach freischalten' }, [
+    el('p', { class: 'hs-answer-buy-kicker', text: says ? `Wenn du morgen wieder hörst: „${says}“` : 'Wenn das morgen wieder passiert:' }),
+    el('h3', { text: 'Dann hast du sofort die passenden Worte' }),
     el('ul', { class: 'hs-answer-buy-list' }, [el('li', {}, [el('span', { class: 'hs-ico', html: ICON.check }), el('span', { text: 'Passende Worte für jede Situation' })]), el('li', {}, [el('span', { class: 'hs-ico', html: ICON.check }), el('span', { text: 'Nachfragen und Gespräche üben' })]), el('li', {}, [el('span', { class: 'hs-ico', html: ICON.check }), el('span', { text: 'Tag und Nacht sofort da' })])]),
     ...yearlyCta('antwort'),
     el('p', { class: 'hs-answer-buy-seal' }, [el('span', { class: 'hs-ico', html: ICON.shield }), el('span', { text: '30 Tage Geld\u2011zurück\u2011Garantie' })]),
@@ -353,9 +366,24 @@ function mount() {
     for (const answer of document.querySelectorAll('#translator-result .translator-goal-answer .translator-ai-answer')) {
       const box = answer.closest('.translator-goal-answer > *');
       if (!box || box.classList.contains('hs-answer-buy') || box.parentElement.querySelector(':scope > .hs-answer-buy') || box.querySelector('.safety-note')) continue;
-      box.after(answerBuy()); added = true; track('home_sales_answer_buy_view');
+      box.after(answerBuy('')); added = true; track('home_sales_answer_buy_view');
     }
     if (added) refresh();
+    document.querySelectorAll('.hs-answer-buy:not([data-seen-watch])').forEach(watchSeen);
+  };
+  // Zähler „Kauf-Block gesehen“ ohne Einwilligung (Daniel, 7. Dez 2026): home_offer, wenn ein Block unter einer Antwort
+  // 1 Sekunde lang zur Hälfte im Bild ist. Einmal je Seitenaufruf, nur die Summe je Tag (abo/zaehler.js). Die Stufe
+  // „offer“ steht schon in der Server-Liste (backend/quiz-counter.mjs) und war auf /de/ bisher ungenutzt.
+  let seenObserver = null;
+  const watchSeen = node => {
+    node.dataset.seenWatch = '1';
+    if (!('IntersectionObserver' in window)) return;
+    seenObserver ||= new IntersectionObserver(entries => entries.forEach(entry => {
+      clearTimeout(entry.target._seenTimer);
+      if (!entry.isIntersecting) return;
+      entry.target._seenTimer = setTimeout(() => { tally('offer'); track('home_sales_answer_buy_seen'); seenObserver.unobserve(entry.target); }, 1000);
+    }), { threshold: 0.5 });
+    seenObserver.observe(node);
   };
   const resultRoot = document.getElementById('translator-result');
   if (resultRoot) new MutationObserver(() => placeAnswerBuy()).observe(resultRoot, { childList: true, subtree: true });
