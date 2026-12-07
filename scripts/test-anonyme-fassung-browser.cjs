@@ -1,5 +1,5 @@
-// Daniel, 7 Dec 2026 („Alte lesen + anonym neu sammeln“): the answer after a goal choice stores only the
-// AI-cleaned anonymous sentence again, shows it under the answer and offers „Nicht speichern“.
+// Daniel, 7 Dec 2026 („Alte lesen + anonym neu sammeln“, then „Ja“ to removing the visible line): the answer
+// after a goal choice stores only the AI-cleaned anonymous sentence again. Nothing about it is shown on the page.
 // Real pages + real backend logic (in process), simulated auth/model. External hosts are blocked.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -96,24 +96,26 @@ const clean = { de: 'Meine Mutter sucht ihre Tasche.', en: 'My mother is looking
       else { await page.locator('.translator-chat-input').fill(typed[lang]); await page.locator('.translator-chat-send').click(); }
       await page.locator('.translator-ai-goals[data-goal-state="ready"]').last().waitFor();
       await page.locator('.translator-ai-goal-choice').first().click();
-      const box = page.locator('.translator-share-ai').last();
-      await box.waitFor();
+      await page.locator('.translator-ai-answer').last().waitFor();
+      await page.waitForTimeout(400);
       const goalsCall = bodies.find(b => b.path.endsWith('/goals')), answerCall = bodies.find(b => b.path === '/v1/translator-web');
       assert.equal(goalsCall.body.share, false, 'goal suggestions never store');
       assert.equal('share' in answerCall.body, false, 'answer after goal may store'); checks++;
       assert.deepEqual([...records.entries()], [[`${lang}:${clean[lang]}`, 1]], 'only the cleaned sentence is stored'); checks++;
       assert.ok(!JSON.stringify([...records.keys()]).match(/Gisela|Köln|Linda|Boston/u), 'never the typed names or places'); checks++;
-      assert.ok((await box.innerText()).includes(clean[lang]), 'line shows the stored sentence'); checks++;
-      assert.equal(await box.evaluate(n => !!n.closest('.dz-blur')), false, 'line is never blurred by the lock'); checks++;
+      assert.equal(await page.locator('.translator-share-ai').count(), 0, 'no visible line (Daniel 7 Dec)'); checks++;
+      assert.ok(!(await page.locator('#translator-result').innerText()).includes(clean[lang]), 'stored sentence is not shown'); checks++;
       if (schloss === 'b') assert.equal(await page.locator('.dz-locked').count() > 0, true, 'lock arm b active');
-      await page.waitForTimeout(400);
-      if (shots) { await box.scrollIntoViewIfNeeded(); await page.evaluate(() => window.scrollBy(0, 200)); await page.waitForTimeout(300); await page.screenshot({ path: path.join(shots, `${lang}-${width}-${schloss || 'x'}-1-gespeichert.png`) }); }
-      const undo = box.getByRole('button', { name: lang === 'en' ? 'Do not save' : 'Nicht speichern' });
-      await undo.click();
-      await box.locator('.translator-share-status').filter({ hasText: lang === 'en' ? 'deleted' : 'gelöscht' }).waitFor();
-      assert.equal(records.size, 0, 'undo removes the sentence'); checks++;
-      assert.equal(await undo.isVisible(), false); checks++;
-      if (shots) await page.screenshot({ path: path.join(shots, `${lang}-${width}-${schloss || 'x'}-2-nicht-gespeichert.png`) });
+      if (shots) { await page.locator('.translator-ai-answer').last().scrollIntoViewIfNeeded(); await page.evaluate(() => window.scrollBy(0, 300)); await page.waitForTimeout(300); await page.screenshot({ path: path.join(shots, `${lang}-${width}-${schloss || 'x'}-ohne-zeile.png`) }); }
+      // A follow-up never stores.
+      const followInput = page.locator('.translator-chat-input');
+      if (await followInput.isVisible().catch(() => false) && verified) {
+        const before = bodies.length;
+        await followInput.fill(lang === 'en' ? 'She gets angry when I help' : 'Sie wird wütend, wenn ich helfe'); await page.locator('.translator-chat-send').click();
+        await page.waitForFunction(n => true, null); await page.waitForTimeout(1500);
+        const later = bodies.slice(before).filter(b => b.path === '/v1/translator-web');
+        for (const b of later) if (b.body.previous) assert.equal(b.body.share, false, 'follow-up never stores');
+      }
       assert.deepEqual(errors, []); await context.close();
       console.log(JSON.stringify({ lang, width, schloss, checks, status: 'PASS' }));
     }
