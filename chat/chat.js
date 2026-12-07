@@ -5,7 +5,7 @@
 (() => {
   'use strict';
   const config = window.DEMENZ_ABO_CONFIG || {};
-  const gate = config.translatorGate?.endpoint || 'https://europe-west1-dementica-df17b.cloudfunctions.net/api/v1/translator-web';
+  const gate = config.translatorGate?.endpoint || window.SITE_BRAND?.backend?.translatorEndpoint || 'https://europe-west1-dementica-df17b.cloudfunctions.net/api/v1/translator-web';
   const endpoint = `${gate}/chat`;
   const freigabe = () => window.DemenzKiFreigabe;
   const zaehler = window.DemenzZaehler || { count() {}, once() {} };
