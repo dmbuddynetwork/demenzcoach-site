@@ -152,6 +152,373 @@
     ],
     "askHeadline": "Deine eigene Nachricht",
     "safetyNote": "Bei Gefahr: Polizei 110. Hilfetelefon Gewalt gegen Frauen, rund um die Uhr: 116 016. Elterntelefon, kostenlos: 0800 111 0 550.",
-    "offTopic": "Dabei kann ich hier nicht helfen. Beschreibe bitte eine Nachricht oder Situation mit dem anderen Elternteil."
+    "offTopic": "Dabei kann ich hier nicht helfen. Beschreibe bitte eine Nachricht oder Situation mit dem anderen Elternteil.",
+    "sales": {
+      "h1": [
+        "Ex schreibt?",
+        "Was antworte ich jetzt?"
+      ],
+      "formLabel": "Was hat dein Ex geschrieben?",
+      "formIntro": [
+        "Schreib, was los ist.",
+        "Du bekommst eine ruhige Antwort."
+      ],
+      "placeholders": [
+        "Mal wieder zu spät. Typisch.",
+        "Sie sagt das Wochenende ab.",
+        "Er schreibt, ich sei eine schlechte Mutter."
+      ],
+      "button": "Antwort finden",
+      "tiles": [
+        {
+          "key": "zuspaet",
+          "label": "Vorwurf: zu spät",
+          "img": "zuspaet",
+          "situation": "Mein Ex schreibt: Mal wieder zu spät. Typisch."
+        },
+        {
+          "key": "absage",
+          "label": "Kurzfristige Absage",
+          "img": "absage",
+          "situation": "Mein Ex sagt das Wochenende mit den Kindern kurz vorher ab."
+        },
+        {
+          "key": "kinder",
+          "label": "Kind hört Schlechtes über mich",
+          "img": "kinder",
+          "situation": "Mein Kind sagt: Papa sagt, du bist schuld, dass wir nicht mehr zusammen wohnen."
+        },
+        {
+          "key": "uebergabe",
+          "label": "Streit bei der Übergabe",
+          "img": "uebergabe",
+          "situation": "Bei der Übergabe der Kinder fängt mein Ex jedes Mal Streit an."
+        },
+        {
+          "key": "geld",
+          "label": "Streit ums Geld",
+          "img": "geld",
+          "situation": "Meine Ex schreibt, ich zahle zu wenig Unterhalt und soll mich schämen."
+        },
+        {
+          "key": "partner",
+          "label": "Neuer Partner",
+          "img": "partner",
+          "situation": "Mein Ex will nicht, dass mein neuer Partner die Kinder sieht."
+        }
+      ],
+      "demo": {
+        "question": "Was hat dein Ex geschrieben?",
+        "chips": [
+          "Zu spät",
+          "Absage",
+          "Unterhalt",
+          "Übergabe"
+        ],
+        "typed": "Er schreibt: Mal wieder zu spät. Typisch.",
+        "button": "Antwort finden →",
+        "heardLabel": "Dein Ex schreibt:",
+        "says": "Mal wieder zu spät. Typisch.",
+        "answerLabel": "Antworte so:",
+        "answer": "Danke. Für das nächste Mal halten wir die Uhrzeit schriftlich fest.",
+        "next": "Antworte danach nur auf Fragen zur Absprache.",
+        "ask": "Er schreibt sofort wieder.",
+        "replyLabel": "Versuch es so:",
+        "reply": "Ich antworte gern auf Fragen zur Übergabe. Alles andere lasse ich stehen.",
+        "practice": "Nachricht prüfen"
+      },
+      "stepsSub": "Drei Schritte. Ohne Vorwissen.",
+      "steps": [
+        [
+          "Schreib, was los ist",
+          "Kopiere die Nachricht oder beschreibe sie. Zum Beispiel: „Mal wieder zu spät.“"
+        ],
+        [
+          "Lies deine Antwort",
+          "Kurz, freundlich und fest. Dazu ein Schritt für danach."
+        ],
+        [
+          "Frag nach",
+          "Passt die Antwort nicht? Frag weiter, bis sie passt."
+        ]
+      ],
+      "examplesSub": "Drei echte Antworten. Tippe auf eine Situation.",
+      "heardLabel": "Dein Ex schreibt",
+      "sayLabel": "Das kannst du antworten",
+      "doLabel": "Das kannst du tun",
+      "examples": [
+        {
+          "tab": "Vorwurf: zu spät",
+          "img": "zuspaet",
+          "says": "Mal wieder zu spät. Typisch.",
+          "phrases": [
+            "Ich habe deine Nachricht gelesen. Für die nächste Absprache können wir die Uhrzeit schriftlich festhalten.",
+            "Ich habe deine Nachricht gelesen. Gibt es noch etwas zur Absprache zu klären?"
+          ],
+          "todo": "Falls ein weiterer Vorwurf kommt, antworte nur auf eine konkrete Frage zur Absprache.",
+          "trick": [
+            "24 Stunden warten",
+            "Antworte nicht sofort. Nach einer Nacht fällt die Antwort ruhiger aus.",
+            "trick-warten"
+          ]
+        },
+        {
+          "tab": "Kurzfristige Absage",
+          "img": "absage",
+          "says": "Ich kann am Wochenende doch nicht.",
+          "phrases": [
+            "Okay, danke für die Info. Können wir einen Ersatztermin vereinbaren?",
+            "Schade, dass es dieses Wochenende nicht klappt. Passt dir als Ersatz ein anderes Wochenende?"
+          ],
+          "todo": "Trag einen Ersatztermin erst ein, wenn er bestätigt ist.",
+          "trick": [
+            "Fester Plan",
+            "Ein Plan für Übergaben auf Papier. Dann gibt es weniger zu verhandeln.",
+            "trick-plan"
+          ]
+        },
+        {
+          "tab": "Streit ums Geld",
+          "img": "geld",
+          "says": "Du zahlst zu wenig. Schäm dich.",
+          "phrases": [
+            "Bitte schreib mir, welchen Betrag du meinst und wie du darauf kommst.",
+            "Ich möchte die Frage zum Unterhalt anhand der konkreten Beträge klären. Bitte schick mir deine Berechnung."
+          ],
+          "todo": "Wenn weitere Vorwürfe kommen, antworte nur auf konkrete Fragen zum Unterhalt.",
+          "trick": [
+            "Ein Thema pro Nachricht",
+            "Antworte nur auf die Sachfrage. Vorwürfe lässt du stehen.",
+            "trick-einthema"
+          ]
+        }
+      ],
+      "swapSub": "Rechtfertigen und Zurückschießen verlängert den Streit. Eine kurze, sachliche Antwort beendet ihn oft.",
+      "swap": [
+        [
+          "Du bist doch selbst immer zu spät!",
+          "Danke für den Hinweis. Ich bin Samstag um 10 Uhr da."
+        ],
+        [
+          "Typisch du, nie kann man sich auf dich verlassen.",
+          "Schade, dass es nicht klappt. Passt dir nächstes Wochenende?"
+        ],
+        [
+          "Das erzählst du den Kindern? Unglaublich!",
+          "Lass uns die Kinder aus unserem Streit heraushalten. Wann können wir kurz telefonieren?"
+        ]
+      ],
+      "waysSub": "Was dich jeder Weg kostet, bevor die Antwort rausgeht.",
+      "ways": [
+        [
+          "Sofort zurückschreiben",
+          "Sekunden",
+          [
+            "Die Wut schreibt mit",
+            "Der Streit geht weiter",
+            "Später tut es dir leid"
+          ]
+        ],
+        [
+          "Freunde fragen",
+          "Stunden",
+          [
+            "Gut gemeint, aber parteiisch",
+            "Oft mehr Ärger als vorher",
+            "Nicht immer erreichbar"
+          ]
+        ],
+        [
+          "Ruhig antworten",
+          "Sekunden",
+          [
+            "Eine kurze, ruhige Antwort",
+            "Nachfragen, bis es passt",
+            "Kein neuer Streit"
+          ]
+        ]
+      ],
+      "situationsSub": "Für die Nachrichten, die am meisten wehtun. Tippe eine an.",
+      "situations": [
+        [
+          "zuspaet",
+          "Vorwurf: zu spät",
+          "Wenn jede Kleinigkeit zum Angriff wird."
+        ],
+        [
+          "absage",
+          "Kurzfristige Absage",
+          "Ruhig bleiben, Ersatz finden."
+        ],
+        [
+          "kinder",
+          "Kind hört Schlechtes",
+          "Dein Kind schützen, ohne zurückzuschlagen."
+        ],
+        [
+          "uebergabe",
+          "Streit bei der Übergabe",
+          "Kurz, freundlich, fertig."
+        ],
+        [
+          "geld",
+          "Streit ums Geld",
+          "Bei den Zahlen bleiben."
+        ],
+        [
+          "partner",
+          "Neuer Partner",
+          "Grenzen ruhig erklären."
+        ]
+      ],
+      "tricksSub": "Kleine Regeln, die den nächsten Streit kürzer machen.",
+      "tricks": [
+        [
+          "trick-warten",
+          "24 Stunden warten",
+          "Antworte nicht sofort. Nach einer Nacht fällt die Antwort ruhiger aus."
+        ],
+        [
+          "trick-einthema",
+          "Ein Thema pro Nachricht",
+          "Antworte nur auf die Sachfrage. Vorwürfe lässt du stehen."
+        ],
+        [
+          "trick-plan",
+          "Fester Plan",
+          "Ein Übergabe-Plan auf Papier. Dann gibt es weniger zu verhandeln."
+        ],
+        [
+          "trick-boten",
+          "Kinder sind keine Boten",
+          "Sag alles direkt. Die Kinder tragen keine Nachrichten."
+        ],
+        [
+          "trick-lautlesen",
+          "Erst laut lesen",
+          "Lies deine Antwort einmal laut. Klingt sie ruhig? Dann senden."
+        ],
+        [
+          "trick-tasche",
+          "Tasche vorher packen",
+          "Alles für die Übergabe am Vorabend packen. Das spart Streit an der Tür."
+        ]
+      ],
+      "band": [
+        "Bei der nächsten Nachricht hast du eine Antwort",
+        "Du musst nicht auf jeden Vorwurf reagieren. Aber du kannst ruhig antworten."
+      ],
+      "features": [
+        "Ruhige Antwort auf jede Nachricht",
+        "Nachfragen, bis es passt",
+        "Kurz, freundlich, fest",
+        "Für dich und für die Kinder",
+        "Auf Handy, Tablet und Computer"
+      ],
+      "perks": [
+        [
+          "Online kündbar",
+          "In wenigen Schritten. Kein Anruf nötig."
+        ],
+        [
+          "Geld-zurück-Garantie",
+          "30 Tage. Hilft es dir nicht, bekommst du dein Geld zurück."
+        ],
+        [
+          "Deine Nachricht",
+          "Jede Antwort geht von der echten Nachricht aus, nicht von einer Vorlage."
+        ],
+        [
+          "Überall dabei",
+          "Im Browser auf Handy, Tablet und Computer."
+        ]
+      ],
+      "faq": [
+        [
+          "Ist das kostenlos?",
+          "Die Antworten auf dieser Seite sind kostenlos und ohne Anmeldung. Für unbegrenzte Antworten gibt es bald ein Abo. Die ersten 7 Tage sind dann kostenlos."
+        ],
+        [
+          "Schreibt das eine KI?",
+          "Ja. Eine KI schreibt die Antwort. KI heißt künstliche Intelligenz. Sie folgt festen Regeln: kurz, freundlich, fest, kein Vorwurf. Prüfe jede Antwort mit deinem Gefühl, bevor du sie sendest."
+        ],
+        [
+          "Ersetzt das eine Beratung?",
+          "Nein. Ruhig antworten hilft dir bei den Worten. Es ersetzt keine Rechtsberatung und keine Familienberatung. Kostenlose Beratung bekommst du zum Beispiel beim Jugendamt oder bei einer Erziehungsberatungsstelle."
+        ],
+        [
+          "Was passiert mit meinem Text?",
+          "Dein Text geht nur für die Antwort an die KI. Wir speichern ihn nicht. Schreib bitte keine Namen oder Adressen hinein."
+        ],
+        [
+          "Hilft das auch bei Gewalt oder Drohungen?",
+          "Nein. Bei Gefahr ruf die Polizei unter 110. Das Hilfetelefon Gewalt gegen Frauen erreichst du rund um die Uhr unter 116 016."
+        ],
+        [
+          "Wie kündige ich?",
+          "Online über einen Link unten auf jeder Seite, ohne Anruf. Kündigst du in der Probezeit, zahlst du nichts."
+        ]
+      ],
+      "final": [
+        "final",
+        "Ein Elternteil lacht mit seinem Kind auf dem Sofa",
+        "Fang heute an. In Ruhe.",
+        "Probiere Ruhig antworten aus. Die erste Antwort ist kostenlos."
+      ],
+      "dims": {
+        "absage": [
+          480,
+          509
+        ],
+        "final": [
+          480,
+          480
+        ],
+        "geld": [
+          480,
+          423
+        ],
+        "kinder": [
+          480,
+          496
+        ],
+        "partner": [
+          480,
+          491
+        ],
+        "trick-boten": [
+          600,
+          400
+        ],
+        "trick-einthema": [
+          600,
+          472
+        ],
+        "trick-lautlesen": [
+          600,
+          588
+        ],
+        "trick-plan": [
+          600,
+          560
+        ],
+        "trick-tasche": [
+          600,
+          588
+        ],
+        "trick-warten": [
+          600,
+          578
+        ],
+        "uebergabe": [
+          480,
+          479
+        ],
+        "zuspaet": [
+          480,
+          480
+        ]
+      }
+    }
   }
 }

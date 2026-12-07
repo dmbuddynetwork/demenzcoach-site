@@ -152,6 +152,373 @@
     ],
     "askHeadline": "Deine eigene Situation",
     "safetyNote": "Telefonseelsorge, rund um die Uhr und kostenlos: 0800 111 0 111 oder 0800 111 0 222. Bei akuter Gefahr: 112.",
-    "offTopic": "Dabei kann ich hier nicht helfen. Beschreibe bitte eine Situation mit deinem erwachsenen Kind."
+    "offTopic": "Dabei kann ich hier nicht helfen. Beschreibe bitte eine Situation mit deinem erwachsenen Kind.",
+    "sales": {
+      "h1": [
+        "Dein Kind schweigt?",
+        "Was schreibe ich jetzt?"
+      ],
+      "formLabel": "Was ist gerade los mit deinem Kind?",
+      "formIntro": [
+        "Schreib, was passiert ist.",
+        "Du bekommst Worte ohne Druck."
+      ],
+      "placeholders": [
+        "Meine Tochter meldet sich nicht mehr.",
+        "Mein Sohn hat meinen Anruf weggedrückt.",
+        "Meine Tochter kommt Weihnachten nicht."
+      ],
+      "button": "Worte finden",
+      "tiles": [
+        {
+          "key": "geburtstag",
+          "label": "Geburtstag ohne Antwort",
+          "img": "geburtstag",
+          "situation": "Ich habe meiner Tochter zum Geburtstag geschrieben. Keine Antwort."
+        },
+        {
+          "key": "schweigen",
+          "label": "Wochen ohne Nachricht",
+          "img": "schweigen",
+          "situation": "Mein Sohn meldet sich seit Wochen nicht mehr."
+        },
+        {
+          "key": "enkel",
+          "label": "Enkel sehen",
+          "img": "enkel",
+          "situation": "Ich möchte meine Enkel sehen, aber mein Kind blockt ab."
+        },
+        {
+          "key": "streit",
+          "label": "Nach einem Streit",
+          "img": "streit",
+          "situation": "Ich habe etwas Falsches gesagt. Seitdem ist Funkstille."
+        },
+        {
+          "key": "feiertage",
+          "label": "Feiertage allein",
+          "img": "feiertage",
+          "situation": "Meine Tochter kommt Weihnachten nicht zu uns."
+        },
+        {
+          "key": "entschuldigung",
+          "label": "Mich entschuldigen",
+          "img": "entschuldigung",
+          "situation": "Ich möchte mich bei meinem Sohn für einen alten Fehler entschuldigen."
+        }
+      ],
+      "demo": {
+        "question": "Was ist gerade los?",
+        "chips": [
+          "Keine Antwort",
+          "Funkstille",
+          "Enkel",
+          "Feiertage"
+        ],
+        "typed": "Ich habe meiner Tochter zum Geburtstag geschrieben. Keine Antwort.",
+        "button": "Worte finden →",
+        "heardLabel": "Seit dem Geburtstag:",
+        "says": "Keine Antwort.",
+        "answerLabel": "Schreib ruhig:",
+        "answer": "Ich denke an dich und sende dir liebe Grüße. Du musst nicht antworten.",
+        "next": "Fass vier Wochen nicht nach. Geh in der Zeit einmal spazieren.",
+        "ask": "Und wenn sie wieder nicht antwortet?",
+        "replyLabel": "Versuch es so:",
+        "reply": "Dann warte. Ein kurzer Gruß zum nächsten Anlass reicht.",
+        "practice": "Nachricht prüfen"
+      },
+      "stepsSub": "Drei Schritte. Ohne Vorwissen.",
+      "steps": [
+        [
+          "Beschreibe, was los ist",
+          "In deinen Worten. Zum Beispiel: „Seit Ostern kein Anruf.“"
+        ],
+        [
+          "Lies deine Worte",
+          "Eine kurze Nachricht ohne Vorwurf. Dazu ein Schritt für danach."
+        ],
+        [
+          "Frag nach",
+          "Passt es nicht? Frag weiter, bis es passt."
+        ]
+      ],
+      "examplesSub": "Drei echte Antworten. Tippe auf eine Situation.",
+      "heardLabel": "Die Lage",
+      "sayLabel": "Das kannst du schreiben",
+      "doLabel": "Das kannst du tun",
+      "examples": [
+        {
+          "tab": "Geburtstag ohne Antwort",
+          "img": "geburtstag",
+          "says": "Zum Geburtstag geschrieben. Keine Antwort.",
+          "phrases": [
+            "Ich denke an dich und sende dir liebe Grüße. Du musst nicht antworten.",
+            "Ich würde mich freuen, irgendwann von dir zu hören. Lass dir Zeit."
+          ],
+          "todo": "Fass nach der Nachricht vier Wochen lang nicht nach. Geh in dieser Zeit einmal spazieren.",
+          "trick": [
+            "Eine Nachricht, dann warten",
+            "Eine kurze Nachricht. Dann vier Wochen Ruhe.",
+            "trick-warten"
+          ]
+        },
+        {
+          "tab": "Wochen ohne Nachricht",
+          "img": "schweigen",
+          "says": "Seit Wochen meldet sich mein Sohn nicht.",
+          "phrases": [
+            "Hallo, ich denke an dich und schicke dir liebe Grüße. Du musst nicht antworten.",
+            "Ich wollte dir einfach sagen, dass ich mich freuen würde, von dir zu hören. Lass dir Zeit."
+          ],
+          "todo": "Fass vier Wochen nicht nach. Schreib deine Gedanken in dieser Zeit für dich auf.",
+          "trick": [
+            "Ohne Frage enden",
+            "Eine Nachricht ohne Frage verlangt keine Antwort. Das macht sie leicht.",
+            "trick-ohnefrage"
+          ]
+        },
+        {
+          "tab": "Feiertage allein",
+          "img": "feiertage",
+          "says": "Meine Tochter kommt Weihnachten nicht.",
+          "phrases": [
+            "Danke, dass du mir Bescheid gesagt hast. Ich wünsche dir schöne Weihnachtstage.",
+            "Ich denke an Weihnachten an dich und wünsche dir eine gute Zeit."
+          ],
+          "todo": "Schreib deine Gedanken für dich auf. Hake in den nächsten vier Wochen nicht nach.",
+          "trick": [
+            "Kleiner Gruß",
+            "Eine Karte mit zwei Sätzen wirkt oft mehr als ein langer Brief.",
+            "trick-postkarte"
+          ]
+        }
+      ],
+      "swapSub": "Vorwürfe vergrößern den Abstand. Wärme ohne Forderung macht die Rückkehr leichter.",
+      "swap": [
+        [
+          "Warum meldest du dich nie?",
+          "Ich denke an dich. Du musst nicht antworten."
+        ],
+        [
+          "Nach allem, was ich für dich getan habe!",
+          "Ich vermisse dich. Ich bin da, wenn du reden magst."
+        ],
+        [
+          "Ich habe ein Recht, meine Enkel zu sehen.",
+          "Ich respektiere eure Entscheidung. Wenn ihr mögt, freue ich mich über ein kurzes Treffen."
+        ]
+      ],
+      "waysSub": "Was dich jeder Weg kostet, bevor du weißt, was du schreiben kannst.",
+      "ways": [
+        [
+          "Lange Briefe schreiben",
+          "Tage",
+          [
+            "Viel zu lesen für dein Kind",
+            "Vorwürfe schleichen sich ein",
+            "Oft keine Antwort"
+          ]
+        ],
+        [
+          "Bekannte fragen",
+          "Wochen",
+          [
+            "Gut gemeint, aber allgemein",
+            "Kennen dein Kind nicht",
+            "Ratschläge statt Worte"
+          ]
+        ],
+        [
+          "Brückensätze",
+          "Sekunden",
+          [
+            "Eine kurze Nachricht ohne Druck",
+            "Nachfragen, bis es passt",
+            "Ein Schritt für danach"
+          ]
+        ]
+      ],
+      "situationsSub": "Für die Momente, die am meisten wehtun. Tippe einen an.",
+      "situations": [
+        [
+          "geburtstag",
+          "Geburtstag ohne Antwort",
+          "Wenn das Handy still bleibt."
+        ],
+        [
+          "schweigen",
+          "Wochen ohne Nachricht",
+          "Die Tür offen halten."
+        ],
+        [
+          "enkel",
+          "Enkel sehen",
+          "Ohne Druck fragen."
+        ],
+        [
+          "streit",
+          "Nach einem Streit",
+          "Den ersten Schritt machen."
+        ],
+        [
+          "feiertage",
+          "Feiertage allein",
+          "Freundlich bleiben, auch wenn es wehtut."
+        ],
+        [
+          "entschuldigung",
+          "Mich entschuldigen",
+          "Ehrlich, ohne Aber."
+        ]
+      ],
+      "tricksSub": "Kleine Gewohnheiten, die die Tür offen halten.",
+      "tricks": [
+        [
+          "trick-warten",
+          "Eine Nachricht, dann warten",
+          "Eine kurze Nachricht. Dann vier Wochen Ruhe."
+        ],
+        [
+          "trick-ohnefrage",
+          "Ohne Frage enden",
+          "Eine Nachricht ohne Frage verlangt keine Antwort."
+        ],
+        [
+          "trick-postkarte",
+          "Kleiner Gruß",
+          "Eine Karte mit zwei Sätzen wirkt oft mehr als ein langer Brief."
+        ],
+        [
+          "trick-foto",
+          "Erinnerung teilen",
+          "Ein altes Foto ohne Kommentar. Ein schöner Moment sagt viel."
+        ],
+        [
+          "trick-kalender",
+          "Wichtige Tage merken",
+          "Trag Prüfungen und Umzüge ein. Ein kurzes „Viel Glück“ zeigt, dass du da bist."
+        ],
+        [
+          "trick-spaziergang",
+          "Für dich sorgen",
+          "Warten ist schwer. Ein Spaziergang am Tag hilft dir selbst."
+        ]
+      ],
+      "band": [
+        "Beim nächsten Anlass hast du die richtigen Worte",
+        "Du kannst dein Kind nicht zwingen. Aber du kannst die Tür offen halten."
+      ],
+      "features": [
+        "Passende Nachricht in Sekunden",
+        "Ohne Vorwurf, ohne Druck",
+        "Für Geburtstag, Feiertage und Funkstille",
+        "Nachfragen, bis es passt",
+        "Auf Handy, Tablet und Computer"
+      ],
+      "perks": [
+        [
+          "Online kündbar",
+          "In wenigen Schritten. Kein Anruf nötig."
+        ],
+        [
+          "Geld-zurück-Garantie",
+          "30 Tage. Hilft es dir nicht, bekommst du dein Geld zurück."
+        ],
+        [
+          "Deine Lage",
+          "Jede Antwort geht von deinen Worten aus, nicht von einer Vorlage."
+        ],
+        [
+          "Überall dabei",
+          "Im Browser auf Handy, Tablet und Computer."
+        ]
+      ],
+      "faq": [
+        [
+          "Ist das kostenlos?",
+          "Die Antworten auf dieser Seite sind kostenlos und ohne Anmeldung. Für unbegrenzte Antworten gibt es bald ein Abo. Die ersten 7 Tage sind dann kostenlos."
+        ],
+        [
+          "Schreibt das eine KI?",
+          "Ja. Eine KI schreibt die Worte. KI heißt künstliche Intelligenz. Sie folgt festen Regeln: kein Vorwurf, kein Druck, keine Schuld. Prüfe jede Nachricht mit deinem Gefühl. Du kennst dein Kind am besten."
+        ],
+        [
+          "Ersetzt das eine Beratung?",
+          "Nein. Brückensätze hilft dir bei den Worten. Es ersetzt keine Familienberatung und keine Therapie."
+        ],
+        [
+          "Was passiert mit meinem Text?",
+          "Dein Text geht nur für die Antwort an die KI. Wir speichern ihn nicht. Schreib bitte keine Namen oder Adressen hinein."
+        ],
+        [
+          "Mir geht es sehr schlecht. Wo finde ich Hilfe?",
+          "Die Telefonseelsorge hilft rund um die Uhr und kostenlos: 0800 111 0 111 oder 0800 111 0 222. Bei akuter Gefahr ruf die 112."
+        ],
+        [
+          "Wie kündige ich?",
+          "Online über einen Link unten auf jeder Seite, ohne Anruf. Kündigst du in der Probezeit, zahlst du nichts."
+        ]
+      ],
+      "final": [
+        "final",
+        "Eine Mutter umarmt ihre erwachsene Tochter an der Tür",
+        "Fang heute an. In Ruhe.",
+        "Probiere Brückensätze aus. Die erste Antwort ist kostenlos."
+      ],
+      "dims": {
+        "enkel": [
+          480,
+          517
+        ],
+        "entschuldigung": [
+          480,
+          449
+        ],
+        "feiertage": [
+          480,
+          474
+        ],
+        "final": [
+          480,
+          489
+        ],
+        "geburtstag": [
+          480,
+          480
+        ],
+        "schweigen": [
+          480,
+          476
+        ],
+        "streit": [
+          480,
+          464
+        ],
+        "trick-foto": [
+          600,
+          541
+        ],
+        "trick-kalender": [
+          596,
+          600
+        ],
+        "trick-ohnefrage": [
+          600,
+          455
+        ],
+        "trick-postkarte": [
+          600,
+          402
+        ],
+        "trick-spaziergang": [
+          600,
+          394
+        ],
+        "trick-warten": [
+          531,
+          600
+        ]
+      }
+    }
   }
 }

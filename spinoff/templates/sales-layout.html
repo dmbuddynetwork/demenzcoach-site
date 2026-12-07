@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="{{lang}}" class="home-b">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <meta name="robots" content="{{robots}}">
+  <meta name="theme-color" content="{{brand.theme.background}}">
+  <link rel="icon" href="/core/spinoff/marken/{{brand.id}}/logo-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="/core/spinoff/marken/{{brand.id}}/logo-192.png">
+  <link rel="stylesheet" href="/translator.css">
+  <link rel="stylesheet" href="/einfach.css">
+  <link rel="stylesheet" href="/de/homepage.css">
+  <link rel="stylesheet" href="/de/verkauf.css">
+  <link rel="stylesheet" href="/core/spinoff/sales.css">
+  {{{headHTML}}}
+</head>
+<body class="einfach homepage-v2 sp-sales" data-page-type="translator-home" data-page-language="{{lang}}">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  {{{draftHTML}}}
+  <header class="e-header">
+    <div class="e-wrap">
+      <a class="e-brand" href="/" aria-label="{{name}} Startseite"><img src="/core/spinoff/marken/{{brand.id}}/logo-192.png" width="40" height="40" alt=""><span>{{name}}</span></a>
+      <nav aria-label="Hauptnavigation"><a href="#preise">Preise</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    {{{bodyHTML}}}
+  </main>
+  <footer class="e-footer">
+    <div class="e-wrap">
+      <nav aria-label="Rechtliches">{{{legalLinksHTML}}}</nav>
+      <p>© {{year}} {{brand.legal.provider}} · Allgemeine Hinweise ohne Gewähr. Keine Rechts-, Therapie- oder medizinische Beratung.</p>
+    </div>
+  </footer>
+  <script src="/abo/abo-config.js"></script>
+  <script src="/demenz-uebersetzer/translator-ai.js"></script>
+  <script type="module" src="/core/spinoff/verkauf.js"></script>
+  <script type="module" src="/core/spinoff/sales.js"></script>
+</body>
+</html>
