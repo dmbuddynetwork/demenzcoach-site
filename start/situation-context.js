@@ -253,6 +253,186 @@
     "title": "Ich will nach Hause.",
     "href": "/de/demenz-uebersetzer/#satz-nachhause",
     "planKey": "nachhause"
+  },
+  "alleinkann": {
+    "key": "alleinkann",
+    "title": "Das kann ich allein!",
+    "href": "/de/demenz-uebersetzer/das-kann-ich-allein.html",
+    "planKey": null
+  },
+  "gemein": {
+    "key": "gemein",
+    "title": "Du bist gemein!",
+    "href": "/de/demenz-uebersetzer/du-bist-gemein.html",
+    "planKey": null
+  },
+  "anfassen": {
+    "key": "anfassen",
+    "title": "Fass mich nicht an!",
+    "href": "/de/demenz-uebersetzer/fass-mich-nicht-an.html",
+    "planKey": null
+  },
+  "arzttermin": {
+    "key": "arzttermin",
+    "title": "Ich gehe nicht zum Arzt!",
+    "href": "/de/demenz-uebersetzer/ich-gehe-nicht-zum-arzt.html",
+    "planKey": null
+  },
+  "keinhunger": {
+    "key": "keinhunger",
+    "title": "Ich habe keinen Hunger.",
+    "href": "/de/demenz-uebersetzer/ich-habe-keinen-hunger.html",
+    "planKey": null
+  },
+  "angeschrien": {
+    "key": "angeschrien",
+    "title": "Ich habe sie angeschrien.",
+    "href": "/de/demenz-uebersetzer/ich-habe-sie-angeschrien.html",
+    "planKey": null
+  },
+  "stadt": {
+    "key": "stadt",
+    "title": "Ich war heute in der Stadt.",
+    "href": "/de/demenz-uebersetzer/ich-war-heute-in-der-stadt.html",
+    "planKey": null
+  },
+  "trinken": {
+    "key": "trinken",
+    "title": "Ich will nichts trinken.",
+    "href": "/de/demenz-uebersetzer/ich-will-nichts-trinken.html",
+    "planKey": null
+  },
+  "zaehne": {
+    "key": "zaehne",
+    "title": "Meine Zähne sind sauber.",
+    "href": "/de/demenz-uebersetzer/meine-zaehne-sind-sauber.html",
+    "planKey": null
+  },
+  "schlecht": {
+    "key": "schlecht",
+    "title": "Mir geht es so schlecht.",
+    "href": "/de/demenz-uebersetzer/mir-geht-es-so-schlecht.html",
+    "planKey": null
+  },
+  "melden": {
+    "key": "melden",
+    "title": "Warum meldest du dich nie?",
+    "href": "/de/demenz-uebersetzer/warum-meldest-du-dich-nie.html",
+    "planKey": null
+  },
+  "handtasche": {
+    "key": "handtasche",
+    "title": "Wo ist meine Handtasche?",
+    "href": "/de/demenz-uebersetzer/wo-ist-meine-handtasche.html",
+    "planKey": null
+  },
+  "morgen": {
+    "key": "morgen",
+    "title": "Es ist doch schon Morgen!",
+    "href": "/de/demenz-uebersetzer/es-ist-doch-schon-morgen.html",
+    "planKey": null
+  },
+  "spazieren": {
+    "key": "spazieren",
+    "title": "Ich gehe jetzt spazieren.",
+    "href": "/de/demenz-uebersetzer/ich-gehe-jetzt-spazieren.html",
+    "planKey": null
+  },
+  "erledigen": {
+    "key": "erledigen",
+    "title": "Ich muss noch so viel erledigen!",
+    "href": "/de/demenz-uebersetzer/ich-muss-noch-so-viel-erledigen.html",
+    "planKey": null
+  },
+  "traurigsein": {
+    "key": "traurigsein",
+    "title": "Ich bin so traurig.",
+    "href": "/de/demenz-uebersetzer/ich-bin-so-traurig.html",
+    "planKey": null
+  },
+  "nichtsgemacht": {
+    "key": "nichtsgemacht",
+    "title": "Ich habe nichts gemacht!",
+    "href": "/de/demenz-uebersetzer/ich-habe-nichts-gemacht.html",
+    "planKey": null
+  },
+  "kochen": {
+    "key": "kochen",
+    "title": "Ich muss noch kochen, die Kinder kommen gleich!",
+    "href": "/de/demenz-uebersetzer/ich-muss-noch-kochen.html",
+    "planKey": null
+  },
+  "tochter": {
+    "key": "tochter",
+    "title": "Du bist nicht meine Tochter!",
+    "href": "/de/demenz-uebersetzer/du-bist-nicht-meine-tochter.html",
+    "planKey": null
+  },
+  "pflegedienst": {
+    "key": "pflegedienst",
+    "title": "Ich brauche keinen Pflegedienst!",
+    "href": "/de/demenz-uebersetzer/ich-brauche-keinen-pflegedienst.html",
+    "planKey": null
+  },
+  "keinelust": {
+    "key": "keinelust",
+    "title": "Ich habe keine Lust.",
+    "href": "/de/demenz-uebersetzer/ich-habe-keine-lust.html",
+    "planKey": null
+  },
+  "bank": {
+    "key": "bank",
+    "title": "Ich muss zur Bank!",
+    "href": "/de/demenz-uebersetzer/ich-muss-zur-bank.html",
+    "planKey": null
+  },
+  "niegesagt": {
+    "key": "niegesagt",
+    "title": "Das habe ich nie gesagt!",
+    "href": "/de/demenz-uebersetzer/ich-habe-das-nie-gesagt.html",
+    "planKey": null
+  },
+  "weissnichts": {
+    "key": "weissnichts",
+    "title": "Davon weiß ich nichts!",
+    "href": "/de/demenz-uebersetzer/davon-weiss-ich-nichts.html",
+    "planKey": null
+  },
+  "heute": {
+    "key": "heute",
+    "title": "Was machen wir heute?",
+    "href": "/de/demenz-uebersetzer/was-machen-wir-heute.html",
+    "planKey": null
+  },
+  "nichtmit": {
+    "key": "nichtmit",
+    "title": "Ich gehe nicht mit!",
+    "href": "/de/demenz-uebersetzer/ich-gehe-nicht-mit.html",
+    "planKey": null
+  },
+  "loswerden": {
+    "key": "loswerden",
+    "title": "Du willst mich nur loswerden!",
+    "href": "/de/demenz-uebersetzer/du-willst-mich-nur-loswerden.html",
+    "planKey": null
+  },
+  "niemand": {
+    "key": "niemand",
+    "title": "Ich habe niemanden mehr.",
+    "href": "/de/demenz-uebersetzer/ich-habe-niemanden-mehr.html",
+    "planKey": null
+  },
+  "wiegeht": {
+    "key": "wiegeht",
+    "title": "Ich weiß nicht mehr, wie das geht.",
+    "href": "/de/demenz-uebersetzer/ich-weiss-nicht-wie-das-geht.html",
+    "planKey": null
+  },
+  "abschliessen": {
+    "key": "abschliessen",
+    "title": "Ich muss die Tür abschließen!",
+    "href": "/de/demenz-uebersetzer/ich-muss-die-tuer-abschliessen.html",
+    "planKey": null
   }
 };
   for (const entry of Object.values(entries)) Object.freeze(entry);
