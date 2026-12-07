@@ -24,10 +24,3 @@
 .guide-inline-cta h2 { margin: 0 0 8px; font-size: clamp(1.3rem, 3.5vw, 1.6rem); line-height: 1.25; }
 .guide-inline-cta p { margin: 0 0 16px; color: var(--muted); font-size: 1.1rem; }
 .guide-inline-cta .button { width: 100%; padding: 14px 20px; text-align: center; white-space: normal; }
-
-/* SEO-Ratgeber 7. Dez 2026: Gründe, Vermeiden, Häufige Fragen */
-.reason-list, .avoid-list { padding-left: 1.2rem; display: grid; gap: .7rem; }
-.reason-list li, .avoid-list li { line-height: 1.55; }
-.guide-faq h3 { font-size: 1.08rem; margin: 1.3rem 0 .35rem; }
-.guide-faq p { margin: 0; }
-.topic-cluster .guide-situation-links li { margin: .45rem 0; }
