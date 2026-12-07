@@ -18,7 +18,9 @@ import offerTemplate from "./templates/angebot.html";
 import imprintTemplate from "./templates/impressum.html";
 import notFoundTemplate from "./templates/404.html";
 import privacySmokeTemplate from "./templates/datenschutz-rauchtest.html";
-import saasHomeTemplate from "./templates/saas-home.html";
+// Zwei getrennte Software-Seiten (Daniel 7. Dez 2026: „eine Coachvox-Seite adaptiert und eine BuddyPro adaptiert, nicht beides zusammen“).
+import saasWerkzeugTemplate from "./templates/saas-werkzeug.html";
+import saasBegleiterTemplate from "./templates/saas-begleiter.html";
 import privacySaasTemplate from "./templates/datenschutz-saas.html";
 // Startseite im Demenz-Look (Daniel, 7. Dez 2026: „mindestens genauso optimiert wie die Demenz Coach App“), wenn texts.sales da ist.
 import salesLayoutTemplate from "./templates/sales-layout.html";
@@ -163,7 +165,8 @@ function homeBody(brand) {
   return fill(homeTemplate, { ...withTiles, mainHTML: fill(tilesTemplate, withTiles) });
 }
 
-// Verkaufsseite für ein Software-Angebot (layout "saas", z. B. Wissenszwilling, Creator-KI Phase 0, Daniel 7. Dez 2026).
+// Verkaufsseite für ein Software-Angebot (layout "saas", Creator-KI Phase 0, Daniel 7. Dez 2026).
+// saasPage "werkzeug" = Coachvox 1:1 (Coach zahlt, KI bringt Kontakte), "begleiter" = BuddyPro 1:1 (Kundinnen zahlen den Coach).
 // Eigene ganze Seite ohne Kasse und ohne KI-Client: Demo mit festen echten Antworten (texts.demo), Knopf zu Stripe-Link
 // (pricing.foundersLink) oder, solange es keinen gibt, zu einer E-Mail.
 export const isSaas = (brand) => brand.layout === "saas";
@@ -173,38 +176,34 @@ export function saasHome(brand) {
   const demo = (t.demo || []).map((item) => ({ ...item, say0: item.say?.[0] || "" }));
   const mail = (subject) => `mailto:${brand.contact?.email || ""}?subject=${encodeURIComponent(subject)}`;
   const founders = /^https:\/\/(?:buy|checkout)\.stripe\.com\//u.test(brand.pricing?.foundersLink || "") ? brand.pricing.foundersLink : "";
-  const html = fill(saasHomeTemplate, {
+  const yearly = Number(brand.pricing?.yearly?.regular || 0);
+  const html = fill(brand.saasPage === "begleiter" ? saasBegleiterTemplate : saasWerkzeugTemplate, {
     ...ctx,
     title: `${t.headline} | ${ctx.name}`,
     description: t.subline,
     robots: brand.status === "live" ? "index,follow" : "noindex,nofollow",
     headHTML: themeStyle(brand.theme) + brandScript(brand),
     draftHTML: draftBanner(brand),
-    demo0: demo[0] || {}, demo1: demo[1] || {}, demo2: demo[2] || {},
+    initial: escapeHTML((ctx.name || "?").slice(0, 1).toUpperCase()),
+    perMonthYearly: yearly ? String(Math.round(yearly / 12)) : "",
     demoQuestionsHTML: list(demo, (item, i) => `<li><button type="button" class="q" data-demo="${i}" aria-pressed="${i === 0}">${escapeHTML(item.q)}</button></li>`),
-    demoAnswersHTML: list(demo, (item, i) => `<article class="answer" data-demo-answer="${i}"${i === 0 ? "" : " hidden"}>`
-      + `<div class="who"><span class="avatar" style="width:32px;height:32px;font-size:14px">D</span>Deborahs KI</div>`
-      + `<p class="user">${escapeHTML(item.q)}</p>`
-      + `<p class="label">Sag ruhig</p>` + list(item.say, (s) => `<p class="bubble">„${escapeHTML(s)}“</p>`)
-      + `<p class="label">Lieber nicht</p><p class="avoid">„${escapeHTML(item.avoid)}“</p>`
-      + `<p class="label">Nächster Schritt</p><p style="margin:0">${escapeHTML(item.next)}</p></article>`),
-    // Daniel 7. Dez 2026 (Karte „Beide Angebote auf der Seite“): Werkzeug (Coachvox) und Begleiter (BuddyPro) nebeneinander,
-    // jede Reservierung wird getrennt gezählt (cta gruender-<key>). Ohne texts.offers: eine Karte mit 99 €.
-    offersHTML: list(t.offers?.length ? t.offers : [{ key: "", name: "Gründer-Platz", price: "99 €", benefits: t.benefits || [] }], (offer) => {
-      const key = offer.key ? `-${offer.key}` : "";
-      const href = founders || mail(`Gründer-Platz ${ctx.name}${offer.key ? ` – ${offer.name}` : ""}`);
-      return `<div class="price-card"><p style="margin:0 0 6px;font-weight:700">${escapeHTML(offer.name)}</p>`
-        + `<p class="price">${escapeHTML(offer.price)} <small>pro Monat</small></p>`
-        + `<p style="color:var(--muted);margin:10px 0 0">Die ersten 14 Tage sind kostenlos.</p>`
-        + (offer.pitch ? `<p class="pitch">${escapeHTML(offer.pitch)}</p>` : "")
-        + `<ul class="checks">${list(offer.benefits, (b) => `<li>${escapeHTML(b)}</li>`)}</ul>`
-        + `<a class="btn" href="${escapeHTML(href)}" data-cta="gruender${escapeHTML(key)}">${escapeHTML(offer.key ? `${offer.name} reservieren` : "Gründer-Platz sichern")}</a></div>`;
-    }),
+    // Werkzeug: Antwort als Chat-Verlauf im Produktbild. Begleiter: Antwort-Karte mit „Sag ruhig“ und „Lieber nicht“.
+    demoAnswersHTML: list(demo, (item, i) => brand.saasPage === "begleiter"
+      ? `<article class="answer" data-demo-answer="${i}"${i === 0 ? "" : " hidden"}>`
+        + `<p class="user">${escapeHTML(item.q)}</p>`
+        + `<p class="label">Sag ruhig</p>` + list(item.say, (s) => `<p class="bubble">„${escapeHTML(s)}“</p>`)
+        + `<p class="label">Lieber nicht</p><p class="avoid">„${escapeHTML(item.avoid)}“</p>`
+        + `<p class="label">Nächster Schritt</p><p style="margin:0">${escapeHTML(item.next)}</p></article>`
+      : `<div class="chat" data-demo-answer="${i}"${i === 0 ? "" : " hidden"}>`
+        + `<p class="msg me">${escapeHTML(item.q)}</p>`
+        + list(item.say, (s) => `<p class="msg ai">„${escapeHTML(s)}“</p>`)
+        + `<p class="msg ai"><b>Nächster Schritt:</b> ${escapeHTML(item.next)}</p></div>`),
     ctaHref: escapeHTML(founders || mail(`Gründer-Platz ${ctx.name}`)),
-    talkHref: escapeHTML(mail(`Demo ${ctx.name}`)),
+    talkHref: escapeHTML(mail(`Gespräch ${ctx.name}`)),
+    liveDemoHref: escapeHTML(mail(`Live-Demo ${ctx.name}`)),
     trainingHref: escapeHTML(mail(`Training ${ctx.name}`)),
     // Ohne Stripe-Link: ehrlich sagen, dass der Knopf nur reserviert.
-    reserveNoteHTML: founders ? "" : `<p class="wait" style="margin-top:10px">Die Knöpfe öffnen eine E-Mail. Du reservierst nur, es wird noch nichts bezahlt. Wir melden uns persönlich bei dir.</p>`
+    reserveNoteHTML: founders ? "" : `<p class="wait">Der Knopf öffnet eine E-Mail. Du reservierst nur, es wird noch nichts bezahlt. Wir melden uns persönlich bei dir.</p>`
   });
   return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=60", "X-Robots-Tag": brand.status === "live" ? "all" : "noindex" } });
 }
