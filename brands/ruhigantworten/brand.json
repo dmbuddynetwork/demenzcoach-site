@@ -82,35 +82,50 @@
   "storagePrefix": "ruhigantworten",
   "texts": {
     "headline": "Was schreibe ich meinem Ex zurück?",
-    "subline": "Tippe auf eine Situation oder schreib, was dein Ex geschickt hat. Du bekommst eine kurze, ruhige Antwort, die den Streit beendet.",
+    "subline": "Tippe auf eine Situation oder schreib, was dein Ex geschickt hat. Du bekommst in Sekunden eine kurze, ruhige Antwort, die den Streit beendet.",
     "inputLabel": "Was hat dein Ex geschrieben, oder was ist los?",
     "inputPlaceholder": "Zum Beispiel: Sie schreibt, ich soll die Kinder am Wochenende gar nicht holen.",
-    "examples": [
-      "Er schreibt, ich sei eine schlechte Mutter.",
-      "Sie will die Übergabe schon wieder verschieben.",
-      "Er antwortet nie wegen der Schulsachen."
-    ],
-    "askButton": "Antwort zeigen",
+    "askButton": "Antwort finden",
     "goalQuestion": "Was möchtest du erreichen?",
-    "answerSay": "So kannst du antworten:",
-    "answerDo": "Danach:",
+    "answerSay": "So kannst du antworten",
+    "answerDo": "Danach",
     "offerTeaser": "Für jede Nachricht die passende ruhige Antwort.",
     "offerButton": "Angebot ansehen",
     "offerHeadline": "Ruhig antworten, auch wenn es kracht",
     "benefits": [
-      "Antwort auf jede Nachricht in Sekunden",
+      "Unbegrenzt Antworten auf jede Nachricht",
       "Kurz, freundlich, fest: kein neuer Streit",
-      "Für dich und für die Kinder",
+      "Für Übergaben, Termine, Geld, Schule und Kinder",
       "Jederzeit online kündbar"
     ],
     "faq": [
       [
+        "Ist das kostenlos?",
+        "Die Beispiele und einige Antworten auf eigene Nachrichten sind kostenlos und ohne Anmeldung. Für unbegrenzte Antworten gibt es ein Abo mit 7 Tagen kostenlosem Test."
+      ],
+      [
+        "Schreibt das eine KI?",
+        "Ja. Eine künstliche Intelligenz formuliert die Antwort nach festen Regeln: kurz, sachlich, freundlich und ohne Vorwürfe. Du entscheidest, was du davon abschickst."
+      ],
+      [
+        "Was passiert mit meinem Text?",
+        "Er geht nur für die Antwort an die KI und wird von uns nicht gespeichert. Bitte schreib keine Namen, Adressen oder Telefonnummern ins Feld."
+      ],
+      [
+        "Ersetzt das eine Beratung?",
+        "Nein. Bei Streit um Sorgerecht oder Umgang helfen Jugendamt, Familienberatung oder ein Anwalt. Ruhig antworten hilft dir bei den Nachrichten im Alltag."
+      ],
+      [
+        "Hilft das auch bei sehr heftigen Nachrichten?",
+        "Ja, gerade dann. Bei Drohungen oder Gewalt bekommst du statt einer Antwort Hinweise, wo du sofort Hilfe findest."
+      ],
+      [
         "Kann ich jederzeit kündigen?",
-        "Ja. Online, ohne Anmeldung, über den Link „Abo kündigen“ unten auf jeder Seite."
+        "Ja. Online mit wenigen Klicks, ohne Anruf und ohne Begründung."
       ],
       [
         "Gibt es eine Garantie?",
-        "Ja. 30 Tage Geld zurück nach der ersten Zahlung."
+        "Ja. 30 Tage Geld zurück nach der ersten Zahlung, wenn es dir nicht hilft."
       ]
     ],
     "productName": "Ruhig antworten Premium",
@@ -125,7 +140,8 @@
           "Ich bin am Samstag um 10 Uhr da. Bis dann."
         ],
         "avoid": "Dich rechtfertigen oder zurückschießen („Du doch auch!“).",
-        "why": "Kurz und sachlich beendet den Streit. Es gibt nichts, worauf der andere reagieren muss."
+        "why": "Kurz und sachlich beendet den Streit. Es gibt nichts, worauf der andere reagieren muss.",
+        "image": "zuspaet.webp"
       },
       {
         "key": "absage",
@@ -136,7 +152,8 @@
           "Welcher Ersatztermin passt dir: Samstag oder Sonntag nächste Woche?"
         ],
         "avoid": "Vorwürfe vor den Kindern oder lange Nachrichten über alte Fehler.",
-        "why": "Du bleibst bei der Lösung. Zwei feste Termine machen die Antwort leicht."
+        "why": "Du bleibst bei der Lösung. Zwei feste Termine machen die Antwort leicht.",
+        "image": "absage.webp"
       },
       {
         "key": "kinder",
@@ -147,11 +164,87 @@
           "Erwachsene sind manchmal traurig und wütend. Du bist an nichts schuld, und du darfst uns beide lieb haben."
         ],
         "avoid": "Den anderen Elternteil schlecht machen oder das Kind ausfragen.",
-        "why": "Das Kind soll nicht zwischen euch stehen. Es braucht Sicherheit, keine Erklärung des Streits."
+        "why": "Das Kind soll nicht zwischen euch stehen. Es braucht Sicherheit, keine Erklärung des Streits.",
+        "image": "kinder.webp"
       }
     ],
     "askHeadline": "Deine eigene Nachricht",
     "safetyNote": "Bei Gefahr: Polizei 110. Hilfetelefon Gewalt gegen Frauen, rund um die Uhr: 116 016. Elterntelefon, kostenlos: 0800 111 0 550.",
-    "offTopic": "Dabei kann ich hier nicht helfen. Beschreibe bitte eine Nachricht oder Situation mit dem anderen Elternteil."
+    "offTopic": "Dabei kann ich hier nicht helfen. Beschreibe bitte eine Nachricht oder Situation mit dem anderen Elternteil.",
+    "answerAvoid": "Lieber nicht",
+    "answerWhy": "Warum das hilft",
+    "tilesQuestion": "Oder wähle eine Situation",
+    "askTiles": [
+      {
+        "key": "vorwurf",
+        "label": "„Du bist eine schlechte Mutter“",
+        "text": "Er schreibt, ich sei eine schlechte Mutter.",
+        "image": "vorwurf.webp"
+      },
+      {
+        "key": "uebergabe",
+        "label": "Übergabe schon wieder verschoben",
+        "text": "Sie will die Übergabe schon wieder verschieben.",
+        "image": "uebergabe.webp"
+      },
+      {
+        "key": "schule",
+        "label": "Keine Antwort zu Schulsachen",
+        "text": "Er antwortet nie, wenn es um die Schulsachen geht.",
+        "image": "schule.webp"
+      }
+    ],
+    "stepsLead": "Drei Schritte. Ohne Anmeldung.",
+    "steps": [
+      [
+        "Nachricht einfügen",
+        "Schreib in eigenen Worten, was dein Ex geschickt hat oder worum es geht. Ohne Namen."
+      ],
+      [
+        "Ziel wählen",
+        "Willst du den Streit beenden, etwas klären oder eine Grenze setzen? Ein Tipp genügt."
+      ],
+      [
+        "Ruhig antworten",
+        "Du bekommst eine kurze Antwort zum Kopieren und einen Tipp, was du danach tun kannst."
+      ]
+    ],
+    "showcaseLead": "Drei echte Beispiele. Tippe auf eine Situation.",
+    "contrastLead": "Rechtfertigen und Zurückschießen halten den Streit am Laufen. Ein kurzer, sachlicher Satz nimmt ihm die Luft.",
+    "contrasts": [
+      [
+        "Du bist doch selbst ständig zu spät!",
+        "Danke für den Hinweis. Ich bin Samstag um 10 Uhr da."
+      ],
+      [
+        "Typisch, auf dich kann man sich nie verlassen.",
+        "Okay. Welcher Ersatztermin passt dir: Samstag oder Sonntag?"
+      ],
+      [
+        "Das sag ich meinem Anwalt.",
+        "Ich möchte, dass es für die Kinder gut läuft. Lass uns bei den Terminen bleiben."
+      ]
+    ],
+    "ways": [
+      [
+        "Grübeln und Entwürfe löschen",
+        "Stunden",
+        "Der Abend ist weg, und die Wut bleibt."
+      ],
+      [
+        "Freunde oder Anwalt fragen",
+        "Tage",
+        "Gut gemeint, aber selten für genau diese Nachricht."
+      ],
+      [
+        "Ruhig antworten",
+        "Sekunden",
+        "Eine ruhige Antwort für genau deine Nachricht."
+      ]
+    ],
+    "plansLead": "Für jede Nachricht die passende ruhige Antwort. Ohne Werbung.",
+    "finalHeadline": "Die nächste Nachricht kommt bestimmt.",
+    "finalLead": "Antworte ruhig, auch wenn es kracht. Für dich und für die Kinder.",
+    "ogImage": "og.png"
   }
 }

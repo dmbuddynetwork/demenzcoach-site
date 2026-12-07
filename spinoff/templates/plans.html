@@ -1,16 +1,23 @@
-<section class="sp-plans" aria-label="Angebote" data-coming-soon="{{comingSoon}}">
-  <div class="sp-plan sp-plan-main">
-    <h2>Jahresplan</h2>
-    <p class="sp-price"><strong>{{priceYearlyFirst}} €</strong> {{yearlyIntro}}</p>
-    <p class="sp-small">{{brand.pricing.trialDays}} Tage kostenlos testen. {{yearlyAfter}} Jederzeit online kündbar.</p>
-    <button type="button" class="sp-button" data-plan="yearly">Jahresplan starten</button>
-  </div>
-  <div class="sp-plan">
-    <h2>Monatlich</h2>
+<div class="sp-plans" aria-label="Angebote" data-coming-soon="{{comingSoon}}">
+  <article class="sp-plan sp-plan-main">
+    {{{savingsBadgeHTML}}}
+    <h3>Jahresplan</h3>
+    <p class="sp-price"><strong>{{yearlyPerMonth}} €</strong> pro Monat</p>
+    <p class="sp-small">{{priceYearlyFirst}} € {{yearlyIntro}} · nur {{yearlyPerDay}} € am Tag</p>
+    <ul class="sp-checks" role="list">{{{benefitsChecksHTML}}}</ul>
+    <button type="button" class="sp-button" data-plan="yearly">{{ctaButton}}</button>
+    <p class="sp-small sp-center">{{brand.pricing.trialDays}} Tage kostenlos. {{yearlyAfter}} Jederzeit online kündbar.</p>
+  </article>
+  <article class="sp-plan">
+    <h3>Monatlich</h3>
     <p class="sp-price"><strong>{{priceMonthly}} €</strong> pro Monat</p>
     <p class="sp-small">Monatlich kündbar.</p>
     <button type="button" class="sp-button sp-button-light" data-plan="monthly">Monatlich starten</button>
-  </div>
+  </article>
   <p class="sp-soon" role="status" hidden>{{t.comingSoon}}</p>
-  <p class="sp-small">{{brand.pricing.moneyBackDays}} Tage Geld-zurück-Garantie (<a href="/abo/garantie.html">Bedingungen</a>). Preise inkl. MwSt.</p>
-</section>
+  <div class="sp-guarantee">
+    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.9-4.9 1.4 1.4-6.3 6.3Z"/></svg>
+    <p><strong>{{brand.pricing.moneyBackDays}} Tage Geld-zurück-Garantie.</strong> Passt es nicht, bekommst du dein Geld zurück. {{{guaranteeLinkHTML}}}</p>
+  </div>
+  <p class="sp-small sp-center">Preise inkl. MwSt.</p>
+</div>

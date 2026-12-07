@@ -33,10 +33,22 @@ for (const id of ids) {
     if (!home.text.includes(`data-tile="${tile.key}"`)) problems.push(`${id} /: Kachel ${tile.key} fehlt`);
     if (!home.text.includes(`data-tile-answer="${tile.key}"`)) problems.push(`${id} /: Antwort zu ${tile.key} fehlt`);
   }
-  // Kacheln plus eigene Frage an die KI: Eingabefeld, Beispiele und KI-Client stehen auf der Startseite.
+  // Kacheln plus eigene Frage an die KI: Eingabefeld oben, Bild-Kacheln für eigene Fragen und KI-Client stehen auf der Startseite.
   if (brand.texts?.tiles?.length && brand.texts?.askHeadline) {
-    if (!home.text.includes('id="sp-ask"') || !home.text.includes("sp-own") || !home.text.includes("/demenz-uebersetzer/translator-ai.js")) problems.push(`${id} /: freie KI-Frage unter den Kacheln fehlt`);
+    if (!home.text.includes('id="sp-ask"') || !home.text.includes("/demenz-uebersetzer/translator-ai.js")) problems.push(`${id} /: freie KI-Frage fehlt`);
+    for (const tile of brand.texts.askTiles || []) if (!home.text.includes(`data-ask-key="${tile.key}"`)) problems.push(`${id} /: Kachel für eigene Frage fehlt: ${tile.key}`);
     for (const example of brand.texts.examples || []) if (!home.text.includes(example)) problems.push(`${id} /: Beispiel fehlt: ${example}`);
+  }
+  // Verkaufsseite wie Demenz: Preise mit Anker, Fragen als strukturierte Daten, Bilder der Kacheln erreichbar.
+  if (brand.texts?.tiles?.length) {
+    if (!home.text.includes('id="preise"')) problems.push(`${id} /: Preis-Abschnitt (#preise) fehlt`);
+    if ((brand.texts.faq || []).length && !home.text.includes('"FAQPage"')) problems.push(`${id} /: FAQPage-Daten fehlen`);
+    for (const section of ["steps", "contrasts", "ways"]) if (brand.texts[section]?.length && !home.text.includes(`sp-${section === "contrasts" ? "contrast" : section}`)) problems.push(`${id} /: Abschnitt ${section} fehlt`);
+    for (const tile of [...brand.texts.tiles, ...(brand.texts.askTiles || [])]) {
+      if (!tile.image) continue;
+      const img = await fetch(`${base}/bilder/${tile.image}?marke=${id}`);
+      if (img.status !== 200 || !String(img.headers.get("content-type")).startsWith("image/")) problems.push(`${id} /bilder/${tile.image}: Bild fehlt (Status ${img.status})`);
+    }
   }
   if (brand.pricing?.comingSoon === true) {
     for (const path of ["/", "/angebot/"]) {

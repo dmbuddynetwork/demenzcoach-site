@@ -82,35 +82,50 @@
   "storagePrefix": "brueckensaetze",
   "texts": {
     "headline": "Was schreibe ich, wenn mein Kind schweigt?",
-    "subline": "Tippe auf eine Situation oder beschreibe deine eigene. Du bekommst Worte, die die Tür offen halten, ohne Druck.",
+    "subline": "Tippe auf eine Situation oder beschreibe deine eigene. Du bekommst in Sekunden Worte, die die Tür offen halten, ohne Druck und ohne Vorwurf.",
     "inputLabel": "Was ist gerade los mit deinem Kind?",
     "inputPlaceholder": "Zum Beispiel: Meine Tochter hat seit Ostern nicht mehr angerufen.",
-    "examples": [
-      "Mein Sohn hat meinen Anruf weggedrückt.",
-      "Meine Tochter kommt Weihnachten nicht.",
-      "Ich habe etwas Falsches gesagt, jetzt ist Funkstille."
-    ],
-    "askButton": "Worte zeigen",
+    "askButton": "Worte finden",
     "goalQuestion": "Was möchtest du erreichen?",
-    "answerSay": "Sag ruhig:",
-    "answerDo": "Danach:",
+    "answerSay": "So kannst du schreiben",
+    "answerDo": "Danach",
     "offerTeaser": "Für jeden schweren Moment die passenden Worte.",
     "offerButton": "Angebot ansehen",
     "offerHeadline": "Worte, die Türen öffnen",
     "benefits": [
-      "Passende Nachricht in Sekunden",
+      "Unbegrenzt Worte für jede Situation",
       "Ohne Vorwurf, ohne Druck",
-      "Für Geburtstag, Feiertage und Funkstille",
+      "Für Geburtstage, Feiertage und Funkstille",
       "Jederzeit online kündbar"
     ],
     "faq": [
       [
+        "Ist das kostenlos?",
+        "Die Beispiele und einige Antworten auf deine eigene Situation sind kostenlos und ohne Anmeldung. Für unbegrenzte Antworten gibt es ein Abo mit 7 Tagen kostenlosem Test."
+      ],
+      [
+        "Schreibt das eine KI?",
+        "Ja. Eine künstliche Intelligenz formuliert die Worte nach festen Regeln: warm, kurz und ohne Vorwurf. Du entscheidest, was du abschickst."
+      ],
+      [
+        "Was passiert mit meinem Text?",
+        "Er geht nur für die Antwort an die KI und wird von uns nicht gespeichert. Bitte schreib keine Namen, Adressen oder Telefonnummern ins Feld."
+      ],
+      [
+        "Ersetzt das eine Beratung?",
+        "Nein. Bei tiefen Konflikten helfen Familienberatung oder Therapie. Brückensätze hilft dir, im Alltag die richtigen Worte zu finden."
+      ],
+      [
+        "Muss ich mich gut mit dem Handy auskennen?",
+        "Nein. Du tippst auf eine Situation oder schreibst einen Satz. Die Antwort kannst du abschreiben oder kopieren."
+      ],
+      [
         "Kann ich jederzeit kündigen?",
-        "Ja. Online, ohne Anmeldung, über den Link „Abo kündigen“ unten auf jeder Seite."
+        "Ja. Online mit wenigen Klicks, ohne Anruf und ohne Begründung."
       ],
       [
         "Gibt es eine Garantie?",
-        "Ja. 30 Tage Geld zurück nach der ersten Zahlung."
+        "Ja. 30 Tage Geld zurück nach der ersten Zahlung, wenn es dir nicht hilft."
       ]
     ],
     "productName": "Brückensätze Premium",
@@ -125,7 +140,8 @@
           "Ich denke an dich. Du musst nicht antworten."
         ],
         "avoid": "Nachhaken („Hast du meine Nachricht nicht gesehen?“).",
-        "why": "Ohne Erwartung fühlt sich die Nachricht sicher an. So bleibt die Tür offen."
+        "why": "Ohne Erwartung fühlt sich die Nachricht sicher an. So bleibt die Tür offen.",
+        "image": "geburtstag.webp"
       },
       {
         "key": "schweigen",
@@ -136,7 +152,8 @@
           "Ich bin da, wenn du reden magst. Ganz ohne Druck."
         ],
         "avoid": "„Warum meldest du dich nie?“ oder Schuldgefühle machen.",
-        "why": "Vorwürfe vergrößern den Abstand. Wärme ohne Forderung macht die Rückkehr leichter."
+        "why": "Vorwürfe vergrößern den Abstand. Wärme ohne Forderung macht die Rückkehr leichter.",
+        "image": "schweigen.webp"
       },
       {
         "key": "enkel",
@@ -147,11 +164,87 @@
           "Wenn ihr mögt, freue ich mich über ein kurzes Treffen. Ihr bestimmt Ort und Zeit."
         ],
         "avoid": "Über Schwiegertochter oder Schwiegersohn klagen oder Rechte einfordern.",
-        "why": "Wer die Kontrolle zurückgibt, bekommt eher eine Chance. Druck führt meist zu mehr Abstand."
+        "why": "Wer die Kontrolle zurückgibt, bekommt eher eine Chance. Druck führt meist zu mehr Abstand.",
+        "image": "enkel.webp"
       }
     ],
     "askHeadline": "Deine eigene Situation",
     "safetyNote": "Telefonseelsorge, rund um die Uhr und kostenlos: 0800 111 0 111 oder 0800 111 0 222. Bei akuter Gefahr: 112.",
-    "offTopic": "Dabei kann ich hier nicht helfen. Beschreibe bitte eine Situation mit deinem erwachsenen Kind."
+    "offTopic": "Dabei kann ich hier nicht helfen. Beschreibe bitte eine Situation mit deinem erwachsenen Kind.",
+    "answerAvoid": "Lieber nicht",
+    "answerWhy": "Warum das hilft",
+    "tilesQuestion": "Oder wähle eine Situation",
+    "askTiles": [
+      {
+        "key": "anruf",
+        "label": "Anruf weggedrückt",
+        "text": "Mein Sohn hat meinen Anruf weggedrückt.",
+        "image": "anruf.webp"
+      },
+      {
+        "key": "weihnachten",
+        "label": "Kommt Weihnachten nicht",
+        "text": "Meine Tochter kommt Weihnachten nicht.",
+        "image": "weihnachten.webp"
+      },
+      {
+        "key": "funkstille",
+        "label": "Funkstille nach einem Streit",
+        "text": "Ich habe etwas Falsches gesagt, jetzt ist Funkstille.",
+        "image": "funkstille.webp"
+      }
+    ],
+    "stepsLead": "Drei Schritte. Ohne Anmeldung.",
+    "steps": [
+      [
+        "Situation beschreiben",
+        "Schreib in eigenen Worten, was los ist. Ein, zwei Sätze reichen. Ohne Namen."
+      ],
+      [
+        "Ziel wählen",
+        "Willst du dich melden, dich entschuldigen oder einfach zeigen, dass du da bist?"
+      ],
+      [
+        "Worte bekommen",
+        "Du bekommst eine warme Nachricht zum Abschicken und einen Tipp für den nächsten Schritt."
+      ]
+    ],
+    "showcaseLead": "Drei echte Beispiele. Tippe auf eine Situation.",
+    "contrastLead": "Fragen und Vorwürfe setzen unter Druck. Ein warmer Satz ohne Erwartung macht es leichter, sich wieder zu melden.",
+    "contrasts": [
+      [
+        "Warum meldest du dich nie?",
+        "Ich denke an dich. Du musst nicht antworten."
+      ],
+      [
+        "Hast du meine Nachricht nicht gesehen?",
+        "Ich hoffe, du hattest einen schönen Tag."
+      ],
+      [
+        "Ich habe ein Recht, meine Enkel zu sehen.",
+        "Wenn ihr mögt, freue ich mich über ein kurzes Treffen. Ihr bestimmt Ort und Zeit."
+      ]
+    ],
+    "ways": [
+      [
+        "Allein grübeln",
+        "Wochen",
+        "Jeder Tag Schweigen macht den ersten Satz schwerer."
+      ],
+      [
+        "Ratgeber lesen",
+        "Tage",
+        "Viel Theorie, aber keine Worte für dein Kind."
+      ],
+      [
+        "Brückensätze",
+        "Sekunden",
+        "Eine warme Nachricht ohne Vorwurf, fertig zum Abschicken."
+      ]
+    ],
+    "plansLead": "Für jeden schweren Moment die passenden Worte. Ohne Werbung.",
+    "finalHeadline": "Die Tür bleibt offen.",
+    "finalLead": "Finde heute die Worte, die dein Kind ohne Druck erreichen.",
+    "ogImage": "og.png"
   }
 }

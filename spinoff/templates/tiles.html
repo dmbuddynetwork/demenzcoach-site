@@ -1,11 +1,5 @@
-<section class="sp-tiles" id="sp-tiles" aria-label="{{t.tilesQuestion}}">
-  <p class="sp-label">{{t.tilesQuestion}}</p>
-  <ul class="sp-tile-list">{{{tileButtonsHTML}}}</ul>
+<section class="sp-tiles" id="sp-tiles" aria-labelledby="sp-tiles-title">
+  <h2 id="sp-tiles-title" class="sp-tiles-title">{{t.tilesQuestion}}</h2>
+  <ul class="sp-tile-grid" role="list">{{{tileButtonsHTML}}}</ul>
 </section>
-<section class="sp-result" id="sp-tile-result" aria-live="polite">{{{tileAnswersHTML}}}</section>
-{{{askHTML}}}
-<section class="sp-offer" id="sp-offer" hidden>
-  <h2>{{t.offerHeadline}}</h2>
-  <ul class="sp-benefits">{{{benefitsHTML}}}</ul>
-  {{{plansHTML}}}
-</section>
+{{{salesHTML}}}

@@ -1,0 +1,41 @@
+<!--if:steps--><section class="sp-section sp-steps" aria-labelledby="sp-steps-title">
+  <h2 id="sp-steps-title">{{t.stepsHeadline}}</h2>
+  <p class="sp-section-lead">{{t.stepsLead}}</p>
+  <ol class="sp-step-list">{{{stepsHTML}}}</ol>
+  {{{ctaHTML}}}
+</section><!--/if:steps-->
+<!--if:showcase--><section class="sp-section sp-band sp-showcase" aria-labelledby="sp-showcase-title">
+  <h2 id="sp-showcase-title">{{t.showcaseHeadline}}</h2>
+  <p class="sp-section-lead">{{t.showcaseLead}}</p>
+  <div class="sp-tabs" role="tablist" aria-label="{{t.showcaseHeadline}}">{{{showcaseTabsHTML}}}</div>
+  {{{showcasePanelsHTML}}}
+  <a class="sp-button sp-button-light" href="#top" >{{t.tryOwnButton}}</a>
+  <p class="sp-small sp-center">Kostenlos und ohne Anmeldung.</p>
+</section><!--/if:showcase-->
+<!--if:contrast--><section class="sp-section sp-contrast" aria-labelledby="sp-contrast-title">
+  <h2 id="sp-contrast-title">{{t.contrastHeadline}}</h2>
+  <p class="sp-section-lead">{{t.contrastLead}}</p>
+  <ul class="sp-contrast-list" role="list">{{{contrastHTML}}}</ul>
+</section><!--/if:contrast-->
+<!--if:ways--><section class="sp-section sp-band sp-ways" aria-labelledby="sp-ways-title">
+  <h2 id="sp-ways-title">{{t.waysHeadline}}</h2>
+  <ul class="sp-way-list" role="list">{{{waysHTML}}}</ul>
+</section><!--/if:ways-->
+<section class="sp-section sp-pricing" id="preise" aria-labelledby="sp-pricing-title">
+  <h2 id="sp-pricing-title">{{t.plansHeadline}}</h2>
+  <p class="sp-section-lead">{{t.plansLead}}</p>
+  {{{plansHTML}}}
+  <ul class="sp-trust" role="list">{{{trustHTML}}}</ul>
+</section>
+<section class="sp-section sp-band sp-faqs" aria-labelledby="sp-faq-title">
+  <h2 id="sp-faq-title">Häufige Fragen</h2>
+  <div class="sp-faq-list">{{{faqHTML}}}</div>
+</section>
+<section class="sp-section sp-final" aria-labelledby="sp-final-title">
+  <h2 id="sp-final-title">{{t.finalHeadline}}</h2>
+  <p class="sp-section-lead">{{t.finalLead}}</p>
+  {{{ctaHTML}}}
+</section>
+<div class="sp-sticky" id="sp-sticky" hidden>
+  <a class="sp-button" href="#top">{{t.stickyButton}}</a>
+</div>

@@ -2,29 +2,44 @@
 <html lang="{{lang}}">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{{title}}</title>
   <meta name="description" content="{{description}}">
   <meta name="robots" content="{{robots}}">
+  <link rel="canonical" href="{{canonical}}">
   <meta name="theme-color" content="{{brand.theme.background}}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{name}}">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:url" content="{{canonical}}">
+  {{{ogImageHTML}}}
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/core/spinoff/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/core/spinoff/site.css">
+  <link rel="preconnect" href="https://europe-west1-dementica-df17b.cloudfunctions.net" crossorigin>
+  <link rel="stylesheet" href="/core/spinoff/site.css?v={{assetVersion}}">
   {{{headHTML}}}
 </head>
 <body>
   {{{draftHTML}}}
-  <header class="sp-header"><a class="sp-brand" href="/"><img src="/core/spinoff/logo.svg" width="32" height="32" alt=""><span>{{name}}</span></a></header>
-  <main class="sp-main">
+  <header class="sp-header">
+    <div class="sp-header-inner">
+      <a class="sp-brand" href="/"><img src="/core/spinoff/logo.svg" width="32" height="32" alt=""><span>{{name}}</span></a>
+      <a class="sp-header-link" href="/#preise">Preise</a>
+    </div>
+  </header>
+  <main class="sp-main" id="main">
     {{{bodyHTML}}}
   </main>
   <footer class="sp-footer">
     <nav aria-label="Rechtliches">
       {{{legalLinksHTML}}}
     </nav>
-    <p>© {{year}} {{brand.legal.provider}} · Keine medizinische Beratung.</p>
+    <p>© {{year}} {{brand.legal.provider}} · Keine medizinische, rechtliche oder psychologische Beratung.</p>
   </footer>
   <script src="/abo/abo-config.js"></script>
   <script src="/demenz-uebersetzer/translator-ai.js"></script>
-  <script type="module" src="/core/spinoff/site.js"></script>
+  <script type="module" src="/core/spinoff/site.js?v={{assetVersion}}"></script>
 </body>
 </html>

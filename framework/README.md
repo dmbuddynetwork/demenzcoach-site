@@ -25,7 +25,16 @@ alles andere                  gemeinsamer Kern und Demenz-Inhalte
 
 ## Rauchtest-Marken (feste Antworten, Kauf als Hinweis)
 
-- `texts.tiles[]` = Kacheln mit fester Antwort (`key`, `label`, `situation`, `sayNow[1–3]`, `avoid`, `why`). Dann zeigt die Startseite Kacheln statt KI-Eingabe, danach das Angebot.
+- `texts.tiles[]` = Kacheln mit fester Antwort (`key`, `label`, `situation`, `sayNow[1–3]`, `avoid`, `why`, optional `image`). Antippen zeigt die Antwort sofort.
+
+## Verkaufsseite (wie die Demenz-Startseite)
+
+Mit `texts.tiles` baut der Worker die ganze Verkaufsseite: Eingabe oben (mit `askHeadline`), Bild-Kacheln, „So einfach geht es“, Beispiel-Antworten als Reiter, „Statt/Lieber“, „Drei Wege“, Preise mit Sparpreis und Tagespreis (`#preise`), Vertrauens-Leiste, Fragen (auch als FAQPage-Daten), Schluss-Aufruf und feste Leiste unten auf dem Handy.
+- `texts.askTiles[]` (`key`, `label`, `text`, `image`): Bild-Kacheln, die `text` an die KI schicken.
+- `texts.steps` ([Titel, Text]), `texts.contrasts` ([Statt, Lieber]), `texts.ways` ([Weg, Dauer, Text]): fehlt ein Feld, fällt der Abschnitt weg.
+- Bilder liegen in `core/spinoff/marken/<id>/` (480×480 webp, Strichzeichnung wie Demenz) und kommen unter `/bilder/<datei>`. `texts.ogImage` = Vorschaubild 1200×630 für geteilte Links.
+- Überschriften haben Standardtexte (`TEXT_DEFAULTS` in `spinoff/worker.js`); jede Marke kann sie in `texts` überschreiben.
+- Keine erfundenen Bewertungen oder Stimmen: Kundenstimmen erst, wenn es echte gibt.
 - `pricing.comingSoon: true` + `texts.comingSoon`: Kauf-Knöpfe öffnen nur diesen Hinweis. Keine Kasse, kein Stripe, keine E-Mail.
 - Status `rauchtest`: kein Test-Banner, aber `noindex`. Nur mit `comingSoon` erlaubt (brand-check).
 - Zähler: Browser sendet `POST /c/<event>` (`view`, `tile`, `cta`, `ask`, `answer`) mit `key` und `utm_content`. Der Worker schreibt anonym (kein Cookie, keine IP) in Workers Analytics Engine, Datensatz `spinoff_events`.

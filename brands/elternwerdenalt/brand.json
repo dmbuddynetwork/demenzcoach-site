@@ -82,35 +82,50 @@
   "storagePrefix": "elternwerdenalt",
   "texts": {
     "headline": "Wie sage ich es meinen Eltern?",
-    "subline": "Tippe auf eine Situation oder beschreibe deine eigene. Du bekommst Sätze, die Sorge zeigen und keinen Streit auslösen.",
+    "subline": "Tippe auf eine Situation oder beschreibe deine eigene. Du bekommst in Sekunden Sätze, die Sorge zeigen und keinen Streit auslösen.",
     "inputLabel": "Worüber möchtest du mit deinen Eltern reden?",
     "inputPlaceholder": "Zum Beispiel: Mama steigt immer noch allein auf die Leiter.",
-    "examples": [
-      "Papa will sein Haus nicht verkaufen.",
-      "Mama ruft mich fünfmal am Tag an.",
-      "Meine Eltern wollen keinen Notrufknopf."
-    ],
-    "askButton": "Sätze zeigen",
+    "askButton": "Sätze finden",
     "goalQuestion": "Was möchtest du erreichen?",
-    "answerSay": "Sag ruhig:",
-    "answerDo": "Danach:",
+    "answerSay": "So kannst du es sagen",
+    "answerDo": "Danach",
     "offerTeaser": "Für jedes schwierige Gespräch mit deinen Eltern.",
     "offerButton": "Angebot ansehen",
     "offerHeadline": "Gute Gespräche mit älter werdenden Eltern",
     "benefits": [
-      "Passende Sätze in Sekunden",
+      "Unbegrenzt Sätze für jedes Gespräch",
       "Sorge zeigen, Stolz schützen",
       "Auto, Hilfe, Umzug, Geld und mehr",
       "Jederzeit online kündbar"
     ],
     "faq": [
       [
+        "Ist das kostenlos?",
+        "Die Beispiele und einige Antworten auf deine eigene Situation sind kostenlos und ohne Anmeldung. Für unbegrenzte Antworten gibt es ein Abo mit 7 Tagen kostenlosem Test."
+      ],
+      [
+        "Schreibt das eine KI?",
+        "Ja. Eine künstliche Intelligenz formuliert die Sätze nach festen Regeln: respektvoll, kurz und ohne Vorwurf. Du entscheidest, was du davon sagst."
+      ],
+      [
+        "Was passiert mit meinem Text?",
+        "Er geht nur für die Antwort an die KI und wird von uns nicht gespeichert. Bitte schreib keine Namen, Adressen oder Telefonnummern ins Feld."
+      ],
+      [
+        "Ist das für Eltern mit einer Krankheit?",
+        "Nein. Eltern werden alt ist für Eltern, die älter werden und selbst entscheiden. Bei Krankheit oder starker Vergesslichkeit helfen Ärzte und Pflegeberatung."
+      ],
+      [
+        "Ersetzt das eine Beratung?",
+        "Nein. Bei Pflege, Geld oder Erbe helfen Pflegeberatung, Steuerberater oder Anwalt. Eltern werden alt hilft dir, gut darüber zu reden."
+      ],
+      [
         "Kann ich jederzeit kündigen?",
-        "Ja. Online, ohne Anmeldung, über den Link „Abo kündigen“ unten auf jeder Seite."
+        "Ja. Online mit wenigen Klicks, ohne Anruf und ohne Begründung."
       ],
       [
         "Gibt es eine Garantie?",
-        "Ja. 30 Tage Geld zurück nach der ersten Zahlung."
+        "Ja. 30 Tage Geld zurück nach der ersten Zahlung, wenn es dir nicht hilft."
       ]
     ],
     "productName": "Eltern werden alt Premium",
@@ -125,7 +140,8 @@
           "Wollen wir zusammen überlegen, wie du trotzdem überall gut hinkommst?"
         ],
         "avoid": "„Du bist zu alt zum Fahren.“ oder heimlich den Schlüssel nehmen.",
-        "why": "Sorge statt Verbot schützt seinen Stolz. Eine gemeinsame Lösung nimmt er eher an."
+        "why": "Sorge statt Verbot schützt seinen Stolz. Eine gemeinsame Lösung nimmt er eher an.",
+        "image": "auto.webp"
       },
       {
         "key": "hilfe",
@@ -136,7 +152,8 @@
           "Darf ich dir diesmal die Tasche abnehmen? Dann haben wir mehr Zeit zum Reden."
         ],
         "avoid": "„Du schaffst das nicht mehr allein.“",
-        "why": "Hilfe als Geschenk, nicht als Zeichen von Schwäche. So kann sie leichter ja sagen."
+        "why": "Hilfe als Geschenk, nicht als Zeichen von Schwäche. So kann sie leichter ja sagen.",
+        "image": "hilfe.webp"
       },
       {
         "key": "umzug",
@@ -147,11 +164,87 @@
           "Was wäre euch wichtig, wenn ihr irgendwann kleiner wohnt?"
         ],
         "avoid": "Fertige Pläne oder Prospekte mitbringen.",
-        "why": "Eine offene Frage lässt ihnen die Entscheidung. Erst zuhören, dann planen."
+        "why": "Eine offene Frage lässt ihnen die Entscheidung. Erst zuhören, dann planen.",
+        "image": "umzug.webp"
       }
     ],
     "askHeadline": "Deine eigene Situation",
     "safetyNote": "Bei akuter Gefahr: 112. Ärztlicher Bereitschaftsdienst: 116 117. Telefonseelsorge, rund um die Uhr: 0800 111 0 111.",
-    "offTopic": "Dabei kann ich hier nicht helfen. Beschreibe bitte eine Situation mit deiner Mutter oder deinem Vater."
+    "offTopic": "Dabei kann ich hier nicht helfen. Beschreibe bitte eine Situation mit deiner Mutter oder deinem Vater.",
+    "answerAvoid": "Lieber nicht",
+    "answerWhy": "Warum das hilft",
+    "tilesQuestion": "Oder wähle eine Situation",
+    "askTiles": [
+      {
+        "key": "haus",
+        "label": "Papa will das Haus nicht verkaufen",
+        "text": "Papa will sein Haus nicht verkaufen.",
+        "image": "haus.webp"
+      },
+      {
+        "key": "anrufe",
+        "label": "Mama ruft fünfmal am Tag an",
+        "text": "Mama ruft mich fünfmal am Tag an.",
+        "image": "anrufe.webp"
+      },
+      {
+        "key": "notruf",
+        "label": "Kein Notrufknopf, bitte",
+        "text": "Meine Eltern wollen keinen Notrufknopf.",
+        "image": "notruf.webp"
+      }
+    ],
+    "stepsLead": "Drei Schritte. Ohne Anmeldung.",
+    "steps": [
+      [
+        "Thema beschreiben",
+        "Schreib in eigenen Worten, worüber du reden möchtest. Ein Satz reicht. Ohne Namen."
+      ],
+      [
+        "Ziel wählen",
+        "Willst du Sorge zeigen, Hilfe anbieten oder etwas gemeinsam entscheiden?"
+      ],
+      [
+        "Sätze bekommen",
+        "Du bekommst Sätze für das Gespräch und einen Tipp, wie es danach weitergeht."
+      ]
+    ],
+    "showcaseLead": "Drei echte Beispiele. Tippe auf eine Situation.",
+    "contrastLead": "Verbote und Pläne kränken den Stolz. Sorge und eine offene Frage machen ein Ja leichter.",
+    "contrasts": [
+      [
+        "Du bist zu alt zum Autofahren.",
+        "Papa, ich mache mir Sorgen, wenn du im Dunkeln fährst."
+      ],
+      [
+        "Du schaffst das nicht mehr allein.",
+        "Darf ich dir diesmal die Tasche abnehmen? Dann haben wir mehr Zeit zum Reden."
+      ],
+      [
+        "Ihr müsst aus dem Haus raus.",
+        "Was wäre euch wichtig, wenn ihr irgendwann kleiner wohnt?"
+      ]
+    ],
+    "ways": [
+      [
+        "Das Thema aufschieben",
+        "Monate",
+        "Bis etwas passiert und alles unter Druck entschieden wird."
+      ],
+      [
+        "Im Internet suchen",
+        "Stunden",
+        "Viele Ratschläge, aber nicht für deine Eltern."
+      ],
+      [
+        "Eltern werden alt",
+        "Sekunden",
+        "Sätze, die Sorge zeigen und den Stolz deiner Eltern schützen."
+      ]
+    ],
+    "plansLead": "Für jedes schwierige Gespräch mit deinen Eltern. Ohne Werbung.",
+    "finalHeadline": "Reden, bevor es eilt.",
+    "finalLead": "Finde heute die Sätze für das Gespräch, das du schon lange führen willst.",
+    "ogImage": "og.png"
   }
 }
