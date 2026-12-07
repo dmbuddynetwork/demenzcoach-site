@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>Debby – Chat für Angehörige | Demenz Coach</title>
+  <meta name="description" content="Schreib Debby, was gerade mit deinem Angehörigen mit Demenz los ist. Du bekommst sofort einen Satz, den du sagen kannst. Wie im Chat, Tag und Nacht.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#008069">
+  <link rel="canonical" href="https://dementiacoachapp.com/chat/">
+  <link rel="icon" href="/assets/lovable-logo.jpg">
+  <link rel="preconnect" href="https://europe-west1-dementica-df17b.cloudfunctions.net" crossorigin>
+  <link rel="stylesheet" href="/abo/ki-freigabe.css">
+  <link rel="stylesheet" href="chat.css?v=20261207a">
+  <script src="/kampagnen/data.js"></script>
+  <script src="/start/kampagne-utm.js"></script>
+  <script src="/abo/abo-config.js"></script>
+  <script src="/abo/web-experiments.js"></script>
+  <script src="/abo/ki-freigabe.js"></script>
+  <script src="/abo/zaehler.js"></script>
+  <script src="/eingabe-beispiele.js" defer></script>
+  <script src="chat.js?v=20261207a" defer></script>
+</head>
+<!-- Website-Chat mit Debby (Daniel, 7. Dez 2026: „Bau es so, dass es extra Landingpage-Link hat. Mach es im WhatsApp-Layout,
+     das kennen die User“). Eigene Seite /chat/, gleicher Server wie der Übersetzer (/v1/translator-web/chat): keine Ziel-Liste,
+     zwei kurze Nachrichten und eine offene Frage. Nur der Look erinnert an bekannte Chat-Apps: kein fremdes Logo, kein fremder Name. -->
+<body class="wa" data-marketing-pixels data-return-path="/chat/">
+  <div class="wa-app">
+    <header class="wa-top">
+      <a class="wa-back" href="/de/" aria-label="Zur Startseite"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <img class="wa-avatar" src="/assets/lovable-logo.jpg" width="42" height="42" alt="">
+      <div class="wa-who">
+        <h1>Debby</h1>
+        <p id="status" aria-live="polite">KI vom Demenz Coach</p>
+      </div>
+      <button class="wa-menu" id="menu" type="button" aria-label="Menü" aria-expanded="false" aria-controls="menu-list"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></svg></button>
+      <ul class="wa-menu-list" id="menu-list" hidden>
+        <li><button type="button" id="clear">Verlauf löschen</button></li>
+        <li><a href="/abo/konto.html?returnTo=%2Fchat%2F">Anmelden</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/nutzungsbedingungen.html">Nutzungsbedingungen</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+      </ul>
+    </header>
+
+    <main class="wa-chat" id="chat" aria-label="Chat mit Debby">
+      <div class="wa-log" id="log" role="log" aria-live="polite" aria-relevant="additions">
+        <p class="wa-day"><span>Heute</span></p>
+        <p class="wa-system">Debby ist eine KI, kein Mensch. Allgemeine Hinweise ohne Gewähr, kein Ersatz für ärztlichen Rat. Im Notfall <a href="tel:112">112</a>. <a href="/datenschutz.html">Datenschutz</a> · <a href="/nutzungsbedingungen.html">Nutzungsbedingungen</a></p>
+      </div>
+    </main>
+
+    <form class="wa-bar" id="form" novalidate>
+      <label class="wa-sr" for="text">Deine Nachricht an Debby</label>
+      <textarea id="text" rows="1" maxlength="200" autocomplete="off" enterkeyhint="send" placeholder="Nachricht"></textarea>
+      <button class="wa-send" id="send" type="submit" aria-label="Senden"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3.4 20.4l17.4-7.5c.8-.4.8-1.5 0-1.8L3.4 3.6c-.7-.3-1.4.3-1.3 1l1.1 6.1 9.3 1.3-9.3 1.3-1.1 6.1c-.1.7.6 1.3 1.3 1z" fill="currentColor"/></svg></button>
+    </form>
+  </div>
+  <noscript><p class="wa-system">Bitte JavaScript einschalten oder direkt zur <a href="/de/">Startseite</a>.</p></noscript>
+  <script src="/lovable-home.js?v=20261108a"></script>
+</body>
+</html>

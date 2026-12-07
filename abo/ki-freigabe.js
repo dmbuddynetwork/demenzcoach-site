@@ -11,7 +11,8 @@
   const requestGenerations = new WeakMap(), resultGenerations = new WeakMap(), accessGenerations = new WeakMap();
   const exp = () => root.DemenzWebExperiments;
   const node = (doc, tag, text = '') => { const item = doc.createElement(tag); item.textContent = text; return item; };
-  const returnPath = () => en ? '/en/dementia-translator/' : '/de/';
+  // Eigene Seiten (z. B. der Chat /chat/, 7. Dez 2026) kehren nach der Anmeldung zu sich zurück: <body data-return-path="/chat/">.
+  const returnPath = () => { const own = root.document?.body?.dataset?.returnPath || ''; return /^\/[a-z0-9/-]*$/.test(own) ? own : en ? '/en/dementia-translator/' : '/de/'; };
   const accountURL = () => `/abo/konto.html?returnTo=${encodeURIComponent(returnPath())}`;
   const offerURL = '/abo/?src=web_translator';
   const validAccess = value => value?.enabled === true && typeof value.verified === 'boolean' && typeof value.paid === 'boolean'
