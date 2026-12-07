@@ -168,7 +168,7 @@
       ],
       [
         "Gibt es eine Garantie?",
-        "Ja. 30 Tage Zufriedenheits-Garantie. Bist du in den ersten 30 Tagen nicht zufrieden, bekommst du dein Geld zurück."
+        "Ja. 30 Tage Geld-zurück-Garantie. Bist du in den ersten 30 Tagen nicht zufrieden, genügt eine E-Mail. Du bekommst dein Geld zurück, ohne Begründung."
       ]
     ],
     "comingSoon": "Die erste Runde startet bald. Schreib uns, dann reservieren wir dir einen Gründer-Platz.",
@@ -177,7 +177,7 @@
       "Bezahlung über Stripe eingebaut",
       "Die Einnahmen deiner Kundinnen gehen direkt an dich",
       "Persönliche Einrichtung und Hilfe",
-      "30 Tage Zufriedenheits-Garantie"
+      "30 Tage Geld-zurück-Garantie"
     ]
   },
   "saasPage": "begleiter"
