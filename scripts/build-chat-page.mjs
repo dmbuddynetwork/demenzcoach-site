@@ -81,7 +81,7 @@ replaceOnce(/<noscript><p>Der Übersetzer braucht JavaScript\.[^\n]*<\/noscript>
 // ---------- Skripte: Übersetzer raus, Chat rein ----------
 between('  <script type="application/json" id="translator-data">', "</script>\n", `  <script type="application/json" id="chat-tiles">${JSON.stringify(tiles)}</script>\n`, "translator-data");
 for (const file of ["translator-core.js", "translator-ai.js", "translator-saved.js", "translator.js"]) replaceOnce(`  <script src="/demenz-uebersetzer/${file}"></script>\n`, "", file);
-replaceOnce('  <script src="/abo/ki-freigabe.js"></script>\n', '  <script src="/abo/ki-freigabe.js"></script>\n  <script src="/abo/zaehler.js"></script>\n  <script src="/eingabe-beispiele.js"></script>\n  <script src="/chat/chat.js?v=20261207c"></script>\n', "Chat-Skripte");
+replaceOnce('  <script src="/abo/ki-freigabe.js"></script>\n', '  <script src="/abo/ki-freigabe.js"></script>\n  <script src="/abo/zaehler.js"></script>\n  <script src="/eingabe-beispiele.js"></script>\n  <script src="/chat/chat.js?v=20261207e"></script>\n', "Chat-Skripte");
 
 const banner = "<!-- Erzeugt von scripts/build-chat-page.mjs aus de/index.html. Nicht von Hand ändern, sondern neu bauen. -->\n";
 html = html.replace("<!doctype html>\n", `<!doctype html>\n${banner}`);
