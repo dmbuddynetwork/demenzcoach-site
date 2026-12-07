@@ -49,6 +49,8 @@ const goalIcon = (goal) => {
   return ICONS.talk;
 };
 const plain = (label) => String(label || '').replace(/:\s*$/u, '');
+// Die KI liefert Sätze manchmal schon mit Anführungszeichen; <q> setzt eigene. Sonst stünde „„…““ da.
+const unquote = (text) => String(text || '').trim().replace(/^[„"“”‚‘'»«]+|[“”"„‘’'«»]+$/gu, '').trim();
 
 const form = document.getElementById('translator-form');
 const input = document.getElementById('translator-input');
@@ -98,11 +100,11 @@ function answerNode(answer, goal) {
       el('ol', { className: 'translator-self-support-steps' }, answer.steps.map((text) => el('li', { className: 'translator-meaning', text }))));
   } else {
     nodes.push(el('h3', { className: 'translator-step', text: plain(data.sayLabel) || 'Das kannst du sagen' }),
-      el('div', { className: 'translator-phrases' }, answer.phrases.map((phrase) => el('div', { className: 'translator-phrase' }, [el('q', { text: phrase })]))));
+      el('div', { className: 'translator-phrases' }, answer.phrases.map((phrase) => el('div', { className: 'translator-phrase' }, [el('q', { text: unquote(phrase) })]))));
     if (answer.nextStep) nodes.push(el('h3', { className: 'translator-step', text: plain(data.doLabel) || 'Das kannst du tun' }), el('p', { className: 'translator-meaning translator-ai-next', text: answer.nextStep }));
   }
   if (answer.meaning) nodes.push(el('h3', { className: 'translator-step', text: 'Was dahintersteckt' }), el('p', { className: 'translator-meaning translator-ai-meaning', text: answer.meaning }));
-  if (answer.avoid) nodes.push(el('p', { className: 'translator-ai-avoid' }, [el('strong', { text: answer.kind === 'self_support' ? 'Das hilft dir nicht: ' : 'Besser nicht: ' }), answer.kind === 'self_support' ? answer.avoid : `„${answer.avoid}“`]));
+  if (answer.avoid) nodes.push(el('p', { className: 'translator-ai-avoid' }, [el('strong', { text: answer.kind === 'self_support' ? 'Das hilft dir nicht: ' : 'Besser nicht: ' }), answer.kind === 'self_support' ? answer.avoid : `„${unquote(answer.avoid)}“`]));
   nodes.push(el('div', { className: 'translator-notes', role: 'note' }, [el('p', { className: 'translator-disclaimer' }, [
     'KI-Antworten können Fehler enthalten. Allgemeine Hinweise ohne Gewähr, keine Rechts- oder Therapieberatung. ',
     el('a', { className: 'text-link', href: '/datenschutz.html', text: 'Datenschutz und KI' })

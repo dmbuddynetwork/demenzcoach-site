@@ -18,6 +18,8 @@ import offerTemplate from "./templates/angebot.html";
 import imprintTemplate from "./templates/impressum.html";
 import notFoundTemplate from "./templates/404.html";
 import privacySmokeTemplate from "./templates/datenschutz-rauchtest.html";
+import saasHomeTemplate from "./templates/saas-home.html";
+import privacySaasTemplate from "./templates/datenschutz-saas.html";
 // Startseite im Demenz-Look (Daniel, 7. Dez 2026: „mindestens genauso optimiert wie die Demenz Coach App“), wenn texts.sales da ist.
 import salesLayoutTemplate from "./templates/sales-layout.html";
 import salesHomeTemplate from "./templates/sales-home.html";
@@ -175,6 +177,51 @@ function homeBody(brand) {
   return fill(homeTemplate, { ...withTiles, mainHTML: fill(tilesTemplate, withTiles) });
 }
 
+// Verkaufsseite für ein Software-Angebot (layout "saas", z. B. Wissenszwilling, Creator-KI Phase 0, Daniel 7. Dez 2026).
+// Eigene ganze Seite ohne Kasse und ohne KI-Client: Demo mit festen echten Antworten (texts.demo), Knopf zu Stripe-Link
+// (pricing.foundersLink) oder, solange es keinen gibt, zu einer E-Mail.
+export const isSaas = (brand) => brand.layout === "saas";
+export function saasHome(brand) {
+  const ctx = context(brand);
+  const t = ctx.t;
+  const demo = (t.demo || []).map((item) => ({ ...item, say0: item.say?.[0] || "" }));
+  const mail = (subject) => `mailto:${brand.contact?.email || ""}?subject=${encodeURIComponent(subject)}`;
+  const founders = /^https:\/\/(?:buy|checkout)\.stripe\.com\//u.test(brand.pricing?.foundersLink || "") ? brand.pricing.foundersLink : "";
+  const html = fill(saasHomeTemplate, {
+    ...ctx,
+    title: `${t.headline} | ${ctx.name}`,
+    description: t.subline,
+    robots: brand.status === "live" ? "index,follow" : "noindex,nofollow",
+    headHTML: themeStyle(brand.theme) + brandScript(brand),
+    draftHTML: draftBanner(brand),
+    demo0: demo[0] || {}, demo1: demo[1] || {}, demo2: demo[2] || {},
+    demoQuestionsHTML: list(demo, (item, i) => `<li><button type="button" class="q" data-demo="${i}" aria-pressed="${i === 0}">${escapeHTML(item.q)}</button></li>`),
+    demoAnswersHTML: list(demo, (item, i) => `<article class="answer" data-demo-answer="${i}"${i === 0 ? "" : " hidden"}>`
+      + `<div class="who"><span class="avatar" style="width:32px;height:32px;font-size:14px">D</span>Deborahs KI</div>`
+      + `<p class="user">${escapeHTML(item.q)}</p>`
+      + `<p class="label">Sag ruhig</p>` + list(item.say, (s) => `<p class="bubble">„${escapeHTML(s)}“</p>`)
+      + `<p class="label">Lieber nicht</p><p class="avoid">„${escapeHTML(item.avoid)}“</p>`
+      + `<p class="label">Nächster Schritt</p><p style="margin:0">${escapeHTML(item.next)}</p></article>`),
+    // Daniel 7. Dez 2026 (Karte „Beide Angebote auf der Seite“): Werkzeug (Coachvox) und Begleiter (BuddyPro) nebeneinander,
+    // jede Reservierung wird getrennt gezählt (cta gruender-<key>). Ohne texts.offers: eine Karte mit 99 €.
+    offersHTML: list(t.offers?.length ? t.offers : [{ key: "", name: "Gründer-Platz", price: "99 €", benefits: t.benefits || [] }], (offer) => {
+      const key = offer.key ? `-${offer.key}` : "";
+      const href = founders || mail(`Gründer-Platz ${ctx.name}${offer.key ? ` – ${offer.name}` : ""}`);
+      return `<div class="price-card"><p style="margin:0 0 6px;font-weight:700">${escapeHTML(offer.name)}</p>`
+        + `<p class="price">${escapeHTML(offer.price)} <small>pro Monat</small></p>`
+        + `<p style="color:var(--muted);margin:10px 0 0">Die ersten 14 Tage sind kostenlos.</p>`
+        + (offer.pitch ? `<p class="pitch">${escapeHTML(offer.pitch)}</p>` : "")
+        + `<ul class="checks">${list(offer.benefits, (b) => `<li>${escapeHTML(b)}</li>`)}</ul>`
+        + `<a class="btn" href="${escapeHTML(href)}" data-cta="gruender${escapeHTML(key)}">${escapeHTML(offer.key ? `${offer.name} reservieren` : "Gründer-Platz sichern")}</a></div>`;
+    }),
+    ctaHref: escapeHTML(founders || mail(`Gründer-Platz ${ctx.name}`)),
+    talkHref: escapeHTML(mail(`Demo ${ctx.name}`)),
+    // Ohne Stripe-Link: ehrlich sagen, dass der Knopf nur reserviert.
+    reserveNoteHTML: founders ? "" : `<p class="wait" style="margin-top:10px">Die Knöpfe öffnen eine E-Mail. Du reservierst nur, es wird noch nichts bezahlt. Wir melden uns persönlich bei dir.</p>`
+  });
+  return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=60", "X-Robots-Tag": brand.status === "live" ? "all" : "noindex" } });
+}
+
 // Startseite im Demenz-Look: Kopf, Eingabe und Kacheln wie /de/, die Verkaufs-Abschnitte baut core/spinoff/verkauf.js
 // aus texts.sales (eingebettet als JSON). Die Kacheln fragen die KI (core/spinoff/sales.js), wie bei Demenz.
 export const usesSalesHome = (brand) => Boolean(brand.texts?.sales?.tiles?.length);
@@ -266,7 +313,14 @@ export async function handle(request, env) {
   const image = BRAND_IMAGE.exec(path);
   if (image) return image[1] === brand.id ? env.ASSETS.fetch(request) : new Response("Nicht gefunden", { status: 404 });
   // Rauchtest ohne Kasse: eigene kurze Datenschutz-Seite (keine KI, kein Konto, kein Kauf, anonyme Zähler).
-  if (path === "/datenschutz.html" && brand.pricing?.comingSoon === true) response = page(brand, { title: `Datenschutz | ${brand.name.de}`, description: `Datenschutz von ${brand.name.de}`, body: privacySmokeTemplate });
+  if (isSaas(brand)) {
+    // Software-Verkaufsseite: nur Startseite, Impressum, Datenschutz, robots.txt. Keine Abo-Kern-Seiten.
+    if (path === "/" || path === "/index.html") response = saasHome(brand);
+    else if (path === "/datenschutz.html") response = page(brand, { title: `Datenschutz | ${brand.name.de}`, description: `Datenschutz von ${brand.name.de}`, body: privacySaasTemplate });
+    else if (path === "/impressum.html") response = page(brand, { title: `Impressum | ${brand.name.de}`, description: `Impressum von ${brand.name.de}`, body: imprintTemplate });
+    else if (path === "/robots.txt") response = new Response(brand.status === "live" ? `User-agent: *\nAllow: /\n` : `User-agent: *\nDisallow: /\n`, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+    else response = page(brand, { title: `Seite nicht gefunden | ${brand.name.de}`, description: "", body: notFoundTemplate, status: 404 });
+  } else if (path === "/datenschutz.html" && brand.pricing?.comingSoon === true) response = page(brand, { title: `Datenschutz | ${brand.name.de}`, description: `Datenschutz von ${brand.name.de}`, body: privacySmokeTemplate });
   else if (CORE_PAGES[path]) response = await corePage(request, env, brand, CORE_PAGES[path]);
   else if ((path === "/" || path === "/index.html") && usesSalesHome(brand)) {
     const s = brand.texts.sales;

@@ -11,6 +11,20 @@ const problems = [];
 for (const id of ids) {
   const brand = JSON.parse(fs.readFileSync(new URL(`../brands/${id}/brand.json`, import.meta.url), "utf8"));
   const get = async (path) => { const r = await fetch(`${base}${path}${path.includes("?") ? "&" : "?"}marke=${id}`); return { status: r.status, text: await r.text(), headers: r.headers }; };
+  // Software-Verkaufsseite (layout saas): eigene Prüfung, die Demo darf das Thema der Vorzeige-KI nennen.
+  if (brand.layout === "saas") {
+    for (const path of ["/", "/impressum.html", "/datenschutz.html"]) {
+      const r = await get(path);
+      if (r.status !== 200 || !r.text.includes(brand.name.de)) problems.push(`${id} ${path}: Status ${r.status} oder Marken-Name fehlt`);
+      if (brand.status !== "live" && !r.text.includes("noindex")) problems.push(`${id} ${path}: Testmarke ohne noindex`);
+    }
+    const home = await get("/");
+    (brand.texts.demo || []).forEach((item, i) => { if (!home.text.includes(`data-demo-answer="${i}"`)) problems.push(`${id} /: Demo-Antwort ${i} fehlt`); });
+    if (!home.text.includes('data-cta="gruender')) problems.push(`${id} /: Gründer-Knopf fehlt`);
+    for (const path of ["/de/", "/abo/kuendigen.html", "/angebot/"]) { const r = await get(path); if (r.status !== 404) problems.push(`${id} ${path}: sollte 404 sein (Status ${r.status})`); }
+    if ((await fetch(`${base}/c/cta?marke=${id}`, { method: "POST", body: "{}" })).status !== 204) problems.push(`${id} /c/cta: kein 204`);
+    continue;
+  }
   for (const path of ["/", "/angebot/", "/impressum.html"]) {
     const r = await get(path);
     if (r.status !== 200) problems.push(`${id} ${path}: Status ${r.status}`);
