@@ -120,24 +120,29 @@
     busy = true; send.disabled = true;
     const outNode = retryNode || addMessage({ from: 'out', text, at: Date.now() });
     zaehler.count('chat_ask'); track('chat_ask', { follow: state.context.question ? 1 : 0 });
-    await wait(500);
-    typing(true);
+    // Anfrage sofort starten (7. Dez 2026: live erste Antwort zu langsam). Die „schreibt …“-Anzeige kommt kurz danach.
     const requestID = crypto.randomUUID?.() || `${Date.now()}-${Math.random()}`;
     const context = freigabe()?.createAccessContext?.();
     const body = { text, ...Object.fromEntries(Object.entries(state.context).filter(([, value]) => value)) };
-    let result = null, httpStatus = 0;
-    try {
-      const request = async (fresh = false) => fetch(endpoint, {
-        method: 'POST', mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer',
-        headers: { 'Content-Type': 'application/json', ...await (freigabe()?.requestContext?.({ requestID, accessContext: context, fresh }) || {}) },
-        body: JSON.stringify(body), signal: AbortSignal.timeout(40000)
-      });
-      let response = await request();
-      if (response.status === 401) { const first = await response.clone().json().catch(() => ({})); if (first.code === 'authentication_required') response = await request(true); }
-      httpStatus = response.status;
-      result = await response.json().catch(() => null);
-      if (result && context) result = freigabe()?.bindAccessResult?.(result, context) || result;
-    } catch { result = null; }
+    const pending = (async () => {
+      let result = null, httpStatus = 0;
+      try {
+        const request = async (fresh = false) => fetch(endpoint, {
+          method: 'POST', mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer',
+          headers: { 'Content-Type': 'application/json', ...await (freigabe()?.requestContext?.({ requestID, accessContext: context, fresh }) || {}) },
+          body: JSON.stringify(body), signal: AbortSignal.timeout(40000)
+        });
+        let response = await request();
+        if (response.status === 401) { const first = await response.clone().json().catch(() => ({})); if (first.code === 'authentication_required') response = await request(true); }
+        httpStatus = response.status;
+        result = await response.json().catch(() => null);
+        if (result && context) result = freigabe()?.bindAccessResult?.(result, context) || result;
+      } catch { result = null; }
+      return { result, httpStatus };
+    })();
+    await wait(400);
+    typing(true);
+    const { result, httpStatus } = await pending;
     typing(false);
     try {
       if (!result || !Array.isArray(result.messages)) throw new Error('unavailable');
