@@ -1,0 +1,184 @@
+{
+  "$schema": "../../framework/brand-schema.json",
+  "schemaVersion": 1,
+  "id": "kibegleiter",
+  "status": "rauchtest",
+  "layout": "saas",
+  "name": {
+    "de": "KI-Begleiter"
+  },
+  "topic": {
+    "de": "Dein KI-Zwilling für Coaches und Expertinnen: begleitet deine Kundinnen im Premium-Abo, das Geld geht an dich"
+  },
+  "audience": "Coaches, Beraterinnen und Expertinnen mit zahlenden Kundinnen in Deutschland (Phase 0, Gründer-Kohorte)",
+  "domain": "kibegleiter.example",
+  "origin": "https://kibegleiter.example",
+  "previewHosts": [],
+  "languages": [
+    "de"
+  ],
+  "defaultLanguage": "de",
+  "contact": {
+    "email": "debby@dementiacoachapp.com"
+  },
+  "legal": {
+    "provider": "Freyheits UG (haftungsbeschränkt) i. G.",
+    "representative": "Deborah Frey",
+    "address": "Richard-Sorge-Str. 33, 10249 Berlin, Deutschland",
+    "paymentEntity": "VIRAL GROWTH Ventures GmbH",
+    "nonMedical": true,
+    "draft": true
+  },
+  "theme": {
+    "background": "#0a0f1e",
+    "card": "#131b31",
+    "text": "#f3f5fb",
+    "muted": "#a3abc0",
+    "line": "#263052",
+    "primary": "#5b8cff",
+    "primaryDark": "#3f6be0",
+    "primarySoft": "#18213b",
+    "success": "#34d399",
+    "danger": "#f87171"
+  },
+  "pricing": {
+    "currency": "EUR",
+    "trialDays": 14,
+    "yearly": {
+      "regular": "1788"
+    },
+    "monthly": {
+      "regular": "149"
+    },
+    "founderSeats": 20,
+    "foundersLink": "",
+    "comingSoon": true
+  },
+  "backend": {
+    "region": "europe-west1",
+    "firebaseProject": "dementica-df17b",
+    "apiBase": "https://europe-west1-dementica-df17b.cloudfunctions.net/api",
+    "translatorEndpoint": "https://europe-west1-dementica-df17b.cloudfunctions.net/api/v1/translator-web",
+    "checkoutEndpoint": "https://europe-west1-dementica-df17b.cloudfunctions.net/webCheckout/v1/web-checkout",
+    "contactEndpoint": "https://europe-west1-dementica-df17b.cloudfunctions.net/contactForm/v1/contact"
+  },
+  "firebaseWeb": {
+    "apiKey": "AIzaSyCluQdOJVa-tMvWnHj6AAajwD0x-FVJFKk",
+    "authDomain": "dementica-df17b.firebaseapp.com",
+    "projectId": "dementica-df17b",
+    "appId": "1:394782501413:web:74292ff25798f54db02dcc"
+  },
+  "stripe": {
+    "portalLoginURL": ""
+  },
+  "app": {},
+  "analytics": {
+    "ga4": "",
+    "metaPixel": "",
+    "tiktokPixel": ""
+  },
+  "storagePrefix": "kibegleiter",
+  "texts": {
+    "productName": "KI-Begleiter",
+    "headline": "Dein KI-Zwilling. Trainiert auf deinem Wissen.",
+    "subline": "Er begleitet deine Kundinnen im Premium-Abo, rund um die Uhr. Das Geld deiner Kundinnen geht direkt an dich.",
+    "offerHeadline": "Gründer-Kohorte: 20 Plätze",
+    "demo": [
+      {
+        "q": "Mama fragt ständig nach Papa, der seit 5 Jahren tot ist",
+        "say": [
+          "Du vermisst Papa. Ich bin bei dir.",
+          "Papa ist dir wichtig. Magst du mit mir sein Foto anschauen?"
+        ],
+        "avoid": "Das habe ich dir doch schon oft gesagt!",
+        "next": "Hol ein Foto von deinem Vater und biete es ihr zum gemeinsamen Anschauen an."
+      },
+      {
+        "q": "Papa will nicht duschen und wird wütend",
+        "say": [
+          "Du bist wütend. Wir können das Duschen erst einmal lassen.",
+          "Du möchtest nicht duschen. Möchtest du stattdessen einen warmen Waschlappen?"
+        ],
+        "avoid": "Du musst jetzt duschen!",
+        "next": "Leg einen warmen Waschlappen am Waschbecken bereit und biete ihn ihm an."
+      },
+      {
+        "q": "Mama will abends nach Hause, obwohl sie zu Hause ist",
+        "say": [
+          "Du möchtest nach Hause. Komm, wir setzen uns erst einmal zusammen hin.",
+          "Nach Hause zieht es dich. Lass uns zusammen eine kleine Pause machen."
+        ],
+        "avoid": "Du bist doch schon zu Hause!",
+        "next": "Setz dich mit ihr auf das Sofa und leg eine Decke bereit."
+      },
+      {
+        "q": "Oma sagt, ich hätte ihr Geld gestohlen",
+        "say": [
+          "Das macht dir Sorgen. Lass uns gemeinsam nach deinem Geld schauen.",
+          "Du möchtest wissen, wo dein Geld ist. Ich helfe dir beim Nachsehen."
+        ],
+        "avoid": "Das bildest du dir nur ein!",
+        "next": "Biete ihr an, gemeinsam am Platz ihres Portemonnaies nachzusehen."
+      }
+    ],
+    "faq": [
+      [
+        "Was genau ist ein KI-Zwilling?",
+        "Eine KI unter deiner Marke, trainiert auf deinem Wissen: Bücher, Kurse, Sitzungen, deine Methode und dein Stil. Er begleitet deine Kundinnen über Monate, erinnert sich an frühere Gespräche und gibt persönliche Hilfe. Du verkaufst ihn als eigenes Abo."
+      ],
+      [
+        "Was ist anders als bei ChatGPT?",
+        "ChatGPT gibt allgemeine Antworten und kennt deine Methode nicht. Dein Zwilling lernt nur aus deinem Material und folgt deinen Regeln. Er ist ein eigenes Produkt, das deine Kundinnen bezahlen."
+      ],
+      [
+        "Warum baue ich das nicht selbst?",
+        "Kannst du. Rechne mit Monaten Arbeit, bis die Antworten gut sind und gut bleiben. Wir betreiben dieselbe Technik schon für die Demenz Coach App, mit Qualitätsprüfung vor jeder Änderung. Du kümmerst dich um deine Kundinnen, wir um die Technik."
+      ],
+      [
+        "Kann das ein eigenes Produkt sein?",
+        "Ja. Dein Zwilling ist ein eigenes Abo mit eigenem Preis. Er bringt Umsatz unabhängig von Kursen, Mitgliedschaften und Coaching."
+      ],
+      [
+        "Nimmt der Zwilling meinem Coaching Umsatz weg?",
+        "Nein. Er ist für die vielen Menschen, die sich dein persönliches Coaching nicht leisten können. Wer mit dem Zwilling Erfolg hat, will oft mehr von dir. So wird er zum Weg in deine Premium-Angebote."
+      ],
+      [
+        "Brauche ich Technik-Wissen?",
+        "Nein. Du gibst uns dein Material. Wir bauen den Zwilling mit dir. Updates, KI-Modelle und Sicherheit übernehmen wir."
+      ],
+      [
+        "Wie viel kann ich realistisch verdienen?",
+        "Das hängt von deiner Reichweite und deinem Thema ab. Eigene Zahlen von Kundinnen haben wir noch nicht, das ist die erste Runde. Der Rechner oben zeigt eine Schätzung mit deinen Zahlen."
+      ],
+      [
+        "Was kostet die Lizenz?",
+        "149 € im Monat. Dazu kommen KI-Kosten nach echter Nutzung, geschätzt rund 20 € pro zahlender Kundin und Monat. Die Einnahmen deiner Kundinnen gehen direkt an dich. Die ersten 14 Tage sind kostenlos."
+      ],
+      [
+        "Ist mein Wissen geschützt?",
+        "Ja. Dein Material treibt nur deinen Zwilling an. Wir trainieren damit keine anderen Modelle. Dir gehören deine Inhalte und alle Einnahmen. Server in der EU."
+      ],
+      [
+        "Wo schreiben meine Kundinnen mit dem Zwilling?",
+        "Im Handy, wie in einem Chat, unter deinem Namen und mit eigenem Link. Für Erinnerungen per Nachricht prüfen wir WhatsApp."
+      ],
+      [
+        "Für welche Themen passt das?",
+        "Für alle Themen, in denen du Menschen zu Ergebnissen führst: Business, Führung, Verkauf, Gesundheit und Fitness, Eltern und Familie, Beziehung, Geld. Heilversprechen und medizinische Beratung macht der Zwilling nicht."
+      ],
+      [
+        "Gibt es eine Garantie?",
+        "Ja. 30 Tage Geld-zurück-Garantie. Bist du in den ersten 30 Tagen nicht zufrieden, genügt eine E-Mail. Du bekommst dein Geld zurück, ohne Begründung."
+      ]
+    ],
+    "comingSoon": "Die erste Runde startet bald. Schreib uns, dann reservieren wir dir einen Gründer-Platz.",
+    "benefits": [
+      "Eigenes Premium-Produkt unter deiner Marke",
+      "Bezahlung über Stripe eingebaut",
+      "Die Einnahmen deiner Kundinnen gehen direkt an dich",
+      "Persönliche Einrichtung und Hilfe",
+      "30 Tage Geld-zurück-Garantie"
+    ]
+  },
+  "saasPage": "begleiter"
+}

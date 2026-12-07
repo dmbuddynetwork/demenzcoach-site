@@ -389,6 +389,13 @@
         }
       },
       "additionalProperties": true
+    },
+    "saasPage": {
+      "enum": [
+        "werkzeug",
+        "begleiter"
+      ],
+      "description": "Nur bei layout saas: werkzeug = Coachvox-Seite (Coach zahlt, KI bringt Kontakte), begleiter = BuddyPro-Seite (Kundinnen zahlen den Coach). Fehlt das Feld, gilt werkzeug."
     }
   },
   "$defs": {

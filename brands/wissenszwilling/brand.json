@@ -8,7 +8,7 @@
     "de": "Wissenszwilling"
   },
   "topic": {
-    "de": "Deine KI-Version für Coaches und Expertinnen: beantwortet Fragen in deinem Stil und bringt dir vorqualifizierte Kundinnen"
+    "de": "Deine KI-Version für Coaches und Expertinnen: beantwortet Fragen in deinem Stil und bringt dir passende Anfragen"
   },
   "audience": "Coaches, Beraterinnen, Trainer und Expertinnen mit Publikum in Deutschland (Phase 0, Gründer-Kohorte)",
   "domain": "wissenszwilling.example",
@@ -81,16 +81,8 @@
   "texts": {
     "productName": "Wissenszwilling",
     "headline": "Deine KI-Version. Trainiert auf deinem Wissen.",
-    "subline": "Sie beantwortet Fragen deiner Interessentinnen in deinem Stil, rund um die Uhr. Und sie schickt dir nur die, die wirklich passen.",
+    "subline": "Menschen finden dich und verstehen ungefähr, was du machst. Aber sie sehen zu wenig, um ein Gespräch zu buchen. Deine KI-Version gibt ihnen dein Denken auf Abruf. In deiner Stimme. Bevor sie anfragen.",
     "offerHeadline": "Gründer-Kohorte: 20 Plätze",
-    "benefits": [
-      "Wir richten deine KI persönlich mit dir ein",
-      "Deine Starter-Fragen, dein Stil, deine Regeln",
-      "Eigene Seite zum Teilen, für Website, Instagram und Newsletter",
-      "Übersicht: Fragen, Themen und warme Kontakte",
-      "Gründer-Preis bleibt, solange du dabei bist",
-      "Monatlich kündbar"
-    ],
     "demo": [
       {
         "q": "Mama fragt ständig nach Papa, der seit 5 Jahren tot ist",
@@ -131,68 +123,70 @@
     ],
     "faq": [
       [
-        "Werkzeug oder Begleiter: was passt zu mir?",
-        "Werkzeug passt, wenn du mehr Anfragen für Coaching oder Kurse willst. Die KI ist für deine Interessentinnen gratis. Begleiter passt, wenn du ein neues Produkt willst: Deine Kundinnen zahlen dir monatlich für deine KI. Den Preis bestimmst du."
+        "Was ist der Wissenszwilling?",
+        "Der Wissenszwilling trainiert eine KI auf deinen Inhalten, deinen Methoden und deiner Stimme. Sie spricht mit deinem Publikum, gewinnt Kontakte und hilft deinen Kundinnen zwischen den Terminen."
       ],
       [
-        "Muss ich technisch etwas können?",
-        "Nein. In der Gründer-Kohorte richten wir deine KI gemeinsam mit dir ein. Du lieferst Texte, Videos, Podcasts oder deine häufigsten Fragen. Wir machen den Rest."
+        "Was ist eine KI-Version von mir?",
+        "Eine KI, die auf deinem Material und deiner Erfahrung trainiert ist. Sie beantwortet Fragen so, wie du es tun würdest. Interessentinnen und Kundinnen erreichen dein Denken jederzeit, auch wenn du gerade etwas anderes machst."
       ],
       [
-        "Wie viel Zeit kostet mich das?",
-        "Weniger als 3 Stunden. Ein Gespräch, in dem wir deinen Stil und deine Regeln aufnehmen. Dann prüfst du die ersten Antworten. Material sammeln und einrichten übernehmen wir."
+        "Wie entsteht meine KI-Version?",
+        "Du reservierst einen Gründer-Platz. Wir sprechen eine Stunde über deine Arbeit. Du gibst uns dein Material. Wir richten die KI mit dir ein. Danach prüfst du die ersten Antworten."
       ],
       [
-        "Woher weiß die KI, was ich sagen würde?",
-        "Sie lernt nur aus deinem Material und aus deinen Regeln. Du stellst deinen Ton ein und legst fest, worüber sie nicht spricht. Vor dem Start testen 10 bis 20 Menschen aus deinem Umfeld die KI. Schlechte Antworten bewertest du und schreibst die bessere Antwort dazu."
+        "Was ist anders als bei ChatGPT?",
+        "ChatGPT gibt allen dieselben allgemeinen Antworten. Deine KI-Version lernt nur aus deinem Material, deinen Methoden und deinem Stil. Sie ist für dein Business gebaut: Sie gewinnt Kontakte, hilft deinen Kundinnen und führt Menschen zu deinem Angebot."
       ],
       [
-        "Was passiert mit den Gesprächen?",
-        "Deine Kundinnen stimmen zu, bevor du ein Gespräch sehen kannst. Du siehst Themen, Fragen und Kontakte. Daten verkaufen wir nicht."
+        "Mit welchen Inhalten trainiere ich die KI?",
+        "Artikel, Bücher, Kursmaterial, Mitschriften von Sitzungen, Methoden und Podcasts. Alles, was zeigt, wie du denkst."
       ],
       [
-        "Ersetzt die KI mich?",
-        "Nein. Sie beantwortet die Fragen, die du schon hundertmal beantwortet hast. Für Erstgespräche, Kurse und Coaching bist weiter du da. Die KI bringt dir die passenden Menschen."
+        "Wie viel Arbeit ist das für mich?",
+        "Weniger als 3 Stunden. Ein Gespräch über deinen Stil und deine Regeln. Dann prüfst du die ersten Antworten. Kein Bauen, kein Programmieren, keine Prompts."
+      ],
+      [
+        "Klingt die KI wie ich?",
+        "Ja. Sie lernt deinen Ton, deine Methoden und deine Begriffe. Du legst fest, was sie nie sagt. Schlechte Antworten bewertest du und schreibst die bessere dazu."
+      ],
+      [
+        "Spricht sie andere Sprachen?",
+        "Ja. Sie antwortet in der Sprache, in der man ihr schreibt."
+      ],
+      [
+        "Bringt sie mir Kontakte?",
+        "Ja. Jedes Gespräch kann einen Kontakt bringen. Deine KI wärmt Interessentinnen vor, beantwortet ihre Fragen und lädt passende Menschen zum Erstgespräch ein."
+      ],
+      [
+        "Kann ich Geld für den Zugang nehmen?",
+        "Ja. Mit Bezahlschranke, Gutscheinen und Probezeit. Manche Coaches packen die KI in ihr Programm, andere verkaufen den Zugang einzeln."
+      ],
+      [
+        "Ist mein Wissen privat?",
+        "Ja. Dein Material trainiert nur deine KI. Wir trainieren damit keine anderen Modelle und teilen es nicht. Du kannst alles löschen lassen. Server in der EU."
+      ],
+      [
+        "Wer nutzt das schon?",
+        "Außer uns noch niemand. Das ist die erste Runde mit 20 Plätzen. Unser eigener Fall ist die Demenz Coach App: dieselbe Technik, im echten Einsatz."
       ],
       [
         "Was kostet es nach den 14 Tagen?",
-        "Werkzeug: 99 € pro Monat. Begleiter: 149 € pro Monat. Kündigst du in den 14 Tagen, zahlst du nichts. Danach ist das Abo monatlich kündbar."
+        "99 € pro Monat, monatlich kündbar. Oder jährlich 996 €, das sind 83 € pro Monat. Kündigst du in den 14 Tagen, zahlst du nichts."
       ],
       [
-        "Warum nur 20 Plätze?",
-        "Wir richten jede KI persönlich ein. Mehr schaffen wir in der ersten Runde nicht gut. Danach öffnen wir die nächste Runde."
+        "Wie starte ich?",
+        "Tipp auf „14 Tage kostenlos testen“. Es öffnet sich eine E-Mail. Du reservierst nur, es wird noch nichts bezahlt. Wir melden uns persönlich."
       ]
     ],
     "comingSoon": "Die erste Runde startet bald. Schreib uns, dann reservieren wir dir einen Gründer-Platz.",
-    "offers": [
-      {
-        "key": "werkzeug",
-        "name": "Werkzeug",
-        "price": "99 €",
-        "pitch": "Deine KI beantwortet Fragen von Interessentinnen gratis. Du bekommst die Anfragen, die wirklich passen.",
-        "benefits": [
-          "Wir richten deine KI persönlich mit dir ein",
-          "Deine Starter-Fragen, dein Stil, deine Regeln",
-          "Eigene Seite zum Teilen, für Website, Instagram und Newsletter",
-          "Übersicht: Fragen, Themen und warme Kontakte",
-          "Monatlich kündbar"
-        ]
-      },
-      {
-        "key": "begleiter",
-        "name": "Begleiter",
-        "price": "149 €",
-        "pitch": "Deine Kundinnen zahlen dir ein Abo für deine KI. Du verdienst jeden Monat, auch ohne neue Termine.",
-        "benefits": [
-          "Wir richten deine KI persönlich mit dir ein",
-          "Du bestimmst Preis und Laufzeit für deine Kundinnen",
-          "Das Geld deiner Kundinnen geht direkt an dich",
-          "Die KI erinnert deine Kundinnen und fragt nach",
-          "Sie empfiehlt im passenden Moment deine Kurse und Termine",
-          "Monatlich kündbar"
-        ]
-      }
-    ],
-    "offerLead": "Zwei Wege. Wähle, was zu dir passt. Beide starten mit 14 Tagen kostenlos."
-  }
+    "benefits": [
+      "KI-Version von dir, trainiert auf deinem Wissen",
+      "Gesprächsverläufe und Themen deines Publikums",
+      "Unbegrenzt viele Gespräche",
+      "Einbinden auf Website, Instagram und im Mitgliederbereich",
+      "Persönliche Einrichtung in der ersten Runde"
+    ]
+  },
+  "saasPage": "werkzeug"
 }
