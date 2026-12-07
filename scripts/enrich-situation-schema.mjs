@@ -46,7 +46,7 @@ const commonFaqSection = `<section class="e-card situation-faq" id="haeufige-fra
 // SEO-Fragen und ähnliche Situationen je Seite (content/situation-seo.de.json, 7. Dez 2026): sichtbar und im FAQPage-Schema.
 const seoFile = path.join(root, 'content/situation-seo.de.json');
 const seo = fs.existsSync(seoFile) ? JSON.parse(fs.readFileSync(seoFile, 'utf8')) : {};
-const questionsSection = s => `<section class="e-card situation-questions" id="fragen" aria-labelledby="fragen-title"><h2 id="fragen-title">Fragen zu dieser Situation</h2>${s.faq.map(f => `<h3>${escape(f.q)}</h3><p>${escape(f.a)}</p>`).join('')}${s.related?.length ? `<h3>Ähnliche Situationen</h3><ul>${s.related.map(r => `<li><a href="${escape(r.path)}">${escape(r.anchor)}</a></li>`).join('')}</ul>` : ''}</section>`;
+const questionsSection = s => `<section class="e-card situation-questions" id="fragen" aria-labelledby="fragen-title"><h2 id="fragen-title">Fragen zu dieser Situation</h2>${s.faq.map(f => `<h3>${escape(f.q)}</h3><p>${escape(f.a)}</p>`).join('')}${s.related?.length ? `<h3>Ähnliche Situationen</h3><ul>${s.related.map(r => `<li><a href="${escape(r.path)}">${escape(r.anchor)}</a></li>`).join('')}</ul>` : ''}<p class="situation-all"><a href="/de/demenz-situationen/">Alle Situationen von A bis Z</a></p></section>`;
 
 const routes = JSON.parse(fs.readFileSync(path.join(root, 'content/generator-public-routes.json'), 'utf8')).routes;
 let changed = 0, pages = 0;

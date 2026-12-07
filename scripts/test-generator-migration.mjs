@@ -22,8 +22,8 @@ function syntheticViews(dir,...flags) {
 }
 const homes=['de/index.html','en/index.html','de/demenz-uebersetzer/index.html','en/dementia-translator/index.html'];
 const snapshot=dir=>Object.fromEntries(homes.map(p=>[p,read(dir,p)]));
-test('Exact84 legacy routes plus4 additions plus30 German-only situations, unique reciprocal pairs, six excluded hash states',()=>{
- const m=JSON.parse(read(root,'content/generator-route-manifest.json'));assert.equal(m.routes.length,118);assert.equal(m.routes.filter(r=>r.legacySourceSHA256).length,84);assert.equal(m.routes.filter(r=>r.topicId.startsWith('situation-')&&r.language==='de').length,30);assert.equal(new Set(m.routes.map(r=>r.path)).size,118);assert.equal(m.excludedHashStates.length,6);
+test('Exact84 legacy routes plus4 additions plus101 German-only situations (30 + 71 leichte Seiten), unique reciprocal pairs, six excluded hash states',()=>{
+ const m=JSON.parse(read(root,'content/generator-route-manifest.json'));assert.equal(m.routes.length,189);assert.equal(m.routes.filter(r=>r.legacySourceSHA256).length,84);assert.equal(m.routes.filter(r=>r.topicId.startsWith('situation-')&&r.language==='de').length,101);assert.equal(new Set(m.routes.map(r=>r.path)).size,189);assert.equal(m.excludedHashStates.length,6);
  // Nur-deutsche Situationen (7. Dez 2026) haben keine englische Entsprechung; ihr alternatePath ist der englische Übersetzer.
  for(const r of m.routes){if(r.topicId.startsWith('situation-')){assert.equal(r.alternatePath,'/en/dementia-translator/');continue;}assert.ok(m.routes.some(o=>o.language!==r.language&&o.path===r.alternatePath&&o.alternatePath===r.path));assert.ok(!m.excludedHashStates.some(e=>e.language===r.language&&e.key===r.key));}
 });
