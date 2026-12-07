@@ -44,7 +44,7 @@ body.einfach .cb-log a.cb-cta[href^="tel:"] { color: #fff !important; }
 .cb-bar textarea:focus { outline: none; border-color: var(--e-purple, #47408c); box-shadow: 0 0 0 4px rgba(71, 64, 140, .15); }
 .cb-send { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; padding: 0 20px; cursor: pointer; font: inherit; font-weight: 800; }
 .cb-send[disabled] { opacity: .6; cursor: wait; }
-.cb-note { margin: 0; padding: 0 14px 14px; background: #fff; color: var(--e-muted, #55525e); font-size: .95rem; line-height: 1.45; }
+.cb-note { margin: 0; padding: 0 14px 10px; background: #fff; color: var(--e-muted, #55525e); font-size: .95rem; line-height: 1.45; }
 .cb-note a { color: inherit; }
 .cb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -69,6 +69,6 @@ html.cb-full .cb-chat { flex: 1; min-height: 0; max-height: none; }
 html.cb-full .cb-bar { padding-bottom: 10px; }
 html.cb-full .cb-note { padding-bottom: max(10px, env(safe-area-inset-bottom)); font-size: .8rem; line-height: 1.35; }
 .cb-box .cb-status { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-html.cb-full body.einfach .cb-box .cb-note, html.cb-full body.einfach .cb-box .cb-note * { font-size: .78rem !important; line-height: 1.3 !important; }
+body.einfach .cb-box .cb-note, body.einfach .cb-box .cb-note * { font-size: .75rem !important; line-height: 1.35 !important; }
 html.cb-full .cb-box .cb-note { padding-top: 0; }
 html.cb-full .cb-avatar { width: 40px; height: 40px; }
