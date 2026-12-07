@@ -6,5 +6,6 @@ import beispiel from "../brands/beispiel/brand.json";
 import ruhigantworten from "../brands/ruhigantworten/brand.json";
 import brueckensaetze from "../brands/brueckensaetze/brand.json";
 import elternwerdenalt from "../brands/elternwerdenalt/brand.json";
+import wissenszwilling from "../brands/wissenszwilling/brand.json";
 
-export const BRANDS = [beispiel, ruhigantworten, brueckensaetze, elternwerdenalt];
+export const BRANDS = [beispiel, ruhigantworten, brueckensaetze, elternwerdenalt, wissenszwilling];

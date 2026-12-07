@@ -18,6 +18,8 @@ import offerTemplate from "./templates/angebot.html";
 import imprintTemplate from "./templates/impressum.html";
 import notFoundTemplate from "./templates/404.html";
 import privacySmokeTemplate from "./templates/datenschutz-rauchtest.html";
+import saasHomeTemplate from "./templates/saas-home.html";
+import privacySaasTemplate from "./templates/datenschutz-saas.html";
 
 const byHost = new Map();
 for (const brand of BRANDS) {
@@ -151,6 +153,37 @@ function homeBody(brand) {
   return fill(homeTemplate, { ...withTiles, mainHTML: fill(tilesTemplate, withTiles) });
 }
 
+// Verkaufsseite für ein Software-Angebot (layout "saas", z. B. Wissenszwilling, Creator-KI Phase 0, Daniel 7. Dez 2026).
+// Eigene ganze Seite ohne Kasse und ohne KI-Client: Demo mit festen echten Antworten (texts.demo), Knopf zu Stripe-Link
+// (pricing.foundersLink) oder, solange es keinen gibt, zu einer E-Mail.
+export const isSaas = (brand) => brand.layout === "saas";
+export function saasHome(brand) {
+  const ctx = context(brand);
+  const t = ctx.t;
+  const demo = (t.demo || []).map((item) => ({ ...item, say0: item.say?.[0] || "" }));
+  const mail = (subject) => `mailto:${brand.contact?.email || ""}?subject=${encodeURIComponent(subject)}`;
+  const founders = /^https:\/\/(?:buy|checkout)\.stripe\.com\//u.test(brand.pricing?.foundersLink || "") ? brand.pricing.foundersLink : "";
+  const html = fill(saasHomeTemplate, {
+    ...ctx,
+    title: `${t.headline} | ${ctx.name}`,
+    description: t.subline,
+    robots: brand.status === "live" ? "index,follow" : "noindex,nofollow",
+    headHTML: themeStyle(brand.theme) + brandScript(brand),
+    draftHTML: draftBanner(brand),
+    demo0: demo[0] || {}, demo1: demo[1] || {}, demo2: demo[2] || {},
+    demoQuestionsHTML: list(demo, (item, i) => `<li><button type="button" class="q" data-demo="${i}" aria-pressed="${i === 0}">${escapeHTML(item.q)}</button></li>`),
+    demoAnswersHTML: list(demo, (item, i) => `<article class="answer" data-demo-answer="${i}"${i === 0 ? "" : " hidden"}>`
+      + `<div class="who"><span class="avatar" style="width:32px;height:32px;font-size:14px">D</span>Deborahs KI</div>`
+      + `<p class="user">${escapeHTML(item.q)}</p>`
+      + `<p class="label">Sag ruhig</p>` + list(item.say, (s) => `<p class="bubble">„${escapeHTML(s)}“</p>`)
+      + `<p class="label">Lieber nicht</p><p class="avoid">„${escapeHTML(item.avoid)}“</p>`
+      + `<p class="label">Nächster Schritt</p><p style="margin:0">${escapeHTML(item.next)}</p></article>`),
+    ctaHref: escapeHTML(founders || mail(`Gründer-Platz ${ctx.name}`)),
+    talkHref: escapeHTML(mail(`Demo ${ctx.name}`))
+  });
+  return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=60", "X-Robots-Tag": brand.status === "live" ? "all" : "noindex" } });
+}
+
 // Anonyme Zähler je Marke (Rauchtest): POST /c/<event>. Kein Cookie, keine IP, keine Kennung.
 // Ziel: Cloudflare Workers Analytics Engine, Datensatz spinoff_events (Bindung EVENTS in wrangler.jsonc).
 export const COUNTER_EVENTS = new Set(["view", "tile", "cta", "ask", "answer"]);
@@ -224,7 +257,14 @@ export async function handle(request, env) {
   const path = url.pathname;
   if (CORE_ASSET.test(path)) return env.ASSETS.fetch(request);
   // Rauchtest ohne Kasse: eigene kurze Datenschutz-Seite (keine KI, kein Konto, kein Kauf, anonyme Zähler).
-  if (path === "/datenschutz.html" && brand.pricing?.comingSoon === true) response = page(brand, { title: `Datenschutz | ${brand.name.de}`, description: `Datenschutz von ${brand.name.de}`, body: privacySmokeTemplate });
+  if (isSaas(brand)) {
+    // Software-Verkaufsseite: nur Startseite, Impressum, Datenschutz, robots.txt. Keine Abo-Kern-Seiten.
+    if (path === "/" || path === "/index.html") response = saasHome(brand);
+    else if (path === "/datenschutz.html") response = page(brand, { title: `Datenschutz | ${brand.name.de}`, description: `Datenschutz von ${brand.name.de}`, body: privacySaasTemplate });
+    else if (path === "/impressum.html") response = page(brand, { title: `Impressum | ${brand.name.de}`, description: `Impressum von ${brand.name.de}`, body: imprintTemplate });
+    else if (path === "/robots.txt") response = new Response(brand.status === "live" ? `User-agent: *\nAllow: /\n` : `User-agent: *\nDisallow: /\n`, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+    else response = page(brand, { title: `Seite nicht gefunden | ${brand.name.de}`, description: "", body: notFoundTemplate, status: 404 });
+  } else if (path === "/datenschutz.html" && brand.pricing?.comingSoon === true) response = page(brand, { title: `Datenschutz | ${brand.name.de}`, description: `Datenschutz von ${brand.name.de}`, body: privacySmokeTemplate });
   else if (CORE_PAGES[path]) response = await corePage(request, env, brand, CORE_PAGES[path]);
   else if (path === "/" || path === "/index.html") response = page(brand, { title: `${brand.texts?.headline || brand.name.de} | ${brand.name.de}`, description: brand.texts?.subline || brand.topic?.de, body: homeBody(brand) });
   else if (path === "/angebot/" || path === "/angebot") response = page(brand, { title: `Angebot | ${brand.name.de}`, description: brand.texts?.offerHeadline, body: offerTemplate, extra: { plansHTML: fill(plansTemplate, context(brand)) } });

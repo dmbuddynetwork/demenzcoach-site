@@ -46,6 +46,13 @@
       ],
       "description": "rauchtest: echte Besucher (Anzeigen), kein Test-Banner, noindex, Kauf nur als Hinweis (pricing.comingSoon=true)."
     },
+    "layout": {
+      "enum": [
+        "standard",
+        "saas"
+      ],
+      "description": "saas: eigene Software-Verkaufsseite (Startseite, Impressum, Datenschutz), Demo aus texts.demo, keine Abo-Kern-Seiten. Fehlt das Feld, gilt standard."
+    },
     "name": {
       "$ref": "#/$defs/localized"
     },

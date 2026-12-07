@@ -68,7 +68,9 @@ for (const [id, brand] of brands) {
   if (!brand.texts) fail(`brands/${id}: Feld "texts" fehlt (Spinoff-Vorlagen brauchen es)`);
   const texts = brand.texts || {};
   // Startseite: entweder feste Antworten (texts.tiles) oder freie Frage an die KI (inputLabel + askButton).
-  if (!texts.tiles?.length && !(texts.inputLabel && texts.askButton)) fail(`brands/${id}: texts.tiles oder texts.inputLabel + texts.askButton nötig`);
+  // layout "saas" (Software-Verkaufsseite, z. B. Wissenszwilling): eigene Demo mit festen Antworten (texts.demo).
+  if (brand.layout === "saas") { if (!texts.demo?.length) fail(`brands/${id}: layout saas braucht texts.demo`); }
+  else if (!texts.tiles?.length && !(texts.inputLabel && texts.askButton)) fail(`brands/${id}: texts.tiles oder texts.inputLabel + texts.askButton nötig`);
   const tileKeys = (texts.tiles || []).map((tile) => tile.key);
   if (new Set(tileKeys).size !== tileKeys.length) fail(`brands/${id}: texts.tiles hat doppelte key-Werte`);
   if (brand.pricing?.comingSoon === true && !texts.comingSoon) fail(`brands/${id}: pricing.comingSoon braucht texts.comingSoon`);
