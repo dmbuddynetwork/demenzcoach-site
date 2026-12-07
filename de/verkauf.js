@@ -389,7 +389,7 @@ function mount() {
   if (resultRoot) new MutationObserver(() => placeAnswerBuy()).observe(resultRoot, { childList: true, subtree: true });
 
   // Test „Schloss auf der Antwort“ (Daniel, 3. Dez 2026: „Nur /de/, Test 50/50“): de/schloss.js. Nicht auf der alten Seite (?home=a).
-  import('/de/schloss.js?v=20261203b').then(({ mountLockTest }) => mountLockTest({ answerBuy, track, counterReady: tallyReady })).catch(() => { /* ohne Test bleibt alles wie heute */ });
+  import('/de/schloss.js?v=20261207a').then(({ mountLockTest }) => mountLockTest({ answerBuy, track, counterReady: tallyReady })).catch(() => { /* ohne Test bleibt alles wie heute */ });
 
   // Einwilligungs-Fenster: seit 3. Dez 2026 ein Banner für alle Seiten (Daniel: „wieso zeigst du mir zwei verschiedene an?“).
   // Die frühere Kurzfassung mit „Ganzen Text lesen“ entfällt; die kleine Schrift hält den Banner flach.

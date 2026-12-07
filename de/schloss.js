@@ -112,7 +112,8 @@ export function mountLockTest({ answerBuy, track = () => {}, counterReady = Prom
     const rest = [...phrases.children].slice(1);
     const moved = [];
     for (let next = phrases.nextElementSibling; next; next = next.nextElementSibling) {
-      if (!next.matches('.translator-notes, .translator-feedback, .safety-note')) moved.push(next);
+      // Die Zeile zur anonymen Fassung bleibt lesbar, damit „Nicht speichern“ immer erreichbar ist.
+      if (!next.matches('.translator-notes, .translator-feedback, .safety-note, .translator-share-ai')) moved.push(next);
     }
     const blur = document.createElement('div'); blur.className = 'dz-blur'; blur.setAttribute('aria-hidden', 'true'); blur.inert = true;
     const restList = document.createElement('div'); restList.className = 'translator-phrases'; restList.append(...rest);

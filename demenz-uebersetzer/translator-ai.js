@@ -52,7 +52,11 @@
   const normalizedText = text => String(text).normalize('NFC').trim();
   const bodyFor = (text, { formal = false, goal, previous } = {}) => ({ text,
     formal: language === 'en' ? false : formal === true, ...(language ? { language } : {}), ...(goal ? { goal } : {}),
-    ...(typeof previous === 'string' && previous ? { previous } : {}), share: false });
+    ...(typeof previous === 'string' && previous ? { previous } : {}),
+    // Daniel 7. Dez: Die Antwort nach der Zielwahl darf wieder die anonyme, von der KI bereinigte Fassung
+    // speichern (unter der Antwort sichtbar, mit „Nicht speichern“). Zielvorschläge, Nachfragen und
+    // Antworten ohne Ziel speichern nichts.
+    ...(goal && !(typeof previous === 'string' && previous) ? {} : { share: false }) });
   // Nachfragen (Text „Situation: „…“ Nachfrage: …“) schicken die zuletzt gezeigte Antwort als „previous“ mit (höchstens 400 Zeichen),
   // damit die KI sich nicht wiederholt. Nur im Speicher, nur bei Nachfragen.
   const followUpPattern = /^Situation: „[\s\S]*“ (?:Nachfrage|Follow-up): /u;

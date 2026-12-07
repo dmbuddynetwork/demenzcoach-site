@@ -1227,6 +1227,8 @@
     nodes.push(element('p', { className: 'translator-ai-avoid' }, [element('strong', { text: selfSupport
       ? (ui?.lang === 'en' ? 'This does not help you: ' : 'Das hilft dir nicht: ') : 'Besser nicht: ' }), selfSupport ? result.avoid : `„${result.avoid}“`]));
     nodes.push(notesCard(disclaimer(true)));
+    // Daniel 7. Dez: Die anonyme Fassung wird wieder gesammelt. Offen zeigen, was gespeichert ist, mit „Nicht speichern“.
+    if (!saved && !selfSupport && result.safetyLevel === 'standard' && validShare(result.share)) nodes.push(shareBox(result.share));
     // Anonymes Teilen gibt es vorerst nur auf Deutsch (der Server bietet es sonst auch nicht an).
     if (!saved && feedbackCopy && result.safetyLevel === 'standard') {
       nodes.push(feedbackBlock({ key: 'ai', requestID: result.requestID }, null, { allowShare: false, helpfulItem: !selfSupport && helpfulCopy && allowHelpful ? helpfulAI(result) : null, onContinue: () => {
@@ -1248,24 +1250,30 @@
   ]);
   // Daniels Wahl (8. Nov) „nur bereinigt sammeln“: freiwillig, auf Knopfdruck, und man sieht genau,
   // was geteilt wird. Daraus entstehen später neue Satz-Seiten und Einträge in der App.
+  const validShare = share => share && typeof share === 'object' && typeof share.sentence === 'string' && share.sentence.trim()
+    && typeof share.token === 'string' && share.token;
   const shareBox = (share) => {
+    const en = ui?.lang === 'en';
     const status = element('p', { className: 'translator-share-status', attributes: { role: 'status' } });
     // Automatisch gespeichert (erst nach Anwaltscheck per Remote Config): offen zeigen, was, und abwählbar.
     if (share.stored) {
-      const undo = button('Nicht speichern', 'translator-copy', async () => {
+      const undo = button(en ? 'Do not save' : 'Nicht speichern', 'translator-share-undo', async () => {
         undo.disabled = true;
         const ok = await ai.share({ ...share, undo: true });
         track('translator_ai', { step: ok ? 'share_undone' : 'share_undo_failed', source: 'answer' });
         if (ok) {
           undo.hidden = true;
-          status.textContent = 'Erledigt, der Satz ist gelöscht.';
+          status.textContent = en ? 'Done. The sentence is deleted.' : 'Erledigt, der Satz ist gelöscht.';
         } else {
           undo.disabled = false;
-          status.textContent = 'Das hat gerade nicht geklappt. Bitte später noch einmal.';
+          status.textContent = en ? 'That did not work. Please try again later.' : 'Das hat gerade nicht geklappt. Bitte später noch einmal.';
         }
       });
-      return element('div', { className: 'translator-share-ai' }, [
-        element('p', { text: `Zur Verbesserung des Übersetzers haben wir nur diese anonyme Fassung gespeichert: „${share.sentence}“. Deine Eingabe speichern wir nicht.` }),
+      // Ruhige, kleine Zeile (Zielgruppe 60+): sichtbar, aber nicht lauter als Antwort und Kauf-Block.
+      return element('div', { className: 'translator-share-ai translator-share-quiet' }, [
+        element('p', { text: en
+          ? `To improve the translator, we save only this anonymous sentence: “${share.sentence}” We do not save what you typed.`
+          : `Um den Übersetzer zu verbessern, speichern wir nur diesen anonymen Satz: „${share.sentence}“ Deine Eingabe speichern wir nicht.` }),
         undo,
         status
       ]);
