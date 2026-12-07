@@ -188,10 +188,22 @@ export function saasHome(brand) {
       + `<p class="label">Sag ruhig</p>` + list(item.say, (s) => `<p class="bubble">„${escapeHTML(s)}“</p>`)
       + `<p class="label">Lieber nicht</p><p class="avoid">„${escapeHTML(item.avoid)}“</p>`
       + `<p class="label">Nächster Schritt</p><p style="margin:0">${escapeHTML(item.next)}</p></article>`),
+    // Daniel 7. Dez 2026 (Karte „Beide Angebote auf der Seite“): Werkzeug (Coachvox) und Begleiter (BuddyPro) nebeneinander,
+    // jede Reservierung wird getrennt gezählt (cta gruender-<key>). Ohne texts.offers: eine Karte mit 99 €.
+    offersHTML: list(t.offers?.length ? t.offers : [{ key: "", name: "Gründer-Platz", price: "99 €", benefits: t.benefits || [] }], (offer) => {
+      const key = offer.key ? `-${offer.key}` : "";
+      const href = founders || mail(`Gründer-Platz ${ctx.name}${offer.key ? ` – ${offer.name}` : ""}`);
+      return `<div class="price-card"><p style="margin:0 0 6px;font-weight:700">${escapeHTML(offer.name)}</p>`
+        + `<p class="price">${escapeHTML(offer.price)} <small>pro Monat</small></p>`
+        + `<p style="color:var(--muted);margin:10px 0 0">Die ersten 14 Tage sind kostenlos.</p>`
+        + (offer.pitch ? `<p class="pitch">${escapeHTML(offer.pitch)}</p>` : "")
+        + `<ul class="checks">${list(offer.benefits, (b) => `<li>${escapeHTML(b)}</li>`)}</ul>`
+        + `<a class="btn" href="${escapeHTML(href)}" data-cta="gruender${escapeHTML(key)}">${escapeHTML(offer.key ? `${offer.name} reservieren` : "Gründer-Platz sichern")}</a></div>`;
+    }),
     ctaHref: escapeHTML(founders || mail(`Gründer-Platz ${ctx.name}`)),
     talkHref: escapeHTML(mail(`Demo ${ctx.name}`)),
     // Ohne Stripe-Link: ehrlich sagen, dass der Knopf nur reserviert.
-    reserveNoteHTML: founders ? "" : `<p class="wait" style="margin-top:10px">Der Knopf öffnet eine E-Mail. Du reservierst nur, es wird noch nichts bezahlt. Wir melden uns persönlich bei dir.</p>`
+    reserveNoteHTML: founders ? "" : `<p class="wait" style="margin-top:10px">Die Knöpfe öffnen eine E-Mail. Du reservierst nur, es wird noch nichts bezahlt. Wir melden uns persönlich bei dir.</p>`
   });
   return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=60", "X-Robots-Tag": brand.status === "live" ? "all" : "noindex" } });
 }

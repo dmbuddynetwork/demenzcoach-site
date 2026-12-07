@@ -20,7 +20,7 @@ for (const id of ids) {
     }
     const home = await get("/");
     (brand.texts.demo || []).forEach((item, i) => { if (!home.text.includes(`data-demo-answer="${i}"`)) problems.push(`${id} /: Demo-Antwort ${i} fehlt`); });
-    if (!home.text.includes('data-cta="gruender"')) problems.push(`${id} /: Gründer-Knopf fehlt`);
+    if (!home.text.includes('data-cta="gruender')) problems.push(`${id} /: Gründer-Knopf fehlt`);
     for (const path of ["/de/", "/abo/kuendigen.html", "/angebot/"]) { const r = await get(path); if (r.status !== 404) problems.push(`${id} ${path}: sollte 404 sein (Status ${r.status})`); }
     if ((await fetch(`${base}/c/cta?marke=${id}`, { method: "POST", body: "{}" })).status !== 204) problems.push(`${id} /c/cta: kein 204`);
     continue;

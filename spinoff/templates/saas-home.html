@@ -101,7 +101,11 @@
     .mock-cap{font-size:14px;color:var(--muted);margin:10px 4px 0}
     .mocks{display:grid;gap:24px;margin-top:28px}
     /* Pricing */
+    .offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;max-width:1000px;margin:28px auto 0;align-items:stretch}
     .price-card{background:#fff;border:2px solid var(--primary);border-radius:24px;padding:30px;max-width:560px;margin:28px auto 0}
+    .offers .price-card{margin:0;max-width:none;display:flex;flex-direction:column;height:100%}
+    .offers .price-card .checks{flex:1}
+    .price-card .pitch{font-size:18px;margin:14px 0 0}
     .price{font-size:52px;font-weight:800;line-height:1;margin:0}
     .price small{font-size:18px;font-weight:600;color:var(--muted)}
     .checks{list-style:none;padding:0;margin:20px 0 24px}
@@ -252,17 +256,11 @@
       <div class="narrow" style="text-align:center">
         <span class="eyebrow">Erste Runde</span>
         <h2>{{t.offerHeadline}}</h2>
-        <p class="lead">Wir starten mit 20 Coaches und Expertinnen. Wir richten jede KI persönlich mit dir ein. Du gestaltest das Produkt mit.</p>
+        <p class="lead">Wir starten mit 20 Coaches und Expertinnen. Wir richten jede KI persönlich mit dir ein. {{t.offerLead}}</p>
       </div>
-      <div class="price-card">
-        <p style="margin:0 0 6px;font-weight:700">Gründer-Platz</p>
-        <p class="price">99 € <small>pro Monat</small></p>
-        <p style="color:var(--muted);margin:10px 0 0">Die ersten 14 Tage sind kostenlos.</p>
-        <ul class="checks">{{{benefitsHTML}}}</ul>
-        <a class="btn" href="{{{ctaHref}}}" data-cta="gruender">Gründer-Platz sichern</a>
-        {{{reserveNoteHTML}}}
-        <p class="wait">Lieber erst reden? <a href="{{{talkHref}}}" data-cta="gespraech">15 Minuten Demo vereinbaren</a></p>
-      </div>
+      <div class="offers">{{{offersHTML}}}</div>
+      {{{reserveNoteHTML}}}
+      <p class="wait">Lieber erst reden? <a href="{{{talkHref}}}" data-cta="gespraech">15 Minuten Demo vereinbaren</a></p>
     </div>
   </section>
 
