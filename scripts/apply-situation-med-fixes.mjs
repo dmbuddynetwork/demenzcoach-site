@@ -13,9 +13,11 @@ const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 const fixes = JSON.parse(read('content/situation-med-fixes.de.json'));
 const readyFile = 'content/ready-situations.de.json';
 const ready = JSON.parse(read(readyFile));
-const byKey = new Map(ready.map(e => [e.key, e]));
+// Alte Texte: aus einer früheren Fassung (MED_BASE_READY / MED_BASE_PAGE), sonst aus dem aktuellen Stand.
+const base = process.env.MED_BASE_READY ? JSON.parse(fs.readFileSync(process.env.MED_BASE_READY, 'utf8')) : ready;
+const byKey = new Map(base.map(e => [e.key, e]));
 const dataPattern = /(<script type="application\/json" id="translator-data">)([\s\S]*?)(<\/script>)/;
-const catalog = JSON.parse(read('de/demenz-uebersetzer/wer-sind-sie.html').match(dataPattern)[2]);
+const catalog = JSON.parse((process.env.MED_BASE_PAGE ? fs.readFileSync(process.env.MED_BASE_PAGE, 'utf8') : read('de/demenz-uebersetzer/wer-sind-sie.html')).match(dataPattern)[2]);
 
 const pairs = [];
 const add = (a, b) => { if (typeof a === 'string' && typeof b === 'string' && a !== b && a.length >= 20) pairs.push([a, b]); };
@@ -40,7 +42,10 @@ for (const [id, ch] of Object.entries(fixes.feelings || {})) {
 }
 const esc = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const jsonEsc = s => JSON.stringify(s).slice(1, -1);
-const forms = ([a, b]) => [[a, b], [esc(a), esc(b)], [jsonEsc(a), jsonEsc(b)], [jsonEsc(esc(a)), jsonEsc(esc(b))]];
+// Wie translator.js quietCalls: Nummern in Hinweisen als tel:-Links.
+const calls = [[/\b112\b/, '112'], [/\b110\b/, '110'], [/116 117/, '116117'], [/0800 111 0 111/, '08001110111']];
+const linked = s => { let out = '', rest = s; for (;;) { const hits = calls.map(([re, tel]) => ({tel, m: re.exec(rest)})).filter(h => h.m).sort((x, y) => x.m.index - y.m.index); if (!hits.length) return out + esc(rest); const {tel, m} = hits[0]; out += esc(rest.slice(0, m.index)) + `<a class="translator-call-link" href="tel:${tel}">${esc(m[0])}</a>`; rest = rest.slice(m.index + m[0].length); } };
+const forms = ([a, b]) => [[a, b], [esc(a), esc(b)], [jsonEsc(a), jsonEsc(b)], [jsonEsc(esc(a)), jsonEsc(esc(b))], ...(linked(a) !== esc(a) ? [[linked(a), linked(b)], [jsonEsc(linked(a)), jsonEsc(linked(b))]] : [])];
 const seen = new Set();
 const all = pairs.flatMap(forms).filter(([a]) => a.length && !seen.has(a) && seen.add(a)).sort((x, y) => y[0].length - x[0].length);
 // Ist der neue Text der alte plus Zusatz, nur dort ersetzen, wo der Zusatz noch fehlt (idempotent).
