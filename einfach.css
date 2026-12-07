@@ -1137,3 +1137,12 @@ body.einfach .consent-modal .consent-decline { background: transparent !importan
 body.einfach .consent-modal .consent-check { font-weight: 800; margin-right: 4px; }
 body.einfach .consent-modal .consent-face img { width: 40px; height: 40px; border-radius: 10px; }
 body.einfach .consent-modal .consent-face span { font-weight: 700; opacity: 1; }
+
+/* Situation pages: SEO lead above the answer + own questions below (scripts/apply-situation-seo.mjs, enrich-situation-schema.mjs; 7 Dec 2026). */
+body.einfach .situation-intro { max-width: 34em; margin: 0 auto; color: var(--e-muted, #5b5866); font-size: var(--e-small, 1rem); line-height: 1.5; text-align: center; }
+body.einfach .situation-questions { margin: 24px 0; text-align: start; }
+body.einfach .situation-questions h2 { margin: 0 0 12px; font-size: 1.5rem; }
+body.einfach .situation-questions h3 { margin: 20px 0 8px; font-size: 1.125rem; color: var(--e-purple); }
+body.einfach .situation-questions p { margin: 0 0 8px; }
+body.einfach .situation-questions ul { margin: 0; padding-inline-start: 1.2em; }
+body.einfach .situation-questions li { margin: 0 0 8px; }

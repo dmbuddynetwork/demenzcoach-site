@@ -43,6 +43,11 @@ const ui = {
 const { commonFaq } = await import(pathToFileURL(path.join(root, 'de/faq-allgemein.js')).href);
 const commonFaqSection = `<section class="e-card situation-faq" id="haeufige-fragen" aria-labelledby="haeufige-fragen-title"><h2 id="haeufige-fragen-title">Häufige Fragen</h2>${commonFaq().map(([q, a]) => `<details><summary>${escape(q)}</summary><p>${escape(a.join('').trim())}</p></details>`).join('')}</section>`;
 
+// SEO-Fragen und ähnliche Situationen je Seite (content/situation-seo.de.json, 7. Dez 2026): sichtbar und im FAQPage-Schema.
+const seoFile = path.join(root, 'content/situation-seo.de.json');
+const seo = fs.existsSync(seoFile) ? JSON.parse(fs.readFileSync(seoFile, 'utf8')) : {};
+const questionsSection = s => `<section class="e-card situation-questions" id="fragen" aria-labelledby="fragen-title"><h2 id="fragen-title">Fragen zu dieser Situation</h2>${s.faq.map(f => `<h3>${escape(f.q)}</h3><p>${escape(f.a)}</p>`).join('')}${s.related?.length ? `<h3>Ähnliche Situationen</h3><ul>${s.related.map(r => `<li><a href="${escape(r.path)}">${escape(r.anchor)}</a></li>`).join('')}</ul>` : ''}</section>`;
+
 const routes = JSON.parse(fs.readFileSync(path.join(root, 'content/generator-public-routes.json'), 'utf8')).routes;
 let changed = 0, pages = 0;
 for (const [lang, t] of Object.entries(ui)) {
@@ -67,6 +72,8 @@ for (const [lang, t] of Object.entries(ui)) {
     const title = decode(html.match(/<title>([\s\S]*?)<\/title>/)[1]).replace(/\s*\|\s*(Demenz|Dementia) Coach$/, '');
     const url = `${origin}/${rel}`;
     const faq = [];
+    const own = lang === 'de' ? seo['/' + rel] : null;
+    if (own) for (const f of own.faq) faq.push([f.q, f.a]);
     if (entry.short || meanings.length) faq.push([t.why(quote), [entry.short, ...meanings].filter(Boolean).join(' ')]);
     faq.push([t.say(quote), phrases.map(t.quote).join(' ')]);
     if (avoid.length) faq.push([t.avoidQ(quote), avoid.join('. ') + '.']);
@@ -83,12 +90,13 @@ for (const [lang, t] of Object.entries(ui)) {
 
     let next_ = html.replace(/<script type="application\/ld\+json" id="situation-faq-schema">[\s\S]*?<\/script>/, '')
       .replace(/<section class="e-card situation-more"[\s\S]*?<\/section>/, '')
+      .replace(/<section class="e-card situation-questions"[\s\S]*?<\/section>/, '')
       .replace(/<section class="e-card situation-faq"[\s\S]*?<\/section>/, '');
     next_ = next_.replace('</head>', `${block}</head>`);
     const sources = next_.indexOf('<details class="translator-sources"');
     const after = next_.indexOf('</details>', sources) + '</details>'.length;
     if (sources < 0 || after < sources) throw new Error(`No sources anchor: ${rel}`);
-    next_ = next_.slice(0, after) + section + (lang === 'de' ? commonFaqSection : '') + next_.slice(after);
+    next_ = next_.slice(0, after) + section + (own ? questionsSection(own) : '') + (lang === 'de' ? commonFaqSection : '') + next_.slice(after);
     pages++;
     if (next_ !== html) { fs.writeFileSync(file, next_); changed++; }
   }
