@@ -3,8 +3,10 @@
 // Adresse aus dem Chat: /k/<Kauf-Kennung des Bots>[/jahr] (der Worker liefert diese Seite direkt aus).
 // Auch: /whatsapp/kaufen/?r=<Kennung>&p=quartal|jahr.
 // - Geräte mit Apple Pay: Stripes Express-Knopf liegt unsichtbar über dem lila Knopf. Ein Tipp öffnet Apple Pay. Die Sitzung legt
-//   der Server an (POST /whatsapp-session, Club-Preis + client_reference_id). Darunter „Andere Zahlungsmöglichkeiten“ = Stripe-Link.
-// - Ohne Apple Pay (oder solange Apple Pay noch lädt): der lila Knopf öffnet den Stripe-Zahlungslink des gewählten Plans, wie bisher im Chat.
+//   der Server an (POST /whatsapp-session, Club-Preis + client_reference_id). Darunter „Andere Zahlungsmöglichkeiten“ = Stripe-Seite.
+// - Ohne Apple Pay (oder solange Apple Pay noch lädt): der lila Knopf öffnet die Stripe-Seite (Sitzung vom Server, hosted:true).
+// - 7 Tage gratis (Daniel, Karte „Ja, 7 Tage gratis“), nur beim ersten Abo je Chat. Meldet der Server trialDays 0, zeigt die Seite
+//   die Texte ohne Probezeit. Die alten Zahlungslinks (ohne Probezeit) nutzt die Seite darum nicht mehr.
 // - Nach dem Kauf: ?status=fertig öffnet WhatsApp von selbst („Ich habe gebucht“), wie die Weiterleitung der Zahlungslinks.
 // Tests: ?ap=1 erzwingt Apple Pay, ?ap=0 schaltet es ab. Zähler ohne Einwilligung (abo/zaehler.js): wa_view, wa_price (anderer Plan),
 // wa_cta (Knopf getippt), wa_checkout (zur Stripe-Seite), wa_applepay (Apple-Pay-Knopf getippt), wa_applepay_ok (Apple Pay bestätigt).
@@ -14,12 +16,14 @@ const WHATSAPP = "https://wa.me/4915204771388";
 const WHATSAPP_BOOKED = `${WHATSAPP}?text=${encodeURIComponent("Ich habe gebucht")}`;
 const PLANS = Object.freeze({
   quartal: { name: "3 Monate", line: "29,99 € alle 3 Monate", perMonth: "10 €", badge: "Beliebt",
-    terms: "29,99 € alle 3 Monate, inkl. MwSt. Mindestens 3 Monate, danach jederzeit mit 1 Monat Frist kündbar.",
-    link: "https://buy.stripe.com/dRmbJ17QQ8TP85s79Z1ZS00" },
-  jahr: { name: "1 Jahr", line: "79,99 € im Jahr", perMonth: "6,67 €", badge: "33 % günstiger",
-    terms: "79,99 € im Jahr, inkl. MwSt. Mindestens 1 Jahr, danach jederzeit mit 1 Monat Frist kündbar.",
-    link: "https://buy.stripe.com/eVqcN59YYc613PcgKz1ZS01" }
+    trial: "Heute 0 €. Ab Tag 8: 29,99 € alle 3 Monate, inkl. MwSt. Mindestlaufzeit 3 Monate. Vorher kostenlos kündbar.",
+    terms: "29,99 € alle 3 Monate, inkl. MwSt. Mindestlaufzeit 3 Monate, danach mit 1 Monat Frist kündbar." },
+  jahr: { name: "1 Jahr", line: "79,99 € im Jahr", perMonth: "6,67 €", badge: "",
+    trial: "Heute 0 €. Ab Tag 8: 79,99 € im Jahr, inkl. MwSt. Mindestlaufzeit 1 Jahr. Vorher kostenlos kündbar.",
+    terms: "79,99 € im Jahr, inkl. MwSt. Mindestlaufzeit 1 Jahr, danach mit 1 Monat Frist kündbar." }
 });
+// Probezeit laut Server (7 Tage, 0 = diese Kennung hatte schon ein Abo).
+let trialDays = 7;
 
 const params = new URLSearchParams(location.search);
 const short = /^\/k(?:\/([A-Za-z0-9_-]*))?(?:\/(quartal|jahr))?\/?$/.exec(location.pathname);
@@ -40,12 +44,6 @@ function el(tag, props = {}, children = []) {
   }
   for (const child of [].concat(children)) if (child) node.append(child);
   return node;
-}
-
-export function paymentLink(planKey, reference = ref) {
-  const url = new URL(PLANS[planKey].link);
-  if (reference) url.searchParams.set("client_reference_id", reference);
-  return url.href;
 }
 
 const applePayDevice = (() => {
@@ -74,25 +72,27 @@ function render() {
     type: "button", class: "wk-plan", role: "radio", "aria-checked": String(key === plan), "data-plan": key,
     onclick: () => choose(key)
   }, [
-    el("span", { class: "wk-badge", text: item.badge }),
+    // Nur ein Abzeichen, am vorgewählten Plan (Daniel 7. Dez: „entweder beliebt oder günstiger“; wie Joy und BetterMe).
+    item.badge ? el("span", { class: "wk-badge", text: item.badge }) : null,
     el("span", { class: "wk-radio", "aria-hidden": "true" }),
     el("span", {}, [el("b", { text: item.name }), el("small", { text: item.line })]),
     el("span", { class: "wk-price" }, [el("b", { text: item.perMonth }), el("small", { text: "pro Monat" })])
   ]));
-  const terms = el("p", { class: "wk-terms", id: "wk-terms", text: PLANS[plan].terms });
-  const cta = el("button", { type: "button", class: "wk-cta", id: "wk-cta", "aria-describedby": "wk-terms", text: "Jetzt freischalten →", onclick: () => toStripe("cta") });
+  const terms = el("p", { class: "wk-terms", id: "wk-terms" });
+  const sub = el("p", { class: "wk-sub" });
+  const cta = el("button", { type: "button", class: "wk-cta", id: "wk-cta", "aria-describedby": "wk-terms", onclick: () => toStripe("cta") });
   const slots = Object.fromEntries(Object.keys(PLANS).map((key) => [key, el("div", { class: "wk-slot", "data-ap-slot": key, hidden: true })]));
   const alt = el("button", { type: "button", class: "wk-alt", hidden: true, text: "Andere Zahlungsmöglichkeiten", onclick: () => toStripe("alt") });
   const note = el("p", { class: "wk-note", role: "status", hidden: true });
   root.append(
     el("h1", { text: "Schreib Debby, so oft du willst" }),
-    el("p", { class: "wk-sub", text: "Ohne Grenze, jeden Tag, auch nachts. Du schreibst einfach in WhatsApp weiter." }),
+    sub,
     el("div", { class: "wk-plans", role: "radiogroup", "aria-label": "Laufzeit wählen" }, rows),
-    terms,
+    // Text UNTER dem Knopf, freie Fläche darüber (Daniel 7. Dez, wie /start/).
     el("div", { class: "wk-cta-wrap" }, [cta, ...Object.values(slots)]),
+    terms,
     alt,
     note,
-    el("p", { class: "wk-trust", text: "Jederzeit online kündbar, ohne Anmeldung." }),
     el("p", { class: "wk-fine" }, [
       "Debby ist eine KI, kein Mensch. Keine medizinische Beratung. Im Notfall: 112.", el("br"),
       el("a", { href: "/nutzungsbedingungen.html", text: "Nutzungsbedingungen" }), " · ",
@@ -107,7 +107,9 @@ function render() {
   let leaving = false;
   const sync = () => {
     for (const row of rows) row.setAttribute("aria-checked", String(row.dataset.plan === plan));
-    terms.textContent = PLANS[plan].terms;
+    terms.textContent = trialDays ? PLANS[plan].trial : PLANS[plan].terms;
+    sub.textContent = trialDays ? "Die ersten 7 Tage sind gratis." : "Jeden Tag, auch nachts.";
+    if (!leaving) cta.textContent = trialDays ? "Jetzt kostenlos freischalten →" : "Jetzt freischalten →";
     for (const [key, slot] of Object.entries(slots)) slot.hidden = key !== plan || !ready[key];
     alt.hidden = !ready[plan];
   };
@@ -119,25 +121,53 @@ function render() {
     sync();
     mount(key);
   }
-  function toStripe(why) {
+  // Stripe-Seite (Karte, Google Pay, PayPal …): Sitzung mit Probezeit und Kennung vom Server, dann Weiterleitung.
+  // Meldet der Server eine andere Probezeit als angezeigt (Kennung hatte schon ein Abo), leitet die Seite nicht sofort weiter:
+  // Sie zeigt erst die richtigen Texte. Der nächste Tipp nutzt dieselbe Stripe-Seite.
+  let waiting = null;
+  async function toStripe(why) {
     if (leaving) return;
+    if (waiting && waiting.plan === plan) { leaving = true; counter.once("wa_checkout"); location.href = waiting.url; setTimeout(() => { leaving = false; }, 4000); return; }
     leaving = true;
-    counter.once(why === "alt" ? "wa_checkout" : "wa_cta");
-    if (why !== "alt") counter.once("wa_checkout");
-    location.href = paymentLink(plan);
-    // Zurück-Taste aus Stripe (bfcache): Knopf wieder freigeben.
-    setTimeout(() => { leaving = false; }, 4000);
+    note.hidden = true;
+    counter.once("wa_cta");
+    cta.textContent = "Einen Moment …";
+    try {
+      const shown = trialDays;
+      const session = await createSession(plan, { hosted: true });
+      if (session?.subscribed) return;
+      if (!session?.url) throw new Error("no_url");
+      if (trialDays !== shown) {
+        waiting = { plan, url: session.url };
+        leaving = false;
+        sync();
+        note.textContent = trialDays ? "Gute Nachricht: Die ersten 7 Tage sind gratis. Tippe noch einmal." : "Du hattest schon einmal ein Abo. Darum gibt es keine Gratis-Tage. Tippe noch einmal, um weiterzumachen.";
+        note.hidden = false;
+        return;
+      }
+      counter.once("wa_checkout");
+      location.href = session.url;
+      // Zurück-Taste aus Stripe (bfcache): Knopf wieder freigeben.
+      setTimeout(() => { leaving = false; sync(); }, 4000);
+    } catch {
+      leaving = false;
+      sync();
+      note.textContent = "Das hat nicht geklappt. Du hast nichts bezahlt. Bitte tippe noch einmal.";
+      note.hidden = false;
+    }
+    void why;
   }
-  addEventListener("pageshow", () => { leaving = false; });
+  onSubscribed = () => finalScreen({ title: "Du hast schon ein Abo 💜", text: "Schreib Debby einfach weiter in WhatsApp. Zum Verwalten oder Kündigen schreib ihr „Abo“.",
+    button: "Zurück zu WhatsApp", href: WHATSAPP, auto: false });
+  onTrial = () => sync();
+  addEventListener("pageshow", () => { leaving = false; sync(); });
 
   async function mount(key) {
     if (!applePayDevice || ready[key] || mounting[key]) return;
     mounting[key] = (async () => {
       try {
         const shown = await mountApplePay(slots[key], key, {
-          onError: (message) => { note.textContent = message; note.hidden = false; },
-          onSubscribed: () => finalScreen({ title: "Du hast schon ein Abo 💜", text: "Schreib Debby einfach weiter in WhatsApp. Zum Verwalten oder Kündigen schreib ihr „Abo“.",
-            button: "Zurück zu WhatsApp", href: WHATSAPP, auto: false })
+          onError: (message) => { note.textContent = message; note.hidden = false; }
         });
         if (shown) { ready[key] = true; sync(); }
       } finally { mounting[key] = null; }
@@ -185,18 +215,28 @@ async function currentTermsVersion() {
   return termsVersion;
 }
 
-async function mountApplePay(slot, planKey, { onError, onSubscribed }) {
+// Sitzung beim Server. Antwortet er „schon ein Abo“, zeigt die Seite den Hinweis; neue Fassung der Bedingungen: einmal neu holen.
+let onSubscribed = () => {};
+let onTrial = () => {};
+async function createSession(planKey, { hosted }) {
+  const ask = async () => post("/whatsapp-session", { plan: planKey, ref: ref || undefined, termsVersion: await currentTermsVersion(), ...(hosted ? { hosted: true } : {}) });
+  let session;
+  try { session = await ask(); }
+  catch (problem) {
+    if (problem.code === "already_subscribed") { onSubscribed(); return { subscribed: true }; }
+    if (problem.code !== "terms_outdated") throw problem;
+    termsVersion = null;
+    session = await ask();
+  }
+  if (Number.isInteger(session?.trialDays) && session.trialDays !== trialDays) { trialDays = session.trialDays; onTrial(); }
+  return session;
+}
+
+async function mountApplePay(slot, planKey, { onError }) {
   if (!config.endpoint) return false;
   try {
-    const [, version] = await Promise.all([loadStripe(), currentTermsVersion()]);
-    let session;
-    try {
-      session = await post("/whatsapp-session", { plan: planKey, ref: ref || undefined, termsVersion: version });
-    } catch (problem) {
-      if (problem.code === "already_subscribed") { onSubscribed(); return false; }
-      if (problem.code === "terms_outdated") { termsVersion = null; session = await post("/whatsapp-session", { plan: planKey, ref: ref || undefined, termsVersion: await currentTermsVersion() }); }
-      else throw problem;
-    }
+    const [session] = await Promise.all([createSession(planKey, { hosted: false }), loadStripe()]);
+    if (session?.subscribed) return false;
     if (!session?.clientSecret || !session.publishableKey) return false;
     const stripe = window.Stripe(session.publishableKey, { locale: "de" });
     const init = stripe.initCheckoutElementsSdk ?? stripe.initCheckout;
