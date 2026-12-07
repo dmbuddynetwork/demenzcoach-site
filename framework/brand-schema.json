@@ -328,6 +328,58 @@
           "minLength": 10,
           "description": "Hinweis, wenn pricing.comingSoon=true und jemand auf Kaufen tippt."
         },
+        "sales": {
+          "type": "object",
+          "description": "Startseite im Demenz-Look (Daniel, 7. Dez 2026): Kopf, Eingabe und Kacheln wie /de/, darunter die Verkaufs-Abschnitte aus core/spinoff/verkauf.js. Bilder liegen in core/spinoff/marken/<id>/<name>.webp, Maße in dims.",
+          "required": [
+            "h1",
+            "formLabel",
+            "formIntro",
+            "placeholders",
+            "button",
+            "tiles",
+            "demo",
+            "steps",
+            "examples",
+            "swap",
+            "ways",
+            "situations",
+            "tricks",
+            "band",
+            "features",
+            "perks",
+            "faq",
+            "final",
+            "dims"
+          ],
+          "properties": {
+            "h1": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "tiles": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "object",
+                "required": [
+                  "key",
+                  "label",
+                  "img",
+                  "situation"
+                ]
+              }
+            },
+            "faq": {
+              "type": "array",
+              "minItems": 1
+            },
+            "dims": {
+              "type": "object"
+            }
+          }
+        },
         "claims": {
           "type": "object",
           "description": "„Was steht euch zu?“: feste Beträge zum Aufklappen plus Knopf (im Rauchtest nur Startet-bald). Nur Information, keine Beratung.",
