@@ -1,7 +1,7 @@
 // Übersicht aller Situations-Seiten: /de/demenz-situationen/ (Daniel, 7. Dez 2026: „so viel starken SEO-Content wie möglich“).
 // Jede Situations-Seite ist von hier mit einem Klick erreichbar; alle Situations-Seiten verlinken hierher (enrich-situation-schema.mjs).
 // Quelle: content/situation-hub.de.json (Gruppen, Gruppe + Kurztext je Seite), Sätze aus content/ready-situations.de.json.
-// Vorlage für Kopf und Fuß: de/ratgeber/index.html. Schreibt auch den Sitemap-Eintrag. Idempotent.
+// Kopf und Fuß: Design der Web-App (einfach.css), wie de/meine-saetze/. Schreibt auch den Sitemap-Eintrag. Idempotent.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -26,7 +26,7 @@ const sections = hub.groups.map(g => {
   return `        <section class="hub-group" aria-labelledby="g-${g.id}">
           <h2 id="g-${g.id}">${esc(g.title)}</h2>
           <ul class="hub-list">
-${pages.map(({p, v, says}) => `            <li><a href="${p}"><strong>${esc(v.label)}</strong><span>„${esc(says.replace(/^[„"]|[“"]$/g, ''))}“</span></a></li>`).join('\n')}
+${pages.map(({p, v, says}) => `            <li><a href="${p}"><span class="hub-t"><strong>${esc(v.label)}</strong><span class="hub-s">„${esc(says.replace(/^[„"]|[“"]$/g, ''))}“</span></span></a></li>`).join('\n')}
           </ul>
         </section>`;
 }).filter(Boolean).join('\n');
@@ -34,54 +34,101 @@ const list = {'@context': 'https://schema.org', '@type': 'CollectionPage', '@id'
   isPartOf: {'@type': 'WebSite', name: 'Demenz Coach', url: `${origin}/de/`},
   mainEntity: {'@type': 'ItemList', numberOfItems: byPath.size, itemListElement: hub.groups.flatMap(g => Object.entries(hub.pages).filter(([, v]) => v.group === g.id)).map(([p, v], n) => ({'@type': 'ListItem', position: n + 1, url: origin + p, name: v.label}))}};
 
-let html = read('de/ratgeber/index.html');
-const head = html.slice(0, html.indexOf('<link rel="sitemap"'));
-const keepHead = html.slice(html.indexOf('<link rel="sitemap"'), html.indexOf('<script type="application/ld+json">'));
-let top = head
-  .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(description)}">`)
-  .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(title)}">`)
-  .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(description)}">`)
-  .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${url}">`)
-  .replace(/<meta name="twitter:title" content="[^"]*">/, `<meta name="twitter:title" content="${esc(title)}">`)
-  .replace(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${esc(description)}">`)
-  .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)} | Demenz Coach</title>`)
-  .replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${url}">`)
-  .replace(/\s*<link rel="alternate" hreflang="de" href="[^"]*">\s*<link rel="alternate" hreflang="en" href="[^"]*">\s*<link rel="alternate" hreflang="x-default" href="[^"]*">/,
-    `\n  <link rel="alternate" hreflang="de" href="${url}">\n  <link rel="alternate" hreflang="x-default" href="${url}">`);
+// Design der Web-App (einfach.css, e-header, e-footer) wie /de/ und die Situations-Seiten (Daniel 8. Dez: „das ist doch nicht unser Design“).
+const fontScript = read('de/meine-saetze/index.html').match(/<script>\(function\(\)\{var d=document\.documentElement[\s\S]*?<\/script>/)[0];
+const ogImage = `${origin}/assets/og-de.webp`;
 const style = `  <style>
-    .hub-intro{max-width:640px;margin:0 auto}
-    .hub-groups{max-width:640px;margin:0 auto;padding:0 16px 32px}
-    .hub-group h2{font-size:1.35rem;margin:32px 0 12px}
-    .hub-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-    .hub-list a{display:block;padding:14px 16px;border:1px solid #e3e1ea;border-radius:14px;background:#fff;color:inherit;text-decoration:none;font-size:1.08rem;line-height:1.4}
-    .hub-list a:hover,.hub-list a:focus-visible{border-color:#6b5bd6}
-    .hub-list strong{display:block;font-weight:650}
-    .hub-list span{display:block;color:#5b5868;font-size:.98rem}
+    body.einfach .hub-main{padding-top:24px;padding-bottom:40px}
+    body.einfach .hub-main h1{font-size:var(--e-title);line-height:1.2;margin:8px 0 12px;color:var(--e-text)}
+    body.einfach .hub-intro{font-size:var(--e-size);color:var(--e-muted);line-height:1.5;margin:0 0 8px}
+    body.einfach .hub-main ul{list-style:none;margin:0;padding:0}
+    body.einfach .hub-main li{margin:0;padding:0}
+    body.einfach .hub-main a{text-decoration:none}
+    body.einfach .hub-jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+    body.einfach .hub-jump a{display:inline-block;padding:8px 14px;border-radius:999px;background:var(--e-lav);color:var(--e-lav-text);font-size:var(--e-small);font-weight:600;line-height:1.2}
+    body.einfach .hub-group h2{font-size:1.375rem;line-height:1.3;margin:32px 0 12px;color:var(--e-text);scroll-margin-top:80px}
+    body.einfach .hub-list{display:grid;gap:10px}
+    body.einfach .hub-list a{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--e-line);border-radius:var(--e-radius);background:var(--e-card);color:var(--e-text);line-height:1.4}
+    body.einfach .hub-list a::after{content:"›";margin-left:auto;font-size:1.5rem;line-height:1;color:var(--e-purple)}
+    body.einfach .hub-list a:hover,body.einfach .hub-list a:focus-visible{border-color:var(--e-purple)}
+    body.einfach .hub-t{display:block;min-width:0}
+    body.einfach .hub-t strong{display:block;font-weight:650;font-size:var(--e-size)}
+    body.einfach .hub-s{display:block;color:var(--e-muted);font-size:var(--e-small);margin-top:2px}
+    body.einfach .hub-cta{margin:36px 0 0;padding:20px;border-radius:var(--e-radius);background:var(--e-lav);color:var(--e-lav-text)}
+    body.einfach .hub-cta p{margin:0 0 12px;font-size:var(--e-size)}
+    body.einfach .hub-cta a{display:inline-block;padding:12px 20px;border-radius:999px;background:var(--e-purple);color:#fff;font-weight:650}
+    body.einfach .hub-safety{margin:24px 0 0;color:var(--e-muted);font-size:var(--e-small)}
   </style>
 `;
-const bodyStart = html.indexOf('<body');
-const headerEnd = html.indexOf('<main');
-const footerStart = html.indexOf('<footer');
-let header = html.slice(bodyStart, headerEnd)
-  .replace(/data-page-slug="[^"]*"/, 'data-page-slug="demenz-situationen"')
-  .replace(' aria-current="page"', '');
-const main = `<main id="main" class="content-main">
-    <section class="content-hero">
-      <div class="container content-narrow hub-intro">
-        <h1>Was sage ich, wenn …? Alle Situationen</h1>
-        <p>Hier findest du ${byPath.size} Momente aus dem Alltag mit Demenz. Tippe auf den Satz, den du gerade hörst. Du bekommst ruhige Sätze zum Sagen und kleine nächste Schritte.</p>
-      </div>
-    </section>
-    <section class="section">
-      <div class="hub-groups">
+const jump = hub.groups.filter(g => Object.values(hub.pages).some(v => v.group === g.id))
+  .map(g => `<li><a href="#g-${g.id}">${esc(g.short || g.title)}</a></li>`).join('');
+const out = `<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(title)} | Demenz Coach</title>
+  <meta name="description" content="${esc(description)}">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#f6f5f2">
+  <link rel="canonical" href="${url}">
+  <link rel="alternate" hreflang="de" href="${url}">
+  <link rel="alternate" hreflang="x-default" href="${url}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Demenz Coach">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:url" content="${url}">
+  <meta property="og:image" content="${ogImage}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${esc(title)}">
+  <meta name="twitter:description" content="${esc(description)}">
+  <meta name="twitter:image" content="${ogImage}">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/translator.css">
+  <link rel="stylesheet" href="/einfach.css">
+  <link rel="stylesheet" href="/de/homepage.css">
+  ${fontScript}
+  <script type="application/ld+json">${JSON.stringify(list)}</script>
+${style}</head>
+<body class="einfach homepage-v2 hub-page" data-page-slug="demenz-situationen">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="e-header">
+    <div class="e-wrap">
+      <a class="e-brand" href="/de/" aria-label="Demenz Coach App Startseite"><img src="/assets/lovable-logo.jpg" width="40" height="40" alt=""><span>Demenz Coach App</span></a>
+      <nav aria-label="Hauptnavigation"><button type="button" class="e-font-toggle" data-font-toggle aria-pressed="false" aria-label="Schrift größer" title="Schrift größer">Schrift größer</button><a href="/de/">Zur Alltagshilfe</a></nav>
+    </div>
+  </header>
+  <main id="main" class="e-wrap hub-main">
+    <h1>Was sage ich, wenn …?</h1>
+    <p class="hub-intro">${byPath.size} Momente aus dem Alltag mit Demenz. Tippe auf den Satz, den du gerade hörst. Du bekommst ruhige Sätze zum Sagen und kleine nächste Schritte.</p>
 ${sections}
-        <aside class="safety-note"><strong>Kein Ersatz für medizinische Beratung oder örtliche Notfallhilfe.</strong></aside>
-      </div>
-    </section>
+    <aside class="hub-cta"><p>Dein Satz ist nicht dabei? Schreib ihn in deinen Worten. Du bekommst passende Antworten.</p><a href="/de/">Eigene Situation beschreiben</a></aside>
+    <p class="hub-safety">Kein Medizinprodukt. Bei Gefahr: Notruf 112.</p>
   </main>
-
-  `;
-const out = top + keepHead + `<script type="application/ld+json">${JSON.stringify(list)}</script>\n` + style + '</head>\n' + header + main + html.slice(footerStart);
+  <footer class="e-footer">
+    <div class="e-wrap">
+      <nav aria-label="Weitere Seiten">
+        <a href="/de/demenz-situationen/">Alle Situationen</a>
+        <a href="/de/ratgeber/">Ratgeber</a>
+        <a href="/de/weihnachten-mit-demenz/">Weihnachten mit Demenz</a>
+        <a href="/impressum.html">Impressum</a>
+        <a href="/abo/kuendigen.html">Verträge hier kündigen</a>
+        <a href="/datenschutz.html">Datenschutz</a>
+        <a href="/nutzungsbedingungen.html">Nutzungsbedingungen</a>
+      </nav>
+      <p>Allgemeine Hinweise ohne Gewähr, kein Ersatz für ärztlichen Rat. Kein Medizinprodukt. Bei Gefahr: Notruf 112.</p>
+    </div>
+  </footer>
+  <script>window.demenzCoachSiteLocale={"menuOpen":"Menü öffnen","menuClose":"Menü schließen","privacyURL":"/datenschutz.html"};</script>
+  <script src="/lovable-home.js?v=20261108a"></script>
+</body>
+</html>
+`;
 fs.writeFileSync(path.join(root, 'de/demenz-situationen/index.html'), out);
 
 // Sitemap

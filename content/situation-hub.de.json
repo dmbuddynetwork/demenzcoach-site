@@ -2,59 +2,73 @@
  "groups": [
   {
    "id": "konflikte",
-   "title": "Streit, Vorwürfe und Abwehr"
+   "title": "Streit, Vorwürfe und Abwehr",
+   "short": "Streit"
   },
   {
    "id": "gespraeche",
-   "title": "Gespräche und Erinnern"
+   "title": "Gespräche und Erinnern",
+   "short": "Gespräche"
   },
   {
    "id": "gefuehle",
-   "title": "Angst, Trauer und Einsamkeit"
+   "title": "Angst, Trauer und Einsamkeit",
+   "short": "Angst und Trauer"
   },
   {
    "id": "unruhe",
-   "title": "Unruhe und Bewegungsdrang"
+   "title": "Unruhe und Bewegungsdrang",
+   "short": "Unruhe"
   },
   {
    "id": "essen",
-   "title": "Essen und Trinken"
+   "title": "Essen und Trinken",
+   "short": "Essen"
   },
   {
    "id": "wohnung",
-   "title": "Zuhause und Wohnung"
+   "title": "Zuhause und Wohnung",
+   "short": "Zuhause"
   },
   {
    "id": "unterwegs",
-   "title": "Unterwegs und Ausflüge"
+   "title": "Unterwegs und Ausflüge",
+   "short": "Unterwegs"
   },
   {
    "id": "heim",
-   "title": "Pflegeheim und Kurzzeitpflege"
+   "title": "Pflegeheim und Kurzzeitpflege",
+   "short": "Pflegeheim"
   },
   {
    "id": "besuch",
-   "title": "Besuch"
+   "title": "Besuch",
+   "short": "Besuch"
   },
   {
    "id": "familie",
-   "title": "Familie und Verstorbene"
+   "title": "Familie und Verstorbene",
+   "short": "Familie"
   },
   {
    "id": "feiertage",
-   "title": "Feste und Feiertage"
+   "title": "Feste und Feiertage",
+   "short": "Feste"
   },
   {
    "id": "beschaeftigung",
-   "title": "Beschäftigung, Musik und Spiele"
+   "title": "Beschäftigung, Musik und Spiele",
+   "short": "Beschäftigung"
   },
   {
    "id": "geld",
-   "title": "Geld"
+   "title": "Geld",
+   "short": "Geld"
   },
   {
    "id": "pflegealltag",
-   "title": "Pflege im Alltag"
+   "title": "Pflege im Alltag",
+   "short": "Pflege"
   }
  ],
  "pages": {
