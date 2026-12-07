@@ -32,3 +32,10 @@ body.einfach.sp-sales .e-brand img { border-radius: 10px; }
 /* Sicherheitshinweis mit festen Hilfenummern der Marke. */
 body.einfach.sp-sales .safety-note p { margin: 0 0 8px; }
 body.einfach.sp-sales .safety-note p:last-child { margin-bottom: 0; }
+
+/* Demo-Handys: Höhe kommt aus dem Inhalt (core/spinoff/verkauf.js). Die Zeile bleibt zusammen,
+   damit neben dem kurzen Text kein breiter leerer Streifen steht (Daniel, 7. Dez: „zu viel freier Platz“). */
+body.einfach.sp-sales .hs-steps { gap: 36px; }
+@media (min-width: 761px) {
+  body.einfach.sp-sales .hs-steps li { grid-template-columns: minmax(0, 320px) minmax(0, 420px); justify-content: center; gap: 56px; }
+}

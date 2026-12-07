@@ -130,6 +130,18 @@ function mount(s) {
       }
     };
     finalState();
+    // Höhe an den Inhalt anpassen: sonst steht unter kurzen Schritten viel leerer Platz (Daniel, 7. Dez).
+    // Gemessen wird der Endzustand, also der höchste Stand; beim Tippen wächst der Inhalt nie darüber hinaus.
+    requestAnimationFrame(() => {
+      const top = screen.getBoundingClientRect().top;
+      const last = screen.lastElementChild;
+      if (!last || !phone.clientWidth) return;
+      const used = last.getBoundingClientRect().bottom - top + parseFloat(getComputedStyle(screen).paddingBottom);
+      phone.style.aspectRatio = 'auto';
+      phone.style.height = 'auto';
+      screen.style.height = 'auto';
+      screen.style.minHeight = `${Math.round(Math.max(used, phone.clientWidth * 1.25))}px`;
+    });
     demoRuns.push({ phone, start: () => { const run = { stop: false }; loop(run); return run; } });
     return phone;
   };
