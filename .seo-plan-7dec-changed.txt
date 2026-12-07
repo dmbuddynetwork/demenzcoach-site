@@ -1,6 +1,0 @@
-de/demenz-uebersetzer/da-ist-jemand-im-zimmer.html
-de/demenz-uebersetzer/hilfe-hilfe-rufen.html
-de/demenz-uebersetzer/ich-bleibe-heute-im-bett.html
-de/demenz-uebersetzer/ich-will-nicht-ins-bett.html
-de/demenz-uebersetzer/lass-mich-in-ruhe.html
-de/demenz-uebersetzer/wer-sind-sie.html
