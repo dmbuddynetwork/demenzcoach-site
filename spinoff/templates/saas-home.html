@@ -123,6 +123,26 @@
     .final{text-align:center;background:var(--primary);color:#fff;border-radius:28px;padding:48px 24px;margin:0 20px}
     .final p{color:#dcd8ff}
     .final .btn{background:#fff;color:var(--primary)}
+    /* Rechner */
+    .calc{background:#fff;border:2px solid var(--primary);border-radius:24px;padding:26px;max-width:860px;margin:24px auto 0}
+    .calc label{display:block;font-weight:700;margin:18px 0 6px}
+    .calc label:first-of-type{margin-top:0}
+    .calc output{color:var(--primary);font-weight:800}
+    .calc input[type=range]{width:100%;accent-color:var(--primary);height:34px}
+    .calc .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9em),1fr));gap:14px;margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+    .calc .res div small{display:block;color:var(--muted);font-size:13px}
+    .calc .res div b{font-size:26px;line-height:1.1}
+    .calc .res .big b{color:var(--primary);font-size:34px}
+    /* Vergleich */
+    .cmp{overflow-x:auto;margin-top:22px}
+    .cmp table{border-collapse:collapse;width:100%;min-width:560px;background:#fff;border-radius:16px;overflow:hidden}
+    .cmp th,.cmp td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);font-size:16px}
+    .cmp th{font-size:14px;color:var(--muted);font-weight:600}
+    .cmp tr.us td{background:#f4f2ff;font-weight:700}
+    /* Garantie und Training */
+    .promise{display:grid;gap:18px;margin-top:22px}
+    .promise .card{display:flex;gap:16px;align-items:flex-start}
+    .promise .mark{flex:none;width:46px;height:46px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:800}
     footer{padding:40px 20px;text-align:center;font-size:14px;color:var(--muted)}
     footer nav{display:flex;gap:18px;justify-content:center;margin-bottom:10px}
     @media (max-width:520px){.hero .ctas .btn{width:100%}.logo{font-size:18px}}
@@ -132,6 +152,7 @@
       .demo-box{grid-template-columns:.9fr 1.1fr;align-items:start}
       .tpl{grid-template-columns:1fr 1fr}
       .mocks{grid-template-columns:1.1fr .9fr}
+      .promise{grid-template-columns:1fr 1fr}
     }
   </style>
 </head>
@@ -151,8 +172,9 @@
         <div class="ctas">
           <a class="btn" href="#gruender" data-cta="hero">Gründer-Platz sichern</a>
           <a class="btn ghost" href="#demo">Demo ansehen</a>
+          <a class="btn ghost" href="#rechner" data-cta="hero-rechner">Was verdiene ich?</a>
         </div>
-        <p class="fine">14 Tage kostenlos. Danach 99 € im Monat. Monatlich kündbar.</p>
+        <p class="fine">14 Tage kostenlos. Danach ab 99 € im Monat. Monatlich kündbar. 30 Tage Geld zurück.</p>
       </div>
       <div class="phone" aria-hidden="true">
         <div class="screen">
@@ -165,6 +187,17 @@
           <div class="chips"><span>{{demo1.q}}</span><span>{{demo2.q}}</span></div>
         </div>
       </div>
+    </div>
+  </section>
+
+
+  <section class="alt-bg" style="background:#fff;border-top:1px solid var(--line)">
+    <div class="wrap narrow">
+      <span class="eyebrow">Was sich geändert hat</span>
+      <h2>Deine Kundinnen fragen nachts, nicht im Termin</h2>
+      <p class="lead">Menschen warten nicht mehr bis zum nächsten Termin. Sie fragen sofort, wenn das Problem da ist. Um 23 Uhr. Am Sonntag. Vor dem schwierigen Gespräch.</p>
+      <p class="lead">Wer dann keine Antwort von dir bekommt, fragt eine allgemeine KI. Die kennt deine Methode nicht. Deine Zeit ist der Engpass, nicht dein Wissen.</p>
+      <p class="lead"><a href="#training" data-cta="problem-training">Kostenloses Training ansehen: wie deine KI das übernimmt</a></p>
     </div>
   </section>
 
@@ -216,6 +249,26 @@
     </div>
   </section>
 
+
+  <section style="background:#fff;border-top:1px solid var(--line)">
+    <div class="wrap">
+      <h2>Wie lieferst du heute Ergebnisse?</h2>
+      <p class="lead narrow">Jede Form hat eine Grenze. Die KI hat eine andere.</p>
+      <div class="cmp">
+        <table>
+          <thead><tr><th>Form</th><th>Preis</th><th>Wie viele gleichzeitig</th><th>Deine Zeit</th><th>Da, wenn es passiert</th></tr></thead>
+          <tbody>
+            <tr><td>Einzel-Coaching</td><td>hoch</td><td>10 bis 30 im Monat</td><td>jede Stunde kostet dich eine Stunde</td><td>nein, nur im Termin</td></tr>
+            <tr><td>Gruppen-Programm</td><td>mittel</td><td>20 bis 100</td><td>feste Termine, viel Vorbereitung</td><td>nein, nur im Call</td></tr>
+            <tr><td>Online-Kurs</td><td>niedrig</td><td>unbegrenzt</td><td>einmal bauen, dann wenig</td><td>nein, und die meisten beenden ihn nie</td></tr>
+            <tr class="us"><td>Deine KI</td><td>mittel, monatlich</td><td>unbegrenzt</td><td>einmal einrichten</td><td>ja, rund um die Uhr</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Die KI ersetzt dein Coaching nicht. Sie füllt die Lücke zwischen den Terminen.</p>
+    </div>
+  </section>
+
   <section style="padding-top:0">
     <div class="wrap">
       <h2>Dein Studio und deine Übersicht</h2>
@@ -251,6 +304,44 @@
     </div>
   </section>
 
+
+  <section style="background:#fff;border-top:1px solid var(--line)">
+    <div class="wrap">
+      <span class="eyebrow">Unser eigener Fall</span>
+      <h2>Wir bauen das nicht nur. Wir betreiben es selbst.</h2>
+      <p class="lead narrow">Die Demenz Coach App ist unsere eigene Marke. Deborah begleitet dort Angehörige von Menschen mit Demenz. Die KI gibt Sätze für schwierige Momente, rund um die Uhr. Dieselbe Technik steckt in deinem Zwilling.</p>
+      <div class="grid3" style="margin-top:22px">
+        <div class="card"><h3>Echte Antworten</h3><p>Die vier Beispiele oben sind unverändert aus unserer laufenden App. Nichts davon ist für diese Seite geschrieben.</p></div>
+        <div class="card"><h3>Geprüfte Qualität</h3><p>Jede Änderung muss 150 echte Fälle bestehen, bewertet von einer zweiten KI und von uns. Erst dann geht sie live.</p></div>
+        <div class="card"><h3>Sichere Antworten</h3><p>Notfälle erkennt das System und verweist an Menschen. Keine Heilversprechen, keine medizinischen Ratschläge.</p></div>
+      </div>
+      <p class="note">Erste Runde: 20 Plätze. Fälle von Kundinnen gibt es noch nicht. Was wir zeigen, ist unsere eigene Arbeit: <a href="https://dementiacoachapp.com/de/" target="_blank" rel="noopener">dementiacoachapp.com</a></p>
+    </div>
+  </section>
+
+  <section id="rechner">
+    <div class="wrap">
+      <div class="narrow" style="text-align:center">
+        <span class="eyebrow">Rechner</span>
+        <h2>Was kann deine KI verdienen?</h2>
+        <p class="lead">Schieb die Regler auf deine Zahlen. Die Rechnung nutzt 7 % Kaufquote. So viele frühere Kundinnen kauften bei der tschechischen Trainerin Stáňa Stiborová ihren KI-Begleiter.</p>
+      </div>
+      <form class="calc" id="calc" novalidate>
+        <label for="c-kunden">Frühere zahlende Kundinnen: <output id="o-kunden">300</output></label>
+        <input type="range" id="c-kunden" min="20" max="3000" step="10" value="300">
+        <label for="c-preis">Dein Preis pro Monat und Kundin: <output id="o-preis">49 €</output></label>
+        <input type="range" id="c-preis" min="19" max="199" step="5" value="49">
+        <div class="res">
+          <div><small>Zahlende bei 7 %</small><b id="o-zahler">21</b></div>
+          <div><small>Umsatz im Jahr</small><b id="o-umsatz">12.348 €</b></div>
+          <div><small>KI-Kosten und Lizenz</small><b id="o-kosten">6.828 €</b></div>
+          <div class="big"><small>Bleibt dir im Jahr</small><b id="o-gewinn">5.520 €</b></div>
+        </div>
+        <p class="note" style="margin-top:14px">Schätzung, keine Zusage. Gerechnet mit 20 € KI-Kosten pro zahlender Kundin und Monat und der Lizenz Begleiter für 149 € im Monat.</p>
+      </form>
+    </div>
+  </section>
+
   <section id="gruender" style="background:#fff;border-top:1px solid var(--line)">
     <div class="wrap">
       <div class="narrow" style="text-align:center">
@@ -261,6 +352,10 @@
       <div class="offers">{{{offersHTML}}}</div>
       {{{reserveNoteHTML}}}
       <p class="wait">Lieber erst reden? <a href="{{{talkHref}}}" data-cta="gespraech">15 Minuten Demo vereinbaren</a></p>
+      <div class="promise" style="margin-top:34px;max-width:1000px;margin-inline:auto">
+        <div class="card"><div class="mark">↩</div><div><h3>30 Tage Geld zurück</h3><p>Deine KI überzeugt dich nicht? Schreib uns innerhalb von 30 Tagen nach dem Start. Du bekommst dein Geld zurück, ohne Begründung.</p></div></div>
+        <div class="card"><div class="mark">🔒</div><div><h3>Dein Wissen bleibt deins</h3><p>Wir trainieren keine fremden Modelle mit deinen Inhalten. Du kannst alles löschen lassen. Server in der EU.</p></div></div>
+      </div>
     </div>
   </section>
 
@@ -268,6 +363,17 @@
     <div class="wrap narrow">
       <h2>Häufige Fragen</h2>
       {{{faqHTML}}}
+    </div>
+  </section>
+
+
+  <section id="training" style="background:#fff;border-top:1px solid var(--line)">
+    <div class="wrap narrow" style="text-align:center">
+      <span class="eyebrow">Kostenlos</span>
+      <h2>Training: 50 Minuten, wie deine KI entsteht</h2>
+      <p class="lead">Wir zeigen live, wie aus Kursen, Videos und Erstgesprächen eine KI wird. Danach rechnen wir gemeinsam deinen Fall durch. Keine Kosten, keine Karte.</p>
+      <a class="btn" href="{{{trainingHref}}}" data-cta="training">Platz im Training reservieren</a>
+      <p class="wait">Der Knopf öffnet eine E-Mail. Wir schicken dir den nächsten Termin.</p>
     </div>
   </section>
 
@@ -295,6 +401,25 @@
       count("tile","demo"+k);
     })});
   })();
+  
+    (function(){
+      var k=document.getElementById("c-kunden"),pr=document.getElementById("c-preis");
+      if(!k||!pr)return;
+      var f=function(n){return new Intl.NumberFormat("de-DE").format(Math.round(n))+" \u20ac";};
+      var done=false;
+      function calc(){
+        var kunden=+k.value,preis=+pr.value,zahler=Math.round(kunden*0.07);
+        var umsatz=zahler*preis*12,kosten=zahler*20*12+149*12;
+        document.getElementById("o-kunden").textContent=new Intl.NumberFormat("de-DE").format(kunden);
+        document.getElementById("o-preis").textContent=preis+" \u20ac";
+        document.getElementById("o-zahler").textContent=zahler;
+        document.getElementById("o-umsatz").textContent=f(umsatz);
+        document.getElementById("o-kosten").textContent=f(kosten);
+        document.getElementById("o-gewinn").textContent=f(Math.max(0,umsatz-kosten));
+        if(!done){done=true;count("tile","rechner");}
+      }
+      k.addEventListener("input",calc);pr.addEventListener("input",calc);calc();done=false;
+    })();
   </script>
 </body>
 </html>

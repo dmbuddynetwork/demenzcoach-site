@@ -202,6 +202,7 @@ export function saasHome(brand) {
     }),
     ctaHref: escapeHTML(founders || mail(`Gründer-Platz ${ctx.name}`)),
     talkHref: escapeHTML(mail(`Demo ${ctx.name}`)),
+    trainingHref: escapeHTML(mail(`Training ${ctx.name}`)),
     // Ohne Stripe-Link: ehrlich sagen, dass der Knopf nur reserviert.
     reserveNoteHTML: founders ? "" : `<p class="wait" style="margin-top:10px">Die Knöpfe öffnen eine E-Mail. Du reservierst nur, es wird noch nichts bezahlt. Wir melden uns persönlich bei dir.</p>`
   });
