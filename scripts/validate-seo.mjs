@@ -31,6 +31,8 @@ const walk = (directory, prefix = "") => {
     if (!prefix && entry.name === "weihnachten") continue;
     // abo/, start/, hilfe/ und intern/: Kassen-, Werbe- und Team-Seiten mit eigenen Regeln (noindex), keine SEO-Seiten.
     if (!prefix && (entry.name === "abo" || entry.name === "start" || entry.name === "hilfe" || entry.name === "intern")) continue;
+    // whatsapp/: Kaufseite für Debbys WhatsApp-Link (noindex, ausgeliefert auch unter /k/<Kennung>), keine SEO-Seite.
+    if (!prefix && entry.name === "whatsapp") continue;
     // Shared answer links: noindex shells without SEO content (token in the URL fragment).
     if ((prefix === "de" && entry.name === "geteilt.html") || (prefix === "en" && entry.name === "shared.html")) continue;
     const relative = path.posix.join(prefix, entry.name);
