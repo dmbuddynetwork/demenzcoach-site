@@ -1,4 +1,5 @@
-// Website-Chat mit Debby (/chat/, Daniel 7. Dez 2026). Der Server (/v1/translator-web/chat) antwortet wie der WhatsApp-Bot:
+// Website-Chat mit Debby (/chat/, Daniel 7. Dez 2026). Seite = /de/ mit allen Abschnitten, oben der Chat statt der Eingabe
+// (Daniel: „nicht 1:1 wie WhatsApp“, „in unsere Webseite eingebunden“, „alle Website-Elemente behalten“). Bau: scripts/build-chat-page.mjs. Der Server (/v1/translator-web/chat) antwortet wie der WhatsApp-Bot:
 // zwei kurze Nachrichten, am Ende eine offene Frage. Kontingent wie der Übersetzer: 1 Antwort ohne Konto, dann kostenloses
 // Konto (Anmelde-Karte im Chat), danach unbegrenzt mit der Angebotsseite als Layer (30 Min Pause, max. 3 am Tag, ki-freigabe.js).
 // Der Verlauf liegt nur in diesem Browser (24 Stunden, „Verlauf löschen“ im Menü oder „Löschen“ schreiben).
@@ -15,7 +16,7 @@
   const log = document.getElementById('log');
   const chat = document.getElementById('chat');
   const form = document.getElementById('form');
-  const field = document.getElementById('text');
+  const field = document.getElementById('chat-text');
   const send = document.getElementById('send');
   const status = document.getElementById('status');
   const statusIdle = status.textContent;
@@ -35,7 +36,6 @@
 
   // ---------- Darstellung ----------
   const time = (at) => new Date(at).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
-  const tickSVG = '<svg viewBox="0 0 18 11" width="17" height="11" aria-hidden="true"><path d="M1 6l3 3 6-7M7 9l1 1 8-9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   // Telefonnummern und Links in Debbys Text antippbar machen (nur Text, nie fremdes HTML).
   const richText = (node, text) => {
     const pattern = /(https?:\/\/[^\s)]+[^\s).,!?])|(\b(?:112|116 ?117|0800[ \d]{6,12}\d|0\d{2,4}[ /]?\d{5,9})\b)/gu;
@@ -52,21 +52,20 @@
     node.append(document.createTextNode(text.slice(last)));
   };
   const scrollDown = () => requestAnimationFrame(() => { chat.scrollTop = chat.scrollHeight; });
-  const lastBubble = () => [...log.querySelectorAll('.wa-msg')].pop();
+  const lastBubble = () => [...log.querySelectorAll('.cb-msg')].pop();
   function bubble(message) {
-    const { from, text, at = Date.now(), read = false, notice = false, failed = false } = message;
+    const { from, text, at = Date.now(), notice = false, failed = false } = message;
     const node = document.createElement('div');
     const previous = lastBubble();
     const first = !previous || !previous.classList.contains(from) || previous.nextElementSibling;
-    node.className = `wa-msg ${from}${first ? ' first' : ''}${notice ? ' notice' : ''}${failed ? ' failed' : ''}${message.gate ? ' gate' : ''}`;
-    if (from === 'in' && first) { const label = document.createElement('span'); label.className = 'wa-label'; label.textContent = 'Debby · KI'; node.append(label); }
+    node.className = `cb-msg ${from}${first ? ' first' : ''}${notice ? ' notice' : ''}${failed ? ' failed' : ''}${message.gate ? ' gate' : ''}`;
+    if (from === 'in' && first) { const label = document.createElement('span'); label.className = 'cb-label'; label.textContent = 'Debby · KI'; node.append(label); }
     const body = document.createElement('span');
-    body.className = 'wa-text';
+    body.className = 'cb-text';
     richText(body, String(text));
     const meta = document.createElement('span');
-    meta.className = 'wa-meta';
+    meta.className = 'cb-meta';
     meta.textContent = time(at);
-    if (from === 'out') { const ticks = document.createElement('span'); ticks.className = `wa-ticks${read ? ' read' : ''}`; ticks.innerHTML = tickSVG; meta.append(ticks); }
     node.append(body, meta);
     log.append(node);
     scrollDown();
@@ -83,19 +82,18 @@
     status.textContent = on ? 'schreibt …' : statusIdle;
     if (on && !typingNode) {
       typingNode = document.createElement('div');
-      typingNode.className = 'wa-typing';
+      typingNode.className = 'cb-typing';
       typingNode.setAttribute('aria-label', 'Debby schreibt');
       typingNode.innerHTML = '<i></i><i></i><i></i>';
       log.append(typingNode); scrollDown();
     } else if (!on && typingNode) { typingNode.remove(); typingNode = null; }
   };
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-  const readTicks = () => { for (const ticks of log.querySelectorAll('.wa-msg.out .wa-ticks:not(.read)')) ticks.classList.add('read'); for (const item of state.messages) if (item.from === 'out') item.read = true; save(); };
   function card(node) {
     if (!node) return;
-    for (const old of log.querySelectorAll('.wa-card')) old.remove();
+    for (const old of log.querySelectorAll('.cb-card')) old.remove();
     const holder = document.createElement('div');
-    holder.className = 'wa-card';
+    holder.className = 'cb-card';
     holder.append(node);
     log.append(holder); scrollDown();
   }
@@ -141,7 +139,6 @@
       if (result && context) result = freigabe()?.bindAccessResult?.(result, context) || result;
     } catch { result = null; }
     typing(false);
-    readTicks();
     try {
       if (!result || !Array.isArray(result.messages)) throw new Error('unavailable');
       if (result.kind === 'access') {
@@ -160,7 +157,7 @@
       }
       if (result.kind === 'safety') {
         const call = document.createElement('a');
-        call.className = 'wa-cta'; call.href = 'tel:112'; call.textContent = '📞 112 anrufen';
+        call.className = 'cb-cta'; call.href = 'tel:112'; call.textContent = '📞 112 anrufen';
         log.append(call); scrollDown();
       }
       if (result.action === 'clear') { clearAll(); setTimeout(() => location.reload(), 1200); return; }
@@ -179,9 +176,9 @@
       }
     } catch {
       outNode.classList.add('failed');
-      const meta = outNode.querySelector('.wa-meta'); if (meta) meta.textContent = 'Nicht gesendet';
+      const meta = outNode.querySelector('.cb-meta'); if (meta) meta.textContent = 'Nicht gesendet';
       const retry = document.createElement('button');
-      retry.type = 'button'; retry.className = 'wa-retry'; retry.textContent = 'Nochmal senden';
+      retry.type = 'button'; retry.className = 'cb-retry'; retry.textContent = 'Nochmal senden';
       retry.addEventListener('click', () => { retry.remove(); outNode.classList.remove('failed'); if (meta) meta.textContent = time(Date.now()); if (!busy) ask(text, { retryNode: outNode }); });
       outNode.append(retry);
       addMessage({ from: 'in', text: 'Gerade klappt die Antwort leider nicht. Tippe bei deiner Nachricht auf „Nochmal senden“.' }, { store: false });
@@ -214,6 +211,21 @@
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeMenu(); });
   document.getElementById('clear').addEventListener('click', () => { closeMenu(); clearAll(); location.reload(); });
 
+  // Kacheln der Seite (Will nach Hause …): statt der Übersetzer-Antwort geht der Satz als Nachricht in den Chat.
+  let tileSays = {};
+  try { tileSays = JSON.parse(document.getElementById('chat-tiles')?.textContent || '{}'); } catch { tileSays = {}; }
+  document.addEventListener('click', (event) => {
+    const tile = event.target.closest?.('[data-translator-key]');
+    const says = tile && tileSays[tile.dataset.translatorKey];
+    if (!says || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    document.getElementById('chat-box')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    zaehler.once('chat_tile'); track('chat_tile', { tile: tile.dataset.translatorKey.slice(0, 30) });
+    if (!busy) ask(`„${says}“ Was sage ich da?`);
+  }, true);
+  // „Mit deiner Situation ausprobieren“ und andere Knöpfe der Seite führen zum Chat.
+  window.DemenzChat = { focus() { document.getElementById('chat-box')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => field.focus({ preventScroll: true }), 450); } };
+
   // ---------- Start ----------
   const restored = load();
   if (restored) {
@@ -223,7 +235,7 @@
     addMessage({ from: 'in', text: welcome });
   }
   // Beispiele im leeren Feld wie auf /de/ (eingabe-beispiele.js), nur solange noch nichts geschrieben wurde.
-  const attachExamples = () => window.DcBeispiele?.attach?.(field, { prefix: 'z. B. ', maxChars: innerWidth < 480 ? 30 : 46 });
+  const attachExamples = () => window.DcBeispiele?.attach?.(field, { prefix: innerWidth < 480 ? '' : 'z. B. ', maxChars: innerWidth < 480 ? 24 : 46 });
   if (!state.messages.some((item) => item.from === 'out')) { if (window.DcBeispiele) attachExamples(); else window.addEventListener('load', attachExamples, { once: true }); }
   zaehler.once('chat_view'); track('chat_view', { restored: restored ? 1 : 0 });
   freigabe()?.warm?.();
@@ -234,9 +246,9 @@
     zaehler.once('chat_konto');
     // Der Anmelde-Hinweis verschwindet, die wartende Nachricht wird ohne neue Sprechblase noch einmal gesendet.
     state.messages = state.messages.filter((item) => !item.gate); save();
-    for (const node of log.querySelectorAll('.wa-card, .wa-msg.gate')) node.remove();
-    const outs = [...log.querySelectorAll('.wa-msg.out')];
-    const same = outs.reverse().find((node) => node.querySelector('.wa-text')?.textContent === text);
+    for (const node of log.querySelectorAll('.cb-card, .cb-msg.gate')) node.remove();
+    const outs = [...log.querySelectorAll('.cb-msg.out')];
+    const same = outs.reverse().find((node) => node.querySelector('.cb-text')?.textContent === text);
     ask(text, { retryNode: same || null });
   };
   window.addEventListener('demenz-auth-changed', () => setTimeout(async () => {
@@ -244,5 +256,4 @@
   }, 300));
   if (state.pending) freigabe()?.refresh?.().then((access) => { if (access?.verified || access?.paid) resendPending(); }).catch(() => {});
   scrollDown();
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches) field.focus({ preventScroll: true });
 })();
