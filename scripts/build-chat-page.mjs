@@ -43,7 +43,7 @@ between('  <script type="application/ld+json">', "</script>\n", "", "ld+json");
 // Startseiten-Weiche: hier immer die Verkaufsseite (Arm b) und Seite „chat“ (Zähler chat_*, Kasse-Quelle chat_<src>).
 replaceOnce(/  <!-- A\/B-Test Startseite[\s\S]*?<\/script>\n/, `  <script>(function(){/* /chat/: immer die Verkaufsseite (de/verkauf.js) unter dem Chat. Quelle und Kampagne merken, wie auf /de/. */var d=document.documentElement,u=new URLSearchParams(location.search);d.dataset.homeArm="b";d.dataset.homePage="chat";d.dataset.homeSrc=(u.get("src")||u.get("utm_source")||"").slice(0,40);d.dataset.homeCampaign=(u.get("utm_campaign")||u.get("k")||"").slice(0,80);d.dataset.homeAd=(u.get("utm_content")||u.get("a")||"").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,60);d.classList.add("home-b");})();</script>\n`, "Startseiten-Weiche");
 replaceOnce(/  <script>\/\* Schloss-Test[^\n]*\n/, "", "Schloss-Test");
-replaceOnce("</head>", '  <link rel="preconnect" href="https://europe-west1-dementica-df17b.cloudfunctions.net" crossorigin>\n  <link rel="stylesheet" href="/chat/chat.css?v=20261207i">\n</head>', "head end");
+replaceOnce("</head>", '  <link rel="preconnect" href="https://europe-west1-dementica-df17b.cloudfunctions.net" crossorigin>\n  <link rel="stylesheet" href="/chat/chat.css?v=20261207j">\n</head>', "head end");
 replaceOnce('data-page-slug="home-de"', 'data-page-slug="chat-de" data-chat-page data-return-path="/chat/"', "body");
 
 // ---------- Oben: Chat statt Übersetzer-Eingabe ----------
@@ -55,7 +55,7 @@ const chatBox = `<div class="home-intro">
         <section class="cb-box" id="chat-box" aria-labelledby="chat-title">
           <header class="cb-head">
             <button class="cb-close" id="chat-close" type="button" aria-label="Zurück zur Seite" hidden><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <img class="cb-avatar" src="/assets/lovable-logo.jpg" width="48" height="48" alt="">
+            <img class="cb-avatar" src="/assets/debby/debby-rund-192.webp" width="48" height="48" alt="Debby">
             <div class="cb-who">
               <p class="cb-name" id="chat-title">Debby</p>
               <p class="cb-status" id="status" aria-live="polite">KI vom Demenz Coach</p>
