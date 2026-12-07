@@ -1582,6 +1582,1071 @@
         "tipps": "/de/demenz-uebersetzer/ich-muss-die-tuer-abschliessen/tipps/"
       },
       "selectionPath": "/de/demenz-uebersetzer/ich-muss-die-tuer-abschliessen/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "aggressiv",
+      "topicId": "situation-geh-weg-sonst-schubs-ich-dich",
+      "path": "/de/demenz-uebersetzer/geh-weg-sonst-schubs-ich-dich.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/geh-weg-sonst-schubs-ich-dich.html",
+        "verstehen": "/de/demenz-uebersetzer/geh-weg-sonst-schubs-ich-dich/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/geh-weg-sonst-schubs-ich-dich/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/geh-weg-sonst-schubs-ich-dich/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "kaputtgemacht",
+      "topicId": "situation-du-hast-das-absichtlich-kaputt-gemacht",
+      "path": "/de/demenz-uebersetzer/du-hast-das-absichtlich-kaputt-gemacht.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/du-hast-das-absichtlich-kaputt-gemacht.html",
+        "verstehen": "/de/demenz-uebersetzer/du-hast-das-absichtlich-kaputt-gemacht/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/du-hast-das-absichtlich-kaputt-gemacht/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/du-hast-das-absichtlich-kaputt-gemacht/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "schimpfen",
+      "topicId": "situation-hier-macht-keiner-etwas-richtig",
+      "path": "/de/demenz-uebersetzer/hier-macht-keiner-etwas-richtig.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/hier-macht-keiner-etwas-richtig.html",
+        "verstehen": "/de/demenz-uebersetzer/hier-macht-keiner-etwas-richtig/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/hier-macht-keiner-etwas-richtig/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/hier-macht-keiner-etwas-richtig/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "verschenken",
+      "topicId": "situation-das-geld-moechte-ich-dir-schenken",
+      "path": "/de/demenz-uebersetzer/das-geld-moechte-ich-dir-schenken.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/das-geld-moechte-ich-dir-schenken.html",
+        "verstehen": "/de/demenz-uebersetzer/das-geld-moechte-ich-dir-schenken/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/das-geld-moechte-ich-dir-schenken/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/das-geld-moechte-ich-dir-schenken/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "geldzaehlen",
+      "topicId": "situation-ist-das-genug-fuer-die-broetchen",
+      "path": "/de/demenz-uebersetzer/ist-das-genug-fuer-die-broetchen.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/ist-das-genug-fuer-die-broetchen.html",
+        "verstehen": "/de/demenz-uebersetzer/ist-das-genug-fuer-die-broetchen/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/ist-das-genug-fuer-die-broetchen/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/ist-das-genug-fuer-die-broetchen/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "verstecken",
+      "topicId": "situation-da-ist-es-sicher",
+      "path": "/de/demenz-uebersetzer/da-ist-es-sicher.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/da-ist-es-sicher.html",
+        "verstehen": "/de/demenz-uebersetzer/da-ist-es-sicher/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/da-ist-es-sicher/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/da-ist-es-sicher/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "umraeumen",
+      "topicId": "situation-das-raeume-ich-hierhin",
+      "path": "/de/demenz-uebersetzer/das-raeume-ich-hierhin.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/das-raeume-ich-hierhin.html",
+        "verstehen": "/de/demenz-uebersetzer/das-raeume-ich-hierhin/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/das-raeume-ich-hierhin/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/das-raeume-ich-hierhin/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "horten",
+      "topicId": "situation-das-kann-ich-noch-gebrauchen",
+      "path": "/de/demenz-uebersetzer/das-kann-ich-noch-gebrauchen.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/das-kann-ich-noch-gebrauchen.html",
+        "verstehen": "/de/demenz-uebersetzer/das-kann-ich-noch-gebrauchen/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/das-kann-ich-noch-gebrauchen/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/das-kann-ich-noch-gebrauchen/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "schluessel",
+      "topicId": "situation-wo-ist-mein-schluessel",
+      "path": "/de/demenz-uebersetzer/wo-ist-mein-schluessel.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/wo-ist-mein-schluessel.html",
+        "verstehen": "/de/demenz-uebersetzer/wo-ist-mein-schluessel/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/wo-ist-mein-schluessel/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/wo-ist-mein-schluessel/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "kofferpacken",
+      "topicId": "situation-ich-muss-noch-packen",
+      "path": "/de/demenz-uebersetzer/ich-muss-noch-packen.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/ich-muss-noch-packen.html",
+        "verstehen": "/de/demenz-uebersetzer/ich-muss-noch-packen/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/ich-muss-noch-packen/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/ich-muss-noch-packen/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "alleinwohnen",
+      "topicId": "situation-ich-komme-hier-allein-gut-zurecht",
+      "path": "/de/demenz-uebersetzer/ich-komme-hier-allein-gut-zurecht.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/ich-komme-hier-allein-gut-zurecht.html",
+        "verstehen": "/de/demenz-uebersetzer/ich-komme-hier-allein-gut-zurecht/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/ich-komme-hier-allein-gut-zurecht/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/ich-komme-hier-allein-gut-zurecht/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "umzug",
+      "topicId": "situation-noch-nicht-fertig-mit-auspacken",
+      "path": "/de/demenz-uebersetzer/noch-nicht-fertig-mit-auspacken.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/noch-nicht-fertig-mit-auspacken.html",
+        "verstehen": "/de/demenz-uebersetzer/noch-nicht-fertig-mit-auspacken/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/noch-nicht-fertig-mit-auspacken/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/noch-nicht-fertig-mit-auspacken/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "zurueckbringen",
+      "topicId": "situation-ich-will-noch-nicht-zurueck",
+      "path": "/de/demenz-uebersetzer/ich-will-noch-nicht-zurueck.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/ich-will-noch-nicht-zurueck.html",
+        "verstehen": "/de/demenz-uebersetzer/ich-will-noch-nicht-zurueck/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/ich-will-noch-nicht-zurueck/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/ich-will-noch-nicht-zurueck/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "heimbesuch",
+      "topicId": "situation-musst-du-schon-gehen",
+      "path": "/de/demenz-uebersetzer/musst-du-schon-gehen.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/musst-du-schon-gehen.html",
+        "verstehen": "/de/demenz-uebersetzer/musst-du-schon-gehen/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/musst-du-schon-gehen/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/musst-du-schon-gehen/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "duzen",
+      "topicId": "situation-warum-sagen-alle-du-zu-mir",
+      "path": "/de/demenz-uebersetzer/warum-sagen-alle-du-zu-mir.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/warum-sagen-alle-du-zu-mir.html",
+        "verstehen": "/de/demenz-uebersetzer/warum-sagen-alle-du-zu-mir/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/warum-sagen-alle-du-zu-mir/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/warum-sagen-alle-du-zu-mir/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "kurzzeitpflege",
+      "topicId": "situation-nicht-fuer-zwei-wochen-hin",
+      "path": "/de/demenz-uebersetzer/nicht-fuer-zwei-wochen-hin.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/nicht-fuer-zwei-wochen-hin.html",
+        "verstehen": "/de/demenz-uebersetzer/nicht-fuer-zwei-wochen-hin/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/nicht-fuer-zwei-wochen-hin/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/nicht-fuer-zwei-wochen-hin/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "wochentag",
+      "topicId": "situation-was-fuer-ein-tag",
+      "path": "/de/demenz-uebersetzer/was-fuer-ein-tag.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/was-fuer-ein-tag.html",
+        "verstehen": "/de/demenz-uebersetzer/was-fuer-ein-tag/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/was-fuer-ein-tag/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/was-fuer-ein-tag/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "hochzeit",
+      "topicId": "situation-hab-ich-von-meiner-hochzeit-erzaehlt",
+      "path": "/de/demenz-uebersetzer/hab-ich-von-meiner-hochzeit-erzaehlt.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/hab-ich-von-meiner-hochzeit-erzaehlt.html",
+        "verstehen": "/de/demenz-uebersetzer/hab-ich-von-meiner-hochzeit-erzaehlt/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/hab-ich-von-meiner-hochzeit-erzaehlt/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/hab-ich-von-meiner-hochzeit-erzaehlt/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "dauerreden",
+      "topicId": "situation-noch-nicht-fertig-mit-erzaehlen",
+      "path": "/de/demenz-uebersetzer/noch-nicht-fertig-mit-erzaehlen.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/noch-nicht-fertig-mit-erzaehlen.html",
+        "verstehen": "/de/demenz-uebersetzer/noch-nicht-fertig-mit-erzaehlen/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/noch-nicht-fertig-mit-erzaehlen/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/noch-nicht-fertig-mit-erzaehlen/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "fotoalbum",
+      "topicId": "situation-ist-das-mein-hochzeitsfoto",
+      "path": "/de/demenz-uebersetzer/ist-das-mein-hochzeitsfoto.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/ist-das-mein-hochzeitsfoto.html",
+        "verstehen": "/de/demenz-uebersetzer/ist-das-mein-hochzeitsfoto/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/ist-das-mein-hochzeitsfoto/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/ist-das-mein-hochzeitsfoto/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "vergangenheit",
+      "topicId": "situation-wenn-ich-gross-bin-schneiderin",
+      "path": "/de/demenz-uebersetzer/wenn-ich-gross-bin-schneiderin.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/wenn-ich-gross-bin-schneiderin.html",
+        "verstehen": "/de/demenz-uebersetzer/wenn-ich-gross-bin-schneiderin/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/wenn-ich-gross-bin-schneiderin/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/wenn-ich-gross-bin-schneiderin/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "namevergessen",
+      "topicId": "situation-mir-faellt-dein-name-nicht-ein",
+      "path": "/de/demenz-uebersetzer/mir-faellt-dein-name-nicht-ein.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/mir-faellt-dein-name-nicht-ein.html",
+        "verstehen": "/de/demenz-uebersetzer/mir-faellt-dein-name-nicht-ein/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/mir-faellt-dein-name-nicht-ein/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/mir-faellt-dein-name-nicht-ein/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "verwechselt",
+      "topicId": "situation-ach-du-bist-es-karl",
+      "path": "/de/demenz-uebersetzer/ach-du-bist-es-karl.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/ach-du-bist-es-karl.html",
+        "verstehen": "/de/demenz-uebersetzer/ach-du-bist-es-karl/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/ach-du-bist-es-karl/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/ach-du-bist-es-karl/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "wortsuche",
+      "topicId": "situation-ich-suche-gerade-das-wort",
+      "path": "/de/demenz-uebersetzer/ich-suche-gerade-das-wort.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/ich-suche-gerade-das-wort.html",
+        "verstehen": "/de/demenz-uebersetzer/ich-suche-gerade-das-wort/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/ich-suche-gerade-das-wort/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/ich-suche-gerade-das-wort/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "wirr",
+      "topicId": "situation-mit-dem-anderen-da",
+      "path": "/de/demenz-uebersetzer/mit-dem-anderen-da.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/mit-dem-anderen-da.html",
+        "verstehen": "/de/demenz-uebersetzer/mit-dem-anderen-da/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/mit-dem-anderen-da/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/mit-dem-anderen-da/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "selbstgespraech",
+      "topicId": "situation-ich-denke-nur-laut-nach",
+      "path": "/de/demenz-uebersetzer/ich-denke-nur-laut-nach.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/ich-denke-nur-laut-nach.html",
+        "verstehen": "/de/demenz-uebersetzer/ich-denke-nur-laut-nach/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/ich-denke-nur-laut-nach/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/ich-denke-nur-laut-nach/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "fluestern",
+      "topicId": "situation-ich-sage-es-dir-ganz-leise",
+      "path": "/de/demenz-uebersetzer/ich-sage-es-dir-ganz-leise.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/ich-sage-es-dir-ganz-leise.html",
+        "verstehen": "/de/demenz-uebersetzer/ich-sage-es-dir-ganz-leise/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/ich-sage-es-dir-ganz-leise/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/ich-sage-es-dir-ganz-leise/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "schweigen",
+      "topicId": "situation-bei-mir-sitzen-ohne-zu-reden",
+      "path": "/de/demenz-uebersetzer/bei-mir-sitzen-ohne-zu-reden.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/bei-mir-sitzen-ohne-zu-reden.html",
+        "verstehen": "/de/demenz-uebersetzer/bei-mir-sitzen-ohne-zu-reden/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/bei-mir-sitzen-ohne-zu-reden/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/bei-mir-sitzen-ohne-zu-reden/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "rueckzug",
+      "topicId": "situation-die-runde-ist-mir-zu-viel",
+      "path": "/de/demenz-uebersetzer/die-runde-ist-mir-zu-viel.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/die-runde-ist-mir-zu-viel.html",
+        "verstehen": "/de/demenz-uebersetzer/die-runde-ist-mir-zu-viel/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/die-runde-ist-mir-zu-viel/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/die-runde-ist-mir-zu-viel/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "angsthaben",
+      "topicId": "situation-ich-habe-angst",
+      "path": "/de/demenz-uebersetzer/ich-habe-angst.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/ich-habe-angst.html",
+        "verstehen": "/de/demenz-uebersetzer/ich-habe-angst/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/ich-habe-angst/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/ich-habe-angst/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "summen",
+      "topicId": "situation-ich-summe-doch-nur",
+      "path": "/de/demenz-uebersetzer/ich-summe-doch-nur.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/ich-summe-doch-nur.html",
+        "verstehen": "/de/demenz-uebersetzer/ich-summe-doch-nur/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/ich-summe-doch-nur/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/ich-summe-doch-nur/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "klopfen",
+      "topicId": "situation-ich-klopfe-doch-nur",
+      "path": "/de/demenz-uebersetzer/ich-klopfe-doch-nur.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/ich-klopfe-doch-nur.html",
+        "verstehen": "/de/demenz-uebersetzer/ich-klopfe-doch-nur/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/ich-klopfe-doch-nur/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/ich-klopfe-doch-nur/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "nesteln",
+      "topicId": "situation-an-dem-knopf-ziehen",
+      "path": "/de/demenz-uebersetzer/an-dem-knopf-ziehen.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/an-dem-knopf-ziehen.html",
+        "verstehen": "/de/demenz-uebersetzer/an-dem-knopf-ziehen/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/an-dem-knopf-ziehen/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/an-dem-knopf-ziehen/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "umherlaufen",
+      "topicId": "situation-ich-gehe-ein-paar-schritte",
+      "path": "/de/demenz-uebersetzer/ich-gehe-ein-paar-schritte.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/ich-gehe-ein-paar-schritte.html",
+        "verstehen": "/de/demenz-uebersetzer/ich-gehe-ein-paar-schritte/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/ich-gehe-ein-paar-schritte/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/ich-gehe-ein-paar-schritte/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "zaehlen",
+      "topicId": "situation-ich-zaehle-noch-mal-nach",
+      "path": "/de/demenz-uebersetzer/ich-zaehle-noch-mal-nach.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/ich-zaehle-noch-mal-nach.html",
+        "verstehen": "/de/demenz-uebersetzer/ich-zaehle-noch-mal-nach/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/ich-zaehle-noch-mal-nach/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/ich-zaehle-noch-mal-nach/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "lachen",
+      "topicId": "situation-ich-muss-gerade-lachen",
+      "path": "/de/demenz-uebersetzer/ich-muss-gerade-lachen.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/ich-muss-gerade-lachen.html",
+        "verstehen": "/de/demenz-uebersetzer/ich-muss-gerade-lachen/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/ich-muss-gerade-lachen/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/ich-muss-gerade-lachen/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "spiegel",
+      "topicId": "situation-wer-ist-da-im-spiegel",
+      "path": "/de/demenz-uebersetzer/wer-ist-da-im-spiegel.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/wer-ist-da-im-spiegel.html",
+        "verstehen": "/de/demenz-uebersetzer/wer-ist-da-im-spiegel/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/wer-ist-da-im-spiegel/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/wer-ist-da-im-spiegel/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "kleidungwahl",
+      "topicId": "situation-das-ziehe-ich-heute-an",
+      "path": "/de/demenz-uebersetzer/das-ziehe-ich-heute-an.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/das-ziehe-ich-heute-an.html",
+        "verstehen": "/de/demenz-uebersetzer/das-ziehe-ich-heute-an/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/das-ziehe-ich-heute-an/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/das-ziehe-ich-heute-an/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "anziehen",
+      "topicId": "situation-wo-kommt-der-arm-rein",
+      "path": "/de/demenz-uebersetzer/wo-kommt-der-arm-rein.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/wo-kommt-der-arm-rein.html",
+        "verstehen": "/de/demenz-uebersetzer/wo-kommt-der-arm-rein/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/wo-kommt-der-arm-rein/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/wo-kommt-der-arm-rein/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "haareschneiden",
+      "topicId": "situation-meine-haare-bleiben-so",
+      "path": "/de/demenz-uebersetzer/meine-haare-bleiben-so.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/meine-haare-bleiben-so.html",
+        "verstehen": "/de/demenz-uebersetzer/meine-haare-bleiben-so/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/meine-haare-bleiben-so/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/meine-haare-bleiben-so/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "suesses",
+      "topicId": "situation-noch-ein-stueck-schokolade",
+      "path": "/de/demenz-uebersetzer/noch-ein-stueck-schokolade.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/noch-ein-stueck-schokolade.html",
+        "verstehen": "/de/demenz-uebersetzer/noch-ein-stueck-schokolade/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/noch-ein-stueck-schokolade/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/noch-ein-stueck-schokolade/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "nachschlag",
+      "topicId": "situation-ich-haette-gern-noch-eine-portion",
+      "path": "/de/demenz-uebersetzer/ich-haette-gern-noch-eine-portion.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/ich-haette-gern-noch-eine-portion.html",
+        "verstehen": "/de/demenz-uebersetzer/ich-haette-gern-noch-eine-portion/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/ich-haette-gern-noch-eine-portion/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/ich-haette-gern-noch-eine-portion/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "schmecktnicht",
+      "topicId": "situation-das-schmeckt-mir-heute-nicht",
+      "path": "/de/demenz-uebersetzer/das-schmeckt-mir-heute-nicht.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/das-schmeckt-mir-heute-nicht.html",
+        "verstehen": "/de/demenz-uebersetzer/das-schmeckt-mir-heute-nicht/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/das-schmeckt-mir-heute-nicht/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/das-schmeckt-mir-heute-nicht/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "besteck",
+      "topicId": "situation-mit-der-gabel-geht-das-nicht",
+      "path": "/de/demenz-uebersetzer/mit-der-gabel-geht-das-nicht.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/mit-der-gabel-geht-das-nicht.html",
+        "verstehen": "/de/demenz-uebersetzer/mit-der-gabel-geht-das-nicht/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/mit-der-gabel-geht-das-nicht/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/mit-der-gabel-geht-das-nicht/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "kochschritte",
+      "topicId": "situation-was-kommt-zuerst-in-den-topf",
+      "path": "/de/demenz-uebersetzer/was-kommt-zuerst-in-den-topf.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/was-kommt-zuerst-in-den-topf.html",
+        "verstehen": "/de/demenz-uebersetzer/was-kommt-zuerst-in-den-topf/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/was-kommt-zuerst-in-den-topf/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/was-kommt-zuerst-in-den-topf/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "herd",
+      "topicId": "situation-der-herd-ist-doch-aus",
+      "path": "/de/demenz-uebersetzer/der-herd-ist-doch-aus.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/der-herd-ist-doch-aus.html",
+        "verstehen": "/de/demenz-uebersetzer/der-herd-ist-doch-aus/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/der-herd-ist-doch-aus/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/der-herd-ist-doch-aus/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "handy",
+      "topicId": "situation-wen-muss-ich-hier-antippen",
+      "path": "/de/demenz-uebersetzer/wen-muss-ich-hier-antippen.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/wen-muss-ich-hier-antippen.html",
+        "verstehen": "/de/demenz-uebersetzer/wen-muss-ich-hier-antippen/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/wen-muss-ich-hier-antippen/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/wen-muss-ich-hier-antippen/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "fernsehen",
+      "topicId": "situation-zu-schnell-im-fernsehen",
+      "path": "/de/demenz-uebersetzer/zu-schnell-im-fernsehen.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/zu-schnell-im-fernsehen.html",
+        "verstehen": "/de/demenz-uebersetzer/zu-schnell-im-fernsehen/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/zu-schnell-im-fernsehen/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/zu-schnell-im-fernsehen/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "mitsingen",
+      "topicId": "situation-ich-will-beim-lied-mitsingen",
+      "path": "/de/demenz-uebersetzer/ich-will-beim-lied-mitsingen.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/ich-will-beim-lied-mitsingen.html",
+        "verstehen": "/de/demenz-uebersetzer/ich-will-beim-lied-mitsingen/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/ich-will-beim-lied-mitsingen/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/ich-will-beim-lied-mitsingen/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "musik",
+      "topicId": "situation-spiel-das-lied-bitte-noch-mal",
+      "path": "/de/demenz-uebersetzer/spiel-das-lied-bitte-noch-mal.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/spiel-das-lied-bitte-noch-mal.html",
+        "verstehen": "/de/demenz-uebersetzer/spiel-das-lied-bitte-noch-mal/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/spiel-das-lied-bitte-noch-mal/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/spiel-das-lied-bitte-noch-mal/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "malen",
+      "topicId": "situation-was-soll-ich-denn-malen",
+      "path": "/de/demenz-uebersetzer/was-soll-ich-denn-malen.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/was-soll-ich-denn-malen.html",
+        "verstehen": "/de/demenz-uebersetzer/was-soll-ich-denn-malen/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/was-soll-ich-denn-malen/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/was-soll-ich-denn-malen/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "puzzle",
+      "topicId": "situation-das-teil-passt-doch-hierhin",
+      "path": "/de/demenz-uebersetzer/das-teil-passt-doch-hierhin.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/das-teil-passt-doch-hierhin.html",
+        "verstehen": "/de/demenz-uebersetzer/das-teil-passt-doch-hierhin/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/das-teil-passt-doch-hierhin/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/das-teil-passt-doch-hierhin/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "quiz",
+      "topicId": "situation-ist-das-jetzt-ein-test",
+      "path": "/de/demenz-uebersetzer/ist-das-jetzt-ein-test.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/ist-das-jetzt-ein-test.html",
+        "verstehen": "/de/demenz-uebersetzer/ist-das-jetzt-ein-test/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/ist-das-jetzt-ein-test/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/ist-das-jetzt-ein-test/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "spielrunde",
+      "topicId": "situation-ich-war-doch-dran",
+      "path": "/de/demenz-uebersetzer/ich-war-doch-dran.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/ich-war-doch-dran.html",
+        "verstehen": "/de/demenz-uebersetzer/ich-war-doch-dran/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/ich-war-doch-dran/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/ich-war-doch-dran/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "vorlesen",
+      "topicId": "situation-kannst-du-mir-das-vorlesen",
+      "path": "/de/demenz-uebersetzer/kannst-du-mir-das-vorlesen.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/kannst-du-mir-das-vorlesen.html",
+        "verstehen": "/de/demenz-uebersetzer/kannst-du-mir-das-vorlesen/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/kannst-du-mir-das-vorlesen/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/kannst-du-mir-das-vorlesen/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "puppe",
+      "topicId": "situation-kann-ich-die-puppe-halten",
+      "path": "/de/demenz-uebersetzer/kann-ich-die-puppe-halten.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/kann-ich-die-puppe-halten.html",
+        "verstehen": "/de/demenz-uebersetzer/kann-ich-die-puppe-halten/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/kann-ich-die-puppe-halten/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/kann-ich-die-puppe-halten/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "kuscheltier",
+      "topicId": "situation-darf-die-katze-bei-mir-bleiben",
+      "path": "/de/demenz-uebersetzer/darf-die-katze-bei-mir-bleiben.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/darf-die-katze-bei-mir-bleiben.html",
+        "verstehen": "/de/demenz-uebersetzer/darf-die-katze-bei-mir-bleiben/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/darf-die-katze-bei-mir-bleiben/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/darf-die-katze-bei-mir-bleiben/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "garten",
+      "topicId": "situation-die-blumen-brauchen-wasser",
+      "path": "/de/demenz-uebersetzer/die-blumen-brauchen-wasser.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/die-blumen-brauchen-wasser.html",
+        "verstehen": "/de/demenz-uebersetzer/die-blumen-brauchen-wasser/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/die-blumen-brauchen-wasser/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/die-blumen-brauchen-wasser/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "herbst",
+      "topicId": "situation-die-kastanien-nehmen-wir-mit",
+      "path": "/de/demenz-uebersetzer/die-kastanien-nehmen-wir-mit.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/die-kastanien-nehmen-wir-mit.html",
+        "verstehen": "/de/demenz-uebersetzer/die-kastanien-nehmen-wir-mit/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/die-kastanien-nehmen-wir-mit/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/die-kastanien-nehmen-wir-mit/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "weihnachtsbaum",
+      "topicId": "situation-die-kugel-soll-ganz-nach-oben",
+      "path": "/de/demenz-uebersetzer/die-kugel-soll-ganz-nach-oben.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/die-kugel-soll-ganz-nach-oben.html",
+        "verstehen": "/de/demenz-uebersetzer/die-kugel-soll-ganz-nach-oben/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/die-kugel-soll-ganz-nach-oben/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/die-kugel-soll-ganz-nach-oben/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "ostern",
+      "topicId": "situation-welche-farbe-soll-das-osterei-haben",
+      "path": "/de/demenz-uebersetzer/welche-farbe-soll-das-osterei-haben.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/welche-farbe-soll-das-osterei-haben.html",
+        "verstehen": "/de/demenz-uebersetzer/welche-farbe-soll-das-osterei-haben/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/welche-farbe-soll-das-osterei-haben/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/welche-farbe-soll-das-osterei-haben/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "geburtstag",
+      "topicId": "situation-wer-hat-hier-geburtstag",
+      "path": "/de/demenz-uebersetzer/wer-hat-hier-geburtstag.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/wer-hat-hier-geburtstag.html",
+        "verstehen": "/de/demenz-uebersetzer/wer-hat-hier-geburtstag/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/wer-hat-hier-geburtstag/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/wer-hat-hier-geburtstag/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "silvester",
+      "topicId": "situation-was-knallt-da-draussen-so",
+      "path": "/de/demenz-uebersetzer/was-knallt-da-draussen-so.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/was-knallt-da-draussen-so.html",
+        "verstehen": "/de/demenz-uebersetzer/was-knallt-da-draussen-so/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/was-knallt-da-draussen-so/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/was-knallt-da-draussen-so/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "urlaub",
+      "topicId": "situation-muss-ich-im-urlaub-woanders-uebernachten",
+      "path": "/de/demenz-uebersetzer/muss-ich-im-urlaub-woanders-uebernachten.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/muss-ich-im-urlaub-woanders-uebernachten.html",
+        "verstehen": "/de/demenz-uebersetzer/muss-ich-im-urlaub-woanders-uebernachten/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/muss-ich-im-urlaub-woanders-uebernachten/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/muss-ich-im-urlaub-woanders-uebernachten/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "fahrrad",
+      "topicId": "situation-fahren-wir-eine-runde-fahrrad",
+      "path": "/de/demenz-uebersetzer/fahren-wir-eine-runde-fahrrad.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/fahren-wir-eine-runde-fahrrad.html",
+        "verstehen": "/de/demenz-uebersetzer/fahren-wir-eine-runde-fahrrad/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/fahren-wir-eine-runde-fahrrad/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/fahren-wir-eine-runde-fahrrad/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "kirche",
+      "topicId": "situation-ich-moechte-heute-in-die-kirche",
+      "path": "/de/demenz-uebersetzer/ich-moechte-heute-in-die-kirche.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/ich-moechte-heute-in-die-kirche.html",
+        "verstehen": "/de/demenz-uebersetzer/ich-moechte-heute-in-die-kirche/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/ich-moechte-heute-in-die-kirche/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/ich-moechte-heute-in-die-kirche/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "nachbarklingeln",
+      "topicId": "situation-hast-du-mal-kurz-zeit",
+      "path": "/de/demenz-uebersetzer/hast-du-mal-kurz-zeit.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/hast-du-mal-kurz-zeit.html",
+        "verstehen": "/de/demenz-uebersetzer/hast-du-mal-kurz-zeit/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/hast-du-mal-kurz-zeit/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/hast-du-mal-kurz-zeit/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "polizei",
+      "topicId": "situation-ich-rufe-jetzt-die-polizei",
+      "path": "/de/demenz-uebersetzer/ich-rufe-jetzt-die-polizei.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/ich-rufe-jetzt-die-polizei.html",
+        "verstehen": "/de/demenz-uebersetzer/ich-rufe-jetzt-die-polizei/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/ich-rufe-jetzt-die-polizei/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/ich-rufe-jetzt-die-polizei/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "streitplatz",
+      "topicId": "situation-die-nimmt-mir-den-platz-weg",
+      "path": "/de/demenz-uebersetzer/die-nimmt-mir-den-platz-weg.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/die-nimmt-mir-den-platz-weg.html",
+        "verstehen": "/de/demenz-uebersetzer/die-nimmt-mir-den-platz-weg/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/die-nimmt-mir-den-platz-weg/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/die-nimmt-mir-den-platz-weg/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "alleinbleiben",
+      "topicId": "situation-was-mache-ich-bis-du-wiederkommst",
+      "path": "/de/demenz-uebersetzer/was-mache-ich-bis-du-wiederkommst.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/was-mache-ich-bis-du-wiederkommst.html",
+        "verstehen": "/de/demenz-uebersetzer/was-mache-ich-bis-du-wiederkommst/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/was-mache-ich-bis-du-wiederkommst/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/was-mache-ich-bis-du-wiederkommst/auswahl/"
+    },
+    {
+      "language": "de",
+      "key": "aufgabe",
+      "topicId": "situation-gib-mir-eine-richtige-aufgabe",
+      "path": "/de/demenz-uebersetzer/gib-mir-eine-richtige-aufgabe.html",
+      "alternatePath": "/en/dementia-translator/",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/gib-mir-eine-richtige-aufgabe.html",
+        "verstehen": "/de/demenz-uebersetzer/gib-mir-eine-richtige-aufgabe/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/gib-mir-eine-richtige-aufgabe/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/gib-mir-eine-richtige-aufgabe/auswahl/"
     }
   ],
   "excludedHashStates": [

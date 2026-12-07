@@ -43,7 +43,9 @@ for (const i of items) {
 
 // 1) Katalog in allen deutschen App-Seiten.
 const walk = dir => fs.readdirSync(path.join(root, dir), {withFileTypes: true}).flatMap(d => d.isDirectory() ? walk(path.join(dir, d.name)) : d.name.endsWith('.html') ? [path.join(dir, d.name)] : []);
-const dePages = walk('de').filter(rel => dataPattern.test(read(rel)));
+// Leichte Seiten aus scripts/build-situationen-mehr.mjs tragen nur ihren eigenen Eintrag und bleiben hier unberührt.
+const lightPaths = new Set(JSON.parse(fs.existsSync(path.join(root, 'content/situationen-mehr.de.json')) ? read('content/situationen-mehr.de.json') : '[]').map(i => path.join('de', 'demenz-uebersetzer', `${i.slug}.html`)));
+const dePages = walk('de').filter(rel => !lightPaths.has(rel) && dataPattern.test(read(rel)));
 let dataJSON = null;
 for (const rel of dePages) {
   const html = read(rel), data = JSON.parse(html.match(dataPattern)[2]);
@@ -131,7 +133,7 @@ manifest.routes = manifest.routes.filter(r => !keys.has(r.key) || r.language !==
 write('content/generator-route-manifest.json', JSON.stringify(manifest, null, 2) + '\n');
 const ready = JSON.parse(read('content/ready-situations.de.json'));
 const bindingsSources = ready[0].view.bindings.sources;
-for (const e of ready) e.view.bindings.dataHash = dataHash;
+for (const e of ready) if (!e.page?.lightData) e.view.bindings.dataHash = dataHash;
 const next = ready.filter(e => !keys.has(e.key)).concat(items.map(i => ({
   ...i.entry, sources: i.sources, reviewStatus: 'reviewed', reviewedOn: '2026-12-07',
   page: {topicId: i.topicId, path: pathOf(i), alternatePath, title: i.title, description: i.description, label: i.entry.says, sourceLabels: i.sourceLabels, germanOnly: true},

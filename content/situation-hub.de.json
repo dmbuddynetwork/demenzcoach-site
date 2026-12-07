@@ -1,0 +1,634 @@
+{
+ "groups": [
+  {
+   "id": "konflikte",
+   "title": "Streit, Vorwürfe und Abwehr"
+  },
+  {
+   "id": "gespraeche",
+   "title": "Gespräche und Erinnern"
+  },
+  {
+   "id": "gefuehle",
+   "title": "Angst, Trauer und Einsamkeit"
+  },
+  {
+   "id": "unruhe",
+   "title": "Unruhe und Bewegungsdrang"
+  },
+  {
+   "id": "essen",
+   "title": "Essen und Trinken"
+  },
+  {
+   "id": "wohnung",
+   "title": "Zuhause und Wohnung"
+  },
+  {
+   "id": "unterwegs",
+   "title": "Unterwegs und Ausflüge"
+  },
+  {
+   "id": "heim",
+   "title": "Pflegeheim und Kurzzeitpflege"
+  },
+  {
+   "id": "besuch",
+   "title": "Besuch"
+  },
+  {
+   "id": "familie",
+   "title": "Familie und Verstorbene"
+  },
+  {
+   "id": "feiertage",
+   "title": "Feste und Feiertage"
+  },
+  {
+   "id": "beschaeftigung",
+   "title": "Beschäftigung, Musik und Spiele"
+  },
+  {
+   "id": "geld",
+   "title": "Geld"
+  },
+  {
+   "id": "pflegealltag",
+   "title": "Pflege im Alltag"
+  }
+ ],
+ "pages": {
+  "/de/demenz-uebersetzer/wo-ist-meine-mutter.html": {
+   "group": "familie",
+   "label": "Sucht die verstorbene Mutter"
+  },
+  "/de/demenz-uebersetzer/ich-muss-zur-arbeit.html": {
+   "group": "beschaeftigung",
+   "label": "Will zur Arbeit"
+  },
+  "/de/demenz-uebersetzer/du-hast-mein-geld-gestohlen.html": {
+   "group": "geld",
+   "label": "Wirft mir Gelddiebstahl vor"
+  },
+  "/de/demenz-uebersetzer/wer-sind-sie.html": {
+   "group": "gespraeche",
+   "label": "Erkennt mich nicht"
+  },
+  "/de/demenz-uebersetzer/ich-habe-noch-nichts-gegessen.html": {
+   "group": "essen",
+   "label": "Vergisst die letzte Mahlzeit"
+  },
+  "/de/demenz-uebersetzer/ich-will-nicht-duschen.html": {
+   "group": "pflegealltag",
+   "label": "Will nicht duschen"
+  },
+  "/de/demenz-uebersetzer/lass-mich-in-ruhe.html": {
+   "group": "konflikte",
+   "label": "Will seine Ruhe"
+  },
+  "/de/demenz-uebersetzer/da-ist-jemand-im-zimmer.html": {
+   "group": "wohnung",
+   "label": "Sieht jemanden im Zimmer"
+  },
+  "/de/demenz-uebersetzer/ich-bin-doch-nicht-dement.html": {
+   "group": "gespraeche",
+   "label": "Bestreitet eigene Schwierigkeiten"
+  },
+  "/de/demenz-uebersetzer/ich-kann-gar-nichts-mehr.html": {
+   "group": "gefuehle",
+   "label": "Traut sich nichts zu"
+  },
+  "/de/demenz-uebersetzer/wann-gehen-wir.html": {
+   "group": "unterwegs",
+   "label": "Fragt ständig nach Aufbruch"
+  },
+  "/de/demenz-uebersetzer/ich-will-nicht-ins-heim.html": {
+   "group": "heim",
+   "label": "Will nicht ins Heim"
+  },
+  "/de/demenz-uebersetzer/hilfe-hilfe-rufen.html": {
+   "group": "unruhe",
+   "label": "Ruft ständig nach Hilfe"
+  },
+  "/de/demenz-uebersetzer/ich-will-auto-fahren.html": {
+   "group": "unterwegs",
+   "label": "Will selbst Auto fahren"
+  },
+  "/de/demenz-uebersetzer/ich-nehme-keine-tabletten.html": {
+   "group": "pflegealltag",
+   "label": "Lehnt Tabletten ab"
+  },
+  "/de/demenz-uebersetzer/du-luegst-mich-an.html": {
+   "group": "konflikte",
+   "label": "Wirft mir Lügen vor"
+  },
+  "/de/demenz-uebersetzer/ich-bin-hier-eingesperrt.html": {
+   "group": "wohnung",
+   "label": "Fühlt sich eingesperrt"
+  },
+  "/de/demenz-uebersetzer/ich-muss-aufstehen-nachts.html": {
+   "group": "unruhe",
+   "label": "Will nachts aufstehen"
+  },
+  "/de/demenz-uebersetzer/wo-sind-meine-kinder.html": {
+   "group": "familie",
+   "label": "Sucht die eigenen Kinder"
+  },
+  "/de/demenz-uebersetzer/mir-ist-langweilig.html": {
+   "group": "beschaeftigung",
+   "label": "Langweilt sich"
+  },
+  "/de/demenz-uebersetzer/wo-bin-ich.html": {
+   "group": "wohnung",
+   "label": "Erkennt die Wohnung nicht"
+  },
+  "/de/demenz-uebersetzer/das-essen-ist-vergiftet.html": {
+   "group": "essen",
+   "label": "Vermutet Gift im Essen"
+  },
+  "/de/demenz-uebersetzer/ich-will-nicht-ins-bett.html": {
+   "group": "pflegealltag",
+   "label": "Will nicht ins Bett"
+  },
+  "/de/demenz-uebersetzer/ich-muss-noch-einkaufen.html": {
+   "group": "unterwegs",
+   "label": "Will noch einkaufen"
+  },
+  "/de/demenz-uebersetzer/die-nachbarn-reden-ueber-mich.html": {
+   "group": "gefuehle",
+   "label": "Misstraut den Nachbarn"
+  },
+  "/de/demenz-uebersetzer/wo-ist-mein-hund.html": {
+   "group": "gefuehle",
+   "label": "Sucht den verstorbenen Hund"
+  },
+  "/de/demenz-uebersetzer/mir-ist-so-kalt.html": {
+   "group": "pflegealltag",
+   "label": "Sagt, dass es friert"
+  },
+  "/de/demenz-uebersetzer/wann-kommt-mein-sohn.html": {
+   "group": "besuch",
+   "label": "Wartet auf den Sohn"
+  },
+  "/de/demenz-uebersetzer/ich-muss-jemanden-anrufen.html": {
+   "group": "gespraeche",
+   "label": "Ruft ständig jemanden an"
+  },
+  "/de/demenz-uebersetzer/wo-ist-mein-mann.html": {
+   "group": "familie",
+   "label": "Sucht den verstorbenen Mann"
+  },
+  "/de/demenz-uebersetzer/lass-mich-nicht-allein.html": {
+   "group": "gefuehle",
+   "label": "Will nicht allein bleiben"
+  },
+  "/de/demenz-uebersetzer/ich-habe-schon-gegessen.html": {
+   "group": "essen",
+   "label": "Meint, schon gegessen zu haben"
+  },
+  "/de/demenz-uebersetzer/ich-muss-nicht-aufs-klo.html": {
+   "group": "pflegealltag",
+   "label": "Lehnt den Toilettengang ab"
+  },
+  "/de/demenz-uebersetzer/ich-ziehe-mich-nicht-um.html": {
+   "group": "pflegealltag",
+   "label": "Will sich nicht umziehen"
+  },
+  "/de/demenz-uebersetzer/ich-will-das-ausziehen.html": {
+   "group": "pflegealltag",
+   "label": "Zieht sich ständig aus"
+  },
+  "/de/demenz-uebersetzer/ich-bleibe-heute-im-bett.html": {
+   "group": "pflegealltag",
+   "label": "Bleibt morgens im Bett"
+  },
+  "/de/demenz-uebersetzer/es-wird-dunkel-ich-muss-los.html": {
+   "group": "unruhe",
+   "label": "Will abends noch los"
+  },
+  "/de/demenz-uebersetzer/du-hast-einen-anderen.html": {
+   "group": "konflikte",
+   "label": "Wirft mir Untreue vor"
+  },
+  "/de/demenz-uebersetzer/ich-bin-doch-kein-kind.html": {
+   "group": "konflikte",
+   "label": "Fühlt sich bevormundet"
+  },
+  "/de/demenz-uebersetzer/ich-gehe-nicht-in-die-tagespflege.html": {
+   "group": "pflegealltag",
+   "label": "Lehnt die Tagespflege ab"
+  },
+  "/de/ratgeber/demenz-nach-hause-was-sagen.html": {
+   "group": "wohnung",
+   "label": "Will nach Hause"
+  },
+  "/de/demenz-uebersetzer/ich-finde-die-toilette-nicht.html": {
+   "group": "wohnung",
+   "label": "Findet die Toilette nicht"
+  },
+  "/de/demenz-uebersetzer/das-kann-ich-allein.html": {
+   "group": "pflegealltag",
+   "label": "Will alles allein machen"
+  },
+  "/de/demenz-uebersetzer/du-bist-gemein.html": {
+   "group": "konflikte",
+   "label": "Nennt mich gemein"
+  },
+  "/de/demenz-uebersetzer/fass-mich-nicht-an.html": {
+   "group": "pflegealltag",
+   "label": "Wehrt Berührungen ab"
+  },
+  "/de/demenz-uebersetzer/ich-gehe-nicht-zum-arzt.html": {
+   "group": "pflegealltag",
+   "label": "Lehnt den Arztbesuch ab"
+  },
+  "/de/demenz-uebersetzer/ich-habe-keinen-hunger.html": {
+   "group": "essen",
+   "label": "Sagt, keinen Hunger zu haben"
+  },
+  "/de/demenz-uebersetzer/ich-habe-sie-angeschrien.html": {
+   "group": "konflikte",
+   "label": "Ich habe geschrien"
+  },
+  "/de/demenz-uebersetzer/ich-war-heute-in-der-stadt.html": {
+   "group": "gespraeche",
+   "label": "Erzählt von erfundenen Erlebnissen"
+  },
+  "/de/demenz-uebersetzer/ich-will-nichts-trinken.html": {
+   "group": "essen",
+   "label": "Will nichts trinken"
+  },
+  "/de/demenz-uebersetzer/meine-zaehne-sind-sauber.html": {
+   "group": "pflegealltag",
+   "label": "Will keine Zähne putzen"
+  },
+  "/de/demenz-uebersetzer/mir-geht-es-so-schlecht.html": {
+   "group": "gefuehle",
+   "label": "Klagt immer wieder"
+  },
+  "/de/demenz-uebersetzer/warum-meldest-du-dich-nie.html": {
+   "group": "familie",
+   "label": "Fühlt sich vergessen"
+  },
+  "/de/demenz-uebersetzer/wo-ist-meine-handtasche.html": {
+   "group": "wohnung",
+   "label": "Sucht die Handtasche"
+  },
+  "/de/demenz-uebersetzer/es-ist-doch-schon-morgen.html": {
+   "group": "unruhe",
+   "label": "Verwechselt Nacht und Morgen"
+  },
+  "/de/demenz-uebersetzer/ich-gehe-jetzt-spazieren.html": {
+   "group": "unterwegs",
+   "label": "Will allein spazieren gehen"
+  },
+  "/de/demenz-uebersetzer/ich-muss-noch-so-viel-erledigen.html": {
+   "group": "unruhe",
+   "label": "Will noch alles erledigen"
+  },
+  "/de/demenz-uebersetzer/ich-bin-so-traurig.html": {
+   "group": "gefuehle",
+   "label": "Weint häufig"
+  },
+  "/de/demenz-uebersetzer/ich-habe-nichts-gemacht.html": {
+   "group": "konflikte",
+   "label": "Streitet alles ab"
+  },
+  "/de/demenz-uebersetzer/ich-muss-noch-kochen.html": {
+   "group": "essen",
+   "label": "Will für Kinder kochen"
+  },
+  "/de/demenz-uebersetzer/du-bist-nicht-meine-tochter.html": {
+   "group": "familie",
+   "label": "Erkennt die Tochter nicht"
+  },
+  "/de/demenz-uebersetzer/ich-brauche-keinen-pflegedienst.html": {
+   "group": "pflegealltag",
+   "label": "Lehnt den Pflegedienst ab"
+  },
+  "/de/demenz-uebersetzer/ich-habe-keine-lust.html": {
+   "group": "beschaeftigung",
+   "label": "Will nichts unternehmen"
+  },
+  "/de/demenz-uebersetzer/ich-muss-zur-bank.html": {
+   "group": "geld",
+   "label": "Will Geld abheben"
+  },
+  "/de/demenz-uebersetzer/ich-habe-das-nie-gesagt.html": {
+   "group": "gespraeche",
+   "label": "Bestreitet die eigene Aussage"
+  },
+  "/de/demenz-uebersetzer/davon-weiss-ich-nichts.html": {
+   "group": "gespraeche",
+   "label": "Vergisst unsere Absprachen"
+  },
+  "/de/demenz-uebersetzer/was-machen-wir-heute.html": {
+   "group": "beschaeftigung",
+   "label": "Fragt ständig nach Tagesplänen"
+  },
+  "/de/demenz-uebersetzer/ich-gehe-nicht-mit.html": {
+   "group": "unterwegs",
+   "label": "Will nicht mitkommen"
+  },
+  "/de/demenz-uebersetzer/du-willst-mich-nur-loswerden.html": {
+   "group": "konflikte",
+   "label": "Fühlt sich abgeschoben"
+  },
+  "/de/demenz-uebersetzer/ich-habe-niemanden-mehr.html": {
+   "group": "gefuehle",
+   "label": "Fühlt sich einsam"
+  },
+  "/de/demenz-uebersetzer/ich-weiss-nicht-wie-das-geht.html": {
+   "group": "wohnung",
+   "label": "Kommt mit Geräten durcheinander"
+  },
+  "/de/demenz-uebersetzer/ich-muss-die-tuer-abschliessen.html": {
+   "group": "wohnung",
+   "label": "Kontrolliert ständig die Tür"
+  },
+  "/de/demenz-uebersetzer/geh-weg-sonst-schubs-ich-dich.html": {
+   "group": "konflikte",
+   "label": "Droht oder schlägt"
+  },
+  "/de/demenz-uebersetzer/du-hast-das-absichtlich-kaputt-gemacht.html": {
+   "group": "konflikte",
+   "label": "Wird zu Unrecht beschuldigt"
+  },
+  "/de/demenz-uebersetzer/hier-macht-keiner-etwas-richtig.html": {
+   "group": "konflikte",
+   "label": "Schimpft über Kleinigkeiten"
+  },
+  "/de/demenz-uebersetzer/das-geld-moechte-ich-dir-schenken.html": {
+   "group": "geld",
+   "label": "Verschenkt eigenes Geld"
+  },
+  "/de/demenz-uebersetzer/ist-das-genug-fuer-die-broetchen.html": {
+   "group": "geld",
+   "label": "Ist beim Bezahlen unsicher"
+  },
+  "/de/demenz-uebersetzer/da-ist-es-sicher.html": {
+   "group": "wohnung",
+   "label": "Versteckt immer wieder Sachen"
+  },
+  "/de/demenz-uebersetzer/das-raeume-ich-hierhin.html": {
+   "group": "wohnung",
+   "label": "Räumt ständig um"
+  },
+  "/de/demenz-uebersetzer/das-kann-ich-noch-gebrauchen.html": {
+   "group": "wohnung",
+   "label": "Sammelt und hortet"
+  },
+  "/de/demenz-uebersetzer/wo-ist-mein-schluessel.html": {
+   "group": "wohnung",
+   "label": "Verlegt ständig Schlüssel"
+  },
+  "/de/demenz-uebersetzer/ich-muss-noch-packen.html": {
+   "group": "unruhe",
+   "label": "Packt wieder den Koffer"
+  },
+  "/de/demenz-uebersetzer/ich-komme-hier-allein-gut-zurecht.html": {
+   "group": "wohnung",
+   "label": "Möchte allein wohnen"
+  },
+  "/de/demenz-uebersetzer/noch-nicht-fertig-mit-auspacken.html": {
+   "group": "wohnung",
+   "label": "Kommt nach Umzug an"
+  },
+  "/de/demenz-uebersetzer/ich-will-noch-nicht-zurueck.html": {
+   "group": "besuch",
+   "label": "Besuch zu Hause endet"
+  },
+  "/de/demenz-uebersetzer/musst-du-schon-gehen.html": {
+   "group": "besuch",
+   "label": "Abschied beim Heimbesuch"
+  },
+  "/de/demenz-uebersetzer/warum-sagen-alle-du-zu-mir.html": {
+   "group": "heim",
+   "label": "Möchte gesiezt werden"
+  },
+  "/de/demenz-uebersetzer/nicht-fuer-zwei-wochen-hin.html": {
+   "group": "heim",
+   "label": "Lehnt Kurzzeitpflege ab"
+  },
+  "/de/demenz-uebersetzer/was-fuer-ein-tag.html": {
+   "group": "gespraeche",
+   "label": "Verwechselt Tage und Uhrzeiten"
+  },
+  "/de/demenz-uebersetzer/hab-ich-von-meiner-hochzeit-erzaehlt.html": {
+   "group": "gespraeche",
+   "label": "Wiederholt dieselbe Geschichte"
+  },
+  "/de/demenz-uebersetzer/noch-nicht-fertig-mit-erzaehlen.html": {
+   "group": "gespraeche",
+   "label": "Redet fast pausenlos"
+  },
+  "/de/demenz-uebersetzer/ist-das-mein-hochzeitsfoto.html": {
+   "group": "gespraeche",
+   "label": "Schaut alte Fotos an"
+  },
+  "/de/demenz-uebersetzer/wenn-ich-gross-bin-schneiderin.html": {
+   "group": "gespraeche",
+   "label": "Lebt gedanklich früher"
+  },
+  "/de/demenz-uebersetzer/mir-faellt-dein-name-nicht-ein.html": {
+   "group": "familie",
+   "label": "Verwechselt vertraute Namen"
+  },
+  "/de/demenz-uebersetzer/ach-du-bist-es-karl.html": {
+   "group": "familie",
+   "label": "Hält mich für jemand anderen"
+  },
+  "/de/demenz-uebersetzer/ich-suche-gerade-das-wort.html": {
+   "group": "gespraeche",
+   "label": "Verwechselt beim Sprechen Wörter"
+  },
+  "/de/demenz-uebersetzer/mit-dem-anderen-da.html": {
+   "group": "gespraeche",
+   "label": "Erzählt schwer verständlich"
+  },
+  "/de/demenz-uebersetzer/ich-denke-nur-laut-nach.html": {
+   "group": "gespraeche",
+   "label": "Redet mit sich"
+  },
+  "/de/demenz-uebersetzer/ich-sage-es-dir-ganz-leise.html": {
+   "group": "gespraeche",
+   "label": "Spricht nur flüsternd"
+  },
+  "/de/demenz-uebersetzer/bei-mir-sitzen-ohne-zu-reden.html": {
+   "group": "gespraeche",
+   "label": "Sagt kaum noch etwas"
+  },
+  "/de/demenz-uebersetzer/die-runde-ist-mir-zu-viel.html": {
+   "group": "gefuehle",
+   "label": "Zieht sich zurück"
+  },
+  "/de/demenz-uebersetzer/ich-habe-angst.html": {
+   "group": "gefuehle",
+   "label": "Äußert plötzlich Angst"
+  },
+  "/de/demenz-uebersetzer/ich-summe-doch-nur.html": {
+   "group": "unruhe",
+   "label": "Summt, brummt oder pfeift"
+  },
+  "/de/demenz-uebersetzer/ich-klopfe-doch-nur.html": {
+   "group": "unruhe",
+   "label": "Klopft oder klatscht wiederholt"
+  },
+  "/de/demenz-uebersetzer/an-dem-knopf-ziehen.html": {
+   "group": "beschaeftigung",
+   "label": "Nestelt an Kleidung"
+  },
+  "/de/demenz-uebersetzer/ich-gehe-ein-paar-schritte.html": {
+   "group": "unruhe",
+   "label": "Läuft ständig hin und her"
+  },
+  "/de/demenz-uebersetzer/ich-zaehle-noch-mal-nach.html": {
+   "group": "unruhe",
+   "label": "Zählt Dinge wiederholt"
+  },
+  "/de/demenz-uebersetzer/ich-muss-gerade-lachen.html": {
+   "group": "gefuehle",
+   "label": "Lacht unvermittelt los"
+  },
+  "/de/demenz-uebersetzer/wer-ist-da-im-spiegel.html": {
+   "group": "wohnung",
+   "label": "Erkennt eigenes Spiegelbild nicht"
+  },
+  "/de/demenz-uebersetzer/das-ziehe-ich-heute-an.html": {
+   "group": "pflegealltag",
+   "label": "Wählt unpassende Kleidung"
+  },
+  "/de/demenz-uebersetzer/wo-kommt-der-arm-rein.html": {
+   "group": "pflegealltag",
+   "label": "Kommt beim Anziehen durcheinander"
+  },
+  "/de/demenz-uebersetzer/meine-haare-bleiben-so.html": {
+   "group": "pflegealltag",
+   "label": "Lehnt Haarschnitt ab"
+  },
+  "/de/demenz-uebersetzer/noch-ein-stueck-schokolade.html": {
+   "group": "essen",
+   "label": "Greift vor allem zu Süßem"
+  },
+  "/de/demenz-uebersetzer/ich-haette-gern-noch-eine-portion.html": {
+   "group": "essen",
+   "label": "Bittet ständig um Nachschlag"
+  },
+  "/de/demenz-uebersetzer/das-schmeckt-mir-heute-nicht.html": {
+   "group": "essen",
+   "label": "Mag das Essen nicht"
+  },
+  "/de/demenz-uebersetzer/mit-der-gabel-geht-das-nicht.html": {
+   "group": "essen",
+   "label": "Kommt mit Besteck nicht zurecht"
+  },
+  "/de/demenz-uebersetzer/was-kommt-zuerst-in-den-topf.html": {
+   "group": "essen",
+   "label": "Vergisst Schritte beim Kochen"
+  },
+  "/de/demenz-uebersetzer/der-herd-ist-doch-aus.html": {
+   "group": "wohnung",
+   "label": "Lässt den Herd an"
+  },
+  "/de/demenz-uebersetzer/wen-muss-ich-hier-antippen.html": {
+   "group": "gespraeche",
+   "label": "Kommt beim Anrufen nicht weiter"
+  },
+  "/de/demenz-uebersetzer/zu-schnell-im-fernsehen.html": {
+   "group": "beschaeftigung",
+   "label": "Fernsehen wird zu viel"
+  },
+  "/de/demenz-uebersetzer/ich-will-beim-lied-mitsingen.html": {
+   "group": "beschaeftigung",
+   "label": "Singt gern oder laut"
+  },
+  "/de/demenz-uebersetzer/spiel-das-lied-bitte-noch-mal.html": {
+   "group": "beschaeftigung",
+   "label": "Möchte vertraute Musik hören"
+  },
+  "/de/demenz-uebersetzer/was-soll-ich-denn-malen.html": {
+   "group": "beschaeftigung",
+   "label": "Sucht ein Malmotiv"
+  },
+  "/de/demenz-uebersetzer/das-teil-passt-doch-hierhin.html": {
+   "group": "beschaeftigung",
+   "label": "Stockt beim Puzzeln"
+  },
+  "/de/demenz-uebersetzer/ist-das-jetzt-ein-test.html": {
+   "group": "beschaeftigung",
+   "label": "Quiz fühlt sich prüfend an"
+  },
+  "/de/demenz-uebersetzer/ich-war-doch-dran.html": {
+   "group": "beschaeftigung",
+   "label": "Verliert beim Spielen den Faden"
+  },
+  "/de/demenz-uebersetzer/kannst-du-mir-das-vorlesen.html": {
+   "group": "beschaeftigung",
+   "label": "Kommt beim Lesen nicht weiter"
+  },
+  "/de/demenz-uebersetzer/kann-ich-die-puppe-halten.html": {
+   "group": "beschaeftigung",
+   "label": "Möchte eine Puppe halten"
+  },
+  "/de/demenz-uebersetzer/darf-die-katze-bei-mir-bleiben.html": {
+   "group": "beschaeftigung",
+   "label": "Hält ein Kuscheltier"
+  },
+  "/de/demenz-uebersetzer/die-blumen-brauchen-wasser.html": {
+   "group": "beschaeftigung",
+   "label": "Möchte im Garten helfen"
+  },
+  "/de/demenz-uebersetzer/die-kastanien-nehmen-wir-mit.html": {
+   "group": "beschaeftigung",
+   "label": "Bastelt mit Herbstmaterial"
+  },
+  "/de/demenz-uebersetzer/die-kugel-soll-ganz-nach-oben.html": {
+   "group": "feiertage",
+   "label": "Möchte Weihnachten mitgestalten"
+  },
+  "/de/demenz-uebersetzer/welche-farbe-soll-das-osterei-haben.html": {
+   "group": "feiertage",
+   "label": "Möchte Ostern mitgestalten"
+  },
+  "/de/demenz-uebersetzer/wer-hat-hier-geburtstag.html": {
+   "group": "feiertage",
+   "label": "Feiert einen Geburtstag"
+  },
+  "/de/demenz-uebersetzer/was-knallt-da-draussen-so.html": {
+   "group": "feiertage",
+   "label": "Erschrickt an Silvester"
+  },
+  "/de/demenz-uebersetzer/muss-ich-im-urlaub-woanders-uebernachten.html": {
+   "group": "unterwegs",
+   "label": "Ist vor Reisen unsicher"
+  },
+  "/de/demenz-uebersetzer/fahren-wir-eine-runde-fahrrad.html": {
+   "group": "unterwegs",
+   "label": "Möchte weiter Fahrrad fahren"
+  },
+  "/de/demenz-uebersetzer/ich-moechte-heute-in-die-kirche.html": {
+   "group": "beschaeftigung",
+   "label": "Sucht vertraute Gebete"
+  },
+  "/de/demenz-uebersetzer/hast-du-mal-kurz-zeit.html": {
+   "group": "besuch",
+   "label": "Klingelt ständig bei Nachbarn"
+  },
+  "/de/demenz-uebersetzer/ich-rufe-jetzt-die-polizei.html": {
+   "group": "konflikte",
+   "label": "Ruft die Polizei"
+  },
+  "/de/demenz-uebersetzer/die-nimmt-mir-den-platz-weg.html": {
+   "group": "konflikte",
+   "label": "Streitet mit anderen"
+  },
+  "/de/demenz-uebersetzer/was-mache-ich-bis-du-wiederkommst.html": {
+   "group": "beschaeftigung",
+   "label": "Allein und ohne Beschäftigung"
+  },
+  "/de/demenz-uebersetzer/gib-mir-eine-richtige-aufgabe.html": {
+   "group": "beschaeftigung",
+   "label": "Will eine echte Aufgabe"
+  }
+ }
+}
