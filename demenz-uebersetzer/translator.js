@@ -1673,8 +1673,12 @@
         if (!box.isConnected || selectedKey !== key || document.activeElement !== heading) return;
         // Daniel, 28. Nov: nach der Wahl sofort so scrollen, dass „Dein Ziel“ oben steht und die Lade-Animation darunter
         // zu sehen ist. Die Antwort ersetzt die Animation an derselben Stelle.
-        const headerBottom = Math.max(0, document.querySelector('.e-header')?.getBoundingClientRect().bottom || 0);
-        const shift = heading.getBoundingClientRect().top - headerBottom - 12;
+        // Daniel, 7. Dez: Die Kopfleiste verschwindet beim Runterscrollen (lovable-home.js). Nur beim Hochscrollen
+        // oder ganz oben (< 80 px) bleibt sie stehen; nur dann muss „Dein Ziel“ unter ihr stehen, sonst ganz oben.
+        const header = document.querySelector('.e-header');
+        const raw = heading.getBoundingClientRect().top - 12;
+        const headerStays = header && getComputedStyle(header).position !== 'static' && (raw < 0 || window.scrollY + raw < 80);
+        const shift = raw - (headerStays ? header.offsetHeight : 0);
         if (Math.abs(shift) > 4) window.scrollBy({ top: shift, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
       }));
     };
@@ -2523,6 +2527,8 @@
       bubble.after(note);
     };
     new MutationObserver(showFollowup).observe(output, { childList: true, subtree: true });
+    // Daniel, 7. Dez: Während die Antwort lädt, verdeckt die Leiste unten die Lade-Animation. Dann ist sie weg.
+    new MutationObserver(() => syncChat()).observe(output, { childList: true, subtree: true });
     // Keep an unsent draft available to the existing feedback/correction flow.
     field.addEventListener('input', () => { if (chatMode !== 'more') { input.value = field.value; grow(); } });
     chatForm.addEventListener('submit', (event) => {
@@ -2565,7 +2571,8 @@
       const helpfulInUse = helpfulVisible && !chat.contains(document.activeElement);
       // Auf der Startseite stehen die Beispiele zuerst: ihr noch nicht erreichtes
       // Eingabefeld soll keinen Chat über den auswählbaren Situationen öffnen.
-      chat.hidden = inputVisible || helpfulInUse || (document.body.dataset.translatorState === 'input' && form.hasAttribute('data-chat-after-input') && entryRect.top >= 0);
+      const answerLoading = Boolean(output.querySelector('.translator-goal-answer .translator-ai-wait'));
+      chat.hidden = answerLoading || inputVisible || helpfulInUse || (document.body.dataset.translatorState === 'input' && form.hasAttribute('data-chat-after-input') && entryRect.top >= 0);
       chat.style.bottom = '';
       const viewport = window.visualViewport;
       const keyboardInset = viewport ? Math.max(0, innerHeight - viewport.height - viewport.offsetTop) : 0;
