@@ -1,0 +1,422 @@
+{
+  "entries": {
+    "mutter": {
+      "meanings": [
+        "Sehnsucht nach Geborgenheit und nach jemandem, der sich kümmert.",
+        "Unsicherheit in einer Situation, die sich gerade fremd anfühlt.",
+        "Erinnerungen aus einer früheren Lebensphase fühlen sich im Moment sehr gegenwärtig an.",
+        "Manchmal auch ein Bedürfnis wie Gesellschaft, Müdigkeit oder Toilette, das schwer in Worte zu fassen ist."
+      ]
+    },
+    "arbeit": {
+      "safety": "Wenn die Person unbemerkt das Haus verlässt oder vermisst wird, rufe sofort die Polizei unter 110. Bei Gefahr: Notruf 112."
+    },
+    "geld": {
+      "safety": "Bei Gefahr: Notruf 112. Plötzliche starke Veränderungen ärztlich abklären lassen."
+    },
+    "wer": {
+      "meanings": [
+        "Das Erinnerungsbild aus früherer Zeit passt nicht zum Gesicht von heute.",
+        "Verunsicherung oder Angst, weil ein Mensch gerade unbekannt wirkt.",
+        "Unruhe, eine ungewohnte Umgebung oder schlechtes Licht erschweren das Erkennen.",
+        "Erschöpfung oder eine schwierige Tagesform."
+      ]
+    },
+    "hunger": {
+      "short": "Das Essen ist vielleicht vergessen, aber das Gefühl dahinter ist echt. Es kann die Lust auf eine Pause sein, Appetit, Langeweile oder der Wunsch nach Zuwendung. Statt zu beweisen, dass gegessen wurde, kannst du eine kleine Zwischenmahlzeit oder ein Getränk anbieten.",
+      "meanings": [
+        "Die Erinnerung an die Mahlzeit fehlt.",
+        "Der Wunsch nach einer vertrauten Essenspause.",
+        "Lust auf ein Getränk.",
+        "Langeweile oder der Wunsch nach Gesellschaft."
+      ],
+      "phrases": [
+        "Du möchtest etwas essen. Magst du ein Stück Obst mit mir essen?",
+        "Ich mache uns einen Tee und etwas Kleines dazu.",
+        "Komm, wir schauen zusammen, was wir dahaben."
+      ],
+      "next": [
+        "Kleine, geplante Zwischenmahlzeiten und Getränke können über den Tag Sicherheit geben.",
+        "Biete auch etwas zu trinken an. Nimm dafür gern die Lieblingstasse der Person.",
+        "Ein gemeinsamer Tisch oder ein Gespräch beim Essen kann wichtiger sein als die Portion."
+      ],
+      "safety": "Bei Gefahr: Notruf 112. Plötzliche starke Veränderungen ärztlich abklären lassen.",
+      "formal": {
+        "Du möchtest etwas essen. Magst du ein Stück Obst mit mir essen?": "Sie möchten etwas essen. Möchten Sie ein Stück Obst mit mir essen?"
+      }
+    },
+    "waschen": {
+      "meanings": [
+        "Scham, weil Körperpflege sehr intim ist.",
+        "Ein kühles Bad, Angst vor dem Wasserstrahl oder vor dem Ausrutschen.",
+        "Das Gefühl, nicht mehr selbst entscheiden zu dürfen.",
+        "Ein verändertes Zeitgefühl: „Ich habe doch gerade erst geduscht.“"
+      ],
+      "safety": "Bei Gefahr: Notruf 112. Plötzliche starke Veränderungen ärztlich abklären lassen."
+    },
+    "ruhe": {
+      "short": "Abwehr zeigt oft Überforderung, Ärger, Angst oder zu viel Nähe in diesem Moment. Ein Schritt zurück, weniger Tempo und später neu anfangen wirkt häufig besser als Erklären.",
+      "meanings": [
+        "Überforderung durch Lärm, viele Fragen oder Hektik.",
+        "Angst oder eine missverstandene Berührung.",
+        "Gefühle wie Ärger oder Verunsicherung, die sich nicht benennen lassen.",
+        "Der Wunsch, selbst zu bestimmen."
+      ],
+      "safety": "Bei Gefahr: Notruf 112. Plötzliche starke Veränderungen ärztlich abklären lassen."
+    },
+    "jemand": {
+      "meanings": [
+        "Schatten, Muster, Spiegelbilder oder Bilder im Fernsehen wirken wie echte Menschen.",
+        "Eine Jacke auf dem Stuhl kann wie eine Person wirken.",
+        "Angst und Alleinsein, besonders am Abend.",
+        "Eine ungewohnte Umgebung, wenig Licht oder Müdigkeit."
+      ],
+      "next": [
+        "Mehr Licht, weniger Schatten: Lampen an, Vorhänge zu, Fernseher aus.",
+        "Spiegel oder dunkle Fensterflächen können verwirren – manchmal hilft es, sie abzudecken.",
+        "Schau, ob ein Mantel oder andere abgelegte Dinge im Halbdunkel wie eine Person wirken."
+      ],
+      "safety": "Bei Gefahr: Notruf 112. Plötzliche starke Veränderungen ärztlich abklären lassen."
+    },
+    "krank": {
+      "short": "Viele Menschen mit Demenz nehmen Schwierigkeiten im Alltag anders wahr als ihre Angehörigen. Oder sie schützen sich vor einer Wahrheit, die Angst macht. Überzeugen klappt selten. Hilfreicher ist es, über konkrete Wünsche statt über Schuld oder Recht zu sprechen.",
+      "meanings": [
+        "Die Person erlebt die Situation anders als du.",
+        "Scham und Angst, abhängig zu werden.",
+        "Der Wunsch, die eigene Würde und Selbstständigkeit zu bewahren.",
+        "Eine Reaktion auf einen belehrenden Ton."
+      ],
+      "avoid": [
+        "das Wort „Demenz“ als Argument zu benutzen,",
+        "Testfragen zu stellen, um Schwierigkeiten zu beweisen,",
+        "vor anderen über Schwächen der Person zu sprechen."
+      ],
+      "next": [
+        "Sprich über konkrete Anliegen, die die Person selbst wichtig findet – etwa vertraute Wege, feste Abläufe oder Hilfe beim Einkaufen.",
+        "Biete Hilfe als Zusammenarbeit an, nicht als Übernahme.",
+        "Bei Fragen zu Unterstützung im Alltag, Aufgabenverteilung oder Entlastung können Pflege- und Demenzberatungsstellen weiterhelfen."
+      ],
+      "retry": {
+        "tip": "Lass das Thema für heute ruhen. Ein Streit darüber bringt selten etwas – konkrete Hilfe im Alltag ist wichtiger als das Wort „Demenz“."
+      }
+    },
+    "dumm": {
+      "meanings": [
+        "Trauer über das, was verloren geht.",
+        "Scham nach einem Fehler oder Missgeschick.",
+        "Frust, weil Alltägliches plötzlich schwer ist.",
+        "Entmutigung, wenn etwas nicht auf Anhieb gelingt."
+      ],
+      "phrases": [
+        "Das ist gerade frustrierend. Das darf auch so sein.",
+        "Du bist nicht dumm. Diese Aufgabe fällt dir gerade schwer.",
+        "Du hast mir so oft geholfen. Jetzt helfe ich dir."
+      ],
+      "safety": "Bei Gefahr: Notruf 112. Plötzliche starke Veränderungen ärztlich abklären lassen.",
+      "formal": {
+        "Du bist nicht dumm. Diese Aufgabe fällt dir gerade schwer.": "Sie sind nicht dumm. Diese Aufgabe fällt Ihnen gerade schwer."
+      }
+    },
+    "hilfe": {
+      "short": "Wer immer wieder ruft, braucht oft etwas und kann es nicht anders sagen. Zum Beispiel wegen Angst, Alleinsein, Unruhe, Langeweile, Toilette oder dem Wunsch nach einem Glas Wasser. Ein kurzer Kontakt mit Blick und Berührung kann mehr bewirken als ein Ruf zurück aus dem Nebenzimmer.",
+      "meanings": [
+        "Angst oder das Gefühl, allein zu sein.",
+        "Ein Wunsch im Alltag: Gesellschaft, ein Glas Wasser, Hilfe auf dem Weg zur Toilette oder eine Decke.",
+        "Langeweile oder fehlende Anregung.",
+        "Nicht wissen, wo man ist – besonders abends oder nachts."
+      ],
+      "next": [
+        "Schau, was gerade los ist: Ist es laut oder dunkel? Ist der Weg zur Toilette frei?",
+        "Vertraute Geräusche, Musik oder ein Kuscheltier können Alleinsein mildern.",
+        "Wenn du magst, schreib auf, wann es passiert, und sprich in einer Angehörigengruppe darüber."
+      ],
+      "safety": "Bei Gefahr: Notruf 112. Plötzliche starke Veränderungen ärztlich abklären lassen."
+    },
+    "auto": {
+      "phrases": [
+        "Du bist immer gut gefahren. Mir ist wichtig, dass du sicher bist.",
+        "Lass uns überlegen, wie du trotzdem überall hinkommst.",
+        "Wollen wir mal eine Fahrlehrerin fragen, was sie dazu meint?"
+      ],
+      "next": [
+        "Eine freiwillige Fahrprobe nimmt dir die Rolle des Verbieters.",
+        "Plane Alternativen: Fahrdienste, Mitfahren, feste Ausflugstage.",
+        "Bei akuter Gefährdung im Straßenverkehr hat Sicherheit Vorrang – hol dir dann beratende Unterstützung."
+      ],
+      "retry": {
+        "tip": "Nicht im Streit weiterdiskutieren. Vertagt das Thema und holt euch Unterstützung, damit du die Entscheidung nicht allein tragen musst – zum Beispiel über die Fahrschule."
+      },
+      "formal": {
+        "Wollen wir mal eine Fahrlehrerin fragen, was sie dazu meint?": "Wollen wir mal eine Fahrlehrerin fragen, was sie dazu meint?"
+      }
+    },
+    "tabletten": {
+      "short": "Die Ablehnung kann aus Misstrauen, einem ungewohnten Ablauf oder dem Gefühl entstehen, bevormundet zu werden. Bleib ruhig, nimm das Nein ernst und kläre das Weitere in Ruhe.",
+      "meanings": [
+        "Misstrauen: Die Person weiß nicht mehr, worum es gerade geht.",
+        "Ein ungewohnter Ablauf oder unangenehmer Geschmack.",
+        "Der Wunsch, selbst zu entscheiden."
+      ],
+      "avoid": [
+        "ohne Rücksprache über den Kopf der Person hinweg zu entscheiden,",
+        "Druck oder Zwang,",
+        "das Thema sofort wieder anzusprechen."
+      ],
+      "phrases": [
+        "Wir können erst mal eine Pause machen.",
+        "Ich sehe, du willst das gerade nicht. Das ist in Ordnung.",
+        "Magst du mir sagen, was dich daran stört?",
+        "Magst du selbst entscheiden, was als Nächstes passiert?"
+      ],
+      "next": [
+        "Ob und wann ein neues Gespräch passt, klärst du mit der Person.",
+        "Wenn die Person bei ihrem Nein bleibt, lass das Thema erst mal ruhen."
+      ],
+      "safety": "Fragen zu Medikamenten klärst du mit Arztpraxis oder Apotheke. Bei Gefahr: Notruf 112.",
+      "retry": {
+        "tip": "Nicht drängen und nichts über den Kopf der Person hinweg entscheiden. Ob und wann ein neues Gespräch passt, klärst du mit der Person."
+      },
+      "formal": {
+        "Wir können erst mal eine Pause machen.": "Wir können erst mal eine Pause machen.",
+        "Magst du selbst entscheiden, was als Nächstes passiert?": "Möchten Sie selbst entscheiden, was als Nächstes passiert?"
+      }
+    },
+    "luegen": {
+      "safety": "Bei Gefahr: Notruf 112. Plötzliche starke Veränderungen ärztlich abklären lassen."
+    },
+    "eingesperrt": {
+      "safety": "Wenn die Person unbemerkt das Haus verlässt oder vermisst wird, rufe sofort die Polizei unter 110. Bei Gefahr: Notruf 112."
+    },
+    "aufstehen": {
+      "short": "Bei Demenz geraten Tag und Nacht oft durcheinander. Wer nachts aufsteht, ist oft wirklich wach. Oder es treiben ihn Unruhe, Toilette oder der Wunsch nach Gesellschaft. Ruhige Stimme, gedämpftes Licht und ein kleines Ritual helfen eher als eine Diskussion über die Uhrzeit.",
+      "meanings": [
+        "Tag und Nacht sind durcheinandergeraten.",
+        "Der Wunsch, zur Toilette zu gehen, etwas zu trinken, eine Decke zu holen oder nicht allein zu sein.",
+        "Der Tagesablauf war anders als gewohnt.",
+        "Angst oder Verwirrung im Dunkeln."
+      ],
+      "avoid": [
+        "helles Deckenlicht und laute Diskussionen,",
+        "lange Erklärungen zur Uhrzeit,",
+        "darauf zu bestehen, dass die Person sofort wieder ins Bett geht."
+      ],
+      "next": [
+        "Ein vertrautes Ritual am Abend kann den Übergang zur Nacht erleichtern.",
+        "Ein Nachtlicht im Flur und zur Toilette hilft, sich nachts zurechtzufinden.",
+        "Biete für die Mittagsruhe einen vertrauten Platz an.",
+        "Für dich: Gestörte Nächte sind auf Dauer nicht durchzuhalten. Frag nach Entlastung, zum Beispiel Nachtpflege."
+      ],
+      "safety": "Ist die Person draußen und nicht auffindbar: Polizei 110. Bei Gefahr: Notruf 112."
+    },
+    "wobin": {
+      "safety": "Bei Gefahr: Notruf 112. Plötzliche starke Veränderungen ärztlich abklären lassen."
+    },
+    "vergiftet": {
+      "short": "Oft schmeckt und riecht das Essen anders, weil es anders zubereitet wurde als gewohnt. Auch Misstrauen, Unsicherheit darüber, wer gekocht hat, oder ungewohnt aussehendes Essen können dahinterstecken. Statt zu überzeugen, kannst du das Gefühl ernst nehmen und Vertrauen in kleinen Schritten aufbauen.",
+      "meanings": [
+        "Misstrauen oder Angst, die sich am Essen festmacht.",
+        "Ungewohnte Gewürze oder Zutaten – das Essen schmeckt wirklich anders.",
+        "Unsicherheit darüber, wer das Essen zubereitet hat.",
+        "Zu viel auf dem Teller, zu viel Ablenkung oder ein ungewohntes Aussehen des Essens."
+      ],
+      "avoid": [
+        "die Person zum Essen zu drängen oder lange zu überreden,",
+        "den Verdacht lächerlich zu machen oder gekränkt zu reagieren,",
+        "heimlich andere Zutaten ins Essen zu mischen."
+      ],
+      "safety": "Bei Gefahr: Notruf 112. Plötzliche starke Veränderungen ärztlich abklären lassen."
+    },
+    "bett": {
+      "meanings": [
+        "Die Person ist wirklich noch nicht müde, zum Beispiel nach viel Ruhe am Tag.",
+        "Abendliche Unruhe oder Angst vor der Dunkelheit.",
+        "Das Schlafzimmer oder das Bett wirkt gerade fremd.",
+        "Ein Bedürfnis wie der Wunsch, noch zur Toilette zu gehen, etwas zu trinken oder etwas zu essen."
+      ],
+      "next": [
+        "Ein gleicher Ablauf am Abend gibt Halt, zum Beispiel: Licht dimmen, Musik, Waschen, Toilette, Bett.",
+        "Tageslicht, Bewegung und Beschäftigung am Tag können den Unterschied zwischen Tag und Abend deutlicher machen.",
+        "Ein Nachtlicht und vertraute Dinge am Bett machen das Schlafzimmer weniger fremd."
+      ],
+      "safety": "Bei Gefahr: Notruf 112. Plötzliche starke Veränderungen ärztlich abklären lassen."
+    },
+    "einkaufen": {
+      "safety": "Findet die Person unterwegs nicht zurück oder wird sie vermisst: sofort Polizei 110. Bei Gefahr: Notruf 112."
+    },
+    "nachbarn": {
+      "meanings": [
+        "Angst und Unsicherheit, die eine Erklärung im Außen suchen.",
+        "Verlegte Dinge oder ungewohnte Geräusche, die bedrohlich gedeutet werden.",
+        "Das Gefühl, nicht mehr dazuzugehören oder bemerkt zu werden, dass etwas nicht stimmt.",
+        "Halb mitbekommene Gespräche oder unklare Gesten, die leicht missverstanden werden."
+      ],
+      "next": [
+        "Geht an einen ruhigeren Ort, wenn mehrere Gespräche gleichzeitig laufen – manches Misstrauen entsteht aus Missverständnissen.",
+        "Ein kurzes, freundliches Gespräch mit den Nachbarn kann helfen, dass sie die Situation verstehen und gelassen reagieren.",
+        "Ein vertrauter, gleicher Ablauf beim Abschließen am Abend kann Sicherheit geben."
+      ],
+      "safety": "Bei Gefahr: Notruf 112. Plötzliche starke Veränderungen ärztlich abklären lassen."
+    },
+    "haustier": {
+      "safety": "Bei Gefahr: Notruf 112. Plötzliche starke Veränderungen ärztlich abklären lassen."
+    },
+    "kalt": {
+      "short": "An manchen Sitzplätzen fühlt es sich kühler an als im Rest des Zimmers. Manchmal steckt hinter „mir ist kalt“ auch ein Gefühl von Unbehagen oder Alleinsein. Statt zu diskutieren, ob es warm ist, hilft es, das Frieren ernst zu nehmen und Wärme spürbar zu machen.",
+      "meanings": [
+        "Echtes Frieren – etwa am Fenster oder in einem kühlen Raum.",
+        "Ein kühler Luftzug am Sitzplatz.",
+        "Unbehagen oder Unsicherheit, für die „kalt“ das passende Wort ist.",
+        "Der Wunsch nach Nähe und Fürsorge."
+      ],
+      "next": [
+        "Mehrere dünne Schichten, warme Socken und eine Decke auf dem Schoß helfen oft mehr als eine sehr warme Heizung.",
+        "Ein kleiner Spaziergang durch die Wohnung oder Hände reiben kann sich angenehm anfühlen.",
+        "Achte darauf, ob es zu bestimmten Zeiten oder an bestimmten Plätzen auftritt, etwa am Fenster."
+      ],
+      "safety": "Bei Gefahr: Notruf 112. Plötzliche starke Veränderungen ärztlich abklären lassen."
+    },
+    "besuch": {
+      "safety": "Bei Gefahr: Notruf 112. Plötzliche starke Veränderungen ärztlich abklären lassen."
+    },
+    "anrufen": {
+      "safety": "Bei Gefahr: Notruf 112. Plötzliche starke Veränderungen ärztlich abklären lassen."
+    },
+    "partner": {
+      "safety": "Bei Gefahr: Notruf 112. Plötzliche starke Veränderungen ärztlich abklären lassen."
+    },
+    "allein": {
+      "next": [
+        "Eine kleine Aufgabe in deiner Nähe, Musik oder ein vertrauter Gegenstand können die Zeit überbrücken.",
+        "Ein fester Satz und ein Zettel in großer Schrift („Bin in der Küche“) zeigen, dass du wiederkommst.",
+        "Plane Entlastung für dich ein: Wenn dir niemand mehr Luft verschafft, sprich mit einer Beratungsstelle oder dem Pflegestützpunkt über Unterstützung."
+      ],
+      "safety": "Bei Gefahr: Notruf 112. Plötzliche starke Veränderungen ärztlich abklären lassen."
+    },
+    "schongegessen": {
+      "short": "Vielleicht passt die Mahlzeit gerade nicht zum gewohnten Ablauf, und das Essen sieht vielleicht fremd aus. Manchmal ist es zu unruhig, oder es ist unangenehm, Hilfe zu brauchen. Statt zu überreden, hilft es oft, Essen beiläufig und ohne Druck anzubieten.",
+      "meanings": [
+        "Die Person erinnert sich vielleicht an eine frühere Mahlzeit.",
+        "Das Essen ist schwer zu erkennen oder die Umgebung lenkt ab.",
+        "Scham, Hilfe beim Essen zu brauchen, oder der Wunsch, niemandem zur Last zu fallen.",
+        "Vielleicht möchte die Person lieber später oder in Gesellschaft essen."
+      ],
+      "avoid": [
+        "zu streiten, ob schon gegessen wurde,",
+        "Druck zu machen oder zu drohen („Sonst gibt es nachher keinen Nachtisch“),",
+        "große, volle Teller hinzustellen, die überfordern."
+      ],
+      "safety": "Bei Gefahr: Notruf 112. Plötzliche starke Veränderungen ärztlich abklären lassen."
+    },
+    "toilette": {
+      "short": "Beim Toilettengang geht es um Scham und Würde. Oft ist die Person gerade mit etwas anderem beschäftigt oder findet den Weg nicht. Und bei etwas so Persönlichem nimmt man ungern Hilfe an. Statt zu fragen und zu drängen, helfen beiläufige Einladungen und feste Gewohnheiten.",
+      "meanings": [
+        "Die Person möchte noch beenden, was sie gerade tut.",
+        "Scham, bei etwas so Persönlichem Hilfe zu brauchen.",
+        "Die Toilette ist schwer zu finden oder zu erkennen.",
+        "Manchmal passt die Einladung nicht zum gewohnten Ablauf."
+      ],
+      "safety": "Bei Gefahr: Notruf 112. Plötzliche starke Veränderungen ärztlich abklären lassen."
+    },
+    "umziehen": {
+      "next": [
+        "Zwei Teile zur Auswahl hinlegen, in der Reihenfolge, in der sie angezogen werden.",
+        "Lieblingsstücke doppelt kaufen, damit eins gewaschen werden kann, während das andere getragen wird.",
+        "Einen warmen Raum, Ruhe und einen Anlass (Besuch, Spaziergang, Einkauf) nutzen."
+      ],
+      "safety": "Bei Gefahr: Notruf 112. Plötzliche starke Veränderungen ärztlich abklären lassen."
+    },
+    "ausziehen": {
+      "short": "Wenn sich ein Mensch mit Demenz immer wieder auszieht, steckt selten Absicht dahinter. Oft ist es zu warm, die Kleidung kratzt oder drückt, die Person möchte zur Toilette, oder die Person glaubt, es sei Zeit fürs Bett. Statt zu schimpfen, hilft es, ruhig nach dem Grund zu suchen und die Würde zu schützen.",
+      "meanings": [
+        "Es ist zu warm, oder die Kleidung kratzt, drückt oder ist zu eng.",
+        "Die Person muss zur Toilette, oder die Kleidung ist feucht.",
+        "Sie glaubt, es sei Abend und Zeit fürs Bett.",
+        "Unruhe oder Langeweile: Die Hände suchen eine Beschäftigung."
+      ],
+      "safety": "Bei Gefahr: Notruf 112. Plötzliche starke Veränderungen ärztlich abklären lassen.",
+      "retry": {
+        "tip": "Nicht diskutieren, sondern zudecken: Ein Bademantel oder eine Decke schützt die Würde. Danach in Ruhe schauen, ob es zu warm ist oder die Person zur Toilette möchte."
+      }
+    },
+    "liegen": {
+      "meanings": [
+        "Müdigkeit, weil die Nacht unruhig war.",
+        "Der Tag wirkt anstrengend oder ohne Sinn.",
+        "Sorge vor dem Waschen und Anziehen, das danach kommt.",
+        "Niedergeschlagenheit, die sie nicht in Worte fassen kann."
+      ],
+      "next": [
+        "Ein angenehmer Start hilft: Licht, Lieblingsmusik, der Duft von Kaffee.",
+        "Waschen und Anziehen nicht gleich nach dem Aufstehen, sondern nach dem Frühstück, wenn das besser klappt.",
+        "Sind die Nächte unruhig, hilft am Morgen oft ein vertrauter Ablauf."
+      ],
+      "safety": "Bei Gefahr: Notruf 112. Plötzliche starke Veränderungen ärztlich abklären lassen."
+    },
+    "abend": {
+      "meanings": [
+        "Erschöpfung nach einem langen Tag voller Eindrücke.",
+        "Unsicherheit, weil Dämmerung und Schatten die Umgebung fremd wirken lassen.",
+        "Eine alte Routine: Früher war um diese Zeit Aufbruch, Heimweg oder Abendessen für die Familie.",
+        "Manchmal Wünsche rund um das Abendessen, eine Tasse Tee, einen vertrauten Sitzplatz oder den Gang zur Toilette, die schwer in Worte zu fassen sind."
+      ],
+      "next": [
+        "Rechtzeitig vor der Dämmerung Licht einschalten und Vorhänge schließen, damit Schatten und Spiegelungen weniger verunsichern.",
+        "Einen festen, ruhigen Abendablauf einführen: Abendessen, leise Musik, eine vertraute Tätigkeit.",
+        "Tagsüber Licht und Bewegung draußen, nachmittags Zeit für eine vertraute Tätigkeit."
+      ],
+      "safety": "Bei Gefahr: Notruf 112. Plötzliche starke Veränderungen ärztlich abklären lassen."
+    },
+    "untreue": {
+      "next": [
+        "Sag kurz Bescheid, wohin du gehst und wann du wiederkommst, am besten zusätzlich auf einem Zettel.",
+        "Wenn Pflegekräfte im Haus sind: Stell sie mit Namen und Aufgabe vor, auch mehrmals.",
+        "Der Vorwurf kann aus Verunsicherung entstehen und ist kein Urteil über dich. Sprich mit jemandem darüber, der dich entlastet."
+      ],
+      "safety": "Bei Gefahr: Notruf 112. Plötzliche starke Veränderungen ärztlich abklären lassen."
+    },
+    "kind": {
+      "next": [
+        "Zwei Möglichkeiten anbieten statt eine Anweisung zu geben: „Möchtest du lieber … oder …?“",
+        "Hilfe als Zusammenarbeit rahmen: „Wir machen das zusammen“ statt „Ich mach das für dich“.",
+        "Mit der Person sprechen, nicht über sie – auch bei Besuch."
+      ],
+      "safety": "Bei Gefahr: Notruf 112. Plötzliche starke Veränderungen ärztlich abklären lassen."
+    },
+    "tagespflege": {
+      "safety": "Bei Gefahr: Notruf 112. Plötzliche starke Veränderungen ärztlich abklären lassen."
+    },
+    "toilettefinden": {
+      "safety": "Bei Gefahr: Notruf 112. Plötzliche starke Veränderungen ärztlich abklären lassen."
+    }
+  },
+  "feelings": {
+    "angst": {
+      "next": [
+        "Licht an, Geräusche runter, auf Augenhöhe gehen.",
+        "Achte darauf, ob etwas Konkretes Angst macht: Schatten, Spiegel, fremde Menschen, laute Geräusche."
+      ]
+    },
+    "wut": {
+      "short": "Ein Schritt zurück und weniger Tempo helfen meist mehr als Recht zu behalten. Wut ist oft Überforderung, Unsicherheit oder das Gefühl, übergangen zu werden."
+    },
+    "trauer": {
+      "next": [
+        "Eine Hand halten, ein vertrautes Lied oder ein Foto kann trösten – wenn es gerade passt.",
+        "Belastet dich die Traurigkeit selbst, sprich mit einer Angehörigengruppe oder einer Beratungsstelle."
+      ]
+    },
+    "unruhe": {
+      "short": "Gemeinsam etwas tun wirkt häufig besser als zum Sitzenbleiben zu bitten. Unruhe hat oft einen Grund, der sich nicht in Worte fassen lässt: Bewegungsdrang, Langeweile, der Weg zur Toilette oder der Wunsch nach Gesellschaft.",
+      "next": [
+        "Schau, was gerade fehlt: der Weg zur Toilette, etwas zu trinken, eine Decke oder Gesellschaft.",
+        "Eine einfache, vertraute Tätigkeit kann der Unruhe eine Richtung geben."
+      ]
+    },
+    "misstrauen": {
+      "next": [
+        "Mit der Person sprechen, nicht über sie.",
+        "Biete an, gemeinsam nachzusehen, statt zu erklären."
+      ]
+    }
+  }
+}
