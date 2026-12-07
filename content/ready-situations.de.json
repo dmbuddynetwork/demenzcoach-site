@@ -114,8 +114,8 @@
       "topicId": "legacy-mutter",
       "path": "/de/demenz-uebersetzer/wo-ist-meine-mutter.html",
       "alternatePath": "/en/dementia-translator/where-is-my-mother.html",
-      "title": "Demenz: „Wo ist meine Mutter?“ – kurze Antworten | Demenz Coach",
-      "description": "Wenn ein Mensch mit Demenz nach verstorbenen Eltern fragt: was dahinterstecken kann, ruhige Antworten zum Ausprobieren und was du eher vermeiden solltest.",
+      "title": "Demenz: Wenn jemand seine Mutter sucht | Demenz Coach",
+      "description": "Ein Mensch mit Demenz sucht seine Mutter und fragt: „Wo ist meine Mutter?“ Lies, was du ruhig sagen kannst und wie du Trost spendest.",
       "label": "Wo ist meine Mutter?",
       "sourceLabels": [
         "Alzheimer Forschung Initiative: Kommunikation und Validation bei Demenz",
@@ -129,7 +129,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -357,8 +357,8 @@
       "topicId": "legacy-arbeit",
       "path": "/de/demenz-uebersetzer/ich-muss-zur-arbeit.html",
       "alternatePath": "/en/dementia-translator/i-have-to-go-to-work.html",
-      "title": "Demenz: „Ich muss zur Arbeit“ – was antworten? | Demenz Coach",
-      "description": "Ein Mensch mit Demenz will zur Arbeit oder die Kinder abholen? Was hinter dem Satz stecken kann und welche Antworten du in diesem Moment ausprobieren kannst.",
+      "title": "Demenz: „Ich muss zur Arbeit“ – was sagen? | Demenz Coach",
+      "description": "Ein Mensch mit Demenz will zur Arbeit? Frag, was heute ansteht, oder bitte um Hilfe beim Tischdecken. So kannst du auf „Ich muss zur Arbeit.“ reagieren.",
       "label": "Ich muss zur Arbeit.",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Umgang und Kommunikation bei Demenz",
@@ -372,7 +372,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -601,8 +601,8 @@
       "topicId": "legacy-geld",
       "path": "/de/demenz-uebersetzer/du-hast-mein-geld-gestohlen.html",
       "alternatePath": "/en/dementia-translator/someone-stole-my-purse.html",
-      "title": "Demenz: „Du hast mein Geld gestohlen“ – was sagen? | Demenz Coach",
-      "description": "Falsche Beschuldigungen bei Demenz tun weh. Was hinter dem Vorwurf stecken kann, welche Sätze die Lage entschärfen und wie du dich selbst schützt.",
+      "title": "Demenz: „Du hast mein Geld gestohlen!“ | Demenz Coach",
+      "description": "Der Vorwurf bei Demenz: „Du hast mein Geld gestohlen!“ Lies, wie du die Sorge ernst nimmst und vorschlägst, gemeinsam nach dem Geld zu suchen.",
       "label": "Du hast mein Geld gestohlen!",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Umgang und Kommunikation bei Demenz",
@@ -616,7 +616,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -833,8 +833,8 @@
       "topicId": "legacy-wer",
       "path": "/de/demenz-uebersetzer/wer-sind-sie.html",
       "alternatePath": "/en/dementia-translator/who-are-you.html",
-      "title": "Demenz: „Wer sind Sie?“ – wenn sie dich nicht erkennt | Demenz Coach",
-      "description": "Nicht erkannt zu werden, schmerzt. Warum das bei Demenz passieren kann, wie du dich ruhig vorstellst und was dir selbst in diesem Moment hilft.",
+      "title": "Demenz: Ein Angehöriger erkennt mich nicht | Demenz Coach",
+      "description": "Ein Mensch mit Demenz erkennt dich nicht und fragt: „Wer sind Sie?“ Lies, wie du dich ruhig vorstellst und welche Sätze du sagen kannst.",
       "label": "Wer sind Sie?",
       "sourceLabels": [
         "Gesundheitsportal Österreich: Demenz – Kommunikation mit Betroffenen",
@@ -848,7 +848,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -1043,8 +1043,8 @@
       "topicId": "legacy-hunger",
       "path": "/de/demenz-uebersetzer/ich-habe-noch-nichts-gegessen.html",
       "alternatePath": "/en/dementia-translator/i-havent-eaten-all-day.html",
-      "title": "Demenz: „Ich habe nichts gegessen“ – was tun? | Demenz Coach",
-      "description": "Kurz nach dem Essen sagt ein Mensch mit Demenz, er habe nichts bekommen? Was dahinterstecken kann und wie du ohne Streit reagierst.",
+      "title": "Demenz: Ich habe heute noch nichts gegessen | Demenz Coach",
+      "description": "„Ich habe heute noch nichts gegessen.“ Vielleicht wünscht sich die Person mit Demenz eine gemeinsame Pause. So antwortest du, ohne sie zu korrigieren.",
       "label": "Ich habe heute noch nichts gegessen.",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Umgang und Kommunikation bei Demenz",
@@ -1058,7 +1058,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -1272,8 +1272,8 @@
       "topicId": "legacy-waschen",
       "path": "/de/demenz-uebersetzer/ich-will-nicht-duschen.html",
       "alternatePath": "/en/dementia-translator/i-dont-want-a-shower.html",
-      "title": "Demenz: Will nicht duschen – warum und was hilft? | Demenz Coach",
-      "description": "Warum wollen Menschen mit Demenz oft nicht duschen? Mögliche Gründe, Sätze mit Wahlfreiheit und kleine Schritte für mehr Ruhe im Bad.",
+      "title": "Warum wollen Demenzkranke nicht duschen? | Demenz Coach",
+      "description": "Warum wollen Demenzkranke nicht duschen? Lies, was hinter „Ich will nicht duschen.“ stecken kann und was du sagen kannst, ohne Druck zu machen.",
       "label": "Ich will nicht duschen.",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Umgang und Kommunikation bei Demenz",
@@ -1287,7 +1287,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -1509,8 +1509,8 @@
       "topicId": "legacy-ruhe",
       "path": "/de/demenz-uebersetzer/lass-mich-in-ruhe.html",
       "alternatePath": "/en/dementia-translator/leave-me-alone.html",
-      "title": "Demenz: „Lass mich in Ruhe!“ – Abwehr verstehen | Demenz Coach",
-      "description": "Wenn ein Mensch mit Demenz dich wegschickt oder wütend wird: was dahinterstecken kann, ruhige Sätze zum Ausprobieren und wann du Hilfe holen solltest.",
+      "title": "Abwehrverhalten bei Demenz: Was sagen? | Demenz Coach",
+      "description": "Abwehrverhalten bei Demenz: Was kannst du auf „Lass mich in Ruhe!“ sagen? „Ich bin nebenan“ ist eine mögliche Antwort, wenn Nähe gerade zu viel ist.",
       "label": "Lass mich in Ruhe!",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Umgang und Kommunikation bei Demenz",
@@ -1524,7 +1524,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -1757,8 +1757,8 @@
       "topicId": "legacy-jemand",
       "path": "/de/demenz-uebersetzer/da-ist-jemand-im-zimmer.html",
       "alternatePath": "/en/dementia-translator/theres-someone-in-the-room.html",
-      "title": "Demenz: „Da ist jemand im Zimmer“ – was tun? | Demenz Coach",
-      "description": "Ein Mensch mit Demenz sieht Personen oder Tiere, die nicht da sind? Ruhige Sätze zum Ausprobieren, was die Umgebung beitragen kann und wann du ärztlichen Rat holen solltest.",
+      "title": "Demenz: Personen sehen, die nicht da sind | Demenz Coach",
+      "description": "Ein Mensch mit Demenz sieht Personen, die nicht da sind, und sagt: „Da ist jemand im Zimmer.“ Lies, was du sagen kannst und wie mehr Licht helfen kann.",
       "label": "Da ist jemand im Zimmer.",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Umgang und Kommunikation bei Demenz",
@@ -1772,7 +1772,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -1907,8 +1907,8 @@
       "topicId": "legacy-krank",
       "path": "/de/demenz-uebersetzer/ich-bin-doch-nicht-dement.html",
       "alternatePath": "/en/dementia-translator/theres-nothing-wrong-with-me.html",
-      "title": "Demenz: „Ich bin doch nicht dement!“ – was sagen? | Demenz Coach",
-      "description": "Soll man einem Menschen mit Demenz sagen, dass er dement ist? Warum Überzeugen selten klappt und welche Sätze Würde und Unterstützung verbinden.",
+      "title": "Demenz: Darf ich sagen „Du bist dement“? | Demenz Coach",
+      "description": "Darf man einem Demenzkranken sagen, dass er dement ist? Lies, was du auf „Ich bin doch nicht dement!“ sagen kannst und wie du Hilfe anbietest.",
       "label": "Ich bin doch nicht dement!",
       "sourceLabels": [
         "Alzheimer Forschung Initiative: Kommunikation und Validation bei Demenz",
@@ -1922,7 +1922,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -2108,8 +2108,8 @@
       "topicId": "legacy-dumm",
       "path": "/de/demenz-uebersetzer/ich-kann-gar-nichts-mehr.html",
       "alternatePath": "/en/dementia-translator/i-cant-do-anything-anymore.html",
-      "title": "Demenz: „Ich kann gar nichts mehr“ – trösten | Demenz Coach",
-      "description": "Wenn ein Mensch mit Demenz sagt, er sei dumm oder nur noch eine Last: wie du Gefühle anerkennst, statt sie wegzureden, und wann ärztlicher Rat wichtig ist.",
+      "title": "Demenz: „Ich kann gar nichts mehr“: Was tun? | Demenz Coach",
+      "description": "„Ich kann gar nichts mehr.“ So kannst du bei Demenz antworten, ohne das Gefühl wegzuwischen, und bei einer Aufgabe in kleinen Schritten helfen.",
       "label": "Ich kann gar nichts mehr.",
       "sourceLabels": [
         "Alzheimer Forschung Initiative: Kommunikation und Validation bei Demenz",
@@ -2123,7 +2123,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -2329,8 +2329,8 @@
       "topicId": "legacy-uhrzeit",
       "path": "/de/demenz-uebersetzer/wann-gehen-wir.html",
       "alternatePath": "/en/dementia-translator/when-are-we-leaving.html",
-      "title": "Demenz: „Wann gehen wir?“ – dieselbe Frage immer wieder | Demenz Coach",
-      "description": "Ein Mensch mit Demenz fragt alle paar Minuten dasselbe? Warum das passiert, wie du gelassen antwortest und was gegen die eigene Ungeduld hilft.",
+      "title": "Demenz: Immer wieder die gleiche Frage | Demenz Coach",
+      "description": "Immer wieder die gleichen Fragen bei Demenz: „Wann gehen wir?“ Lies, was du ruhig antworten kannst und wie eine Tafel mit dem nächsten Termin hilft.",
       "label": "Wann gehen wir?",
       "sourceLabels": [
         "Gesundheitsportal Österreich: Demenz – Kommunikation mit Betroffenen",
@@ -2344,7 +2344,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -2466,8 +2466,8 @@
       "topicId": "legacy-heim",
       "path": "/de/demenz-uebersetzer/ich-will-nicht-ins-heim.html",
       "alternatePath": "/en/dementia-translator/im-not-going-into-a-home.html",
-      "title": "Demenz: „Ich will nicht ins Heim“ – was sagen? | Demenz Coach",
-      "description": "Ein Mensch mit Demenz wehrt sich gegen Pflegeheim oder Tagespflege? Welche Ängste dahinterstehen können und wie du ehrlich und behutsam darüber sprichst.",
+      "title": "Demenz: „Ich will nicht ins Heim“ – was tun? | Demenz Coach",
+      "description": "Deine Mutter mit Demenz sagt: „Ich will nicht ins Heim.“ Lies, was du ruhig sagen kannst und wie du mit ihr über kleine Schritte sprichst.",
       "label": "Ich will nicht ins Heim.",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Entlastungsangebote für pflegende Angehörige",
@@ -2481,7 +2481,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -2681,8 +2681,8 @@
       "topicId": "legacy-hilfe",
       "path": "/de/demenz-uebersetzer/hilfe-hilfe-rufen.html",
       "alternatePath": "/en/dementia-translator/help-help.html",
-      "title": "Demenz: ständiges Rufen „Hilfe!“ – was hilft? | Demenz Coach",
-      "description": "Ständiges Rufen bei Demenz zerrt an den Nerven. Welche Bedürfnisse dahinterstecken können, wie du reagierst und wann du ärztlich nachfragen solltest.",
+      "title": "Demenz: Ständiges Rufen nach Hilfe | Demenz Coach",
+      "description": "Ständiges Rufen nach Hilfe bei Demenz: Wenn ein Mensch „Hilfe! Hilfe!“ ruft, findest du ruhige Antworten und erfährst, was du statt Zurückrufen tun kannst.",
       "label": "Hilfe! Hilfe!",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Umgang und Kommunikation bei Demenz",
@@ -2696,7 +2696,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -2872,8 +2872,8 @@
       "topicId": "legacy-auto",
       "path": "/de/demenz-uebersetzer/ich-will-auto-fahren.html",
       "alternatePath": "/en/dementia-translator/i-can-still-drive.html",
-      "title": "Demenz und Autofahren: „Ich kann das noch“ | Demenz Coach",
-      "description": "Ein Mensch mit Demenz will weiter Auto fahren? Wie du über ein schwieriges Thema sprichst, ohne die Würde zu verletzen, und wer dich dabei unterstützen kann.",
+      "title": "Mit Demenz autofahren: Was sage ich dazu? | Demenz Coach",
+      "description": "Mit Demenz autofahren: „Ich kann noch selbst Auto fahren.“ Finde ruhige Antworten und sprich gemeinsam über Sicherheit und andere Wege.",
       "label": "Ich kann noch selbst Auto fahren.",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Umgang und Kommunikation bei Demenz",
@@ -2887,7 +2887,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -3013,8 +3013,8 @@
       "topicId": "legacy-tabletten",
       "path": "/de/demenz-uebersetzer/ich-nehme-keine-tabletten.html",
       "alternatePath": "/en/dementia-translator/im-not-taking-those-pills.html",
-      "title": "Demenz: „Ich nehme keine Tabletten“ – was tun? | Demenz Coach",
-      "description": "Ein Mensch mit Demenz verweigert Medikamente? Mögliche Gründe, ruhige Sätze und warum du Fragen zu Medikamenten immer mit Arztpraxis oder Apotheke klären solltest.",
+      "title": "Demenz: „Ich nehme keine Tabletten“ | Demenz Coach",
+      "description": "„Ich nehme keine Tabletten.“ Was kannst du sagen, wenn ein Mensch mit Demenz so reagiert? Ruhige Antworten, die das Nein ernst nehmen.",
       "label": "Ich nehme keine Tabletten.",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Umgang und Kommunikation bei Demenz",
@@ -3028,7 +3028,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -3227,7 +3227,7 @@
       "path": "/de/demenz-uebersetzer/du-luegst-mich-an.html",
       "alternatePath": "/en/dementia-translator/youre-lying-to-me.html",
       "title": "Demenz: „Du lügst mich an!“ – was antworten? | Demenz Coach",
-      "description": "Ein Mensch mit Demenz wirft dir Lügen vor? Warum Misstrauen entstehen kann, wie du nicht in den Streit gehst und was dir selbst hilft.",
+      "description": "Sagt ein Mensch mit Demenz „Du lügst mich an!“? Finde ruhige Antworten, mit denen du auf das Gefühl eingehst, ohne dich zu verteidigen.",
       "label": "Du lügst mich an!",
       "sourceLabels": [
         "Alzheimer Forschung Initiative: Kommunikation und Validation bei Demenz",
@@ -3241,7 +3241,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -3435,8 +3435,8 @@
       "topicId": "legacy-eingesperrt",
       "path": "/de/demenz-uebersetzer/ich-bin-hier-eingesperrt.html",
       "alternatePath": "/en/dementia-translator/im-locked-in-here.html",
-      "title": "Demenz: „Ich bin hier eingesperrt“ – was hilft? | Demenz Coach",
-      "description": "Ein Mensch mit Demenz fühlt sich eingesperrt und will raus? Was dahinterstecken kann, ruhige Sätze zum Ausprobieren und wie du Sicherheit und Freiheit verbindest.",
+      "title": "Demenz: Die Person will raus – was tun? | Demenz Coach",
+      "description": "Ein Mensch mit Demenz will raus und sagt: „Ich bin hier eingesperrt!“ Finde ruhige Antworten und erfahre, wie du Bewegung zulassen kannst.",
       "label": "Ich bin hier eingesperrt!",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Umgang und Kommunikation bei Demenz",
@@ -3450,7 +3450,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -3676,8 +3676,8 @@
       "topicId": "legacy-aufstehen",
       "path": "/de/demenz-uebersetzer/ich-muss-aufstehen-nachts.html",
       "alternatePath": "/en/dementia-translator/i-have-to-get-up-now.html",
-      "title": "Demenz: nachts wach – „Ich muss aufstehen“ | Demenz Coach",
-      "description": "Ein Mensch mit Demenz steht nachts auf und will in den Tag starten? Mögliche Gründe, ruhige Sätze für die Nacht und was tagsüber den Schlaf unterstützen kann.",
+      "title": "Bei Demenz nachts wach: Was kann ich sagen? | Demenz Coach",
+      "description": "Bei Demenz nachts wach: „Ich muss jetzt aufstehen!“ Sag mit ruhiger Stimme: „Komm, ich begleite dich.“ Lass das Licht dabei gedämpft.",
       "label": "Ich muss jetzt aufstehen!",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Umgang und Kommunikation bei Demenz",
@@ -3691,7 +3691,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -3854,8 +3854,8 @@
       "topicId": "legacy-kinder",
       "path": "/de/demenz-uebersetzer/wo-sind-meine-kinder.html",
       "alternatePath": "/en/dementia-translator/where-are-my-children.html",
-      "title": "Demenz: „Wo sind meine Kinder?“ – was sagen? | Demenz Coach",
-      "description": "Ein Mensch mit Demenz sucht seine kleinen Kinder, die längst erwachsen sind? Was dahinterstecken kann und wie du die Fürsorge würdigst, ohne zu streiten.",
+      "title": "Demenz: Wenn jemand nach den Kindern fragt | Demenz Coach",
+      "description": "Ein Mensch mit Demenz fragt nach seinen Kindern: „Wo sind meine Kinder?“ Lies, was du antworten kannst, ohne die Person zu korrigieren.",
       "label": "Wo sind meine Kinder?",
       "sourceLabels": [
         "Alzheimer Forschung Initiative: Kommunikation und Validation bei Demenz",
@@ -3869,7 +3869,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -4059,8 +4059,8 @@
       "topicId": "legacy-langweilig",
       "path": "/de/demenz-uebersetzer/mir-ist-langweilig.html",
       "alternatePath": "/en/dementia-translator/im-so-bored.html",
-      "title": "Demenz: „Mir ist langweilig“ – Beschäftigungsideen | Demenz Coach",
-      "description": "Ein Mensch mit Demenz langweilt sich und wird unruhig? Was dahinterstecken kann, passende Sätze und einfache Beschäftigungsideen für den Alltag.",
+      "title": "Beschäftigung bei Demenz und Langeweile | Demenz Coach",
+      "description": "Beschäftigung bei Demenz: Auf „Mir ist so langweilig.“ kannst du mit einer Bitte um Hilfe bei der Wäsche antworten. Finde passende Sätze.",
       "label": "Mir ist so langweilig.",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Umgang und Kommunikation bei Demenz",
@@ -4074,7 +4074,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -4275,8 +4275,8 @@
       "topicId": "legacy-wobin",
       "path": "/de/demenz-uebersetzer/wo-bin-ich.html",
       "alternatePath": "/en/dementia-translator/where-am-i.html",
-      "title": "Demenz: „Wo bin ich?“ – was antworten? | Demenz Coach",
-      "description": "Ein Mensch mit Demenz fragt „Wo bin ich?“ oder „Was mache ich hier?“ Was hinter der Frage stecken kann und welche kurzen Antworten Halt geben.",
+      "title": "Demenz: Wenn selbst die Wohnung fremd wirkt | Demenz Coach",
+      "description": "Auch die eigene Wohnung kann bei Demenz fremd wirken. Fragt die Person „Wo bin ich?“, sag kurz und ruhig, wo ihr seid, und biete an, zu bleiben.",
       "label": "Wo bin ich?",
       "sourceLabels": [
         "Gesundheitsportal Österreich: Demenz – Kommunikation mit Betroffenen",
@@ -4290,7 +4290,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -4486,8 +4486,8 @@
       "topicId": "legacy-vergiftet",
       "path": "/de/demenz-uebersetzer/das-essen-ist-vergiftet.html",
       "alternatePath": "/en/dementia-translator/the-food-is-poisoned.html",
-      "title": "Demenz: „Das Essen ist vergiftet“ – was tun? | Demenz Coach",
-      "description": "Ein Mensch mit Demenz lehnt Essen ab oder glaubt, es sei vergiftet? Was dahinterstecken kann, ruhige Sätze und wann du ärztlichen Rat holen solltest.",
+      "title": "Demenz: Hält das Essen für vergiftet | Demenz Coach",
+      "description": "Ein Mensch mit Demenz sagt: „Das Essen ist vergiftet.“ Lies, wie du ruhig antwortest, ohne die Person zum Essen zu drängen.",
       "label": "Das Essen ist vergiftet.",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Umgang und Kommunikation bei Demenz",
@@ -4501,7 +4501,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -4680,8 +4680,8 @@
       "topicId": "legacy-bett",
       "path": "/de/demenz-uebersetzer/ich-will-nicht-ins-bett.html",
       "alternatePath": "/en/dementia-translator/i-dont-want-to-go-to-bed.html",
-      "title": "Demenz: „Ich will nicht ins Bett“ – was tun? | Demenz Coach",
-      "description": "Ein Mensch mit Demenz will abends nicht schlafen gehen? Was hinter dem Satz stecken kann, ruhige Sätze und kleine Abendrituale, die helfen können.",
+      "title": "Demenz: Will nicht ins Bett – was tun? | Demenz Coach",
+      "description": "Ein Mensch mit Demenz sagt: „Ich will nicht ins Bett.“ Was kannst du antworten? So gestaltest du den Abend vertraut, ohne zu drängen.",
       "label": "Ich will nicht ins Bett.",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Umgang und Kommunikation bei Demenz",
@@ -4695,7 +4695,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -4884,8 +4884,8 @@
       "topicId": "legacy-einkaufen",
       "path": "/de/demenz-uebersetzer/ich-muss-noch-einkaufen.html",
       "alternatePath": "/en/dementia-translator/i-have-to-go-shopping.html",
-      "title": "Demenz: „Ich muss noch einkaufen“ – was antworten? | Demenz Coach",
-      "description": "Ein Mensch mit Demenz will dringend einkaufen oder zur Bank? Was hinter dem Satz stecken kann und wie du die Aufgabe würdigst, ohne zu streiten.",
+      "title": "„Ich muss noch einkaufen“ – was sagen? | Demenz Coach",
+      "description": "Ein Mensch mit Demenz sagt: „Ich muss noch einkaufen.“ Lies, was dahinterstecken kann und mit welchen Sätzen du die Aufgabe aufgreifst.",
       "label": "Ich muss noch einkaufen.",
       "sourceLabels": [
         "Gesundheitsportal Österreich: Demenz – Kommunikation mit Betroffenen",
@@ -4899,7 +4899,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -5032,8 +5032,8 @@
       "topicId": "legacy-nachbarn",
       "path": "/de/demenz-uebersetzer/die-nachbarn-reden-ueber-mich.html",
       "alternatePath": "/en/dementia-translator/the-neighbors-are-talking-about-me.html",
-      "title": "Demenz: „Die Nachbarn reden über mich“ – was tun? | Demenz Coach",
-      "description": "Ein Mensch mit Demenz fühlt sich von Nachbarn beobachtet oder bestohlen? Was dahinterstecken kann, ruhige Sätze zum Ausprobieren und wann ärztlicher Rat wichtig ist.",
+      "title": "Demenz und Misstrauen: Was kannst du sagen? | Demenz Coach",
+      "description": "Misstrauen bei Demenz: „Die Nachbarn reden über mich.“ Lies, was du ruhig sagen kannst und wie du das Gefühl ernst nimmst, ohne den Verdacht zu bestätigen.",
       "label": "Die Nachbarn reden über mich.",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Umgang und Kommunikation bei Demenz",
@@ -5047,7 +5047,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -5199,8 +5199,8 @@
       "topicId": "legacy-haustier",
       "path": "/de/demenz-uebersetzer/wo-ist-mein-hund.html",
       "alternatePath": "/en/dementia-translator/where-is-my-dog.html",
-      "title": "Demenz: „Wo ist mein Hund?“ – was antworten? | Demenz Coach",
-      "description": "Ein Mensch mit Demenz sucht ein Haustier, das längst nicht mehr lebt? Was hinter der Frage stecken kann und welche Antworten trösten, statt zu verletzen.",
+      "title": "Demenz: Fragen nach dem verstorbenen Hund | Demenz Coach",
+      "description": "Ein Mensch mit Demenz fragt nach seinem verstorbenen Hund: „Wo ist mein Hund?“ Lies, was du sagen kannst und wie du die Erinnerung aufgreifst.",
       "label": "Wo ist mein Hund?",
       "sourceLabels": [
         "Alzheimer Forschung Initiative: Kommunikation und Validation bei Demenz",
@@ -5214,7 +5214,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -5347,8 +5347,8 @@
       "topicId": "legacy-kalt",
       "path": "/de/demenz-uebersetzer/mir-ist-so-kalt.html",
       "alternatePath": "/en/dementia-translator/im-so-cold.html",
-      "title": "Demenz: Frieren und kalte Hände – „Mir ist so kalt“ | Demenz Coach",
-      "description": "Warum frieren Menschen mit Demenz oft, obwohl es warm ist? Mögliche Gründe, ruhige Sätze und was bei kalten Händen und Füßen wirklich wärmt.",
+      "title": "Kalte Hände bei Demenz: „Mir ist so kalt“ | Demenz Coach",
+      "description": "Kalte Hände bei Demenz? Wenn jemand sagt „Mir ist so kalt“, findest du ruhige Antworten und erfährst, wie du eine warme Jacke oder Decke anbieten kannst.",
       "label": "Mir ist so kalt.",
       "sourceLabels": [
         "Alzheimer Forschung Initiative: Kommunikation und Validation bei Demenz",
@@ -5362,7 +5362,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -5573,8 +5573,8 @@
       "topicId": "legacy-besuch",
       "path": "/de/demenz-uebersetzer/wann-kommt-mein-sohn.html",
       "alternatePath": "/en/dementia-translator/when-is-my-son-coming.html",
-      "title": "Demenz: „Wann kommt mein Sohn?“ – was antworten? | Demenz Coach",
-      "description": "Ein Mensch mit Demenz fragt ständig nach Besuch oder sagt, seit Wochen sei niemand da gewesen, obwohl ihr gestern da wart? Was dahinterstecken kann und welche Sätze helfen.",
+      "title": "Demenz: Wenn jemand nach seinem Sohn fragt | Demenz Coach",
+      "description": "Ein Mensch mit Demenz fragt nach seinem Sohn: „Wann kommt mein Sohn?“ Lies, was du ruhig antworten kannst und wie ihr die Wartezeit überbrückt.",
       "label": "Wann kommt mein Sohn?",
       "sourceLabels": [
         "Alzheimer Forschung Initiative: Kommunikation und Validation bei Demenz",
@@ -5588,7 +5588,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -5760,8 +5760,8 @@
       "topicId": "legacy-anrufen",
       "path": "/de/demenz-uebersetzer/ich-muss-jemanden-anrufen.html",
       "alternatePath": "/en/dementia-translator/i-have-to-call-someone.html",
-      "title": "Demenz: „Ich muss jemanden anrufen“ – was antworten? | Demenz Coach",
-      "description": "Ein Mensch mit Demenz will ständig telefonieren oder jemanden anrufen, der nicht erreichbar ist? Was dahinterstecken kann und welche Sätze Ruhe geben.",
+      "title": "Demenz: Wenn deine Mutter ständig anruft | Demenz Coach",
+      "description": "Deine Mutter mit Demenz ruft ständig an oder sagt: „Ich muss sofort jemanden anrufen!“ So kannst du antworten und eine feste Anrufzeit verabreden.",
       "label": "Ich muss sofort jemanden anrufen!",
       "sourceLabels": [
         "Alzheimer Forschung Initiative: Kommunikation und Validation bei Demenz",
@@ -5775,7 +5775,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -5949,8 +5949,8 @@
       "topicId": "legacy-partner",
       "path": "/de/demenz-uebersetzer/wo-ist-mein-mann.html",
       "alternatePath": "/en/dementia-translator/where-is-my-husband.html",
-      "title": "Demenz: „Wo ist mein Mann?“ – was antworten? | Demenz Coach",
-      "description": "Ein Mensch mit Demenz fragt nach dem verstorbenen Mann oder der Frau? Was hinter der Frage stecken kann und welche Antworten trösten, ohne jedes Mal neu zu verletzen.",
+      "title": "Demenz: Fragt nach dem verstorbenen Mann | Demenz Coach",
+      "description": "Ein Mensch mit Demenz fragt nach dem verstorbenen Mann: „Wo ist mein Mann?“ Lies, was du sagen kannst, ohne die Todesnachricht jedes Mal zu wiederholen.",
       "label": "Wo ist mein Mann?",
       "sourceLabels": [
         "Alzheimer Forschung Initiative: Kommunikation und Validation bei Demenz",
@@ -5964,7 +5964,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -6189,8 +6189,8 @@
       "topicId": "legacy-allein",
       "path": "/de/demenz-uebersetzer/lass-mich-nicht-allein.html",
       "alternatePath": "/en/dementia-translator/dont-leave-me.html",
-      "title": "Demenz: „Lass mich nicht allein!“ – was tun? | Demenz Coach",
-      "description": "Ein Mensch mit Demenz folgt dir überallhin und hat Angst, allein zu sein? Was dahinterstecken kann, Sätze, die Sicherheit geben, und wie du trotzdem kurz Luft bekommst.",
+      "title": "Demenz: Nicht allein sein wollen – was tun? | Demenz Coach",
+      "description": "Ein Mensch mit Demenz will nicht allein sein und sagt: „Lass mich nicht allein!“ Lies, was du sagen kannst und wie ein Zettel beim Weggehen hilft.",
       "label": "Lass mich nicht allein!",
       "sourceLabels": [
         "Alzheimer Forschung Initiative: Kommunikation und Validation bei Demenz",
@@ -6204,7 +6204,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -6449,7 +6449,7 @@
       "path": "/de/demenz-uebersetzer/ich-habe-schon-gegessen.html",
       "alternatePath": "/en/dementia-translator/ive-already-eaten.html",
       "title": "Demenz: „Ich habe schon gegessen“ – was tun? | Demenz Coach",
-      "description": "Ein Mensch mit Demenz sagt, er habe schon gegessen oder keinen Hunger? Was hinter dem Satz stecken kann, Sätze ohne Druck und wann du ärztlichen Rat holen solltest.",
+      "description": "Ein Mensch mit Demenz sagt beim Essen: „Ich habe schon gegessen.“ Lies, was du ruhig antworten kannst und wie du Essen ohne Druck anbietest.",
       "label": "Ich habe schon gegessen.",
       "sourceLabels": [
         "Alzheimer Forschung Initiative: Kommunikation und Validation bei Demenz",
@@ -6463,7 +6463,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -6655,8 +6655,8 @@
       "topicId": "legacy-toilette",
       "path": "/de/demenz-uebersetzer/ich-muss-nicht-aufs-klo.html",
       "alternatePath": "/en/dementia-translator/i-dont-need-the-bathroom.html",
-      "title": "Demenz: „Ich muss nicht aufs Klo“ – was tun? | Demenz Coach",
-      "description": "Ein Mensch mit Demenz will nicht zur Toilette oder ein Missgeschick ist passiert? Was dahinterstecken kann, Sätze, die die Würde schützen, und wann du ärztlich abklären solltest.",
+      "title": "Demenz: Wenn jemand nicht zur Toilette will | Demenz Coach",
+      "description": "Ein Mensch mit Demenz will nicht auf die Toilette: „Ich muss nicht aufs Klo.“ Mit diesen ruhigen Sätzen kannst du die Person ohne Druck ins Bad einladen.",
       "label": "Ich muss nicht aufs Klo.",
       "sourceLabels": [
         "Alzheimer Forschung Initiative: Kommunikation und Validation bei Demenz",
@@ -6670,7 +6670,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -6865,8 +6865,8 @@
       "topicId": "legacy-umziehen",
       "path": "/de/demenz-uebersetzer/ich-ziehe-mich-nicht-um.html",
       "alternatePath": "/en/dementia-translator/im-not-changing-my-clothes.html",
-      "title": "Demenz: „Ich ziehe mich nicht um“ – was tun? | Demenz Coach",
-      "description": "Ein Mensch mit Demenz trägt seit Tagen dieselben Sachen und will sich nicht umziehen? Was dahinterstecken kann und wie du ohne Machtkampf weiterkommst.",
+      "title": "Demenz: Wenn sich jemand nicht umziehen will | Demenz Coach",
+      "description": "„Ich ziehe mich nicht um.“ Wenn sich ein Mensch mit Demenz nicht umziehen will, leg zwei Kleidungsstücke zur Wahl hin. Lies, was du dazu sagen kannst.",
       "label": "Ich ziehe mich nicht um.",
       "sourceLabels": [
         "Alzheimer Forschung Initiative: Kommunikation und Validation bei Demenz",
@@ -6880,7 +6880,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -7086,8 +7086,8 @@
       "topicId": "legacy-ausziehen",
       "path": "/de/demenz-uebersetzer/ich-will-das-ausziehen.html",
       "alternatePath": "/en/dementia-translator/i-want-to-take-this-off.html",
-      "title": "Demenz: Zieht sich immer wieder aus – was tun? | Demenz Coach",
-      "description": "Warum zieht sich ein Mensch mit Demenz immer wieder aus, auch vor anderen? Mögliche Gründe, ruhige Sätze und kleine Tricks für den Alltag.",
+      "title": "Warum ziehen sich Demenzkranke immer aus? | Demenz Coach",
+      "description": "Ein Mensch mit Demenz zieht sich immer wieder aus und sagt: „Ich will das ausziehen!“ Lies, was dahinterstecken kann und was du ruhig sagen kannst.",
       "label": "Ich will das ausziehen!",
       "sourceLabels": [
         "Alzheimer Forschung Initiative: Kommunikation und Validation bei Demenz",
@@ -7101,7 +7101,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -7290,8 +7290,8 @@
       "topicId": "legacy-liegen",
       "path": "/de/demenz-uebersetzer/ich-bleibe-heute-im-bett.html",
       "alternatePath": "/en/dementia-translator/im-staying-in-bed-today.html",
-      "title": "Demenz: Will morgens nicht aufstehen – was tun? | Demenz Coach",
-      "description": "Ein Mensch mit Demenz will morgens nicht aus dem Bett? Was dahinterstecken kann und welche ruhigen Sätze helfen, ohne Druck in den Tag zu kommen.",
+      "title": "Morgens nicht aufstehen bei Demenz: Was tun? | Demenz Coach",
+      "description": "Ein Mensch mit Demenz will morgens nicht aufstehen und sagt: „Ich bleibe heute im Bett.“ Lies, was du ruhig sagen kannst und was den Start erleichtert.",
       "label": "Ich bleibe heute im Bett.",
       "sourceLabels": [
         "Alzheimer Forschung Initiative: Kommunikation und Validation bei Demenz",
@@ -7305,7 +7305,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -7501,8 +7501,8 @@
       "topicId": "legacy-abend",
       "path": "/de/demenz-uebersetzer/es-wird-dunkel-ich-muss-los.html",
       "alternatePath": "/en/dementia-translator/its-getting-dark-i-have-to-go.html",
-      "title": "Demenz: Abends unruhig – was sagen? | Demenz Coach",
-      "description": "Am späten Nachmittag oder Abend wird ein Mensch mit Demenz unruhig, will weg oder erkennt die Wohnung nicht? Was dahinterstecken kann, ruhige Sätze zum Ausprobieren und Ideen für den Abend.",
+      "title": "Demenz: Unruhe am Abend – was sagen? | Demenz Coach",
+      "description": "Unruhe am Abend bei Demenz: „Es wird dunkel, ich muss jetzt los!“ Lies, was du ruhig sagen kannst und wie du den Abend vertraut gestaltest.",
       "label": "Es wird dunkel, ich muss jetzt los!",
       "sourceLabels": [
         "Alzheimer Forschung Initiative: Kommunikation und Validation bei Demenz",
@@ -7516,7 +7516,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -7682,8 +7682,8 @@
       "topicId": "legacy-untreue",
       "path": "/de/demenz-uebersetzer/du-hast-einen-anderen.html",
       "alternatePath": "/en/dementia-translator/youre-seeing-someone-else.html",
-      "title": "Demenz: „Du hast einen anderen!“ – was tun? | Demenz Coach",
-      "description": "Ein Mensch mit Demenz wirft dem Partner Untreue vor? Was hinter der Eifersucht stecken kann, ruhige Sätze zum Ausprobieren und wann du ärztlichen Rat holen solltest.",
+      "title": "Demenz und Eifersucht: Was kannst du sagen? | Demenz Coach",
+      "description": "Eifersucht bei Demenz: „Du hast einen anderen!“ Lies, was hinter dem Vorwurf stecken kann und mit welchen ruhigen Sätzen du Nähe zeigst.",
       "label": "Du hast einen anderen!",
       "sourceLabels": [
         "Alzheimer Forschung Initiative: Kommunikation und Validation bei Demenz",
@@ -7697,7 +7697,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -7882,8 +7882,8 @@
       "topicId": "legacy-kind",
       "path": "/de/demenz-uebersetzer/ich-bin-doch-kein-kind.html",
       "alternatePath": "/en/dementia-translator/im-not-a-child.html",
-      "title": "Demenz: „Ich bin doch kein Kind!“ – was sagen? | Demenz Coach",
-      "description": "Ein Mensch mit Demenz fühlt sich bevormundet und wehrt sich? Was hinter dem Satz stecken kann und wie du hilfst, ohne die Würde zu verletzen.",
+      "title": "Demenz: Bevormundung im Alltag vermeiden | Demenz Coach",
+      "description": "Bevormundung bei Demenz: „Ich bin doch kein Kind!“ Finde ruhige Antworten und erfahre, wie du Hilfe anbietest, ohne über die Person zu bestimmen.",
       "label": "Ich bin doch kein Kind!",
       "sourceLabels": [
         "Alzheimer Forschung Initiative: Kommunikation und Validation bei Demenz",
@@ -7897,7 +7897,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -8070,8 +8070,8 @@
       "topicId": "legacy-tagespflege",
       "path": "/de/demenz-uebersetzer/ich-gehe-nicht-in-die-tagespflege.html",
       "alternatePath": "/en/dementia-translator/im-not-going-to-day-care.html",
-      "title": "Demenz: Will nicht in die Tagespflege – was sagen? | Demenz Coach",
-      "description": "Ein Mensch mit Demenz will nicht in die Tagespflege? Was dahinterstecken kann, welche Sätze helfen und wie neue Hilfe leichter angenommen wird.",
+      "title": "Demenz: „Ich gehe nicht in die Tagespflege!“ | Demenz Coach",
+      "description": "Ein Mensch mit Demenz will nicht in die Tagespflege? Lies, was du auf „Ich gehe nicht in die Tagespflege!“ sagen kannst und wie ihr klein anfangt.",
       "label": "Ich gehe nicht in die Tagespflege!",
       "sourceLabels": [
         "Alzheimer Forschung Initiative: Kommunikation und Validation bei Demenz",
@@ -8085,7 +8085,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -8300,8 +8300,8 @@
       "topicId": "legacy-nachhause",
       "path": "/de/ratgeber/demenz-nach-hause-was-sagen.html",
       "alternatePath": "/en/dementia-translator/i-want-to-go-home.html",
-      "title": "Demenz: „Ich will nach Hause“ – warum und was sagen? | Demenz Coach",
-      "description": "Warum wollen Menschen mit Demenz nach Hause, obwohl sie zu Hause sind? Was hinter dem Wunsch steckt und welche ruhigen Antworten helfen.",
+      "title": "Warum wollen Demenzkranke immer nach Hause? | Demenz Coach",
+      "description": "Warum wollen Demenzkranke immer nach Hause? Auf „Ich will nach Hause.“ kannst du ruhig antworten. Finde Sätze, die die Sehnsucht aufgreifen.",
       "label": "Ich will nach Hause.",
       "sourceLabels": [
         "Alzheimer’s Society: “I want to go home” – what to say",
@@ -8315,7 +8315,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -8493,7 +8493,7 @@
       "language": "de",
       "goal": "",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -8620,7 +8620,7 @@
       "alternatePath": "/en/dementia-translator/i-cant-find-the-toilet.html",
       "title": "Demenz: Toilette nicht finden – was hilft? | Demenz Coach",
       "heading": "Wenn ein Mensch mit Demenz die Toilette nicht findet",
-      "description": "Bei Demenz die Toilette nicht finden: ruhige Satzvorschläge, Orientierungshilfen, Privatsphäre und Warnzeichen, bei denen ärztliche Hilfe wichtig ist.",
+      "description": "Ein Mensch mit Demenz findet die Toilette nicht? Auf „Ich finde die Toilette nicht.“ kannst du ruhig antworten und anbieten, den Weg zu zeigen.",
       "label": "Toilette nicht finden",
       "sourceLabels": [
         "Alzheimer’s Society: Die Wohnung anpassen",
@@ -8637,7 +8637,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -8740,7 +8740,7 @@
       "language": "de",
       "goal": "",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -8881,8 +8881,8 @@
       "topicId": "situation-das-kann-ich-allein",
       "path": "/de/demenz-uebersetzer/das-kann-ich-allein.html",
       "alternatePath": "/en/dementia-translator/",
-      "title": "Demenz: „Das kann ich allein!“ – was tun? | Demenz Coach",
-      "description": "Ein Mensch mit Demenz lehnt Hilfe im Alltag ab. Lies, was dahinterstecken kann, welche Sätze passen und wie du beim Anziehen oder Kochen hilfst.",
+      "title": "Mensch mit Demenz will keine Hilfe: Was tun? | Demenz Coach",
+      "description": "Ein Mensch mit Demenz will keine Hilfe und sagt: „Das kann ich allein!“ Lass ihn erst probieren. Frag, bevor du einen Handgriff übernimmst.",
       "label": "Das kann ich allein!",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Umgang und Kommunikation bei Demenz",
@@ -8895,7 +8895,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -9037,8 +9037,8 @@
       "topicId": "situation-du-bist-gemein",
       "path": "/de/demenz-uebersetzer/du-bist-gemein.html",
       "alternatePath": "/en/dementia-translator/",
-      "title": "Demenz: „Du bist gemein!“ – was tun? | Demenz Coach",
-      "description": "Ein Mensch mit Demenz nennt dich gemein oder beschimpft dich? Lies, was dahinterstecken kann, welche Sätze helfen und wie du ruhig Grenzen setzt.",
+      "title": "Jemand mit Demenz beleidigt dich – was tun? | Demenz Coach",
+      "description": "Ein Mensch mit Demenz beleidigt dich mit „Du bist gemein!“? Lies, wie du ruhig zuhörst und was du sagen kannst, wenn die Person dich weiter beschimpft.",
       "label": "Du bist gemein!",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Umgang und Kommunikation bei Demenz",
@@ -9051,7 +9051,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -9193,8 +9193,8 @@
       "topicId": "situation-fass-mich-nicht-an",
       "path": "/de/demenz-uebersetzer/fass-mich-nicht-an.html",
       "alternatePath": "/en/dementia-translator/",
-      "title": "Demenz: „Fass mich nicht an!“ – was tun bei der Pflege? | Demenz Coach",
-      "description": "Wehrt ein Mensch mit Demenz Berührung bei der Pflege ab? Erfahre, was dahinterstecken kann, was du ruhig sagen kannst und wie du Hilfe anbietest.",
+      "title": "Demenz: Abwehr bei der Pflege – was sagen? | Demenz Coach",
+      "description": "Demenz: Abwehr bei der Pflege. Sagt die Person „Fass mich nicht an!“? Lies, was du ruhig sagen kannst und wie du ihr die Entscheidung überlässt.",
       "label": "Fass mich nicht an!",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Umgang und Kommunikation bei Demenz",
@@ -9207,7 +9207,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -9359,8 +9359,8 @@
       "topicId": "situation-ich-gehe-nicht-zum-arzt",
       "path": "/de/demenz-uebersetzer/ich-gehe-nicht-zum-arzt.html",
       "alternatePath": "/en/dementia-translator/",
-      "title": "Demenz: „Ich gehe nicht zum Arzt!“ – was tun? | Demenz Coach",
-      "description": "Deine Mutter will nicht zum vereinbarten Termin mitkommen? Was hinter dem Nein stecken kann, welche Sätze helfen und wie ihr den Weg ohne Eile gestaltet.",
+      "title": "Ein Mensch mit Demenz will nicht zum Arzt | Demenz Coach",
+      "description": "Ein Mensch mit Demenz will nicht zum Arzt. Lies, wie du das Nein ernst nimmst und ruhig auf „Ich gehe nicht zum Arzt!“ antwortest.",
       "label": "Ich gehe nicht zum Arzt!",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Umgang und Kommunikation bei Demenz",
@@ -9373,7 +9373,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -9515,8 +9515,8 @@
       "topicId": "situation-ich-habe-keinen-hunger",
       "path": "/de/demenz-uebersetzer/ich-habe-keinen-hunger.html",
       "alternatePath": "/en/dementia-translator/",
-      "title": "Demenz: „Ich habe keinen Hunger“ – was tun? | Demenz Coach",
-      "description": "Wenn ein Mensch mit Demenz die Mahlzeit ablehnt: Was dahinterstecken kann, welche Sätze Druck rausnehmen und was du am Esstisch ändern kannst.",
+      "title": "Ein Mensch mit Demenz will nicht essen | Demenz Coach",
+      "description": "Ein Mensch mit Demenz will nicht essen und sagt: „Ich habe keinen Hunger.“ Du kannst mit „In Ordnung“ antworten und später etwas Vertrautes anbieten.",
       "label": "Ich habe keinen Hunger.",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Umgang und Kommunikation bei Demenz",
@@ -9529,7 +9529,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -9669,8 +9669,8 @@
       "topicId": "situation-ich-habe-sie-angeschrien",
       "path": "/de/demenz-uebersetzer/ich-habe-sie-angeschrien.html",
       "alternatePath": "/en/dementia-translator/",
-      "title": "Demenz: „Ich habe sie angeschrien“ – was tun? | Demenz Coach",
-      "description": "Du hast einen Menschen mit Demenz angeschrien und fühlst dich schuldig? Lies, wie es dazu kommen kann, was du sagen kannst und wie du Entlastung findest.",
+      "title": "Menschen mit Demenz angeschrien – was tun? | Demenz Coach",
+      "description": "Du hast einen Menschen mit Demenz angeschrien? „Ich habe sie angeschrien.“ Sag: „Es tut mir leid, dass ich dich angeschrien habe.“ Plane eine Pause.",
       "label": "Ich habe sie angeschrien.",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Entlastungsangebote",
@@ -9683,7 +9683,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -9825,8 +9825,8 @@
       "topicId": "situation-ich-war-heute-in-der-stadt",
       "path": "/de/demenz-uebersetzer/ich-war-heute-in-der-stadt.html",
       "alternatePath": "/en/dementia-translator/",
-      "title": "Demenz: „Ich war heute in der Stadt“ – was tun? | Demenz Coach",
-      "description": "Ein Mensch mit Demenz erzählt von einem Stadtbummel, der nicht stattgefunden hat. Lies, was dahinterstecken kann und wie du ruhig darauf eingehst.",
+      "title": "Demenz: Wenn eine Erzählung nicht stimmt | Demenz Coach",
+      "description": "Ein Mensch mit Demenz erzählt Dinge, die nicht stimmen: „Ich war heute in der Stadt.“ Lies, was du sagen kannst, ohne den Ausflug zu bestätigen.",
       "label": "Ich war heute in der Stadt.",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Umgang und Kommunikation bei Demenz",
@@ -9839,7 +9839,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -9981,8 +9981,8 @@
       "topicId": "situation-ich-will-nichts-trinken",
       "path": "/de/demenz-uebersetzer/ich-will-nichts-trinken.html",
       "alternatePath": "/en/dementia-translator/",
-      "title": "Demenz: „Ich will nichts trinken“ – was tun? | Demenz Coach",
-      "description": "Ein Mensch mit Demenz will nichts trinken? So nimmst du das Nein an und bietest später ein vertrautes Getränk an, ohne zu drängen.",
+      "title": "Demenz: Will nicht trinken – was sagen? | Demenz Coach",
+      "description": "Ein Mensch mit Demenz will nicht trinken: „Ich will nichts trinken.“ Nimm das Nein an und biete zur gewohnten Teepause das Lieblingsgetränk an.",
       "label": "Ich will nichts trinken.",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Umgang und Kommunikation bei Demenz",
@@ -9995,7 +9995,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -10137,8 +10137,8 @@
       "topicId": "situation-meine-zaehne-sind-sauber",
       "path": "/de/demenz-uebersetzer/meine-zaehne-sind-sauber.html",
       "alternatePath": "/en/dementia-translator/",
-      "title": "Demenz: „Meine Zähne sind sauber“ – was tun? | Demenz Coach",
-      "description": "„Meine Zähne sind sauber“: Erfahre, warum Menschen mit Demenz das Zähneputzen ablehnen können, was du sagen kannst und welcher Ablauf helfen kann.",
+      "title": "Zahnpflege bei Demenz: Was tun bei Nein? | Demenz Coach",
+      "description": "Zahnpflege bei Demenz: Die Person will gerade nicht putzen und sagt: „Meine Zähne sind sauber.“ Lies, was du sagen kannst, ohne zu widersprechen.",
       "label": "Meine Zähne sind sauber.",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Umgang und Kommunikation bei Demenz",
@@ -10151,7 +10151,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -10291,8 +10291,8 @@
       "topicId": "situation-mir-geht-es-so-schlecht",
       "path": "/de/demenz-uebersetzer/mir-geht-es-so-schlecht.html",
       "alternatePath": "/en/dementia-translator/",
-      "title": "Demenz: „Mir geht es so schlecht“ – was tun? | Demenz Coach",
-      "description": "Ein Mensch mit Demenz klagt oft: „Mir geht es so schlecht.“ Lies, was dahinterstecken kann, welche Sätze passen und wie du Nähe anbietest.",
+      "title": "Ständiges Klagen bei Demenz: Was sagen? | Demenz Coach",
+      "description": "Ein Mensch mit Demenz klagt ständig: „Mir geht es so schlecht.“ Lies, was du sagen kannst und wie du das Gefühl ernst nimmst.",
       "label": "Mir geht es so schlecht.",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Umgang und Kommunikation bei Demenz",
@@ -10305,7 +10305,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -10446,8 +10446,8 @@
       "topicId": "situation-warum-meldest-du-dich-nie",
       "path": "/de/demenz-uebersetzer/warum-meldest-du-dich-nie.html",
       "alternatePath": "/en/dementia-translator/",
-      "title": "Demenz: „Warum meldest du dich nie?“ – was tun? | Demenz Coach",
-      "description": "Ständige Anrufe bei Demenz, obwohl ihr gerade telefoniert habt: Was hinter dem Vorwurf stecken kann, welche Sätze helfen und wie du Anrufe planst.",
+      "title": "Demenz: Der Vorwurf „Du meldest dich nie“ | Demenz Coach",
+      "description": "Vorwürfe bei Demenz: So kannst du als Angehöriger auf „Warum meldest du dich nie?“ antworten, ohne über den letzten Anruf zu streiten.",
       "label": "Warum meldest du dich nie?",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Umgang und Kommunikation bei Demenz",
@@ -10460,7 +10460,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -10601,8 +10601,8 @@
       "topicId": "situation-wo-ist-meine-handtasche",
       "path": "/de/demenz-uebersetzer/wo-ist-meine-handtasche.html",
       "alternatePath": "/en/dementia-translator/",
-      "title": "Demenz: „Wo ist meine Handtasche?“ – was tun? | Demenz Coach",
-      "description": "Die Handtasche oder das Portemonnaie ist wieder weg? Lies, warum die Person danach sucht, was du sagen kannst und wie ein fester Platz hilft.",
+      "title": "Demenz: Handtasche gesucht – was sagen? | Demenz Coach",
+      "description": "Ein Mensch mit Demenz sucht seine Handtasche und fragt: „Wo ist meine Handtasche?“ Sag: „Ich helfe dir gern suchen.“ Schaut zuerst am gewohnten Platz nach.",
       "label": "Wo ist meine Handtasche?",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Umgang und Kommunikation bei Demenz",
@@ -10615,7 +10615,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -10774,8 +10774,8 @@
       "topicId": "situation-es-ist-doch-schon-morgen",
       "path": "/de/demenz-uebersetzer/es-ist-doch-schon-morgen.html",
       "alternatePath": "/en/dementia-translator/",
-      "title": "Demenz: „Es ist doch schon Morgen!“ – was tun? | Demenz Coach",
-      "description": "Bei Demenz kann sich die Nacht wie der Morgen anfühlen. Erfahre, was dahinterstecken kann, welche ruhigen Sätze passen und was im Alltag hilft.",
+      "title": "Demenz: Nachts wach und schon Morgen? | Demenz Coach",
+      "description": "Demenz: Nachts wach und überzeugt, es sei Morgen? Lies, was du auf „Es ist doch schon Morgen!“ sagen kannst, ohne über die Uhrzeit zu streiten.",
       "label": "Es ist doch schon Morgen!",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Umgang und Kommunikation bei Demenz",
@@ -10788,7 +10788,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -10929,8 +10929,8 @@
       "topicId": "situation-ich-gehe-jetzt-spazieren",
       "path": "/de/demenz-uebersetzer/ich-gehe-jetzt-spazieren.html",
       "alternatePath": "/en/dementia-translator/",
-      "title": "Demenz: „Ich gehe jetzt spazieren“ – was tun? | Demenz Coach",
-      "description": "Ein Mensch mit Demenz will allein spazieren gehen? Erfahre, was dahinterstecken kann, welche Sätze helfen und wie du Begleitung anbietest.",
+      "title": "Weglauftendenz bei Demenz: Was sagen? | Demenz Coach",
+      "description": "Weglauftendenz bei Demenz: „Ich gehe jetzt spazieren.“ Frag, welchen Weg die Person nehmen möchte, und biete an, mitzugehen.",
       "label": "Ich gehe jetzt spazieren.",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Umgang und Kommunikation bei Demenz",
@@ -10943,7 +10943,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -11094,8 +11094,8 @@
       "topicId": "situation-ich-muss-noch-so-viel-erledigen",
       "path": "/de/demenz-uebersetzer/ich-muss-noch-so-viel-erledigen.html",
       "alternatePath": "/en/dementia-translator/",
-      "title": "Demenz: „Ich muss noch so viel erledigen!“ – was tun? | Demenz Coach",
-      "description": "Räumt und packt jemand mit Demenz, als wäre noch viel zu tun? Lies, was dahinterstecken kann, welche ruhigen Sätze passen und was im Alltag hilft.",
+      "title": "Unruhe bei Demenz: Noch so viel zu tun? | Demenz Coach",
+      "description": "Unruhe bei Demenz: Sagt die Person „Ich muss noch so viel erledigen!“, kannst du fragen: „Du möchtest noch etwas erledigen. Darf ich mit anpacken?“",
       "label": "Ich muss noch so viel erledigen!",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Umgang und Kommunikation bei Demenz",
@@ -11108,7 +11108,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -11258,8 +11258,8 @@
       "topicId": "situation-ich-bin-so-traurig",
       "path": "/de/demenz-uebersetzer/ich-bin-so-traurig.html",
       "alternatePath": "/en/dementia-translator/",
-      "title": "Demenz: „Ich bin so traurig“ – was hilft? | Demenz Coach",
-      "description": "Ein Mensch mit Demenz ist oft traurig oder weint viel? Lies, was hinter den Tränen stecken kann und wie du mit ruhigen Sätzen und Nähe Trost gibst.",
+      "title": "Traurig bei Demenz: Wenn jemand viel weint | Demenz Coach",
+      "description": "Ein Mensch mit Demenz weint viel und sagt: „Ich bin so traurig.“ Lies, was du sagen kannst und wie du dableibst, ohne die Traurigkeit wegzureden.",
       "label": "Ich bin so traurig.",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Umgang und Kommunikation bei Demenz",
@@ -11272,7 +11272,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -11421,8 +11421,8 @@
       "topicId": "situation-ich-habe-nichts-gemacht",
       "path": "/de/demenz-uebersetzer/ich-habe-nichts-gemacht.html",
       "alternatePath": "/en/dementia-translator/",
-      "title": "Demenz: „Ich habe nichts gemacht!“ – was tun? | Demenz Coach",
-      "description": "Bei Demenz kann schon die Frage „Warst du das?“ wie ein Vorwurf klingen. So reagierst du ruhig, wenn der Herd noch an ist oder etwas fehlt.",
+      "title": "Demenz: Wenn jemand alles abstreitet | Demenz Coach",
+      "description": "Ein Mensch mit Demenz streitet alles ab? Auf „Ich habe nichts gemacht!“ kannst du ruhig antworten: „Ich kümmere mich darum.“ Lass offen, wer es war.",
       "label": "Ich habe nichts gemacht!",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Umgang und Kommunikation bei Demenz",
@@ -11435,7 +11435,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -11576,8 +11576,8 @@
       "topicId": "situation-ich-muss-noch-kochen",
       "path": "/de/demenz-uebersetzer/ich-muss-noch-kochen.html",
       "alternatePath": "/en/dementia-translator/",
-      "title": "Demenz: „Ich muss noch kochen“ – was tun? | Demenz Coach",
-      "description": "Ein Mensch mit Demenz will wie früher für die Kinder kochen? Lies, was dahinterstecken kann, wie du ruhig antwortest und was im Alltag hilft.",
+      "title": "Demenz: Will unbedingt kochen – was sagen? | Demenz Coach",
+      "description": "Ein Mensch mit Demenz will kochen: „Ich muss noch kochen, die Kinder kommen gleich!“ Du kannst fragen: „Was möchtest du für die Kinder kochen?“",
       "label": "Ich muss noch kochen, die Kinder kommen gleich!",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Umgang und Kommunikation bei Demenz",
@@ -11590,7 +11590,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -11739,8 +11739,8 @@
       "topicId": "situation-du-bist-nicht-meine-tochter",
       "path": "/de/demenz-uebersetzer/du-bist-nicht-meine-tochter.html",
       "alternatePath": "/en/dementia-translator/",
-      "title": "Demenz: „Du bist nicht meine Tochter!“ – was tun? | Demenz Coach",
-      "description": "Dein Vater oder deine Mutter erkennt dich nicht als eigenes Kind? Lies, wie du antworten kannst, ohne zu streiten, und was dir nach dem Besuch helfen kann.",
+      "title": "Demenz: Wenn Eltern ihr Kind nicht erkennen | Demenz Coach",
+      "description": "Dein Elternteil mit Demenz erkennt dich nicht als sein Kind und sagt: „Du bist nicht meine Tochter!“ Lies, wie du dich ruhig vorstellen kannst.",
       "label": "Du bist nicht meine Tochter!",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Umgang und Kommunikation bei Demenz",
@@ -11753,7 +11753,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -11895,8 +11895,8 @@
       "topicId": "situation-ich-brauche-keinen-pflegedienst",
       "path": "/de/demenz-uebersetzer/ich-brauche-keinen-pflegedienst.html",
       "alternatePath": "/en/dementia-translator/",
-      "title": "Demenz: „Ich brauche keinen Pflegedienst!“ – was tun? | Demenz Coach",
-      "description": "Wenn ein Mensch mit Demenz den Pflegedienst ablehnt: mögliche Gründe, ruhige Sätze und Tipps für ein erstes Kennenlernen zu Hause.",
+      "title": "Demenz: Nein zum Pflegedienst – was sagen? | Demenz Coach",
+      "description": "Wenn ein Mensch mit Demenz den Pflegedienst ablehnt: „Ich brauche keinen Pflegedienst!“ Lies, was du sagen kannst und wie du das Nein ernst nimmst.",
       "label": "Ich brauche keinen Pflegedienst!",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Entlastungsangebote",
@@ -11909,7 +11909,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -12059,8 +12059,8 @@
       "topicId": "situation-ich-habe-keine-lust",
       "path": "/de/demenz-uebersetzer/ich-habe-keine-lust.html",
       "alternatePath": "/en/dementia-translator/",
-      "title": "Demenz: „Ich habe keine Lust“ – was hilft? | Demenz Coach",
-      "description": "Bei Demenz kommt auf jedes Angebot ein „Ich habe keine Lust“? Hier findest du mögliche Gründe, ruhige Sätze und kleine Angebote ohne Druck.",
+      "title": "Demenz: Wenn jemand nichts machen will | Demenz Coach",
+      "description": "Wenn ein Mensch mit Demenz nichts machen will: Auf „Ich habe keine Lust.“ kannst du sagen: „Wenn du nicht magst, ist das in Ordnung.“",
       "label": "Ich habe keine Lust.",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Umgang und Kommunikation bei Demenz",
@@ -12073,7 +12073,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -12216,8 +12216,8 @@
       "topicId": "situation-ich-muss-zur-bank",
       "path": "/de/demenz-uebersetzer/ich-muss-zur-bank.html",
       "alternatePath": "/en/dementia-translator/",
-      "title": "Demenz: „Ich muss zur Bank!“ – was tun? | Demenz Coach",
-      "description": "Ein Mensch mit Demenz sagt: „Ich muss zur Bank!“ So fragst du nach, worum es geht, und bietest Hilfe an, ohne über das Geld der Person zu bestimmen.",
+      "title": "Demenz: Zur Bank, Geld abheben – was sagen? | Demenz Coach",
+      "description": "„Ich muss zur Bank!“ Wenn ein Mensch mit Demenz Geld abheben will, frag, was er dort erledigen möchte. Biete an: „Soll ich dich zur Bank begleiten?“",
       "label": "Ich muss zur Bank!",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Umgang und Kommunikation bei Demenz",
@@ -12230,7 +12230,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -12380,8 +12380,8 @@
       "topicId": "situation-ich-habe-das-nie-gesagt",
       "path": "/de/demenz-uebersetzer/ich-habe-das-nie-gesagt.html",
       "alternatePath": "/en/dementia-translator/",
-      "title": "Demenz: „Das habe ich nie gesagt!“ – was tun? | Demenz Coach",
-      "description": "„Das habe ich nie gesagt!“ bei Demenz: Warum Abmachungen zum Streit führen können, welche Sätze Druck nehmen und wie ihr euch neu einigen könnt.",
+      "title": "Bei Demenz diskutieren, wer was gesagt hat? | Demenz Coach",
+      "description": "„Das habe ich nie gesagt!“ – Musst du bei Demenz diskutieren, wer recht hat? Lass offen, wer was gesagt hat, und frag: „Was wäre dir jetzt recht?“",
       "label": "Das habe ich nie gesagt!",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Umgang und Kommunikation bei Demenz",
@@ -12394,7 +12394,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -12533,8 +12533,8 @@
       "topicId": "situation-davon-weiss-ich-nichts",
       "path": "/de/demenz-uebersetzer/davon-weiss-ich-nichts.html",
       "alternatePath": "/en/dementia-translator/",
-      "title": "Demenz: „Davon weiß ich nichts!“ – was tun? | Demenz Coach",
-      "description": "Bei Demenz können Termine, Absprachen und Besuche in Vergessenheit geraten. Lies, was dahintersteckt, was du sagen kannst und was im Alltag hilft.",
+      "title": "Demenz: Wenn jemand Absprachen vergisst | Demenz Coach",
+      "description": "Ein Mensch mit Demenz vergisst Absprachen und sagt: „Davon weiß ich nichts!“ So antwortest du ruhig, ohne die frühere Absprache beweisen zu wollen.",
       "label": "Davon weiß ich nichts!",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Umgang und Kommunikation bei Demenz",
@@ -12547,7 +12547,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -12696,8 +12696,8 @@
       "topicId": "situation-was-machen-wir-heute",
       "path": "/de/demenz-uebersetzer/was-machen-wir-heute.html",
       "alternatePath": "/en/dementia-translator/",
-      "title": "Demenz: „Was machen wir heute?“ – was tun? | Demenz Coach",
-      "description": "Bei Demenz kommt oft dieselbe Frage: „Was machen wir heute?“ Lies, was dahinterstecken kann, welche Sätze helfen und wie du den Tagesplan sichtbar machst.",
+      "title": "Tagesstruktur bei Demenz: Ständige Fragen? | Demenz Coach",
+      "description": "Tagesstruktur bei Demenz: Fragt die Person immer wieder „Was machen wir heute?“, nenne freundlich den nächsten Schritt, etwa „Jetzt frühstücken wir.“",
       "label": "Was machen wir heute?",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Umgang und Kommunikation bei Demenz",
@@ -12710,7 +12710,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -12860,8 +12860,8 @@
       "topicId": "situation-ich-gehe-nicht-mit",
       "path": "/de/demenz-uebersetzer/ich-gehe-nicht-mit.html",
       "alternatePath": "/en/dementia-translator/",
-      "title": "Demenz: „Ich gehe nicht mit!“ – was tun? | Demenz Coach",
-      "description": "Ein Mensch mit Demenz will nicht mitkommen? Erfahre, was bei Ausflügen und Terminen dahinterstecken kann, was du sagen kannst und was im Alltag hilft.",
+      "title": "Jemand mit Demenz will nicht mitkommen | Demenz Coach",
+      "description": "Ein Mensch mit Demenz will nicht mitkommen und sagt „Ich gehe nicht mit!“ Lies, was du ruhig antworten kannst, ohne zum Aufbruch zu drängen.",
       "label": "Ich gehe nicht mit!",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Umgang und Kommunikation bei Demenz",
@@ -12874,7 +12874,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -13013,8 +13013,8 @@
       "topicId": "situation-du-willst-mich-nur-loswerden",
       "path": "/de/demenz-uebersetzer/du-willst-mich-nur-loswerden.html",
       "alternatePath": "/en/dementia-translator/",
-      "title": "Demenz: „Du willst mich nur loswerden!“ – was tun? | Demenz Coach",
-      "description": "„Du willst mich nur loswerden!“ bei Demenz: Verstehe, warum sich die Person abgeschoben fühlt und welche ruhigen Sätze und Absprachen helfen.",
+      "title": "Demenz: Misstrauen gegenüber Angehörigen | Demenz Coach",
+      "description": "„Du willst mich nur loswerden!“ So kann Misstrauen gegenüber Angehörigen bei Demenz klingen. Was du sagen kannst, bevor ihr über Betreuung sprecht.",
       "label": "Du willst mich nur loswerden!",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Entlastungsangebote",
@@ -13027,7 +13027,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -13176,8 +13176,8 @@
       "topicId": "situation-ich-habe-niemanden-mehr",
       "path": "/de/demenz-uebersetzer/ich-habe-niemanden-mehr.html",
       "alternatePath": "/en/dementia-translator/",
-      "title": "Demenz: „Ich habe niemanden mehr“ – was tun? | Demenz Coach",
-      "description": "Ein Mensch mit Demenz fühlt sich trotz Familie einsam. Lies, was dahinterstecken kann, welche Sätze trösten und wie du im Alltag Nähe anbietest.",
+      "title": "Demenz und Einsamkeit: Was sagen? | Demenz Coach",
+      "description": "Demenz und Einsamkeit: „Ich habe niemanden mehr.“ Finde ruhige Sätze, die du sagen kannst, und erfahre, wie du das Gefühl ernst nimmst.",
       "label": "Ich habe niemanden mehr.",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Umgang und Kommunikation bei Demenz",
@@ -13190,7 +13190,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -13330,8 +13330,8 @@
       "topicId": "situation-ich-weiss-nicht-wie-das-geht",
       "path": "/de/demenz-uebersetzer/ich-weiss-nicht-wie-das-geht.html",
       "alternatePath": "/en/dementia-translator/",
-      "title": "Demenz: „Ich weiß nicht mehr, wie das geht“ – was tun? | Demenz Coach",
-      "description": "Kaffeemaschine oder Fernbedienung machen Mühe? Lies, was dahinterstecken kann, welche Sätze helfen und wie du den nächsten Handgriff zeigst.",
+      "title": "Demenz: Hilfe an Fernbedienung und Geräten | Demenz Coach",
+      "description": "Demenz und Fernbedienung: „Ich weiß nicht mehr, wie das geht.“ Lies, was du sagen kannst und wie du beim nächsten Handgriff hilfst.",
       "label": "Ich weiß nicht mehr, wie das geht.",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Umgang und Kommunikation bei Demenz",
@@ -13344,7 +13344,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -13495,8 +13495,8 @@
       "topicId": "situation-ich-muss-die-tuer-abschliessen",
       "path": "/de/demenz-uebersetzer/ich-muss-die-tuer-abschliessen.html",
       "alternatePath": "/en/dementia-translator/",
-      "title": "Demenz: „Ich muss die Tür abschließen!“ – was tun? | Demenz Coach",
-      "description": "Bei Demenz werden Türen, Fenster oder Herd manchmal immer wieder geprüft. Lies, was dahinterstecken kann, welche Sätze beruhigen und was im Alltag hilft.",
+      "title": "Demenz: Ständig die Tür kontrollieren | Demenz Coach",
+      "description": "Ein Mensch mit Demenz kontrolliert ständig die Tür und sagt: „Ich muss die Tür abschließen!“ Lies, was du sagen kannst, ohne jedes Mal neu nachzusehen.",
       "label": "Ich muss die Tür abschließen!",
       "sourceLabels": [
         "Deutsche Alzheimer Gesellschaft: Umgang und Kommunikation bei Demenz",
@@ -13509,7 +13509,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "4d9d6a8fbdb68e4946c85eed991413eb3148308f0218f7cef65be80f52996ffd",
+        "dataHash": "5e73933a889cf18cc9dc72f91031d68e8287e733e520d03cb30383c7695ca485",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
