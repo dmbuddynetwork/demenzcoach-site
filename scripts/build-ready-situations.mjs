@@ -17,7 +17,9 @@ const parse = html => {
   if (!m) throw new Error('Missing translator-data');
   return JSON.parse(m[2]);
 };
-const source = Object.fromEntries(['de', 'en'].map(lang => [lang, JSON.parse(read(`content/ready-situations.${lang}.json`))]));
+// Nur-deutsche Situationen (page.germanOnly, 7. Dez 2026) pflegt scripts/build-situationen-7dec.mjs; dieser Builder überspringt sie. Nach einem Lauf dieses Builders build-situationen-7dec.mjs erneut ausführen.
+const allSources = Object.fromEntries(['de', 'en'].map(lang => [lang, JSON.parse(read(`content/ready-situations.${lang}.json`))]));
+const source = Object.fromEntries(['de', 'en'].map(lang => [lang, allSources[lang].filter(e => !e.page?.germanOnly)]));
 const registry = JSON.parse(read('content/generator-route-manifest.json'));
 if (registry.schemaVersion!==1 || new Set(registry.routes.map(r=>r.path)).size!==registry.routes.length) throw new Error('Invalid route registry');
 for (const r of registry.routes) {

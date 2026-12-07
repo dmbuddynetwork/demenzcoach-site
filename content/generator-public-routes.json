@@ -1220,6 +1220,516 @@
       "description": "When siblings are not helping with dementia care: make specific requests, agree on tasks and boundaries, and find further support for yourself.",
       "selfCare": true,
       "safetyOnly": false
+    },
+    {
+      "key": "alleinkann",
+      "language": "de",
+      "path": "/de/demenz-uebersetzer/das-kann-ich-allein.html",
+      "alternatePath": "/en/dementia-translator/",
+      "topicId": "situation-das-kann-ich-allein",
+      "title": "Demenz: „Das kann ich allein!“ – was tun? | Demenz Coach",
+      "description": "Ein Mensch mit Demenz lehnt Hilfe im Alltag ab. Lies, was dahinterstecken kann, welche Sätze passen und wie du beim Anziehen oder Kochen hilfst.",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/das-kann-ich-allein.html",
+        "verstehen": "/de/demenz-uebersetzer/das-kann-ich-allein/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/das-kann-ich-allein/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/das-kann-ich-allein/auswahl/"
+    },
+    {
+      "key": "gemein",
+      "language": "de",
+      "path": "/de/demenz-uebersetzer/du-bist-gemein.html",
+      "alternatePath": "/en/dementia-translator/",
+      "topicId": "situation-du-bist-gemein",
+      "title": "Demenz: „Du bist gemein!“ – was tun? | Demenz Coach",
+      "description": "Ein Mensch mit Demenz nennt dich gemein oder beschimpft dich? Lies, was dahinterstecken kann, welche Sätze helfen und wie du ruhig Grenzen setzt.",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/du-bist-gemein.html",
+        "verstehen": "/de/demenz-uebersetzer/du-bist-gemein/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/du-bist-gemein/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/du-bist-gemein/auswahl/"
+    },
+    {
+      "key": "anfassen",
+      "language": "de",
+      "path": "/de/demenz-uebersetzer/fass-mich-nicht-an.html",
+      "alternatePath": "/en/dementia-translator/",
+      "topicId": "situation-fass-mich-nicht-an",
+      "title": "Demenz: „Fass mich nicht an!“ – was tun bei der Pflege? | Demenz Coach",
+      "description": "Wehrt ein Mensch mit Demenz Berührung bei der Pflege ab? Erfahre, was dahinterstecken kann, was du ruhig sagen kannst und wie du Hilfe anbietest.",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/fass-mich-nicht-an.html",
+        "verstehen": "/de/demenz-uebersetzer/fass-mich-nicht-an/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/fass-mich-nicht-an/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/fass-mich-nicht-an/auswahl/"
+    },
+    {
+      "key": "arzttermin",
+      "language": "de",
+      "path": "/de/demenz-uebersetzer/ich-gehe-nicht-zum-arzt.html",
+      "alternatePath": "/en/dementia-translator/",
+      "topicId": "situation-ich-gehe-nicht-zum-arzt",
+      "title": "Demenz: „Ich gehe nicht zum Arzt!“ – was tun? | Demenz Coach",
+      "description": "Deine Mutter will nicht zum vereinbarten Termin mitkommen? Was hinter dem Nein stecken kann, welche Sätze helfen und wie ihr den Weg ohne Eile gestaltet.",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/ich-gehe-nicht-zum-arzt.html",
+        "verstehen": "/de/demenz-uebersetzer/ich-gehe-nicht-zum-arzt/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/ich-gehe-nicht-zum-arzt/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/ich-gehe-nicht-zum-arzt/auswahl/"
+    },
+    {
+      "key": "keinhunger",
+      "language": "de",
+      "path": "/de/demenz-uebersetzer/ich-habe-keinen-hunger.html",
+      "alternatePath": "/en/dementia-translator/",
+      "topicId": "situation-ich-habe-keinen-hunger",
+      "title": "Demenz: „Ich habe keinen Hunger“ – was tun? | Demenz Coach",
+      "description": "Wenn ein Mensch mit Demenz die Mahlzeit ablehnt: Was dahinterstecken kann, welche Sätze Druck rausnehmen und was du am Esstisch ändern kannst.",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/ich-habe-keinen-hunger.html",
+        "verstehen": "/de/demenz-uebersetzer/ich-habe-keinen-hunger/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/ich-habe-keinen-hunger/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/ich-habe-keinen-hunger/auswahl/"
+    },
+    {
+      "key": "angeschrien",
+      "language": "de",
+      "path": "/de/demenz-uebersetzer/ich-habe-sie-angeschrien.html",
+      "alternatePath": "/en/dementia-translator/",
+      "topicId": "situation-ich-habe-sie-angeschrien",
+      "title": "Demenz: „Ich habe sie angeschrien“ – was tun? | Demenz Coach",
+      "description": "Du hast einen Menschen mit Demenz angeschrien und fühlst dich schuldig? Lies, wie es dazu kommen kann, was du sagen kannst und wie du Entlastung findest.",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/ich-habe-sie-angeschrien.html",
+        "verstehen": "/de/demenz-uebersetzer/ich-habe-sie-angeschrien/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/ich-habe-sie-angeschrien/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/ich-habe-sie-angeschrien/auswahl/"
+    },
+    {
+      "key": "stadt",
+      "language": "de",
+      "path": "/de/demenz-uebersetzer/ich-war-heute-in-der-stadt.html",
+      "alternatePath": "/en/dementia-translator/",
+      "topicId": "situation-ich-war-heute-in-der-stadt",
+      "title": "Demenz: „Ich war heute in der Stadt“ – was tun? | Demenz Coach",
+      "description": "Ein Mensch mit Demenz erzählt von einem Stadtbummel, der nicht stattgefunden hat. Lies, was dahinterstecken kann und wie du ruhig darauf eingehst.",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/ich-war-heute-in-der-stadt.html",
+        "verstehen": "/de/demenz-uebersetzer/ich-war-heute-in-der-stadt/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/ich-war-heute-in-der-stadt/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/ich-war-heute-in-der-stadt/auswahl/"
+    },
+    {
+      "key": "trinken",
+      "language": "de",
+      "path": "/de/demenz-uebersetzer/ich-will-nichts-trinken.html",
+      "alternatePath": "/en/dementia-translator/",
+      "topicId": "situation-ich-will-nichts-trinken",
+      "title": "Demenz: „Ich will nichts trinken“ – was tun? | Demenz Coach",
+      "description": "Ein Mensch mit Demenz will nichts trinken? So nimmst du das Nein an und bietest später ein vertrautes Getränk an, ohne zu drängen.",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/ich-will-nichts-trinken.html",
+        "verstehen": "/de/demenz-uebersetzer/ich-will-nichts-trinken/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/ich-will-nichts-trinken/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/ich-will-nichts-trinken/auswahl/"
+    },
+    {
+      "key": "zaehne",
+      "language": "de",
+      "path": "/de/demenz-uebersetzer/meine-zaehne-sind-sauber.html",
+      "alternatePath": "/en/dementia-translator/",
+      "topicId": "situation-meine-zaehne-sind-sauber",
+      "title": "Demenz: „Meine Zähne sind sauber“ – was tun? | Demenz Coach",
+      "description": "„Meine Zähne sind sauber“: Erfahre, warum Menschen mit Demenz das Zähneputzen ablehnen können, was du sagen kannst und welcher Ablauf helfen kann.",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/meine-zaehne-sind-sauber.html",
+        "verstehen": "/de/demenz-uebersetzer/meine-zaehne-sind-sauber/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/meine-zaehne-sind-sauber/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/meine-zaehne-sind-sauber/auswahl/"
+    },
+    {
+      "key": "schlecht",
+      "language": "de",
+      "path": "/de/demenz-uebersetzer/mir-geht-es-so-schlecht.html",
+      "alternatePath": "/en/dementia-translator/",
+      "topicId": "situation-mir-geht-es-so-schlecht",
+      "title": "Demenz: „Mir geht es so schlecht“ – was tun? | Demenz Coach",
+      "description": "Ein Mensch mit Demenz klagt oft: „Mir geht es so schlecht.“ Lies, was dahinterstecken kann, welche Sätze passen und wie du Nähe anbietest.",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/mir-geht-es-so-schlecht.html",
+        "verstehen": "/de/demenz-uebersetzer/mir-geht-es-so-schlecht/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/mir-geht-es-so-schlecht/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/mir-geht-es-so-schlecht/auswahl/"
+    },
+    {
+      "key": "melden",
+      "language": "de",
+      "path": "/de/demenz-uebersetzer/warum-meldest-du-dich-nie.html",
+      "alternatePath": "/en/dementia-translator/",
+      "topicId": "situation-warum-meldest-du-dich-nie",
+      "title": "Demenz: „Warum meldest du dich nie?“ – was tun? | Demenz Coach",
+      "description": "Ständige Anrufe bei Demenz, obwohl ihr gerade telefoniert habt: Was hinter dem Vorwurf stecken kann, welche Sätze helfen und wie du Anrufe planst.",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/warum-meldest-du-dich-nie.html",
+        "verstehen": "/de/demenz-uebersetzer/warum-meldest-du-dich-nie/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/warum-meldest-du-dich-nie/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/warum-meldest-du-dich-nie/auswahl/"
+    },
+    {
+      "key": "handtasche",
+      "language": "de",
+      "path": "/de/demenz-uebersetzer/wo-ist-meine-handtasche.html",
+      "alternatePath": "/en/dementia-translator/",
+      "topicId": "situation-wo-ist-meine-handtasche",
+      "title": "Demenz: „Wo ist meine Handtasche?“ – was tun? | Demenz Coach",
+      "description": "Die Handtasche oder das Portemonnaie ist wieder weg? Lies, warum die Person danach sucht, was du sagen kannst und wie ein fester Platz hilft.",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/wo-ist-meine-handtasche.html",
+        "verstehen": "/de/demenz-uebersetzer/wo-ist-meine-handtasche/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/wo-ist-meine-handtasche/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/wo-ist-meine-handtasche/auswahl/"
+    },
+    {
+      "key": "morgen",
+      "language": "de",
+      "path": "/de/demenz-uebersetzer/es-ist-doch-schon-morgen.html",
+      "alternatePath": "/en/dementia-translator/",
+      "topicId": "situation-es-ist-doch-schon-morgen",
+      "title": "Demenz: „Es ist doch schon Morgen!“ – was tun? | Demenz Coach",
+      "description": "Bei Demenz kann sich die Nacht wie der Morgen anfühlen. Erfahre, was dahinterstecken kann, welche ruhigen Sätze passen und was im Alltag hilft.",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/es-ist-doch-schon-morgen.html",
+        "verstehen": "/de/demenz-uebersetzer/es-ist-doch-schon-morgen/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/es-ist-doch-schon-morgen/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/es-ist-doch-schon-morgen/auswahl/"
+    },
+    {
+      "key": "spazieren",
+      "language": "de",
+      "path": "/de/demenz-uebersetzer/ich-gehe-jetzt-spazieren.html",
+      "alternatePath": "/en/dementia-translator/",
+      "topicId": "situation-ich-gehe-jetzt-spazieren",
+      "title": "Demenz: „Ich gehe jetzt spazieren“ – was tun? | Demenz Coach",
+      "description": "Ein Mensch mit Demenz will allein spazieren gehen? Erfahre, was dahinterstecken kann, welche Sätze helfen und wie du Begleitung anbietest.",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/ich-gehe-jetzt-spazieren.html",
+        "verstehen": "/de/demenz-uebersetzer/ich-gehe-jetzt-spazieren/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/ich-gehe-jetzt-spazieren/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/ich-gehe-jetzt-spazieren/auswahl/"
+    },
+    {
+      "key": "erledigen",
+      "language": "de",
+      "path": "/de/demenz-uebersetzer/ich-muss-noch-so-viel-erledigen.html",
+      "alternatePath": "/en/dementia-translator/",
+      "topicId": "situation-ich-muss-noch-so-viel-erledigen",
+      "title": "Demenz: „Ich muss noch so viel erledigen!“ – was tun? | Demenz Coach",
+      "description": "Räumt und packt jemand mit Demenz, als wäre noch viel zu tun? Lies, was dahinterstecken kann, welche ruhigen Sätze passen und was im Alltag hilft.",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/ich-muss-noch-so-viel-erledigen.html",
+        "verstehen": "/de/demenz-uebersetzer/ich-muss-noch-so-viel-erledigen/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/ich-muss-noch-so-viel-erledigen/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/ich-muss-noch-so-viel-erledigen/auswahl/"
+    },
+    {
+      "key": "traurigsein",
+      "language": "de",
+      "path": "/de/demenz-uebersetzer/ich-bin-so-traurig.html",
+      "alternatePath": "/en/dementia-translator/",
+      "topicId": "situation-ich-bin-so-traurig",
+      "title": "Demenz: „Ich bin so traurig“ – was hilft? | Demenz Coach",
+      "description": "Ein Mensch mit Demenz ist oft traurig oder weint viel? Lies, was hinter den Tränen stecken kann und wie du mit ruhigen Sätzen und Nähe Trost gibst.",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/ich-bin-so-traurig.html",
+        "verstehen": "/de/demenz-uebersetzer/ich-bin-so-traurig/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/ich-bin-so-traurig/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/ich-bin-so-traurig/auswahl/"
+    },
+    {
+      "key": "nichtsgemacht",
+      "language": "de",
+      "path": "/de/demenz-uebersetzer/ich-habe-nichts-gemacht.html",
+      "alternatePath": "/en/dementia-translator/",
+      "topicId": "situation-ich-habe-nichts-gemacht",
+      "title": "Demenz: „Ich habe nichts gemacht!“ – was tun? | Demenz Coach",
+      "description": "Bei Demenz kann schon die Frage „Warst du das?“ wie ein Vorwurf klingen. So reagierst du ruhig, wenn der Herd noch an ist oder etwas fehlt.",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/ich-habe-nichts-gemacht.html",
+        "verstehen": "/de/demenz-uebersetzer/ich-habe-nichts-gemacht/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/ich-habe-nichts-gemacht/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/ich-habe-nichts-gemacht/auswahl/"
+    },
+    {
+      "key": "kochen",
+      "language": "de",
+      "path": "/de/demenz-uebersetzer/ich-muss-noch-kochen.html",
+      "alternatePath": "/en/dementia-translator/",
+      "topicId": "situation-ich-muss-noch-kochen",
+      "title": "Demenz: „Ich muss noch kochen“ – was tun? | Demenz Coach",
+      "description": "Ein Mensch mit Demenz will wie früher für die Kinder kochen? Lies, was dahinterstecken kann, wie du ruhig antwortest und was im Alltag hilft.",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/ich-muss-noch-kochen.html",
+        "verstehen": "/de/demenz-uebersetzer/ich-muss-noch-kochen/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/ich-muss-noch-kochen/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/ich-muss-noch-kochen/auswahl/"
+    },
+    {
+      "key": "tochter",
+      "language": "de",
+      "path": "/de/demenz-uebersetzer/du-bist-nicht-meine-tochter.html",
+      "alternatePath": "/en/dementia-translator/",
+      "topicId": "situation-du-bist-nicht-meine-tochter",
+      "title": "Demenz: „Du bist nicht meine Tochter!“ – was tun? | Demenz Coach",
+      "description": "Dein Vater oder deine Mutter erkennt dich nicht als eigenes Kind? Lies, wie du antworten kannst, ohne zu streiten, und was dir nach dem Besuch helfen kann.",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/du-bist-nicht-meine-tochter.html",
+        "verstehen": "/de/demenz-uebersetzer/du-bist-nicht-meine-tochter/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/du-bist-nicht-meine-tochter/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/du-bist-nicht-meine-tochter/auswahl/"
+    },
+    {
+      "key": "pflegedienst",
+      "language": "de",
+      "path": "/de/demenz-uebersetzer/ich-brauche-keinen-pflegedienst.html",
+      "alternatePath": "/en/dementia-translator/",
+      "topicId": "situation-ich-brauche-keinen-pflegedienst",
+      "title": "Demenz: „Ich brauche keinen Pflegedienst!“ – was tun? | Demenz Coach",
+      "description": "Wenn ein Mensch mit Demenz den Pflegedienst ablehnt: mögliche Gründe, ruhige Sätze und Tipps für ein erstes Kennenlernen zu Hause.",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/ich-brauche-keinen-pflegedienst.html",
+        "verstehen": "/de/demenz-uebersetzer/ich-brauche-keinen-pflegedienst/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/ich-brauche-keinen-pflegedienst/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/ich-brauche-keinen-pflegedienst/auswahl/"
+    },
+    {
+      "key": "keinelust",
+      "language": "de",
+      "path": "/de/demenz-uebersetzer/ich-habe-keine-lust.html",
+      "alternatePath": "/en/dementia-translator/",
+      "topicId": "situation-ich-habe-keine-lust",
+      "title": "Demenz: „Ich habe keine Lust“ – was hilft? | Demenz Coach",
+      "description": "Bei Demenz kommt auf jedes Angebot ein „Ich habe keine Lust“? Hier findest du mögliche Gründe, ruhige Sätze und kleine Angebote ohne Druck.",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/ich-habe-keine-lust.html",
+        "verstehen": "/de/demenz-uebersetzer/ich-habe-keine-lust/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/ich-habe-keine-lust/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/ich-habe-keine-lust/auswahl/"
+    },
+    {
+      "key": "bank",
+      "language": "de",
+      "path": "/de/demenz-uebersetzer/ich-muss-zur-bank.html",
+      "alternatePath": "/en/dementia-translator/",
+      "topicId": "situation-ich-muss-zur-bank",
+      "title": "Demenz: „Ich muss zur Bank!“ – was tun? | Demenz Coach",
+      "description": "Ein Mensch mit Demenz sagt: „Ich muss zur Bank!“ So fragst du nach, worum es geht, und bietest Hilfe an, ohne über das Geld der Person zu bestimmen.",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/ich-muss-zur-bank.html",
+        "verstehen": "/de/demenz-uebersetzer/ich-muss-zur-bank/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/ich-muss-zur-bank/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/ich-muss-zur-bank/auswahl/"
+    },
+    {
+      "key": "niegesagt",
+      "language": "de",
+      "path": "/de/demenz-uebersetzer/ich-habe-das-nie-gesagt.html",
+      "alternatePath": "/en/dementia-translator/",
+      "topicId": "situation-ich-habe-das-nie-gesagt",
+      "title": "Demenz: „Das habe ich nie gesagt!“ – was tun? | Demenz Coach",
+      "description": "„Das habe ich nie gesagt!“ bei Demenz: Warum Abmachungen zum Streit führen können, welche Sätze Druck nehmen und wie ihr euch neu einigen könnt.",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/ich-habe-das-nie-gesagt.html",
+        "verstehen": "/de/demenz-uebersetzer/ich-habe-das-nie-gesagt/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/ich-habe-das-nie-gesagt/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/ich-habe-das-nie-gesagt/auswahl/"
+    },
+    {
+      "key": "weissnichts",
+      "language": "de",
+      "path": "/de/demenz-uebersetzer/davon-weiss-ich-nichts.html",
+      "alternatePath": "/en/dementia-translator/",
+      "topicId": "situation-davon-weiss-ich-nichts",
+      "title": "Demenz: „Davon weiß ich nichts!“ – was tun? | Demenz Coach",
+      "description": "Bei Demenz können Termine, Absprachen und Besuche in Vergessenheit geraten. Lies, was dahintersteckt, was du sagen kannst und was im Alltag hilft.",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/davon-weiss-ich-nichts.html",
+        "verstehen": "/de/demenz-uebersetzer/davon-weiss-ich-nichts/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/davon-weiss-ich-nichts/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/davon-weiss-ich-nichts/auswahl/"
+    },
+    {
+      "key": "heute",
+      "language": "de",
+      "path": "/de/demenz-uebersetzer/was-machen-wir-heute.html",
+      "alternatePath": "/en/dementia-translator/",
+      "topicId": "situation-was-machen-wir-heute",
+      "title": "Demenz: „Was machen wir heute?“ – was tun? | Demenz Coach",
+      "description": "Bei Demenz kommt oft dieselbe Frage: „Was machen wir heute?“ Lies, was dahinterstecken kann, welche Sätze helfen und wie du den Tagesplan sichtbar machst.",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/was-machen-wir-heute.html",
+        "verstehen": "/de/demenz-uebersetzer/was-machen-wir-heute/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/was-machen-wir-heute/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/was-machen-wir-heute/auswahl/"
+    },
+    {
+      "key": "nichtmit",
+      "language": "de",
+      "path": "/de/demenz-uebersetzer/ich-gehe-nicht-mit.html",
+      "alternatePath": "/en/dementia-translator/",
+      "topicId": "situation-ich-gehe-nicht-mit",
+      "title": "Demenz: „Ich gehe nicht mit!“ – was tun? | Demenz Coach",
+      "description": "Ein Mensch mit Demenz will nicht mitkommen? Erfahre, was bei Ausflügen und Terminen dahinterstecken kann, was du sagen kannst und was im Alltag hilft.",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/ich-gehe-nicht-mit.html",
+        "verstehen": "/de/demenz-uebersetzer/ich-gehe-nicht-mit/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/ich-gehe-nicht-mit/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/ich-gehe-nicht-mit/auswahl/"
+    },
+    {
+      "key": "loswerden",
+      "language": "de",
+      "path": "/de/demenz-uebersetzer/du-willst-mich-nur-loswerden.html",
+      "alternatePath": "/en/dementia-translator/",
+      "topicId": "situation-du-willst-mich-nur-loswerden",
+      "title": "Demenz: „Du willst mich nur loswerden!“ – was tun? | Demenz Coach",
+      "description": "„Du willst mich nur loswerden!“ bei Demenz: Verstehe, warum sich die Person abgeschoben fühlt und welche ruhigen Sätze und Absprachen helfen.",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/du-willst-mich-nur-loswerden.html",
+        "verstehen": "/de/demenz-uebersetzer/du-willst-mich-nur-loswerden/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/du-willst-mich-nur-loswerden/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/du-willst-mich-nur-loswerden/auswahl/"
+    },
+    {
+      "key": "niemand",
+      "language": "de",
+      "path": "/de/demenz-uebersetzer/ich-habe-niemanden-mehr.html",
+      "alternatePath": "/en/dementia-translator/",
+      "topicId": "situation-ich-habe-niemanden-mehr",
+      "title": "Demenz: „Ich habe niemanden mehr“ – was tun? | Demenz Coach",
+      "description": "Ein Mensch mit Demenz fühlt sich trotz Familie einsam. Lies, was dahinterstecken kann, welche Sätze trösten und wie du im Alltag Nähe anbietest.",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/ich-habe-niemanden-mehr.html",
+        "verstehen": "/de/demenz-uebersetzer/ich-habe-niemanden-mehr/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/ich-habe-niemanden-mehr/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/ich-habe-niemanden-mehr/auswahl/"
+    },
+    {
+      "key": "wiegeht",
+      "language": "de",
+      "path": "/de/demenz-uebersetzer/ich-weiss-nicht-wie-das-geht.html",
+      "alternatePath": "/en/dementia-translator/",
+      "topicId": "situation-ich-weiss-nicht-wie-das-geht",
+      "title": "Demenz: „Ich weiß nicht mehr, wie das geht“ – was tun? | Demenz Coach",
+      "description": "Kaffeemaschine oder Fernbedienung machen Mühe? Lies, was dahinterstecken kann, welche Sätze helfen und wie du den nächsten Handgriff zeigst.",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/ich-weiss-nicht-wie-das-geht.html",
+        "verstehen": "/de/demenz-uebersetzer/ich-weiss-nicht-wie-das-geht/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/ich-weiss-nicht-wie-das-geht/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/ich-weiss-nicht-wie-das-geht/auswahl/"
+    },
+    {
+      "key": "abschliessen",
+      "language": "de",
+      "path": "/de/demenz-uebersetzer/ich-muss-die-tuer-abschliessen.html",
+      "alternatePath": "/en/dementia-translator/",
+      "topicId": "situation-ich-muss-die-tuer-abschliessen",
+      "title": "Demenz: „Ich muss die Tür abschließen!“ – was tun? | Demenz Coach",
+      "description": "Bei Demenz werden Türen, Fenster oder Herd manchmal immer wieder geprüft. Lies, was dahinterstecken kann, welche Sätze beruhigen und was im Alltag hilft.",
+      "selfCare": false,
+      "safetyOnly": false,
+      "goalPaths": {
+        "jetzt": "/de/demenz-uebersetzer/ich-muss-die-tuer-abschliessen.html",
+        "verstehen": "/de/demenz-uebersetzer/ich-muss-die-tuer-abschliessen/verstehen/",
+        "tipps": "/de/demenz-uebersetzer/ich-muss-die-tuer-abschliessen/tipps/"
+      },
+      "selectionPath": "/de/demenz-uebersetzer/ich-muss-die-tuer-abschliessen/auswahl/"
     }
   ]
 }
