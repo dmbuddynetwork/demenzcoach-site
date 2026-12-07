@@ -1,0 +1,164 @@
+{
+  "$schema": "../../framework/brand-schema.json",
+  "schemaVersion": 1,
+  "id": "wissenszwilling",
+  "status": "rauchtest",
+  "layout": "saas",
+  "name": {
+    "de": "Wissenszwilling"
+  },
+  "topic": {
+    "de": "Deine KI-Version für Coaches und Expertinnen: beantwortet Fragen in deinem Stil und bringt dir vorqualifizierte Kundinnen"
+  },
+  "audience": "Coaches, Beraterinnen, Trainer und Expertinnen mit Publikum in Deutschland (Phase 0, Gründer-Kohorte)",
+  "domain": "wissenszwilling.example",
+  "origin": "https://wissenszwilling.example",
+  "previewHosts": [],
+  "languages": [
+    "de"
+  ],
+  "defaultLanguage": "de",
+  "contact": {
+    "email": "debby@dementiacoachapp.com"
+  },
+  "legal": {
+    "provider": "Freyheits UG (haftungsbeschränkt) i. G.",
+    "representative": "Deborah Frey",
+    "address": "Richard-Sorge-Str. 33, 10249 Berlin, Deutschland",
+    "paymentEntity": "VIRAL GROWTH Ventures GmbH",
+    "nonMedical": true,
+    "draft": true
+  },
+  "theme": {
+    "background": "#faf8f4",
+    "card": "#ffffff",
+    "text": "#1c1b22",
+    "muted": "#55525e",
+    "line": "#e4dfd6",
+    "primary": "#3b2fb3",
+    "primaryDark": "#2a2185",
+    "primarySoft": "#ece9fb",
+    "success": "#1f6b3f",
+    "danger": "#a3322a"
+  },
+  "pricing": {
+    "currency": "EUR",
+    "trialDays": 14,
+    "yearly": {
+      "regular": "996"
+    },
+    "monthly": {
+      "regular": "99"
+    },
+    "founderSeats": 20,
+    "foundersLink": "",
+    "comingSoon": true
+  },
+  "backend": {
+    "region": "europe-west1",
+    "firebaseProject": "dementica-df17b",
+    "apiBase": "https://europe-west1-dementica-df17b.cloudfunctions.net/api",
+    "translatorEndpoint": "https://europe-west1-dementica-df17b.cloudfunctions.net/api/v1/translator-web",
+    "checkoutEndpoint": "https://europe-west1-dementica-df17b.cloudfunctions.net/webCheckout/v1/web-checkout",
+    "contactEndpoint": "https://europe-west1-dementica-df17b.cloudfunctions.net/contactForm/v1/contact"
+  },
+  "firebaseWeb": {
+    "apiKey": "AIzaSyCluQdOJVa-tMvWnHj6AAajwD0x-FVJFKk",
+    "authDomain": "dementica-df17b.firebaseapp.com",
+    "projectId": "dementica-df17b",
+    "appId": "1:394782501413:web:74292ff25798f54db02dcc"
+  },
+  "stripe": {
+    "portalLoginURL": ""
+  },
+  "app": {},
+  "analytics": {
+    "ga4": "",
+    "metaPixel": "",
+    "tiktokPixel": ""
+  },
+  "storagePrefix": "wissenszwilling",
+  "texts": {
+    "productName": "Wissenszwilling",
+    "headline": "Deine KI-Version. Trainiert auf deinem Wissen.",
+    "subline": "Sie beantwortet Fragen deiner Interessentinnen in deinem Stil, rund um die Uhr. Und sie schickt dir nur die, die wirklich passen.",
+    "offerHeadline": "Gründer-Kohorte: 20 Plätze",
+    "benefits": [
+      "Wir richten deine KI persönlich mit dir ein",
+      "Deine Starter-Fragen, dein Stil, deine Regeln",
+      "Eigene Seite zum Teilen, für Website, Instagram und Newsletter",
+      "Übersicht: Fragen, Themen und warme Kontakte",
+      "Gründer-Preis bleibt, solange du dabei bist",
+      "Monatlich kündbar"
+    ],
+    "demo": [
+      {
+        "q": "Mama fragt ständig nach Papa, der seit 5 Jahren tot ist",
+        "say": [
+          "Du vermisst Papa. Ich bin bei dir.",
+          "Papa ist dir wichtig. Magst du mit mir sein Foto anschauen?"
+        ],
+        "avoid": "Das habe ich dir doch schon oft gesagt!",
+        "next": "Hol ein Foto von deinem Vater und biete es ihr zum gemeinsamen Anschauen an."
+      },
+      {
+        "q": "Papa will nicht duschen und wird wütend",
+        "say": [
+          "Du bist wütend. Wir können das Duschen erst einmal lassen.",
+          "Du möchtest nicht duschen. Möchtest du stattdessen einen warmen Waschlappen?"
+        ],
+        "avoid": "Du musst jetzt duschen!",
+        "next": "Leg einen warmen Waschlappen am Waschbecken bereit und biete ihn ihm an."
+      },
+      {
+        "q": "Mama will abends nach Hause, obwohl sie zu Hause ist",
+        "say": [
+          "Du möchtest nach Hause. Komm, wir setzen uns erst einmal zusammen hin.",
+          "Nach Hause zieht es dich. Lass uns zusammen eine kleine Pause machen."
+        ],
+        "avoid": "Du bist doch schon zu Hause!",
+        "next": "Setz dich mit ihr auf das Sofa und leg eine Decke bereit."
+      },
+      {
+        "q": "Oma sagt, ich hätte ihr Geld gestohlen",
+        "say": [
+          "Das macht dir Sorgen. Lass uns gemeinsam nach deinem Geld schauen.",
+          "Du möchtest wissen, wo dein Geld ist. Ich helfe dir beim Nachsehen."
+        ],
+        "avoid": "Das bildest du dir nur ein!",
+        "next": "Biete ihr an, gemeinsam am Platz ihres Portemonnaies nachzusehen."
+      }
+    ],
+    "faq": [
+      [
+        "Muss ich technisch etwas können?",
+        "Nein. In der Gründer-Kohorte richten wir deine KI gemeinsam mit dir ein. Du lieferst Texte, Videos, Podcasts oder deine häufigsten Fragen. Wir machen den Rest."
+      ],
+      [
+        "Wie viel Zeit kostet mich das?",
+        "Weniger als 3 Stunden. Ein Gespräch, in dem wir deinen Stil und deine Regeln aufnehmen. Dann prüfst du die ersten Antworten. Material sammeln und einrichten übernehmen wir."
+      ],
+      [
+        "Woher weiß die KI, was ich sagen würde?",
+        "Sie lernt nur aus deinem Material und aus deinen Regeln. Du stellst deinen Ton ein und legst fest, worüber sie nicht spricht. Vor dem Start testen 10 bis 20 Menschen aus deinem Umfeld die KI. Schlechte Antworten bewertest du und schreibst die bessere Antwort dazu."
+      ],
+      [
+        "Was passiert mit den Gesprächen?",
+        "Deine Kundinnen stimmen zu, bevor du ein Gespräch sehen kannst. Du siehst Themen, Fragen und Kontakte. Daten verkaufen wir nicht."
+      ],
+      [
+        "Ersetzt die KI mich?",
+        "Nein. Sie beantwortet die Fragen, die du schon hundertmal beantwortet hast. Für Erstgespräche, Kurse und Coaching bist weiter du da. Die KI bringt dir die passenden Menschen."
+      ],
+      [
+        "Was kostet es nach den 14 Tagen?",
+        "99 € pro Monat. Kündigst du in den 14 Tagen, zahlst du nichts. Danach ist das Abo monatlich kündbar."
+      ],
+      [
+        "Warum nur 20 Plätze?",
+        "Wir richten jede KI persönlich ein. Mehr schaffen wir in der ersten Runde nicht gut. Danach öffnen wir die nächste Runde."
+      ]
+    ],
+    "comingSoon": "Die erste Runde startet bald. Schreib uns, dann reservieren wir dir einen Gründer-Platz."
+  }
+}
