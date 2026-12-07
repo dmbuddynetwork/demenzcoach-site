@@ -131,6 +131,10 @@
     ],
     "faq": [
       [
+        "Werkzeug oder Begleiter: was passt zu mir?",
+        "Werkzeug passt, wenn du mehr Anfragen für Coaching oder Kurse willst. Die KI ist für deine Interessentinnen gratis. Begleiter passt, wenn du ein neues Produkt willst: Deine Kundinnen zahlen dir monatlich für deine KI. Den Preis bestimmst du."
+      ],
+      [
         "Muss ich technisch etwas können?",
         "Nein. In der Gründer-Kohorte richten wir deine KI gemeinsam mit dir ein. Du lieferst Texte, Videos, Podcasts oder deine häufigsten Fragen. Wir machen den Rest."
       ],
@@ -152,13 +156,43 @@
       ],
       [
         "Was kostet es nach den 14 Tagen?",
-        "99 € pro Monat. Kündigst du in den 14 Tagen, zahlst du nichts. Danach ist das Abo monatlich kündbar."
+        "Werkzeug: 99 € pro Monat. Begleiter: 149 € pro Monat. Kündigst du in den 14 Tagen, zahlst du nichts. Danach ist das Abo monatlich kündbar."
       ],
       [
         "Warum nur 20 Plätze?",
         "Wir richten jede KI persönlich ein. Mehr schaffen wir in der ersten Runde nicht gut. Danach öffnen wir die nächste Runde."
       ]
     ],
-    "comingSoon": "Die erste Runde startet bald. Schreib uns, dann reservieren wir dir einen Gründer-Platz."
+    "comingSoon": "Die erste Runde startet bald. Schreib uns, dann reservieren wir dir einen Gründer-Platz.",
+    "offers": [
+      {
+        "key": "werkzeug",
+        "name": "Werkzeug",
+        "price": "99 €",
+        "pitch": "Deine KI beantwortet Fragen von Interessentinnen gratis. Du bekommst die Anfragen, die wirklich passen.",
+        "benefits": [
+          "Wir richten deine KI persönlich mit dir ein",
+          "Deine Starter-Fragen, dein Stil, deine Regeln",
+          "Eigene Seite zum Teilen, für Website, Instagram und Newsletter",
+          "Übersicht: Fragen, Themen und warme Kontakte",
+          "Monatlich kündbar"
+        ]
+      },
+      {
+        "key": "begleiter",
+        "name": "Begleiter",
+        "price": "149 €",
+        "pitch": "Deine Kundinnen zahlen dir ein Abo für deine KI. Du verdienst jeden Monat, auch ohne neue Termine.",
+        "benefits": [
+          "Wir richten deine KI persönlich mit dir ein",
+          "Du bestimmst Preis und Laufzeit für deine Kundinnen",
+          "Das Geld deiner Kundinnen geht direkt an dich",
+          "Die KI erinnert deine Kundinnen und fragt nach",
+          "Sie empfiehlt im passenden Moment deine Kurse und Termine",
+          "Monatlich kündbar"
+        ]
+      }
+    ],
+    "offerLead": "Zwei Wege. Wähle, was zu dir passt. Beide starten mit 14 Tagen kostenlos."
   }
 }
