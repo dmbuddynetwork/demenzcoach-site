@@ -530,6 +530,8 @@ body.einfach .e-offers > #plan { order: -2; }
 /* KI-Warte-Ansicht (Daniel, 9. Nov): Zeichnung, drei Schritte werden nacheinander abgehakt, leiser Plan-Link. */
 body.einfach .translator-ai-wait { display: grid; gap: 14px; margin: 18px 0 8px; padding: 20px 18px; background: var(--e-card); border: 1px solid var(--e-line); border-radius: 18px; }
 body.einfach .translator-ai-wait .translator-scene-art { margin: 0 auto; max-width: 200px; max-height: 170px; }
+/* Daniel, 7. Dez: auf kleinen Handys (iPhone SE) passen „Dein Ziel“ und die ganze Lade-Animation auf einen Bildschirm. */
+@media (max-height: 700px) { body.einfach .translator-ai-wait { gap: 12px; padding: 16px; margin-top: 12px; } body.einfach .translator-ai-wait .translator-scene-art, body.einfach #translator-result .translator-ai-wait .translator-scene-art { max-height: 104px; } body.einfach .translator-ai-steps { gap: 8px; } }
 body.einfach .translator-ai-steps { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
 body.einfach .translator-ai-steps li { display: flex; align-items: center; gap: 12px; font-weight: 700; opacity: .45; animation: e-step-on .4s ease forwards; }
 body.einfach .translator-ai-steps li::before { content: ""; flex: 0 0 26px; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--e-line); background: #fff center / 16px no-repeat; animation: e-step-done .4s ease forwards; }

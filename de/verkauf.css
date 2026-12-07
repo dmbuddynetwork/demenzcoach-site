@@ -35,7 +35,7 @@ body.einfach .hs-chips li { font-size: 1rem !important; }
 .hs-chips .hs-ico svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 
 /* 1. Schritte: abwechselnd links/rechts wie Propstage, auf dem Handy untereinander */
-.hs-steps { display: grid; gap: 48px; margin: 0; padding: 0; list-style: none; }
+.hs-steps { display: grid; gap: 48px; margin: 0; padding: 0; list-style: none; overflow-x: clip; } /* 7. Dez: Einflug-Animation schob die Seite auf iPhone SE 10 px breiter. */
 .hs-steps li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 40px; }
 .hs-steps li:nth-child(even) img { order: 2; }
 .hs-steps img { justify-self: center; width: min(280px, 70vw); height: auto; border-radius: 28px; box-shadow: 0 0 0 1px var(--hs-line), 0 24px 48px -24px rgba(31, 27, 46, .35); }
