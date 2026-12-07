@@ -17,12 +17,14 @@ function mount() {
   const config = window.DEMENZ_ABO_CONFIG || {};
   const clean = (value, max = 30) => String(value || '').toLowerCase().replace(/[^a-z0-9_-]/gu, '').slice(0, max);
   // Quelle „home_<kanal>“: Käufe über diese Seite sind in Kasse und Stripe vom Rest getrennt.
-  const source = `home_${clean(root.dataset.homeSrc || params.get('src') || params.get('utm_source')) || 'direkt'}`.slice(0, 30);
+  // /chat/ (Debby-Chat, 7. Dez 2026) nutzt dieselbe Verkaufsseite: Quelle „chat_<kanal>“ und Zähler-Weg „chat“.
+  const page = root.dataset.homePage === 'chat' ? 'chat' : 'home';
+  const source = `${page}_${clean(root.dataset.homeSrc || params.get('src') || params.get('utm_source')) || 'direkt'}`.slice(0, 30);
   const campaign = clean(root.dataset.homeCampaign || params.get('utm_campaign') || params.get('k'), 60);
   const load = src => new Promise(resolve => { const s = document.createElement('script'); s.src = src; s.onload = s.onerror = resolve; document.head.append(s); });
   // Zähler ohne Einwilligung (abo/zaehler.js, nur Summen je Tag und Schritt, keine Quelle und kein Reel-Name): Weg „reel“ für
   // Besucher über die Reel-Kurz-Links (src=fbreel, igreel …), sonst „home“ (Daniel, 28. Nov 2026, Thread „Reels direkt auf die Startseite“).
-  const way = /reel$/.test(clean(root.dataset.homeSrc || params.get('src'))) ? 'reel' : 'home';
+  const way = page === 'chat' ? 'chat' : /reel$/.test(clean(root.dataset.homeSrc || params.get('src'))) ? 'reel' : 'home';
   const tallyReady = load('/abo/zaehler.js');
   const tally = stage => { tallyReady.then(() => window.DemenzZaehler?.once(`${way}_${stage}`)); };
   const tallyCheckout = name => {
@@ -242,6 +244,7 @@ function mount() {
   const examplePanels = EXAMPLES.map(exampleCard);
   const tryOwn = el('button', { type: 'button', class: 'hs-btn hs-btn-light', text: 'Mit deiner Situation ausprobieren', onclick: () => {
     track('home_sales_try');
+    if (window.DemenzChat) { window.DemenzChat.focus(); return; }
     const input = document.getElementById('translator-input');
     if (!input) return;
     input.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -389,7 +392,7 @@ function mount() {
   if (resultRoot) new MutationObserver(() => placeAnswerBuy()).observe(resultRoot, { childList: true, subtree: true });
 
   // Test „Schloss auf der Antwort“ (Daniel, 3. Dez 2026: „Nur /de/, Test 50/50“): de/schloss.js. Nicht auf der alten Seite (?home=a).
-  import('/de/schloss.js?v=20261203b').then(({ mountLockTest }) => mountLockTest({ answerBuy, track, counterReady: tallyReady })).catch(() => { /* ohne Test bleibt alles wie heute */ });
+  if (page !== 'chat') import('/de/schloss.js?v=20261203b').then(({ mountLockTest }) => mountLockTest({ answerBuy, track, counterReady: tallyReady })).catch(() => { /* ohne Test bleibt alles wie heute */ });
 
   // Einwilligungs-Fenster: seit 3. Dez 2026 ein Banner für alle Seiten (Daniel: „wieso zeigst du mir zwei verschiedene an?“).
   // Die frühere Kurzfassung mit „Ganzen Text lesen“ entfällt; die kleine Schrift hält den Banner flach.
