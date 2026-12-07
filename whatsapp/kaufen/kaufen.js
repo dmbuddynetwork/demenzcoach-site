@@ -34,10 +34,12 @@ function plansFor(armKey) {
   const q = euro(prices.quartal), j = euro(prices.jahr);
   return {
     quartal: { name: "3 Monate", line: `${q} alle 3 Monate`, perMonth: euro(Math.round(prices.quartal / 3)), badge: "Beliebt",
-      trial: `Ab Tag 8: ${q} alle 3 Monate, inkl. MwSt. Mindestlaufzeit 3 Monate. Vorher kostenlos kündbar.`,
+      head: `7 Tage gratis, dann ${q} alle 3 Monate`,
+      trial: "inkl. MwSt. Mindestlaufzeit 3 Monate. Vorher kostenlos kündbar.",
       terms: `${q} alle 3 Monate, inkl. MwSt. Mindestlaufzeit 3 Monate, danach mit 1 Monat Frist kündbar.` },
     jahr: { name: "1 Jahr", line: `${j} im Jahr`, perMonth: euro(Math.round(prices.jahr / 12)), badge: "",
-      trial: `Ab Tag 8: ${j} im Jahr, inkl. MwSt. Mindestlaufzeit 1 Jahr. Vorher kostenlos kündbar.`,
+      head: `7 Tage gratis, dann ${j} im Jahr`,
+      trial: "inkl. MwSt. Mindestlaufzeit 1 Jahr. Vorher kostenlos kündbar.",
       terms: `${j} im Jahr, inkl. MwSt. Mindestlaufzeit 1 Jahr, danach mit 1 Monat Frist kündbar.` }
   };
 }
@@ -106,20 +108,35 @@ function render() {
     // Nur ein Abzeichen, am vorgewählten Plan (Daniel 7. Dez: „entweder beliebt oder günstiger“; wie Joy und BetterMe).
     item.badge ? el("span", { class: "wk-badge", text: item.badge }) : null,
     el("span", { class: "wk-radio", "aria-hidden": "true" }),
-    el("span", {}, [el("b", { text: item.name }), el("small", { class: "wk-line", text: item.line })]),
+    el("span", {}, [el("b", { text: item.name }), el("small", { class: "wk-gratis", text: "7 Tage gratis" }), el("small", { class: "wk-line", text: item.line })]),
     el("span", { class: "wk-price" }, [el("b", { class: "wk-month", text: item.perMonth }), el("small", { text: "pro Monat" })])
   ]));
   const terms = el("p", { class: "wk-terms", id: "wk-terms" });
   const sub = el("p", { class: "wk-sub", text: "Jeden Tag, auch nachts." });
-  // 7 Tage gratis deutlich zeigen (Daniel 7. Dez: „es geht zu wenig hervor, dass es 7 Tage kostenlos ist“).
-  const free = el("p", { class: "wk-free" }, [el("span", { class: "wk-free-icon", "aria-hidden": "true", text: "✓" }),
-    el("span", {}, [el("b", { text: "7 Tage kostenlos" }), el("span", { text: " – heute zahlst du\u00a00\u00a0€" })])]);
+  // 7 Tage gratis wie Headspace/Blinkist („How your trial works“) und Hallow/Calm (Gratis im Titel, auf dem Plan, Preiszeile
+  // „7 Tage gratis, dann …“ unter dem Knopf). Daniel 8. Dez: „orientiere dich an den erfolgreichsten Paywalls“.
+  // Kein Erinnerungs-Schritt in der Zeitleiste: Wir schicken keine Erinnerung vor Ende der Probezeit (Daniel: „schadet LTV“).
+  const title = el("h1");
+  const icon = (paths) => {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("width", "20"); svg.setAttribute("height", "20");
+    svg.setAttribute("fill", "none"); svg.setAttribute("stroke", "currentColor"); svg.setAttribute("stroke-width", "2.2");
+    svg.setAttribute("stroke-linecap", "round"); svg.setAttribute("stroke-linejoin", "round");
+    for (const d of paths) { const path = document.createElementNS("http://www.w3.org/2000/svg", "path"); path.setAttribute("d", d); svg.append(path); }
+    return svg;
+  };
+  const step = (paths, when, what) => el("li", {}, [el("span", { class: "wk-step-icon", "aria-hidden": "true" }, [icon(paths)]),
+    el("span", {}, [el("b", { text: when }), el("span", { text: what })])]);
+  const free = el("ol", { class: "wk-steps", "aria-label": "So funktionieren die 7 Gratis-Tage" }, [
+    step(["M7 11V8a5 5 0 0 1 9.6-2", "M5 11h14v10H5z"], "Heute", "Du zahlst 0\u00a0€. Schreib Debby, so oft du willst."),
+    step(["M4 6h16v15H4z", "M4 10h16", "M8 3v4", "M16 3v4"], "Nach 7 Tagen", "Dein Abo beginnt. Vorher kostenlos kündbar.")
+  ]);
   const cta = el("button", { type: "button", class: "wk-cta", id: "wk-cta", "aria-describedby": "wk-terms", onclick: () => toStripe("cta") });
   const slots = Object.fromEntries(Object.keys(PLANS).map((key) => [key, el("div", { class: "wk-slot", "data-ap-slot": key, hidden: true })]));
   const alt = el("button", { type: "button", class: "wk-alt", hidden: true, text: "Andere Zahlungsmöglichkeiten", onclick: () => toStripe("alt") });
   const note = el("p", { class: "wk-note", role: "status", hidden: true });
   root.append(
-    el("h1", { text: "Schreib Debby, so oft du willst" }),
+    title,
     free,
     sub,
     el("div", { class: "wk-plans", role: "radiogroup", "aria-label": "Laufzeit wählen" }, rows),
@@ -146,10 +163,12 @@ function render() {
       row.querySelector(".wk-line").textContent = PLANS[row.dataset.plan].line;
       row.querySelector(".wk-month").textContent = PLANS[row.dataset.plan].perMonth;
     }
-    terms.replaceChildren(...(trialDays ? [el("b", { text: "Heute 0 €. " }), PLANS[plan].trial] : [PLANS[plan].terms]));
+    terms.replaceChildren(...(trialDays ? [el("b", { class: "wk-head", text: PLANS[plan].head }), PLANS[plan].trial] : [PLANS[plan].terms]));
+    title.textContent = trialDays ? "Probiere Debby 7\u00a0Tage gratis aus" : "Schreib Debby, so oft du willst";
+    for (const tag of root.querySelectorAll(".wk-gratis")) tag.hidden = !trialDays;
     free.hidden = !trialDays;
     sub.hidden = Boolean(trialDays);
-    if (!leaving) cta.textContent = trialDays ? "7 Tage gratis starten →" : "Jetzt freischalten →";
+    if (!leaving) cta.textContent = trialDays ? "7 Tage für 0 € starten →" : "Jetzt freischalten →";
     for (const [key, slot] of Object.entries(slots)) slot.hidden = key !== plan || !ready[key];
     alt.hidden = !ready[plan];
   };
