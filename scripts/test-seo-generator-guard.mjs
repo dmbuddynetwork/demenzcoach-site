@@ -17,8 +17,8 @@ const fixture=()=>({pathname:route.path,html:read(route.path.slice(1)),routes,in
 const inspect=(html,extra={})=>inspectGeneratorPage({...fixture(),html,...extra});
 const has=(result,pattern)=>assert.ok(result.errors.some(error=>pattern.test(error)),result.errors.join('\n'));
 
-test('All118 compiled source-bound app routes satisfy the new contract without article CTA requirements',()=>{
- assert.equal(routes.length,118);
+test('All189 compiled source-bound app routes satisfy the new contract without article CTA requirements',()=>{
+ assert.equal(routes.length,189);
  for(const r of routes)assert.deepEqual(inspectGeneratorPage({pathname:r.path,html:read(r.path.slice(1)),routes,inventory,sources}),{registered:true,errors:[]},r.path);
 });
 test('Missing, wrong and duplicate canonicals cannot receive a generator exemption',()=>{

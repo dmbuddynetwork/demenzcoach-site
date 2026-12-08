@@ -30,8 +30,8 @@ const redundantLegacyWorkerFirst=legacyWorkerFirst.filter(path=>generatorWorkerF
 const retainedLegacyWorkerFirst=legacyWorkerFirst.filter(path=>!redundantLegacyWorkerFirst.includes(path));
 const matchesWorkerFirst=path=>workerFirst.some(pattern=>pattern.endsWith('*')?path.startsWith(pattern.slice(0,-1)):path===pattern);
 const routePaths=route=>[...new Set([route.path,...Object.values(route.goalPaths||{}),...(route.selectionPath?[route.selectionPath]:[])])];
-test('Public registry enables exactly118 compiled assets, not inventory-only aliases',()=>{
- assert.equal(active.length,118);for(const route of active){assert.ok(inventory.some(item=>item.path===route.path&&item.key===route.key));const html=read(route.path.slice(1));assert.ok(html.includes(`data-translator-initial-situation="${route.key}"`));assert.equal((html.match(/id="translator-form"/g)||[]).length,1);assert.equal((html.match(/<h1\b/g)||[]).length,1);assert.ok(!html.includes('class="seo-article"'));}
+test('Public registry enables exactly189 compiled assets, not inventory-only aliases',()=>{
+ assert.equal(active.length,189);for(const route of active){assert.ok(inventory.some(item=>item.path===route.path&&item.key===route.key));const html=read(route.path.slice(1));assert.ok(html.includes(`data-translator-initial-situation="${route.key}"`));assert.equal((html.match(/id="translator-form"/g)||[]).length,1);assert.equal((html.match(/<h1\b/g)||[]).length,1);assert.ok(!html.includes('class="seo-article"'));}
  const pilot=active.filter(route=>['finding-toilet','sharing-family-care'].includes(route.topicId));assert.equal(pilot.length,4);assert.equal(generatorRouteTarget(new Request(origin+'/de/demenz-uebersetzer/wo-ist-meine-mutter/verstehen/'),pilot),null);
 });
 test('Every registered goal/selection is an exact200 asset alias; unknown/private/Safety routes are not invented',()=>{
@@ -67,7 +67,7 @@ test('Cloudflare worker-first stays within100 rules and preserves legacy routing
  for(const path of ['/unrelated.html','/guides/unregistered.html','/en/unregistered.html'])assert.equal(matchesWorkerFirst(path),false,path);
 });
 
-test('Actual asset-first preview serves all118 registered canonicals and goal paths through the worker, including old queries',async()=>{
+test('Actual asset-first preview serves all189 registered canonicals and goal paths through the worker, including old queries',async()=>{
  const preview=await createPreviewServer();
  try{
   for(const route of active){

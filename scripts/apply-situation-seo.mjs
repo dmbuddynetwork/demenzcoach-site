@@ -46,9 +46,12 @@ const meta = p => seo[p] && {title: seo[p].title + brand, description: seo[p].de
 const routesFile = readJSON('content/generator-public-routes.json');
 for (const r of routesFile.routes) if (meta(r.path)) Object.assign(r, meta(r.path));
 writeJSON('content/generator-public-routes.json', routesFile);
-const items = readJSON('content/situationen-7dec.de.json');
-for (const i of items) { const m = meta(`/de/demenz-uebersetzer/${i.slug}.html`); if (m) Object.assign(i, m); }
-fs.writeFileSync(path.join(root, 'content/situationen-7dec.de.json'), JSON.stringify(items, null, 1) + '\n');
+for (const f of ['content/situationen-7dec.de.json', 'content/situationen-mehr.de.json']) {
+  if (!fs.existsSync(path.join(root, f))) continue;
+  const items = readJSON(f);
+  for (const i of items) { const m = meta(`/de/demenz-uebersetzer/${i.slug}.html`); if (m) Object.assign(i, m); }
+  fs.writeFileSync(path.join(root, f), JSON.stringify(items, null, 1) + '\n');
+}
 const dataPattern = /(<script type="application\/json" id="translator-data">)([\s\S]*?)(<\/script>)/;
 const walk = dir => fs.readdirSync(path.join(root, dir), {withFileTypes: true}).flatMap(d => d.isDirectory() ? (['.git', 'node_modules', 'scripts'].includes(d.name) ? [] : walk(`${dir}/${d.name}`)) : d.name.endsWith('.html') ? [`${dir}/${d.name}`] : []);
 let catalogs = 0;
