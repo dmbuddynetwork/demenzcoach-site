@@ -35,7 +35,7 @@ const html = `<!doctype html>
   <p class="note">${escape(data.note)}</p>
   <p class="print-url">Diese Liste: dementiacoachapp.com/de/demenz-alltagstipps.html</p>
  </main>
- <footer><nav aria-label="Weitere Informationen"><a href="/de/">Demenz Coach</a><a href="/datenschutz.html">Datenschutz</a><a href="/impressum.html">Impressum</a></nav><p>Allgemeine Alltagshinweise; kein Ersatz für individuelle Beratung.</p></footer>
+ <footer><nav aria-label="Weitere Informationen"><a href="/de/">Demenz Coach</a><a href="/de/demenz-situationen/">Alle Situationen</a><a href="/datenschutz.html">Datenschutz</a><a href="/impressum.html">Impressum</a></nav><p>Allgemeine Alltagshinweise; kein Ersatz für individuelle Beratung.</p></footer>
  <script src="/teller/liste.js" defer></script>
 </body></html>\n`;
 fs.writeFileSync(path.join(root, 'de/demenz-alltagstipps.html'), html);

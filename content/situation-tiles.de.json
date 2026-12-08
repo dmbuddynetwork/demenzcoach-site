@@ -376,5 +376,23 @@
   "h": 767,
   "label": "Findet die Toilette nicht",
   "plan": null
+ },
+ {
+  "key": "zaehne",
+  "href": "/de/demenz-uebersetzer/meine-zaehne-sind-sauber.html",
+  "img": "/assets/zeichnungen/ruhig-waschen.webp",
+  "w": 480,
+  "h": 394,
+  "label": "Will keine Zähne putzen",
+  "plan": "waschen"
+ },
+ {
+  "key": "haare",
+  "href": "/de/demenz-uebersetzer/meine-haare-bleiben-so.html",
+  "img": "/assets/zeichnungen/ruhig-waschen.webp",
+  "w": 480,
+  "h": 394,
+  "label": "Haare bleiben so",
+  "plan": "waschen"
  }
 ]
