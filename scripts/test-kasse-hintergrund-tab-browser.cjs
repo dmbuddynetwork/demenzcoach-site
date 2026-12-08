@@ -100,6 +100,7 @@ const MIN = 60_000;
       assert.equal(prepared()[1].token, token, 'mit dem aktuellen Angebot, nicht einem alten');
       assert.ok(prepared()[1].expiresAt > Date.now() + state.shift, 'Angebot noch gültig');
       assert.match(await page.locator('.start-tiers').first().innerText(), /49,99/, 'Preis bleibt 49,99 €');
+      if (process.env.SHOTS) { await page.evaluate(() => window.scrollTo(0, 0)); await page.screenshot({ path: path.join(process.env.SHOTS, `handy-nach-1-stunde-hintergrund-${arm}.png`) }); }
     });
 
     // 2) Sichtbar, aber niemand am Rechner (Desktop): nach 5 Minuten ohne Maus/Tasten keine neue Kasse; die erste Bewegung holt sie nach.
@@ -114,6 +115,7 @@ const MIN = 60_000;
       await settle();
       assert.equal(prepared().length, 2, 'erste Bewegung: genau eine neue Kasse');
       assert.equal(prepared()[1].token, await currentToken());
+      if (process.env.SHOTS) await page.screenshot({ path: path.join(process.env.SHOTS, 'desktop-nach-30-min-ohne-nutzung.png') });
     });
 
     // 3) Aktive Nutzung: die Erneuerung bereitet die Kasse weiter sofort vor (Kauf bleibt schnell).
@@ -137,6 +139,7 @@ const MIN = 60_000;
       await page.waitForURL('https://checkout.stripe.com/**', { timeout: 15000 });
       assert.equal(prepared().length, 2, 'Rückkehr bereitet vor, der Klick nutzt dieselbe Sitzung');
       assert.equal(prepared()[1].token, `tok_${2}`);
+      if (process.env.SHOTS) await page.screenshot({ path: path.join(process.env.SHOTS, 'handy-klick-stripe-seite.png') });
     });
 
     // 5) Tab im Hintergrund geöffnet (Mittelklick, Link aus Mail): keine Kasse, bis jemand hinsieht.
