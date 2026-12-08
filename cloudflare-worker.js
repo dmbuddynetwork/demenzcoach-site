@@ -127,7 +127,10 @@ export const listePdfTarget = (request) => {
 // Kurz-Link für Debbys Kaufseite (Daniel, 7. Dez 2026: kein Preis im Chat, Entscheidung auf der Paywall). /k/<Kauf-Kennung>
 // liefert direkt die Kaufseite /whatsapp/kaufen/ aus (keine Umleitung: schneller, und WhatsApp zeigt die Vorschau-Karte der Seite).
 // Die Seite liest die Kennung selbst aus der Adresse. /k/<Kennung>/jahr wählt das Jahr vor. Andere /k/-Adressen: 404.
-export const isWhatsappBuyPath = (pathname) => /^\/k(?:\/[A-Za-z0-9_-]{0,64})?(?:\/(?:quartal|jahr))?\/?$/.test(pathname);
+// Seit 8. Dez 2026 schickt Debby /jetzt-freischalten/<Kennung> (Daniel: „der kauflink darf ruhig länger sein … jetzt-freischalten“).
+// /k/ bleibt für ältere Links.
+// /weiter = Kennung hatte schon ein Abo (der Bot verspricht dann keine Probezeit); die Seite ist dieselbe.
+export const isWhatsappBuyPath = (pathname) => /^\/(?:k|jetzt-freischalten)(?:\/[A-Za-z0-9_-]{0,64})?(?:\/(?:quartal|jahr|weiter))?\/?$/.test(pathname);
 
 // Verwaltung (/intern/…): nur mit Passwort. Das Passwort steht als Secret INTERN_PASSWORD im Cloudflare-Worker, nie im Repo.
 // Fehlt das Secret oder ist es zu kurz, bleibt alles gesperrt (503), nie offen. Nur die Geräte-Markierung /intern/ ist frei,

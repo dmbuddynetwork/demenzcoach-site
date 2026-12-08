@@ -327,15 +327,27 @@ test("Kurz-Adresse /liste leitet mit Quelle pdf auf /de/", async () => {
 });
 
 // Kurz-Link für Debbys Kaufseite (7. Dez 2026): /k/<Kauf-Kennung> liefert die Kaufseite direkt aus (keine Umleitung).
+test("Kauflink: Vorschaukarte ohne Preis und ohne „7 Tage gratis“, …/weiter liefert dieselbe Seite", async () => {
+  const { isWhatsappBuyPath } = await import("../cloudflare-worker.js");
+  const fs = await import("node:fs");
+  const html = fs.readFileSync(new URL("../whatsapp/kaufen/index.html", import.meta.url), "utf8");
+  const og = html.match(/<meta property="og:[^>]+>/g).join(" ");
+  assert.match(og, /og:image" content="https:\/\/dementiacoachapp\.com\/whatsapp\/kaufen\/debby-weiter\.jpg"/);
+  assert.doesNotMatch(og, /7 Tage|gratis|kostenlos|€/);
+  assert.ok(isWhatsappBuyPath("/jetzt-freischalten/AbCdEfGhIjKlMnOpQrStUv/weiter"));
+  assert.ok(fs.existsSync(new URL("../whatsapp/kaufen/debby-weiter.jpg", import.meta.url)));
+});
+
 test("WhatsApp-Kurz-Link /k/<Kennung> liefert die Kaufseite", async () => {
   const ref = "AbCdEfGhIjKlMnOpQrStUv";
-  for (const p of [`/k/${ref}`, `/k/${ref}/`, `/k/${ref}/jahr`, `/k/${ref}/quartal`, "/k", "/k/", "/k/kurz"]) {
+  for (const p of [`/k/${ref}`, `/k/${ref}/`, `/k/${ref}/jahr`, `/k/${ref}/quartal`, "/k", "/k/", "/k/kurz",
+    `/jetzt-freischalten/${ref}`, `/jetzt-freischalten/${ref}/jahr`, "/jetzt-freischalten/"]) {
     const res = await request(p);
     assert.equal(res.status, 200, p);
     assert.equal(await res.text(), "asset:/whatsapp/kaufen/index.html", p);
     assert.equal(res.headers.get("x-robots-tag"), "noindex", p);
   }
-  for (const p of ["/k/%3Cscript%3E", `/k/${ref}/x/y`, `/k/${ref}/monat`, "/kontakt.html", "/k/" + "a".repeat(65)]) {
+  for (const p of ["/k/%3Cscript%3E", `/k/${ref}/x/y`, `/jetzt-freischalten/${ref}/x`, "/jetzt-freischaltenx/" + ref, `/k/${ref}/monat`, "/kontakt.html", "/k/" + "a".repeat(65)]) {
     const res = await request(p);
     assert.notEqual(await res.clone().text(), "asset:/whatsapp/kaufen/index.html", p);
   }
