@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
+import {execFileSync} from 'node:child_process';
 const core = createRequire(import.meta.url)('../demenz-uebersetzer/translator-core.js');
 
 const root = path.resolve(process.argv[2] || '.');
@@ -49,17 +50,19 @@ const dePages = walk('de').filter(rel => !lightPaths.has(rel) && dataPattern.tes
 let dataJSON = null;
 for (const rel of dePages) {
   const html = read(rel), data = JSON.parse(html.match(dataPattern)[2]);
-  if (!data.entries.some(e => e.key === 'mutter') || data.ui) throw new Error(`Unexpected app data: ${rel}`);
+  // Leicht gemachte alte Seiten (scripts/make-situation-pages-light.mjs, 8. Dez 2026): nur Kacheln hier, Katalog setzt das Skript am Ende.
+  const light = data.entries.length < 50;
+  if ((!light && !data.entries.some(e => e.key === 'mutter')) || data.ui) throw new Error(`Unexpected app data: ${rel}`);
   data.entries = data.entries.filter(e => !keys.has(e.key)).concat(items.map(i => i.entry));
   for (const i of items) Object.assign(data.formal, i.formal);
   data.generatorRoutes = data.generatorRoutes.filter(r => !keys.has(r.key)).concat(items.map(routeOf));
   const json = JSON.stringify(data);
   if (json.includes('<')) throw new Error('Unexpected < in app data');
-  if (rel !== path.join('de', 'demenz-uebersetzer', 'index.html')) {
+  if (!light && rel !== path.join('de', 'demenz-uebersetzer', 'index.html')) {
     if (dataJSON !== null && dataJSON !== json) throw new Error(`App data differs between pages: ${rel}`);
     dataJSON = json;
   }
-  let next = html.replace(dataPattern, (_, a, _b, c) => a + json + c);
+  let next = light ? html : html.replace(dataPattern, (_, a, _b, c) => a + json + c);
   // 2) Kacheln „Weitere Situationen“: neue Seiten crawlbar verlinken.
   next = next.replace(/(<ul class="e-tiles" id="e-tiles"[^>]*>)([\s\S]*?)(\n\s*<\/ul>)/, (_, open, body, close) => {
     const kept = body.split('\n').filter(line => !/data-translator-key="([a-z0-9]+)"/.test(line) || !keys.has(line.match(/data-translator-key="([a-z0-9]+)"/)[1])).join('\n');
@@ -165,5 +168,7 @@ for (const i of items) {
   sitemap = sitemap.replace('</urlset>', copy.trimStart().replace(/^/, '  ') + '\n</urlset>');
 }
 write('sitemap.xml', sitemap);
+// Alte Situationsseiten wieder leicht machen (nur eigener Eintrag), dataHash je Seite neu.
+execFileSync(process.execPath, [path.join(root, 'scripts/make-situation-pages-light.mjs'), root], {stdio: 'inherit'});
 
 console.log(JSON.stringify({pages: items.length, appPages: dePages.length, views: items.filter(i => i.view).length, dataHash, changed: changed.size}));
