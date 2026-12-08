@@ -22,7 +22,8 @@ const assetPaths = new Set([
   "/intern/kampagnen/index.html",
   "/intern/kampagnen/kampagnen.json",
   "/404.html",
-  "/whatsapp/kaufen/index.html"
+  "/whatsapp/kaufen/index.html",
+  "/whatsapp/index.html"
 ]);
 
 const env = {
@@ -352,4 +353,32 @@ test("WhatsApp-Kurz-Link /k/<Kennung> liefert die Kaufseite", async () => {
     assert.notEqual(await res.clone().text(), "asset:/whatsapp/kaufen/index.html", p);
   }
   assert.equal((await request(`/k/${ref}`, "POST")).status === 200 && (await (await request(`/k/${ref}`, "POST")).text()) === "asset:/whatsapp/kaufen/index.html", false);
+});
+
+// Einstiegsseite in den WhatsApp-Chat (8. Dez 2026): /whatsapp/gruppe und /whatsapp/seite liefern /whatsapp/index.html.
+test("WhatsApp-Einstieg: /whatsapp/gruppe und /whatsapp/seite liefern die Seite, /whatsapp/ ist die Ordner-Seite", async () => {
+  for (const p of ["/whatsapp/gruppe", "/whatsapp/gruppe/", "/whatsapp/seite", "/whatsapp/Seite/"]) {
+    const res = await request(p);
+    assert.equal(res.status, 200, p);
+    assert.equal(await res.text(), "asset:/whatsapp/index.html", p);
+    assert.equal(res.headers.get("x-robots-tag"), "noindex", p);
+  }
+  const home = await request("/whatsapp/");
+  assert.equal(home.status, 200);
+  assert.equal(await home.text(), "asset:/whatsapp/index.html");
+  for (const p of ["/whatsapp/gruppex", "/whatsapp/gruppe/x", "/whatsapp/kaufen/gruppe"]) {
+    const res = await request(p);
+    assert.notEqual(await res.clone().text(), "asset:/whatsapp/index.html", p);
+  }
+  const fs = await import("node:fs");
+  const html = fs.readFileSync(new URL("../whatsapp/index.html", import.meta.url), "utf8");
+  const og = html.match(/<meta property="og:[^>]+>/g).join(" ");
+  assert.match(og, /og:image" content="https:\/\/dementiacoachapp\.com\/whatsapp\/whatsapp-vorschau\.jpg"/);
+  const visible = html.replace(/<!--[\s\S]*?-->/g, "");
+  assert.doesNotMatch(visible, /€|gratis|kostenlos|Preis/);
+  // Ohne og:url/canonical: Facebook soll die geteilte Adresse (/whatsapp/gruppe) als Ziel behalten.
+  assert.doesNotMatch(visible, /og:url|rel="canonical"/);
+  assert.match(html, /Debby ist eine KI, kein Mensch/);
+  for (const href of html.match(/href="https:\/\/wa\.me\/[^"]+"/g)) assert.match(href, /^href="https:\/\/wa\.me\/4915204771388\?text=[^"\s]+"$/, href);
+  assert.ok(fs.existsSync(new URL("../whatsapp/whatsapp-vorschau.jpg", import.meta.url)));
 });

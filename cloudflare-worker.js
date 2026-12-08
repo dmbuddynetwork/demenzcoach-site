@@ -132,6 +132,11 @@ export const listePdfTarget = (request) => {
 // /weiter = Kennung hatte schon ein Abo (der Bot verspricht dann keine Probezeit); die Seite ist dieselbe.
 export const isWhatsappBuyPath = (pathname) => /^\/(?:k|jetzt-freischalten)(?:\/[A-Za-z0-9_-]{0,64})?(?:\/(?:quartal|jahr|weiter))?\/?$/.test(pathname);
 
+// Einstiegsseite in den WhatsApp-Chat mit Debby (Daniel, 8. Dez 2026: „nenn die seite whatsapp … in der url“).
+// /whatsapp/gruppe (Facebook-Gruppe) und /whatsapp/seite (Facebook-Seite) liefern direkt /whatsapp/index.html aus (keine
+// Umleitung: Facebook liest die Vorschau-Karte dieser Adresse). Die Seite liest die Quelle selbst aus der Adresse.
+export const isWhatsappEntryPath = (pathname) => /^\/whatsapp\/(?:gruppe|seite)\/?$/i.test(pathname);
+
 // Verwaltung (/intern/…): nur mit Passwort. Das Passwort steht als Secret INTERN_PASSWORD im Cloudflare-Worker, nie im Repo.
 // Fehlt das Secret oder ist es zu kurz, bleibt alles gesperrt (503), nie offen. Nur die Geräte-Markierung /intern/ ist frei,
 // sie speichert nur ein Merkzeichen im eigenen Browser. Antworten werden nie zwischengespeichert und nie indexiert.
@@ -175,6 +180,13 @@ export default {
       headers.set('Cache-Control', 'public, max-age=300');
       headers.set('X-Robots-Tag', 'noindex');
       headers.set('Referrer-Policy', 'no-referrer');
+      return new Response(page.body, { status: page.status, headers });
+    }
+    if (isWhatsappEntryPath(url.pathname) && ['GET', 'HEAD'].includes(request.method)) {
+      const page = await env.ASSETS.fetch(new URL('/whatsapp/index.html', url.origin), request);
+      const headers = new Headers(page.headers);
+      headers.set('Cache-Control', 'public, max-age=300');
+      headers.set('X-Robots-Tag', 'noindex');
       return new Response(page.body, { status: page.status, headers });
     }
     const reel = reelTarget(request) || listePdfTarget(request);
