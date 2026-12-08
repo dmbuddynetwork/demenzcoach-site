@@ -29,11 +29,12 @@ body { margin: 0; background: #faf8f5; color: var(--ink); font: 18px/1.5 -apple-
 .wk-plan:focus-visible { outline: 3px solid #b9b2ee; outline-offset: 2px; }
 .wk-radio { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 2px solid #9a95a8; }
 .wk-plan[aria-checked="true"] .wk-radio { border: 8px solid var(--lila); }
-.wk-plan b { display: block; font-size: 19px; }
+.wk-plan b { display: block; font-size: 21px; }
 .wk-plan small { display: block; color: var(--mute); font-size: 16px; }
 .wk-price { margin-left: auto; text-align: right; white-space: nowrap; }
-.wk-price b { font-size: 20px; }
-.wk-badge { position: absolute; top: -12px; left: 54px; background: var(--lila); color: #fff; font-size: 14px; font-weight: 700; line-height: 1; border-radius: 99px; padding: 5px 10px; }
+.wk-price b { font-size: 25px; line-height: 1.15; }
+.wk-price small { font-size: 16px; }
+.wk-badge { position: absolute; top: -13px; right: 14px; background: var(--lila); color: #fff; font-size: 14px; font-weight: 700; line-height: 1; border-radius: 99px; padding: 5px 10px; }
 .wk-terms { font-size: 15px; line-height: 1.45; color: var(--mute); text-align: center; margin: 14px 0 0; text-wrap: balance; }
 .wk-cta-wrap { position: relative; margin-top: 44px; }
 .wk-cta { display: block; width: 100%; height: 70px; border: 0; border-radius: 999px; background: var(--lila); color: #fff; font: inherit; font-size: 21px; font-weight: 700; white-space: nowrap; padding: 0 12px;
@@ -112,13 +113,13 @@ body { margin: 0; background: #faf8f5; color: var(--ink); font: 18px/1.5 -apple-
 .wk-yes { color: var(--lila); }
 .wk-later { display: block; width: fit-content; margin: 16px auto 0; padding: 8px; color: var(--lila); font-weight: 700; font-size: 19px; text-decoration: none; }
 .wk-switch { display: block; margin: 6px auto 0; padding: 8px; background: none; border: 0; color: var(--lila); font: inherit; font-size: 16px; text-decoration: underline; cursor: pointer; }
-.wk-table + .wk-cta-wrap { margin-top: 30px; }
+.wk-cfoot { position: sticky; bottom: 0; z-index: 3; margin: 0 -20px; padding: 26px 20px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(to bottom, rgba(250, 248, 245, 0), #faf8f5 34%); }
+.wk-cfoot .wk-cta-wrap { margin-top: 0; }
 @media (max-width: 370px) { .wk-table { font-size: 15px; } .wk-table th, .wk-table td { padding: 10px 4px; } .wk-table thead .wk-plus { white-space: normal; font-size: 15px; } }
 @media (max-height: 700px) {
   .wk-top { margin-bottom: 8px; }
   .wk-table { font-size: 15px; margin-top: 8px; }
   .wk-table th, .wk-table td { padding: 9px 4px; }
-  .wk-table + .wk-cta-wrap { margin-top: 20px; }
   .wk-later { margin-top: 8px; font-size: 17px; }
 }
 @media (max-height: 600px) {
@@ -128,7 +129,6 @@ body { margin: 0; background: #faf8f5; color: var(--ink); font: 18px/1.5 -apple-
   .wk-table { font-size: 14px; margin-top: 4px; }
   .wk-table th, .wk-table td { padding: 7px 4px; }
   .wk-table thead th { font-size: 14px; padding-top: 8px; }
-  .wk-table + .wk-cta-wrap { margin-top: 16px; }
 }
 /* Gruppe d: wie Facebook Plus (Adapty-Bibliothek). Lila Kopf mit Bild, weißes Blatt, Häkchen-Liste, fester Knopf unten. */
 .wk.wk-fbmode { padding: 0 0 0; max-width: 560px; }
@@ -167,4 +167,24 @@ body { margin: 0; background: #faf8f5; color: var(--ink); font: 18px/1.5 -apple-
   .wk-handle { margin-bottom: 12px; }
   .wk-checks li { padding: 10px 14px; font-size: 16px; }
   .wk-fbmode .wk-cta { height: 52px; }
+}
+/* Gruppe e: wie Color Premium. Weiß, mittig, viel Luft. */
+.wk.wk-colormode { text-align: center; padding-top: 11vh; padding-bottom: 18px; min-height: 100svh; display: flex; flex-direction: column; }
+.wk-colormode .wk-clinks { margin-top: auto; padding-top: 28px; }
+body:has(.wk-colormode) { background: #fff; }
+.wk-cimg { width: 168px; height: 168px; border-radius: 50%; object-fit: cover; margin: 0 auto 26px; display: block; }
+.wk-colormode h1 { font-size: 34px; margin: 0 0 22px; }
+.wk-cdash { list-style: none; margin: 0 auto 30px; padding: 0; display: inline-block; text-align: left; font-size: 19px; line-height: 1.6; }
+.wk-coffer { font-size: 17px; line-height: 1.6; margin: 0 0 26px; color: var(--ink); }
+.wk-colormode .wk-cta-wrap { margin-top: 0; }
+.wk-colormode .wk-cta { font-size: 24px; box-shadow: none; }
+.wk-clinks { margin: 0; font-size: 14px; line-height: 1.8; color: var(--mute); }
+.wk-clinks a { color: #8f9bd6; margin: 0 4px; }
+@media (max-height: 700px) {
+  .wk.wk-colormode { padding-top: 4vh; }
+  .wk-cimg { width: 120px; height: 120px; margin-bottom: 14px; }
+  .wk-colormode h1 { font-size: 28px; margin-bottom: 12px; }
+  .wk-cdash { font-size: 17px; margin-bottom: 18px; }
+  .wk-coffer { font-size: 15px; margin-bottom: 16px; }
+  .wk-colormode .wk-clinks { padding-top: 16px; }
 }

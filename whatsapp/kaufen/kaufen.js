@@ -25,26 +25,30 @@ const WHATSAPP_BOOKED = `${WHATSAPP}?text=${encodeURIComponent("Ich habe gebucht
 // Zuteilung: fest je Chat-Kennung (gleiche Person = gleiche Preise), ohne Kennung zufällig. ?t=b erzwingt eine Gruppe (Test).
 // Messung je Gruppe: Zähler wa_* (a), wab_*, wac_*, wad_* und Stripe-Metadaten price_test (Abo, Probezeit, Zahlung).
 // layout: zeitleiste (Heute → Nach 7 Tagen), ohne (keine Zeitleiste), tabelle (Gratis gegen Debby Plus, wie Life360),
-// facebook (wie Facebook Plus). Neue Preistests brauchen eine neue Gruppe e+ (Seite, Server-ENV und Zähler-Weg im Backend).
+// facebook (wie Facebook Plus), color (wie Color Premium: Bild, Name, drei Striche, ein Satz, „Weiter“).
+// Neue Preistests brauchen eine neue Gruppe f–h (Seite und Server-ENV; Zähler-Wege waf–wah kennt das Backend).
 const ARMS = Object.freeze({
   a: { quartal: 2999, jahr: 7999, layout: "zeitleiste" },
   b: { quartal: 2999, jahr: 7999, layout: "ohne" },
   c: { quartal: 2999, jahr: 7999, layout: "tabelle" },
-  d: { quartal: 2999, jahr: 7999, layout: "facebook" }
+  d: { quartal: 2999, jahr: 7999, layout: "facebook" },
+  e: { quartal: 2999, jahr: 7999, layout: "color" }
 });
-const ACTIVE_ARMS = ["a", "b", "c", "d"];
+const ACTIVE_ARMS = ["a", "b", "c", "d", "e"];
 // Nur die Preise einer Gruppe (die Seite darf eine andere sein).
 const priceKey = (key) => `${(ARMS[key] || ARMS.a).quartal}|${(ARMS[key] || ARMS.a).jahr}`;
+// Preis pro Tag wie auf /start/ (Daniel 8. Dez: „wenn wir Preisplan bei A+B anzeigen, dann mach es so“): immer 2 Stellen.
+const perDay = (cents, days) => `${(cents / 100 / days).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
 const euro = (cents) => `${(cents / 100).toLocaleString("de-DE", { minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2 })} €`;
 function plansFor(armKey) {
   const prices = ARMS[armKey] || ARMS.a;
   const q = euro(prices.quartal), j = euro(prices.jahr);
   return {
-    quartal: { name: "3 Monate", line: `${q} alle 3 Monate`, perMonth: euro(Math.round(prices.quartal / 3)), badge: "Beliebt",
+    quartal: { name: "3 Monate", line: `${q} alle 3 Monate`, perDay: perDay(prices.quartal, 91), badge: "Beliebt",
       head: `7 Tage gratis, dann ${q} alle 3 Monate`,
       trial: "inkl. MwSt. Mindestlaufzeit 3 Monate. Vorher kostenlos kündbar.",
       terms: `${q} alle 3 Monate, inkl. MwSt. Mindestlaufzeit 3 Monate, danach mit 1 Monat Frist kündbar.` },
-    jahr: { name: "1 Jahr", line: `${j} im Jahr`, perMonth: euro(Math.round(prices.jahr / 12)), badge: "",
+    jahr: { name: "1 Jahr", line: `${j} im Jahr`, perDay: perDay(prices.jahr, 365), badge: "",
       head: `7 Tage gratis, dann ${j} im Jahr`,
       trial: "inkl. MwSt. Mindestlaufzeit 1 Jahr. Vorher kostenlos kündbar.",
       terms: `${j} im Jahr, inkl. MwSt. Mindestlaufzeit 1 Jahr, danach mit 1 Monat Frist kündbar.` }
@@ -79,7 +83,7 @@ const rememberWay = () => { try { localStorage.setItem(WAY_KEY, JSON.stringify({
 const storedWay = () => {
   try {
     const saved = JSON.parse(localStorage.getItem(WAY_KEY) || "null");
-    if (saved && /^wa[b-d]?$/.test(saved.way) && Date.now() - saved.at < 2 * 3600_000) return saved.way;
+    if (saved && /^wa[b-h]?$/.test(saved.way) && Date.now() - saved.at < 2 * 3600_000) return saved.way;
   } catch { /* privat */ }
   return null;
 };
@@ -129,7 +133,7 @@ function render() {
     item.badge ? el("span", { class: "wk-badge", text: item.badge }) : null,
     el("span", { class: "wk-radio", "aria-hidden": "true" }),
     el("span", {}, [el("b", { text: item.name }), el("small", { class: "wk-gratis", text: "7 Tage gratis" }), el("small", { class: "wk-line", text: item.line })]),
-    el("span", { class: "wk-price" }, [el("b", { class: "wk-month", text: item.perMonth }), el("small", { text: "pro Monat" })])
+    el("span", { class: "wk-price" }, [el("b", { class: "wk-day", text: item.perDay }), el("small", { text: "pro Tag" })])
   ]));
   const terms = el("p", { class: "wk-terms", id: "wk-terms" });
   const sub = el("p", { class: "wk-sub", text: layout === "ohne" ? "Schreib Debby, so oft du willst. Jeden Tag, auch nachts." : "Jeden Tag, auch nachts." });
@@ -163,12 +167,17 @@ function render() {
     svg.setAttribute("width", "24"); svg.setAttribute("height", "24");
     return el("span", { class: yes ? "wk-yes" : "wk-lock", role: "img", "aria-label": yes ? "enthalten" : "nicht in Gratis" }, [svg]);
   };
+  // Daniel 8. Dez: mehr Vorteile („dass man sofort Antworten bekommt etc“). Was Gratis auch hat, bekommt dort ein Häkchen.
   const compare = [
     ["Fragen an Debby", "3 pro Woche", "Unbegrenzt"],
     ["Nachfragen im Gespräch", "zählen mit", "Unbegrenzt"],
+    ["Sofort Antwort, jedes Mal", false, true],
+    ["Tag und Nacht, ohne Limit", false, true],
     ["Jeden Tag schreiben", false, true],
     ["Nicht bis Montag warten", false, true],
-    ["Lange Gespräche", false, true]
+    ["Lange Gespräche", false, true],
+    ["Sprachnachrichten", true, true],
+    ["Debby merkt sich, um wen es geht", true, true]
   ];
   const cell = (value, cls) => el("td", { class: cls }, [typeof value === "string" ? value : mark(value)]);
   const comparison = table ? el("table", { class: "wk-table" }, [
@@ -177,7 +186,8 @@ function render() {
     el("tbody", {}, compare.map(([label, freeValue, plusValue]) => el("tr", {}, [el("th", { scope: "row", text: label }),
       cell(freeValue, "wk-free"), cell(plusValue, "wk-plus")])))
   ]) : null;
-  const later = table ? el("a", { class: "wk-later", href: WHATSAPP, text: "Vielleicht später" }) : null;
+  // „Vielleicht später“ entfernt (Daniel 8. Dez). Das × oben führt zurück zu WhatsApp. Der Knopf bleibt unten stehen wie bei Life360.
+  const later = null;
   const other = () => (plan === "quartal" ? "jahr" : "quartal");
   const switcher = table ? el("button", { type: "button", class: "wk-switch", onclick: () => choose(other()) }) : null;
   if (table) {
@@ -224,12 +234,36 @@ function render() {
       ])
     );
   }
+  // Gruppe e: wie Color Premium (Adapty-Bibliothek). Weiß, großes Bild, Name, drei Striche, Preis-Satz, „Weiter“, kleine Links.
+  const color = layout === "color";
+  const colorOffer = color ? el("p", { class: "wk-coffer" }) : null;
+  if (color) {
+    document.querySelector(".wk-who")?.setAttribute("hidden", "");
+    root.classList.add("wk-colormode");
+    root.append(
+      el("img", { class: "wk-cimg", src: "/assets/debby/debby-rund-192.webp", width: "168", height: "168", alt: "" }),
+      el("h1", { text: "Debby Plus" }),
+      el("ul", { class: "wk-cdash" }, ["Frag Debby, so oft du willst", "Jeden Tag, auch nachts", "Direkt in WhatsApp"].map((text) => el("li", { text: `- ${text}` }))),
+      colorOffer,
+      el("div", { class: "wk-cta-wrap" }, [cta, ...Object.values(slots)]),
+      alt,
+      note,
+      el("p", { class: "wk-clinks" }, [
+        el("a", { href: "/nutzungsbedingungen.html", text: "Nutzungsbedingungen" }), " ",
+        el("a", { href: "/abo/widerruf.html", text: "Widerruf" }), " ",
+        el("a", { href: "/datenschutz.html#whatsapp", text: "Datenschutz" }), " ",
+        el("a", { href: "/impressum.html", text: "Impressum" }), el("br"),
+        "Debby ist eine KI, kein Mensch. Keine medizinische Beratung. Im Notfall: 112."
+      ])
+    );
+  }
   // root.append schreibt null als Text „null“: leere Teile (later, switcher) vorher entfernen.
-  if (!fb) root.append(...[
+  if (!fb && !color) root.append(...[
     title,
     ...(table ? [comparison] : [free, sub, el("div", { class: "wk-plans", role: "radiogroup", "aria-label": "Laufzeit wählen" }, rows)]),
     // Text UNTER dem Knopf, freie Fläche darüber (Daniel 7. Dez, wie /start/).
-    el("div", { class: "wk-cta-wrap" }, [cta, ...Object.values(slots)]),
+    table ? el("div", { class: "wk-cfoot" }, [el("div", { class: "wk-cta-wrap" }, [cta, ...Object.values(slots)])])
+      : el("div", { class: "wk-cta-wrap" }, [cta, ...Object.values(slots)]),
     later,
     terms,
     switcher,
@@ -251,7 +285,12 @@ function render() {
     for (const row of rows) {
       row.setAttribute("aria-checked", String(row.dataset.plan === plan));
       row.querySelector(".wk-line").textContent = PLANS[row.dataset.plan].line;
-      row.querySelector(".wk-month").textContent = PLANS[row.dataset.plan].perMonth;
+      row.querySelector(".wk-day").textContent = PLANS[row.dataset.plan].perDay;
+    }
+    if (color) {
+      const min = plan === "jahr" ? "Mindestlaufzeit 1 Jahr" : "Mindestlaufzeit 3 Monate";
+      colorOffer.replaceChildren(...(trialDays ? ["Probiere 7 Tage gratis.", el("br"), `Danach ${PLANS[plan].line}.`, el("br"), `${min}, vorher kostenlos kündbar.`]
+        : [`${PLANS[plan].line}, ${min}.`, el("br"), "Danach mit 1 Monat Frist kündbar."]));
     }
     if (fb) {
       // Wie Facebook: Bedingungen über dem Knopf, „Cancel anytime“ darunter (bei uns ehrlich: nur in der Probezeit jederzeit).
@@ -263,7 +302,7 @@ function render() {
       fbCancel.textContent = trialDays ? "In den 7 Tagen jederzeit kostenlos kündbar." : "Mit 1 Monat Frist zum Laufzeitende kündbar.";
     } else
     terms.replaceChildren(...(trialDays ? [el("b", { class: "wk-head", text: PLANS[plan].head }), PLANS[plan].trial] : [PLANS[plan].terms]));
-    if (!fb) title.textContent = table ? (trialDays ? "Schreib Debby, so oft du willst. 7\u00a0Tage gratis." : "Schreib Debby, so oft du willst.")
+    if (!fb && !color) title.textContent = table ? (trialDays ? "Schreib Debby, so oft du willst. 7\u00a0Tage gratis." : "Schreib Debby, so oft du willst.")
       : trialDays ? "Probiere Debby 7\u00a0Tage gratis aus" : "Schreib Debby, so oft du willst";
     if (switcher) {
       const next = plansFor(arm)[other()];
@@ -272,7 +311,7 @@ function render() {
     for (const tag of root.querySelectorAll(".wk-gratis")) tag.hidden = !trialDays;
     free.hidden = !trialDays || layout === "ohne";
     sub.hidden = Boolean(trialDays) && layout !== "ohne";
-    if (!leaving) cta.textContent = trialDays ? (fb ? "Für 0 € ausprobieren" : CTA_TRIAL) : "Jetzt freischalten →";
+    if (!leaving) cta.textContent = color ? "Weiter" : trialDays ? (fb ? "Für 0 € ausprobieren" : CTA_TRIAL) : "Jetzt freischalten →";
     for (const [key, slot] of Object.entries(slots)) slot.hidden = key !== plan || !ready[key];
     alt.hidden = !ready[plan];
   };
@@ -456,7 +495,7 @@ async function mountApplePay(slot, planKey, { onError }) {
 if (params.get("status") === "fertig") {
   // Weg der gezeigten Seite (Speicher). Sonst aus ?t= (Server: Gruppe mit eigenen Preisen), sonst a.
   const backArm = params.get("t");
-  counter.once(`${storedWay() || (backArm && /^[b-d]$/.test(backArm) ? `wa${backArm}` : "wa")}_fertig`);
+  counter.once(`${storedWay() || (backArm && /^[b-h]$/.test(backArm) ? `wa${backArm}` : "wa")}_fertig`);
   finalScreen({ title: "Danke! Dein Kauf hat geklappt. 💜", text: "Schreib Debby jetzt einfach weiter in WhatsApp. Du kannst so oft fragen, wie du willst.",
     button: "Zurück zu WhatsApp", href: WHATSAPP_BOOKED, auto: true });
 } else {
