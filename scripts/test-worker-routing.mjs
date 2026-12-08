@@ -329,13 +329,14 @@ test("Kurz-Adresse /liste leitet mit Quelle pdf auf /de/", async () => {
 // Kurz-Link für Debbys Kaufseite (7. Dez 2026): /k/<Kauf-Kennung> liefert die Kaufseite direkt aus (keine Umleitung).
 test("WhatsApp-Kurz-Link /k/<Kennung> liefert die Kaufseite", async () => {
   const ref = "AbCdEfGhIjKlMnOpQrStUv";
-  for (const p of [`/k/${ref}`, `/k/${ref}/`, `/k/${ref}/jahr`, `/k/${ref}/quartal`, "/k", "/k/", "/k/kurz"]) {
+  for (const p of [`/k/${ref}`, `/k/${ref}/`, `/k/${ref}/jahr`, `/k/${ref}/quartal`, "/k", "/k/", "/k/kurz",
+    `/jetzt-freischalten/${ref}`, `/jetzt-freischalten/${ref}/jahr`, "/jetzt-freischalten/"]) {
     const res = await request(p);
     assert.equal(res.status, 200, p);
     assert.equal(await res.text(), "asset:/whatsapp/kaufen/index.html", p);
     assert.equal(res.headers.get("x-robots-tag"), "noindex", p);
   }
-  for (const p of ["/k/%3Cscript%3E", `/k/${ref}/x/y`, `/k/${ref}/monat`, "/kontakt.html", "/k/" + "a".repeat(65)]) {
+  for (const p of ["/k/%3Cscript%3E", `/k/${ref}/x/y`, `/jetzt-freischalten/${ref}/x`, "/jetzt-freischaltenx/" + ref, `/k/${ref}/monat`, "/kontakt.html", "/k/" + "a".repeat(65)]) {
     const res = await request(p);
     assert.notEqual(await res.clone().text(), "asset:/whatsapp/kaufen/index.html", p);
   }

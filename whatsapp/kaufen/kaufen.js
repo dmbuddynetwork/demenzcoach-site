@@ -1,6 +1,6 @@
 // Kaufseite für Debbys WhatsApp-Link (Daniel, 7. Dez 2026: „vorgeschaltete Seite für Apple Pay, wenn es nicht geht, dann direkt
 // Stripe“ + „den Preis gar nicht erst in der WhatsApp-Nachricht nennen und dem Nutzer auf der Paywall die Entscheidung“).
-// Adresse aus dem Chat: /k/<Kauf-Kennung des Bots>[/jahr] (der Worker liefert diese Seite direkt aus).
+// Adresse aus dem Chat: /jetzt-freischalten/<Kauf-Kennung des Bots>[/jahr] (alt: /k/…) (der Worker liefert diese Seite direkt aus).
 // Auch: /whatsapp/kaufen/?r=<Kennung>&p=quartal|jahr.
 // - Geräte mit Apple Pay: Stripes Express-Knopf liegt unsichtbar über dem lila Knopf. Ein Tipp öffnet Apple Pay. Die Sitzung legt
 //   der Server an (POST /whatsapp-session, Club-Preis + client_reference_id). Darunter „Andere Zahlungsmöglichkeiten“ = Stripe-Seite.
@@ -45,7 +45,7 @@ function plansFor(armKey) {
 let trialDays = 7;
 
 const params = new URLSearchParams(location.search);
-const short = /^\/k(?:\/([A-Za-z0-9_-]*))?(?:\/(quartal|jahr))?\/?$/.exec(location.pathname);
+const short = /^\/(?:k|jetzt-freischalten)(?:\/([A-Za-z0-9_-]*))?(?:\/(quartal|jahr))?\/?$/.exec(location.pathname);
 const rawRef = (short ? short[1] : params.get("r")) || "";
 const ref = /^[A-Za-z0-9_-]{16,64}$/.test(rawRef) ? rawRef : "";
 let plan = (short ? short[2] : params.get("p")) === "jahr" ? "jahr" : "quartal";
