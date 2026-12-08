@@ -129,7 +129,13 @@ export const listePdfTarget = (request) => {
 // Die Seite liest die Kennung selbst aus der Adresse. /k/<Kennung>/jahr wählt das Jahr vor. Andere /k/-Adressen: 404.
 // Seit 8. Dez 2026 schickt Debby /jetzt-freischalten/<Kennung> (Daniel: „der kauflink darf ruhig länger sein … jetzt-freischalten“).
 // /k/ bleibt für ältere Links.
-export const isWhatsappBuyPath = (pathname) => /^\/(?:k|jetzt-freischalten)(?:\/[A-Za-z0-9_-]{0,64})?(?:\/(?:quartal|jahr))?\/?$/.test(pathname);
+// /weiter = Kennung hatte schon ein Abo (keine zweite Probezeit): Vorschaukarte ohne „7 Tage gratis“.
+export const isWhatsappBuyPath = (pathname) => /^\/(?:k|jetzt-freischalten)(?:\/[A-Za-z0-9_-]{0,64})?(?:\/(?:quartal|jahr|weiter))?\/?$/.test(pathname);
+export const whatsappBuyNoTrialPreview = (html) => html
+  .replace(/(<meta property="og:title" content=")[^"]*"/, '$1Weiter mit Debby schreiben"')
+  .replace(/(<meta property="og:description" content=")[^"]*"/, '$1Schreib Debby von Demenz Coach, so oft du willst, auch nachts."')
+  .replace(/debby-freischalten\.jpg/g, 'debby-weiter.jpg')
+  .replace(/(<meta property="og:image:alt" content=")[^"]*"/, '$1Debby von Demenz Coach: Jetzt freischalten"');
 
 // Verwaltung (/intern/…): nur mit Passwort. Das Passwort steht als Secret INTERN_PASSWORD im Cloudflare-Worker, nie im Repo.
 // Fehlt das Secret oder ist es zu kurz, bleibt alles gesperrt (503), nie offen. Nur die Geräte-Markierung /intern/ ist frei,
@@ -169,7 +175,12 @@ export default {
     const blocked = await internGate(request, env);
     if (blocked) return blocked;
     if (isWhatsappBuyPath(url.pathname) && ['GET', 'HEAD'].includes(request.method)) {
-      const page = await env.ASSETS.fetch(new URL('/whatsapp/kaufen/index.html', url.origin), request);
+      let page = await env.ASSETS.fetch(new URL('/whatsapp/kaufen/index.html', url.origin), request);
+      if (/\/weiter\/?$/.test(url.pathname) && page.ok && request.method === 'GET') {
+        const html = whatsappBuyNoTrialPreview(await page.text());
+        const swapped = new Headers(page.headers); swapped.delete('Content-Length'); swapped.delete('ETag');
+        page = new Response(html, { status: page.status, headers: swapped });
+      }
       const headers = new Headers(page.headers);
       headers.set('Cache-Control', 'public, max-age=300');
       headers.set('X-Robots-Tag', 'noindex');

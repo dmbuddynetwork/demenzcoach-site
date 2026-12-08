@@ -327,6 +327,18 @@ test("Kurz-Adresse /liste leitet mit Quelle pdf auf /de/", async () => {
 });
 
 // Kurz-Link für Debbys Kaufseite (7. Dez 2026): /k/<Kauf-Kennung> liefert die Kaufseite direkt aus (keine Umleitung).
+test("Kauflink …/weiter (schon ein Abo gehabt): Vorschaukarte ohne „7 Tage gratis“", async () => {
+  const { whatsappBuyNoTrialPreview, isWhatsappBuyPath } = await import("../cloudflare-worker.js");
+  const fs = await import("node:fs");
+  const html = fs.readFileSync(new URL("../whatsapp/kaufen/index.html", import.meta.url), "utf8");
+  const out = whatsappBuyNoTrialPreview(html);
+  assert.match(out, /og:image" content="https:\/\/dementiacoachapp\.com\/whatsapp\/kaufen\/debby-weiter\.jpg"/);
+  assert.doesNotMatch(out.split("</head>")[0].match(/<meta property="og:[^>]+>/g).join(" "), /7 Tage|gratis|0 €|debby-freischalten/);
+  assert.match(out, /og:title" content="Weiter mit Debby schreiben"/);
+  assert.ok(isWhatsappBuyPath("/jetzt-freischalten/AbCdEfGhIjKlMnOpQrStUv/weiter"));
+  assert.ok(fs.existsSync(new URL("../whatsapp/kaufen/debby-weiter.jpg", import.meta.url)));
+});
+
 test("WhatsApp-Kurz-Link /k/<Kennung> liefert die Kaufseite", async () => {
   const ref = "AbCdEfGhIjKlMnOpQrStUv";
   for (const p of [`/k/${ref}`, `/k/${ref}/`, `/k/${ref}/jahr`, `/k/${ref}/quartal`, "/k", "/k/", "/k/kurz",

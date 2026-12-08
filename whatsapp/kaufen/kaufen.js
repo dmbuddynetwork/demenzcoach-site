@@ -45,7 +45,7 @@ function plansFor(armKey) {
 let trialDays = 7;
 
 const params = new URLSearchParams(location.search);
-const short = /^\/(?:k|jetzt-freischalten)(?:\/([A-Za-z0-9_-]*))?(?:\/(quartal|jahr))?\/?$/.exec(location.pathname);
+const short = /^\/(?:k|jetzt-freischalten)(?:\/([A-Za-z0-9_-]*))?(?:\/(quartal|jahr|weiter))?\/?$/.exec(location.pathname);
 const rawRef = (short ? short[1] : params.get("r")) || "";
 const ref = /^[A-Za-z0-9_-]{16,64}$/.test(rawRef) ? rawRef : "";
 let plan = (short ? short[2] : params.get("p")) === "jahr" ? "jahr" : "quartal";
