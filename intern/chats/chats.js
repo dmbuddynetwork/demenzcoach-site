@@ -1,7 +1,7 @@
 // Mitlese-Seite für Debbys WhatsApp-Chats. Daten kommen nur vom Server (/v1/whatsapp-inbox), mit der Anmeldung als Ausweis.
 // Alle Texte aus den Chats gehen als textContent in die Seite, nie als HTML.
 const config = window.DEMENZ_ABO_CONFIG || {};
-const API = (window.WHATSAPP_INBOX_API || `${(config.signInMail?.endpoint || 'https://europe-west1-dementica-df17b.cloudfunctions.net/api/v1/web-auth/sign-in-email').replace(/\/v1\/.*$/u, '')}/v1/whatsapp-inbox`);
+const API = window.WHATSAPP_INBOX_API || `${window.SITE_BRAND?.backend?.apiBase || "https://europe-west1-dementica-df17b.cloudfunctions.net/api"}/v1/whatsapp-inbox`; // SITE_BRAND-Fallback
 const MAIL_KEY = 'demenzcoach.inboxEmail.v1';
 const POLL_MS = 10000;
 const $ = (id) => document.getElementById(id);
