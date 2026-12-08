@@ -327,14 +327,13 @@ test("Kurz-Adresse /liste leitet mit Quelle pdf auf /de/", async () => {
 });
 
 // Kurz-Link für Debbys Kaufseite (7. Dez 2026): /k/<Kauf-Kennung> liefert die Kaufseite direkt aus (keine Umleitung).
-test("Kauflink …/weiter (schon ein Abo gehabt): Vorschaukarte ohne „7 Tage gratis“", async () => {
-  const { whatsappBuyNoTrialPreview, isWhatsappBuyPath } = await import("../cloudflare-worker.js");
+test("Kauflink: Vorschaukarte ohne Preis und ohne „7 Tage gratis“, …/weiter liefert dieselbe Seite", async () => {
+  const { isWhatsappBuyPath } = await import("../cloudflare-worker.js");
   const fs = await import("node:fs");
   const html = fs.readFileSync(new URL("../whatsapp/kaufen/index.html", import.meta.url), "utf8");
-  const out = whatsappBuyNoTrialPreview(html);
-  assert.match(out, /og:image" content="https:\/\/dementiacoachapp\.com\/whatsapp\/kaufen\/debby-weiter\.jpg"/);
-  assert.doesNotMatch(out.split("</head>")[0].match(/<meta property="og:[^>]+>/g).join(" "), /7 Tage|gratis|0 €|debby-freischalten/);
-  assert.match(out, /og:title" content="Weiter mit Debby schreiben"/);
+  const og = html.match(/<meta property="og:[^>]+>/g).join(" ");
+  assert.match(og, /og:image" content="https:\/\/dementiacoachapp\.com\/whatsapp\/kaufen\/debby-weiter\.jpg"/);
+  assert.doesNotMatch(og, /7 Tage|gratis|kostenlos|€/);
   assert.ok(isWhatsappBuyPath("/jetzt-freischalten/AbCdEfGhIjKlMnOpQrStUv/weiter"));
   assert.ok(fs.existsSync(new URL("../whatsapp/kaufen/debby-weiter.jpg", import.meta.url)));
 });
