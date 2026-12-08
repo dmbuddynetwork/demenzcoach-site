@@ -95,7 +95,8 @@ body { margin: 0; background: #faf8f5; color: var(--ink); font: 18px/1.5 -apple-
 .wk-who[hidden] { display: none; }
 .wk-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
 .wk-brand { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 800; color: var(--lila); }
-.wk-brand img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.wk h1 .wk-tsub { color: var(--lila); }
+.wk-brand img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
 .wk-close { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: #fff; color: var(--ink); font-size: 32px; line-height: 1;
   text-decoration: none; box-shadow: 0 2px 10px rgba(0, 0, 0, .08); }
 .wk-table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 18px 0 0; font-size: 17px; }
@@ -123,7 +124,7 @@ body { margin: 0; background: #faf8f5; color: var(--ink); font: 18px/1.5 -apple-
   .wk-later { margin-top: 8px; font-size: 17px; }
 }
 @media (max-height: 600px) {
-  .wk-brand { font-size: 19px; } .wk-brand img { width: 32px; height: 32px; }
+  .wk-brand { font-size: 19px; } .wk-brand img { width: 44px; height: 44px; }
   .wk-close { width: 40px; height: 40px; font-size: 26px; }
   .wk-top { margin-bottom: 4px; }
   .wk-table { font-size: 14px; margin-top: 4px; }
