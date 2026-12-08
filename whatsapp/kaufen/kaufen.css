@@ -188,3 +188,11 @@ body:has(.wk-colormode) { background: #fff; }
   .wk-coffer { font-size: 15px; margin-bottom: 16px; }
   .wk-colormode .wk-clinks { padding-top: 16px; }
 }
+/* D: Bedingungen zweizeilig (Daniel 8. Dez). */
+.wk-fbmode .wk-terms .wk-line1, .wk-fbmode .wk-terms .wk-line2 { display: block; }
+.wk-fbmode .wk-terms .wk-line1 { color: var(--ink); font-size: 14px; }
+/* E: Angebot zweizeilig wie Color. */
+.wk-colormode .wk-coffer { font-size: 16px; }
+/* E: Fußzeile zweizeilig (Daniel 8. Dez): Links, darunter Laufzeit und KI-Hinweis. */
+.wk-colormode .wk-clinks { font-size: 12px; line-height: 1.9; }
+.wk-colormode .wk-clinks a { margin: 0 3px; }

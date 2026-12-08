@@ -12,8 +12,8 @@
 // wa_cta (Knopf getippt), wa_jahr (Kauf mit 1 Jahr begonnen), wa_checkout (zur Stripe-Seite), wa_applepay (Apple-Pay-Knopf getippt),
 // wa_applepay_ok (Apple Pay bestätigt), wa_fertig (Kauf fertig). Gruppen b–d zählen als wab_*, wac_*, wad_*.
 // Seiten-Test (Daniel 8. Dez 2026): Gruppe a = „Jetzt kostenlos ausprobieren!“ + Zeitleiste, b = ohne Zeitleiste,
-// c = Vergleichstabelle Gratis/Debby Plus wie Life360, d = wie Facebook Plus (Adapty-Bibliothek: lila Kopf mit Bild, Blatt mit
-// „Probiere Debby Plus 7 Tage gratis“, Häkchen-Liste, fester Knopf „Für 0 € ausprobieren“ unten). Gleiche Preise in a–d.
+// c = Vergleichstabelle Gratis/Debby KI wie Life360, d = wie Facebook Plus (Adapty-Bibliothek: lila Kopf mit Bild, Blatt mit
+// „Probiere Debby KI 7 Tage gratis“, Häkchen-Liste, fester Knopf „Für 0 € ausprobieren“ unten). Gleiche Preise in a–d.
 
 const STRIPE_SRC = "https://js.stripe.com/dahlia/stripe.js";
 const WHATSAPP = "https://wa.me/4915204771388";
@@ -24,7 +24,7 @@ const WHATSAPP_BOOKED = `${WHATSAPP}?text=${encodeURIComponent("Ich habe gebucht
 // Fehlt die Gruppe im Server, antwortet er mit Gruppe a; die Seite zeigt dann vor dem Bezahlen die Preise von a.
 // Zuteilung: fest je Chat-Kennung (gleiche Person = gleiche Preise), ohne Kennung zufällig. ?t=b erzwingt eine Gruppe (Test).
 // Messung je Gruppe: Zähler wa_* (a), wab_*, wac_*, wad_* und Stripe-Metadaten price_test (Abo, Probezeit, Zahlung).
-// layout: zeitleiste (Heute → Nach 7 Tagen), ohne (keine Zeitleiste), tabelle (Gratis gegen Debby Plus, wie Life360),
+// layout: zeitleiste (Heute → Nach 7 Tagen), ohne (keine Zeitleiste), tabelle (Gratis gegen Debby KI, wie Life360),
 // facebook (wie Facebook Plus), color (wie Color Premium: Bild, Name, drei Striche, ein Satz, „Weiter“).
 // Neue Preistests brauchen eine neue Gruppe f–h (Seite und Server-ENV; Zähler-Wege waf–wah kennt das Backend).
 const ARMS = Object.freeze({
@@ -34,6 +34,7 @@ const ARMS = Object.freeze({
   d: { quartal: 2999, jahr: 7999, layout: "facebook" },
   e: { quartal: 2999, jahr: 7999, layout: "color" }
 });
+// Daniel 8. Dez: „erstelle alle Varianten, so dass wir dann abtesten können“ → A–E je ein Fünftel.
 const ACTIVE_ARMS = ["a", "b", "c", "d", "e"];
 // Nur die Preise einer Gruppe (die Seite darf eine andere sein).
 const priceKey = (key) => `${(ARMS[key] || ARMS.a).quartal}|${(ARMS[key] || ARMS.a).jahr}`;
@@ -132,7 +133,8 @@ function render() {
     // Nur ein Abzeichen, am vorgewählten Plan (Daniel 7. Dez: „entweder beliebt oder günstiger“; wie Joy und BetterMe).
     item.badge ? el("span", { class: "wk-badge", text: item.badge }) : null,
     el("span", { class: "wk-radio", "aria-hidden": "true" }),
-    el("span", {}, [el("b", { text: item.name }), el("small", { class: "wk-gratis", text: "7 Tage gratis" }), el("small", { class: "wk-line", text: item.line })]),
+    // Kein „7 Tage gratis“ auf den Plänen (Daniel 8. Dez: „bei A und B 7 Tage gratis rausnehmen“), Karten wie /start/.
+    el("span", {}, [el("b", { text: item.name }), el("small", { class: "wk-line", text: item.line })]),
     el("span", { class: "wk-price" }, [el("b", { class: "wk-day", text: item.perDay }), el("small", { text: "pro Tag" })])
   ]));
   const terms = el("p", { class: "wk-terms", id: "wk-terms" });
@@ -182,7 +184,7 @@ function render() {
   const cell = (value, cls) => el("td", { class: cls }, [typeof value === "string" ? value : mark(value)]);
   const comparison = table ? el("table", { class: "wk-table" }, [
     el("thead", {}, [el("tr", {}, [el("th", { text: "Was du bekommst" }), el("th", { text: "Gratis" }),
-      el("th", { class: "wk-plus" }, [el("span", { text: "Debby Plus" })])])]),
+      el("th", { class: "wk-plus" }, [el("span", { text: "Debby KI" })])])]),
     el("tbody", {}, compare.map(([label, freeValue, plusValue]) => el("tr", {}, [el("th", { scope: "row", text: label }),
       cell(freeValue, "wk-free"), cell(plusValue, "wk-plus")])))
   ]) : null;
@@ -193,7 +195,7 @@ function render() {
   if (table) {
     document.querySelector(".wk-who")?.setAttribute("hidden", "");
     root.append(el("div", { class: "wk-top" }, [
-      el("span", { class: "wk-brand" }, [el("img", { src: "/assets/debby/debby-rund-192.webp", width: "40", height: "40", alt: "" }), "Debby Plus"]),
+      el("span", { class: "wk-brand" }, [el("img", { src: "/assets/debby/debby-rund-192.webp", width: "40", height: "40", alt: "" }), "Debby KI"]),
       el("a", { class: "wk-close", href: WHATSAPP, "aria-label": "Schließen, zurück zu WhatsApp", text: "×" })
     ]));
   }
@@ -213,7 +215,7 @@ function render() {
     root.append(
       el("div", { class: "wk-hero" }, [
         el("a", { class: "wk-hero-close", href: WHATSAPP, "aria-label": "Schließen, zurück zu WhatsApp", text: "×" }),
-        allPlans,
+        // „Alle Abos“ oben rechts entfernt (Daniel 8. Dez). D verkauft 3 Monate, der Link /k/<ref>/jahr zeigt 1 Jahr.
         el("img", { src: "/assets/debby/debby-rund-192.webp", width: "112", height: "112", alt: "" })
       ]),
       el("section", { class: "wk-sheet" }, [
@@ -237,12 +239,13 @@ function render() {
   // Gruppe e: wie Color Premium (Adapty-Bibliothek). Weiß, großes Bild, Name, drei Striche, Preis-Satz, „Weiter“, kleine Links.
   const color = layout === "color";
   const colorOffer = color ? el("p", { class: "wk-coffer" }) : null;
+  const colorMin = color ? el("span") : null;
   if (color) {
     document.querySelector(".wk-who")?.setAttribute("hidden", "");
     root.classList.add("wk-colormode");
     root.append(
       el("img", { class: "wk-cimg", src: "/assets/debby/debby-rund-192.webp", width: "168", height: "168", alt: "" }),
-      el("h1", { text: "Debby Plus" }),
+      el("h1", { text: "Debby KI" }),
       el("ul", { class: "wk-cdash" }, ["Frag Debby, so oft du willst", "Jeden Tag, auch nachts", "Direkt in WhatsApp"].map((text) => el("li", { text: `- ${text}` }))),
       colorOffer,
       el("div", { class: "wk-cta-wrap" }, [cta, ...Object.values(slots)]),
@@ -253,7 +256,7 @@ function render() {
         el("a", { href: "/abo/widerruf.html", text: "Widerruf" }), " ",
         el("a", { href: "/datenschutz.html#whatsapp", text: "Datenschutz" }), " ",
         el("a", { href: "/impressum.html", text: "Impressum" }), el("br"),
-        "Debby ist eine KI, kein Mensch. Keine medizinische Beratung. Im Notfall: 112."
+        colorMin, "Debby ist eine KI · Notfall 112"
       ])
     );
   }
@@ -288,22 +291,25 @@ function render() {
       row.querySelector(".wk-day").textContent = PLANS[row.dataset.plan].perDay;
     }
     if (color) {
+      // Zweizeilig wie Color („Try 3 days for free. / Then $9.99/week. Cancel anytime.“), Daniel 8. Dez.
       const min = plan === "jahr" ? "Mindestlaufzeit 1 Jahr" : "Mindestlaufzeit 3 Monate";
-      colorOffer.replaceChildren(...(trialDays ? ["Probiere 7 Tage gratis.", el("br"), `Danach ${PLANS[plan].line}.`, el("br"), `${min}, vorher kostenlos kündbar.`]
-        : [`${PLANS[plan].line}, ${min}.`, el("br"), "Danach mit 1 Monat Frist kündbar."]));
+      colorOffer.replaceChildren(...(trialDays ? ["Probiere 7 Tage gratis.", el("br"), `Dann ${PLANS[plan].line}. Vorher kündbar.`]
+        : [`${PLANS[plan].line}.`, el("br"), `${min}, dann mit 1 Monat Frist kündbar.`]));
+      colorMin.textContent = trialDays ? `${min} · ` : "";
     }
     if (fb) {
       // Wie Facebook: Bedingungen über dem Knopf, „Cancel anytime“ darunter (bei uns ehrlich: nur in der Probezeit jederzeit).
-      terms.replaceChildren("Mit dem Tippen stimmst du den ", el("a", { href: "/nutzungsbedingungen.html", text: "Nutzungsbedingungen" }), " zu. ",
-        ...(trialDays ? [el("b", { text: PLANS[plan].head }), ". "] : [el("b", { text: PLANS[plan].line }), ". "]),
-        plan === "jahr" ? "Mindestlaufzeit 1 Jahr. Verlängert sich, bis du kündigst." : "Mindestlaufzeit 3 Monate. Verlängert sich, bis du kündigst.");
-      title.replaceChildren(...(trialDays ? ["Probiere ", el("span", { text: "Debby\u00a0Plus" }), el("br"), "7\u00a0Tage gratis"] : [el("span", { text: "Debby\u00a0Plus" }), el("br"), "schreib, so oft du willst"]));
+      // Zweizeilig (Daniel 8. Dez): Preiszeile fett, darunter Mindestlaufzeit und Bedingungen.
+      terms.replaceChildren(el("b", { class: "wk-line1", text: `${trialDays ? PLANS[plan].head : PLANS[plan].line}.` }),
+        el("span", { class: "wk-line2" }, [plan === "jahr" ? "Mindestlaufzeit 1 Jahr · " : "Mindestlaufzeit 3 Monate · ",
+          el("a", { href: "/nutzungsbedingungen.html", text: "Nutzungsbedingungen" })]));
+      title.replaceChildren(...(trialDays ? ["Probiere ", el("span", { text: "Debby\u00a0KI" }), el("br"), "7\u00a0Tage gratis"] : [el("span", { text: "Debby\u00a0KI" }), el("br"), "schreib, so oft du willst"]));
       fbPrice.textContent = `${trialDays ? "Danach " : ""}${PLANS[plan].line} · inkl. MwSt.`;
       fbCancel.textContent = trialDays ? "In den 7 Tagen jederzeit kostenlos kündbar." : "Mit 1 Monat Frist zum Laufzeitende kündbar.";
     } else
     terms.replaceChildren(...(trialDays ? [el("b", { class: "wk-head", text: PLANS[plan].head }), PLANS[plan].trial] : [PLANS[plan].terms]));
-    if (!fb && !color) title.textContent = table ? (trialDays ? "Schreib Debby, so oft du willst. 7\u00a0Tage gratis." : "Schreib Debby, so oft du willst.")
-      : trialDays ? "Probiere Debby 7\u00a0Tage gratis aus" : "Schreib Debby, so oft du willst";
+    if (!fb && !color) title.textContent = table ? (trialDays ? "Probiere Debby\u00a0KI 7\u00a0Tage gratis" : "Schreib Debby\u00a0KI, so oft du willst")
+      : trialDays ? "Probiere Debby\u00a0KI 7\u00a0Tage gratis aus" : "Schreib Debby, so oft du willst";
     if (switcher) {
       const next = plansFor(arm)[other()];
       switcher.textContent = other() === "jahr" ? `Lieber 1 Jahr für ${next.line.replace(" im Jahr", "")}?` : `Lieber 3 Monate für ${next.line.replace(" alle 3 Monate", "")}?`;
