@@ -34,8 +34,13 @@ const ARMS = Object.freeze({
   d: { quartal: 2999, jahr: 7999, layout: "facebook" },
   e: { quartal: 2999, jahr: 7999, layout: "color" }
 });
-// Daniel 8. Dez: „erstelle alle Varianten, so dass wir dann abtesten können“ → A–E je ein Fünftel.
-const ACTIVE_ARMS = ["a", "b", "c", "d", "e"];
+// Daniel 8. Dez 00:26 UTC: „stelle C live“ → alle sehen C (Tabelle). A, B, D, E bleiben als Vorschau (?t=a …).
+// Für einen Test hier mehrere Gruppen eintragen (früher: „erstelle alle Varianten, so dass wir dann abtesten können“).
+// Die E2E-Tests setzen window.__wkActiveArms, um alle Gruppen zu prüfen (nur eigene Ansicht, kein Einfluss auf andere).
+const ACTIVE_ARMS = (() => {
+  const testArms = Array.isArray(window.__wkActiveArms) ? window.__wkActiveArms.filter((key) => /^[a-e]$/.test(key)) : [];
+  return testArms.length ? testArms : ["c"];
+})();
 // Nur die Preise einer Gruppe (die Seite darf eine andere sein).
 const priceKey = (key) => `${(ARMS[key] || ARMS.a).quartal}|${(ARMS[key] || ARMS.a).jahr}`;
 // Preis pro Tag wie auf /start/ (Daniel 8. Dez: „wenn wir Preisplan bei A+B anzeigen, dann mach es so“): immer 2 Stellen.
@@ -77,7 +82,8 @@ let PLANS = plansFor(arm);
 // Seite und Zähler-Weg bleiben die zuerst gezeigte Gruppe, auch wenn der Server zu Preisen von a verkauft.
 const layout = (ARMS[arm] || ARMS.a).layout;
 const way = arm === "a" ? "wa" : `wa${arm}`;
-const CTA_TRIAL = "Jetzt kostenlos ausprobieren!";
+// Daniel 8. Dez: „Für 0 € ausprobieren“ überall (A, B, C wie D).
+const CTA_TRIAL = "Für 0 € ausprobieren";
 // Nach Stripe kommt der Kunde ohne Kennung zurück: Der Weg der gezeigten Seite liegt kurz im Speicher (für wa*_fertig).
 const WAY_KEY = "demenzcoach.wk.way";
 const rememberWay = () => { try { localStorage.setItem(WAY_KEY, JSON.stringify({ way, at: Date.now() })); } catch { /* privat */ } };
