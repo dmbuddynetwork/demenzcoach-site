@@ -1,0 +1,950 @@
+[
+ {
+  "slug": "demenz-fragt-nach-verstorbener-mutter",
+  "crumb": "Nach verstorbenen Angehörigen fragen",
+  "published": "2026-09-08",
+  "modified": "2026-12-08",
+  "situation": "mutter",
+  "start": "mutter",
+  "storeCt": "seo_de_mutter",
+  "alternateEn": null,
+  "sources": [
+   {
+    "href": "https://www.alzheimers.org.uk/about-dementia/stages-and-symptoms/difficult-questions-truth-telling",
+    "label": "Alzheimer’s Society: Schwierige Fragen und der Umgang mit der Wahrheit (Englisch)"
+   }
+  ],
+  "situationLinks": [
+   {
+    "href": "/de/demenz-uebersetzer/wo-ist-meine-mutter.html",
+    "label": "„Wo ist meine Mutter?“"
+   },
+   {
+    "href": "/de/demenz-uebersetzer/wo-ist-mein-mann.html",
+    "label": "„Wo ist mein Mann?“"
+   },
+   {
+    "href": "/de/demenz-uebersetzer/wo-sind-meine-kinder.html",
+    "label": "„Wo sind meine Kinder?“"
+   }
+  ],
+  "guides": [
+   {
+    "href": "/de/ratgeber/demenz-nach-hause-was-sagen.html",
+    "label": "Wenn jemand nach Hause will"
+   },
+   {
+    "href": "/de/ratgeber/demenz-immer-dieselbe-frage.html",
+    "label": "Immer dieselbe Frage"
+   }
+  ],
+  "planTitle": "Wenn die Frage nach der Mutter wiederkommt",
+  "title_core": "Demenzkranke fragen nach Verstorbenen – was sagen?",
+  "description": "„Wo ist meine Mutter?“ Bei Demenz musst du den Tod nicht von dir aus ansprechen. Fragt sie ausdrücklich danach, kannst du ehrlich antworten.",
+  "h1": "Was sagst du, wenn ein Mensch mit Demenz nach Verstorbenen fragt?",
+  "lead": "„Wo ist meine Mutter?“ Beim Tischdecken stellt deine Mutter eine Tasse für sie hin. Ihre Mutter ist vor Jahren gestorben.",
+  "kurzantwort": "Du musst den Tod nicht von dir aus ansprechen. Auf „Kommt sie zum Kaffee?“ reicht: „Nein, sie kommt nicht zum Kaffee.“ Fragt deine Mutter direkt: „Ist meine Mutter tot?“, kannst du sagen: „Ja, deine Mutter ist gestorben.“ Fragt sie später wieder nach einem Besuch, musst du es nicht noch einmal von dir aus sagen.",
+  "warum_heading": "Warum fragt ein Mensch mit Demenz nach Verstorbenen?",
+  "warum": [
+   {
+    "titel": "Sie rechnet mit dem Ablauf von früher",
+    "text": "Haben die beiden früher oft zusammen zu Mittag gegessen? Dann rechnet deine Mutter beim Tischdecken vielleicht mit ihr."
+   },
+   {
+    "titel": "Beim Aufbruch fehlt ihr eine vertraute Begleitung",
+    "text": "Sind die beiden nach Familienfeiern oft zusammen nach Hause gegangen? Dann hält deine Mutter beim Anziehen ihres Mantels vielleicht nach ihr Ausschau."
+   },
+   {
+    "titel": "Ein Gegenstand erinnert sie an ihre Mutter",
+    "text": "Auf dem Tisch steht die Schüssel, in der ihre Mutter früher den Kuchenteig angerührt hat. Beim Anblick fällt ihr vielleicht ein, wie die beiden zusammen gebacken haben."
+   },
+   {
+    "titel": "Sie möchte über ihre Mutter sprechen",
+    "text": "Auch wenn deine Mutter weiß, dass ihre Mutter gestorben ist, möchte sie vielleicht von ihr erzählen."
+   }
+  ],
+  "saetze": [
+   "„Deine Mutter ist nicht hier.“",
+   "„Was möchtest du ihr sagen?“",
+   "„Soll ich dir von ihr erzählen?“",
+   "„Möchtest du mit mir ein Foto von ihr anschauen?“",
+   "„Möchtest du, dass ich bei dir bleibe?“",
+   "„Ja, deine Mutter ist gestorben.“",
+   "„Du musst jetzt nichts sagen.“",
+   "„Soll ich deine Hand halten?“"
+  ],
+  "saetze_sie": [
+   "„Ihre Mutter ist nicht hier.“",
+   "„Was möchten Sie ihr sagen?“",
+   "„Soll ich Ihnen von ihr erzählen?“",
+   "„Möchten Sie mit mir ein Foto von ihr anschauen?“",
+   "„Möchten Sie, dass ich bei Ihnen bleibe?“",
+   "„Ja, Ihre Mutter ist gestorben.“",
+   "„Sie müssen jetzt nichts sagen.“",
+   "„Soll ich Ihre Hand halten?“"
+  ],
+  "beispiel": [
+   {
+    "sprecher": "Person",
+    "text": "„Wo ist meine Mutter? Sie wollte doch zum Kaffee kommen.“"
+   },
+   {
+    "sprecher": "Du",
+    "text": "„Sie ist nicht hier.“"
+   },
+   {
+    "sprecher": "Person",
+    "text": "„Kommt sie denn noch zum Kaffee?“"
+   },
+   {
+    "sprecher": "Du",
+    "text": "„Nein, sie kommt nicht. Soll ich mich zu dir setzen?“"
+   },
+   {
+    "sprecher": "Person",
+    "text": "„Ich hätte ihr so gern von heute Morgen erzählt.“"
+   },
+   {
+    "sprecher": "Du",
+    "text": "„Magst du mir erzählen, was heute Morgen passiert ist?“"
+   }
+  ],
+  "schritte": [
+   "Stell die Kanne ab und wende dich deiner Mutter zu. Lass sie ausreden, bevor du antwortest.",
+   "Greif auf, was deine Mutter gerade vorhat. Sagt sie: „Ich muss ihr doch Bescheid sagen“, frag: „Was möchtest du ihr sagen?“ Vielleicht will sie ihrer Mutter erzählen, dass sie später nach Hause kommt. Lass ihre Antwort stehen.",
+   "Sag einen Besuch nicht für später in Aussicht. Ein „Heute nicht“ kann so klingen, als käme sie morgen.",
+   "Sag „gestorben“ statt „weggegangen“, wenn du vom Tod sprichst. Sonst fragt deine Mutter vielleicht, wann ihre Mutter zurückkommt. Lass danach Stille zu. Du musst nicht gleich erzählen, wann es passiert ist oder wie die Beerdigung war. Wenn sie weint, kannst du ihr ein Taschentuch reichen.",
+   "Lass deine Mutter entscheiden, wie es weitergeht. Erzählt sie von ihrer Mutter, lass die Tassen stehen und hör ihr zu. Schiebt sie das Fotoalbum weg, räum es beiseite. Greift sie wieder nach dem Brotkorb, reich ihn ihr. Das Gespräch braucht keinen förmlichen Abschluss."
+  ],
+  "wenn_nicht": [
+   "Wenn ihr euch im Kreis dreht, mach eine Pause. Frag, ob deine Mutter gerade lieber nur zusammensitzen möchte. Ihr müsst nicht weiterreden, nur weil die Frage noch im Raum steht.",
+   "Wenn deine Mutter am Fenster auf den Besuch wartet, dräng sie nicht weg. Biete ihr an, mit dir in die Küche zu kommen. Dort kann sie entscheiden, ob sie reden oder dir beim Tischdecken helfen möchte.",
+   "Wenn dir die Worte fehlen, bitte eine vertraute Person, sich dazuzusetzen. Sag ihr unter vier Augen, worum es gerade geht. So muss deine Mutter nicht vor allen noch einmal erklären, nach wem sie sucht."
+  ],
+  "vermeiden": [
+   {
+    "statt": "Das habe ich dir doch eben erst gesagt.",
+    "besser": "Der Vorwurf hilft ihr nicht weiter. Fragt sie erneut, ob ihr zu ihrer Mutter fahrt, sag: „Nein, wir fahren nicht zu ihr.“"
+   },
+   {
+    "statt": "Sie kommt morgen zu Besuch.",
+    "besser": "Damit kündigst du einen Besuch an, der nicht stattfindet. Biete etwas an, das jetzt möglich ist: „Ich esse mit dir, wenn du magst.“"
+   },
+   {
+    "statt": "Weißt du noch, wer das auf dem Foto ist?",
+    "besser": "Sag beim Anschauen lieber selbst, wen du auf dem Foto siehst: „Das ist deine Mutter in ihrem Garten.“"
+   },
+   {
+    "statt": "Jetzt sei nicht traurig.",
+    "besser": "Das kann ihr das Weiterreden schwerer machen. Frag lieber: „Möchtest du noch etwas über sie erzählen?“"
+   }
+  ],
+  "fuer_dich": "Die Frage kann auch deine eigene Trauer berühren, etwa am Geburtstag der Verstorbenen. Bitte jemanden aus der Familie, an diesem Nachmittag bei deiner Mutter zu bleiben. In einer Angehörigengruppe kannst du besprechen, welche Antworten sich für dich ehrlich anfühlen.",
+  "faq": [
+   {
+    "frage": "Was sage ich, wenn meine Mutter nachfragt: „Warum kommt sie nicht?“",
+    "antwort": "Wenn sie den Grund wissen möchte, kannst du sagen: „Deine Mutter ist gestorben.“ Bleib kurz bei ihr, ohne gleich etwas Neues vorzuschlagen."
+   },
+   {
+    "frage": "Was tun, wenn meine Mutter mit Demenz immer wieder nach ihrer verstorbenen Mutter fragt?",
+    "antwort": "Antworte ihr, ohne ihr zu sagen, dass du die Frage schon beantwortet hast. Du musst ihr nicht jedes Mal von dir aus sagen, dass ihre Mutter gestorben ist."
+   },
+   {
+    "frage": "„Wo ist meine Mutter?“ Was antworten bei Demenz?",
+    "antwort": "Auf „Wo ist meine Mutter?“ kannst du sagen: „Deine Mutter ist nicht hier.“ Sagt sie, dass sie ihr etwas erzählen wollte, frag: „Was möchtest du ihr sagen?“"
+   },
+   {
+    "frage": "Demenz: Sagen, dass die Mutter tot ist, oder nicht?",
+    "antwort": "Fragt sie noch einmal: „Ist sie tot?“, kannst du wieder kurz antworten: „Ja, deine Mutter ist gestorben.“ Warte dann ab. Du musst die Umstände nicht noch einmal erzählen."
+   }
+  ]
+ },
+ {
+  "slug": "demenz-immer-dieselbe-frage",
+  "crumb": "Immer dieselbe Frage",
+  "published": "2026-09-08",
+  "modified": "2026-12-08",
+  "situation": "uhrzeit",
+  "start": "wiederholt",
+  "storeCt": "seo_de_fragen",
+  "alternateEn": null,
+  "sources": [
+   {
+    "href": "https://www.alzheimers.org.uk/about-dementia/stages-and-symptoms/dementia-symptoms/repetitive-behaviour",
+    "label": "Alzheimer’s Society: Wiederholtes Verhalten bei Demenz (Englisch)"
+   }
+  ],
+  "situationLinks": [
+   {
+    "href": "/de/demenz-uebersetzer/wann-gehen-wir.html",
+    "label": "„Wann gehen wir?“"
+   },
+   {
+    "href": "/de/demenz-uebersetzer/wann-kommt-mein-sohn.html",
+    "label": "„Wann kommt mein Sohn?“"
+   },
+   {
+    "href": "/de/demenz-uebersetzer/ich-habe-schon-gegessen.html",
+    "label": "„Ich habe schon gegessen.“"
+   }
+  ],
+  "guides": [
+   {
+    "href": "/de/ratgeber/demenz-fragt-nach-verstorbener-mutter.html",
+    "label": "Nach verstorbenen Angehörigen fragen"
+   },
+   {
+    "href": "/de/ratgeber/pflegende-angehoerige-ueberfordert.html",
+    "label": "Wenn dir alles zu viel wird"
+   }
+  ],
+  "planTitle": "Wenn dieselbe Frage wiederkommt",
+  "title_core": "Demenz: Immer dieselbe Frage – was sagen?",
+  "description": "Demenz: Immer dieselbe Frage? So antwortest du, ohne zu streiten. Mit kurzen Sätzen für den Alltag und Tipps, wenn dir die Geduld ausgeht.",
+  "h1": "Immer dieselbe Frage bei Demenz: Wie kannst du reagieren?",
+  "lead": "„Wann kommt Thomas?“ Deine Mutter fragt wieder, obwohl du ihr gerade geantwortet hast. Du willst freundlich bleiben, aber langsam fehlen dir die Worte.",
+  "kurzantwort": "Sag ruhig: „Thomas kommt nach dem Mittagessen.“ Fragt deine Mutter gleich wieder, kannst du dieselben Worte nehmen.",
+  "warum_heading": "Warum fragt ein Mensch mit Demenz immer wieder dasselbe?",
+  "warum": [
+   {
+    "titel": "Die Antwort ist schon wieder vergessen",
+    "text": "Deine Mutter hat dir vielleicht aufmerksam zugehört und die Antwort trotzdem wieder vergessen. Für sie kann es sich anfühlen, als frage sie zum ersten Mal."
+   },
+   {
+    "titel": "Die Uhrzeit klärt nicht alles",
+    "text": "Hinter „Wann fahren wir?“ kann die Sorge stecken, nicht rechtzeitig fertig zu sein. Die Abfahrtszeit sagt deiner Mutter noch nicht, ob sie jetzt schon etwas vorbereiten muss."
+   },
+   {
+    "titel": "Eine frühere Aufgabe fällt ihr wieder ein",
+    "text": "Wer früher die Kinder abgeholt hat, fragt vielleicht heute noch nach dem Schulschluss. Der frühe Nachmittag kann an diese vertraute Aufgabe erinnern."
+   },
+   {
+    "titel": "Im Flur sieht es nach Aufbruch aus",
+    "text": "Eine gepackte Tasche an der Tür kann wirken, als würdet ihr gleich aufbrechen. Beim nächsten Gang durch den Flur kann dieselbe Frage wieder aufkommen."
+   }
+  ],
+  "saetze": [
+   "„Dein Sohn kommt heute Nachmittag.“",
+   "„Du hast noch Zeit zum Anziehen.“",
+   "„Du musst noch nicht los, ich sage dir Bescheid.“",
+   "„Möchtest du mit mir auf den Kalender schauen?“",
+   "„Ich weiß noch nicht, wann dein Bruder anruft.“",
+   "„Deine Schlüssel liegen hier neben mir.“",
+   "„Möchtest du die Jacke schon mit mir bereitlegen?“",
+   "„Möchtest du dich zu mir setzen?“"
+  ],
+  "saetze_sie": [
+   "„Ihr Sohn kommt heute Nachmittag.“",
+   "„Sie haben noch Zeit zum Anziehen.“",
+   "„Sie müssen noch nicht los, ich sage Ihnen Bescheid.“",
+   "„Möchten Sie mit mir auf den Kalender schauen?“",
+   "„Ich weiß noch nicht, wann Ihr Bruder anruft.“",
+   "„Ihre Schlüssel liegen hier neben mir.“",
+   "„Möchten Sie die Jacke schon mit mir bereitlegen?“",
+   "„Möchten Sie sich zu mir setzen?“"
+  ],
+  "beispiel": [
+   {
+    "sprecher": "Person",
+    "text": "„Wann kommt Eva?“"
+   },
+   {
+    "sprecher": "Du",
+    "text": "„Eva kommt nach dem Mittagessen.“"
+   },
+   {
+    "sprecher": "Person",
+    "text": "„Wann kommt Eva denn? Ich hab noch gar nicht gedeckt.“"
+   },
+   {
+    "sprecher": "Du",
+    "text": "„Nach dem Mittagessen. Wollen wir schon zusammen decken?“"
+   },
+   {
+    "sprecher": "Person",
+    "text": "„Ja, sie nimmt doch immer die blaue Tasse.“"
+   },
+   {
+    "sprecher": "Du",
+    "text": "„Die holen wir zusammen aus dem Schrank.“"
+   }
+  ],
+  "schritte": [
+   "Geh zu deiner Mutter und lass sie ausreden. Fragt sie diesmal „Bleibt Eva zum Essen?“, antworte darauf, statt noch einmal die Ankunftszeit zu nennen.",
+   "Antworte zuerst auf die Frage. Bei „Wo ist mein Mantel?“ reicht: „Dein Mantel hängt an der Garderobe.“ Wer ihn dorthin gehängt hat, musst du nicht erklären. Lass nach der Antwort einen Moment Ruhe. Sucht deine Mutter weiter, geh mit ihr zur Garderobe.",
+   "Achte darauf, was die Person gerade macht. Dein Vater fragt nach dem Bus und steht schon an der Tür. Sag: „Der Bus kommt nach dem Frühstück.“ Biete ihm dann an, mit in die Küche zu kommen. Möchte er im Flur warten, kannst du dich kurz zu ihm setzen.",
+   "Probier einen Zettel aus, wenn deine Mutter gern nachliest. Schreib darauf nur die Auskunft, die sie gerade sucht: „Abholung nach dem Frühstück“. Leg den Zettel dorthin, wo sie sich zum Warten hinsetzt. Zeig ihn ihr und lies ihn bei Bedarf mit ihr. Nimm den Zettel nach der Abholung weg.",
+   "Biete für die Wartezeit etwas an, das dein Vater gern macht. Schaut er gern nach den Vögeln, lade ihn ans Fenster ein. Lehnt er ab, lass es dabei. Fragt er am Fenster wieder nach dem Bus, kann ihm der Ausblick trotzdem gefallen."
+  ],
+  "wenn_nicht": [
+   "Wird dein Ton schärfer, kündige eine kurze Pause an: „Eva kommt nach dem Mittagessen. Ich gehe kurz in die Küche und bin gleich wieder da.“",
+   "Laufen im Flur ständig Leute vorbei, schlag den Küchentisch vor. Dort könnt ihr euch in Ruhe hinsetzen.",
+   "Dreht sich das Gespräch im Kreis, bitte eine vertraute Person, eine Weile zu übernehmen. Sag ihr kurz, worauf deine Mutter gerade wartet."
+  ],
+  "vermeiden": [
+   {
+    "statt": "Das habe ich dir doch gerade gesagt.",
+    "besser": "Das klingt schnell wie ein Vorwurf. Gib die Auskunft noch einmal: „Paul kommt nach dem Kaffee.“"
+   },
+   {
+    "statt": "Na, weißt du noch, wo deine Tasche ist?",
+    "besser": "Die Gegenfrage macht aus der Suche eine Prüfung. Nenne den Ort: „Deine Tasche steht unter dem Stuhl.“"
+   },
+   {
+    "statt": "Jetzt mach dir doch nicht schon wieder Sorgen.",
+    "besser": "Vielleicht will die Person nur etwas vorbereiten. Frag: „Möchtest du vor der Fahrt noch etwas erledigen?“"
+   },
+   {
+    "statt": "Die Abholung fällt aus, also frag nicht mehr.",
+    "besser": "Erfinde keine Absage, damit die Frage aufhört. Steht die Abholung fest, sag: „Du wirst abgeholt. Die Uhrzeit weiß ich noch nicht.“"
+   }
+  ],
+  "fuer_dich": "Wenn dich die Fragen abends besonders erschöpfen, bitte gezielt für diese Zeit um Ablösung. Frag deine Schwester, ob sie am Donnerstag nach dem Essen bei eurem Vater bleibt. Fehlt dir regelmäßig Entlastung, frag beim Pflegestützpunkt nach Angeboten in deiner Nähe.",
+  "faq": [
+   {
+    "frage": "Was sage ich, wenn meine Mutter auf Besuch wartet, der schon da war?",
+    "antwort": "„Eva war heute Nachmittag hier. Jetzt ist sie wieder zu Hause.“"
+   },
+   {
+    "frage": "Meine Mutter fragt ständig das Gleiche. Soll ich jedes Mal antworten?",
+    "antwort": "Ja, eine kurze Antwort reicht. Du kannst dieselben Worte nehmen wie eben. Fragt sie wieder, ob du mitkommst, genügt ein freundliches „Ja, ich komme mit“."
+   },
+   {
+    "frage": "Mein Vater hat Demenz und wiederholt sich ständig. Was kann ich tun?",
+    "antwort": "Erzählt dein Vater dieselbe Geschichte, musst du nicht überrascht tun. Erzählt dein Vater, sein Nachbar habe ihm oft geholfen, reicht auch: „Das war nett von ihm.“ Musst du weiter, kannst du sagen: „Ich gehe jetzt in die Küche.“"
+   },
+   {
+    "frage": "Was sage ich bei Demenz, wenn ich die Antwort nicht weiß?",
+    "antwort": "Sag offen, was du nicht weißt, statt eine Uhrzeit zu versprechen. Wenn du es herausfinden kannst, biete das konkret an: „Ich rufe bei Lea an.“ Sonst darf die Frage offenbleiben."
+   }
+  ]
+ },
+ {
+  "slug": "demenz-diebstahlvorwuerfe",
+  "crumb": "Mit Diebstahlvorwürfen umgehen",
+  "published": "2026-09-08",
+  "modified": "2026-12-08",
+  "situation": "geld",
+  "start": "geld",
+  "storeCt": "seo_de_vorwuerfe",
+  "alternateEn": null,
+  "sources": [
+   {
+    "href": "https://www.alzheimers.org.uk/about-dementia/stages-and-symptoms/delusions",
+    "label": "Alzheimer’s Society: Misstrauen und feste falsche Überzeugungen (Englisch)"
+   }
+  ],
+  "situationLinks": [
+   {
+    "href": "/de/demenz-uebersetzer/du-hast-mein-geld-gestohlen.html",
+    "label": "„Du hast mein Geld gestohlen!“"
+   },
+   {
+    "href": "/de/demenz-uebersetzer/du-luegst-mich-an.html",
+    "label": "„Du lügst mich an!“"
+   },
+   {
+    "href": "/de/demenz-uebersetzer/die-nachbarn-reden-ueber-mich.html",
+    "label": "„Die Nachbarn reden über mich.“"
+   }
+  ],
+  "guides": [
+   {
+    "href": "/de/ratgeber/demenz-kommunikation.html",
+    "label": "Kommunikation bei Demenz"
+   },
+   {
+    "href": "/de/ratgeber/demenz-immer-dieselbe-frage.html",
+    "label": "Immer dieselbe Frage"
+   }
+  ],
+  "planTitle": "Wenn der Vorwurf wiederkommt",
+  "title_core": "Demenz und Diebstahlvorwürfe – was sagen?",
+  "description": "Diebstahlvorwürfe bei Demenz: Finde Sätze für den Moment, erfahre, was dahinterstecken kann, und lies, wie du beim Suchen und Klären vorgehst.",
+  "h1": "Demenz und Diebstahlvorwürfe: Was kannst du sagen?",
+  "lead": "„Du hast mein Geld gestohlen!“ Du hast deiner Mutter gerade den Einkauf gebracht und wirst plötzlich beschuldigt. Das kann dich treffen, auch wenn du weißt, dass du nichts genommen hast.",
+  "kurzantwort": "Wenn du das Geld nicht genommen hast, sag ruhig: „Ich habe es nicht genommen. Soll ich mit dir nachsehen?“ Nimm ernst, was die Person vermisst, und prüfe konkrete Hinweise auf einen Verlust.",
+  "warum_heading": "Warum vermutet ein Mensch mit Demenz einen Diebstahl?",
+  "warum": [
+   {
+    "titel": "Das Weglegen ist vergessen",
+    "text": "Nach dem Einkauf hat dein Vater die Geldbörse in den Stoffbeutel gesteckt. Er erinnert sich an ihren üblichen Platz neben den Schlüsseln, aber nicht ans Einstecken."
+   },
+   {
+    "titel": "Geld steht für Selbstständigkeit",
+    "text": "Deine Mutter hat immer selbst entschieden, wofür sie ihr Bargeld ausgibt. Fehlt es, fragt sie sich vielleicht, ob jetzt jemand anderes darüber bestimmt."
+   },
+   {
+    "titel": "Der vertraute Platz hat sich verändert",
+    "text": "Der Briefständer stand früher im Flur. Jetzt steht er im Wohnzimmer, doch deine Mutter sucht ihren Geldumschlag weiterhin im Flur."
+   },
+   {
+    "titel": "Eine frühere Erfahrung wirkt nach",
+    "text": "Deinem Vater wurde früher auf dem Markt Geld gestohlen. Fehlt heute seine Börse, denkt er vielleicht zuerst an das, was damals passiert ist."
+   }
+  ],
+  "saetze": [
+   "„Du findest dein Geld nicht.“",
+   "„Macht dir das Sorgen?“",
+   "„Ich helfe dir gern beim Suchen.“",
+   "„Möchtest du zuerst selbst in deiner Tasche nachsehen?“",
+   "„Wo möchtest du anfangen?“",
+   "„Ist es dir recht, wenn ich die Schublade öffne?“",
+   "„Du entscheidest, wo dein Geld jetzt hinkommt.“",
+   "„Möchtest du, dass wir später weitersuchen?“"
+  ],
+  "saetze_sie": [
+   "„Sie finden Ihr Geld nicht.“",
+   "„Macht Ihnen das Sorgen?“",
+   "„Ich helfe Ihnen gern beim Suchen.“",
+   "„Möchten Sie zuerst selbst in Ihrer Tasche nachsehen?“",
+   "„Wo möchten Sie anfangen?“",
+   "„Ist es Ihnen recht, wenn ich die Schublade öffne?“",
+   "„Sie entscheiden, wo Ihr Geld jetzt hinkommt.“",
+   "„Möchten Sie, dass wir später weitersuchen?“"
+  ],
+  "beispiel": [
+   {
+    "sprecher": "Person",
+    "text": "„Du hast mein Geld gestohlen! Es lag doch im Flur.“"
+   },
+   {
+    "sprecher": "Du",
+    "text": "„Ich habe es nicht genommen. Soll ich mit dir im Flur schauen?“"
+   },
+   {
+    "sprecher": "Person",
+    "text": "„Unter der Post. Da lege ich den Umschlag hin.“"
+   },
+   {
+    "sprecher": "Du",
+    "text": "„Ich mache dir Platz. Soll ich dir die Briefe halten?“"
+   },
+   {
+    "sprecher": "Person",
+    "text": "„Hier ist er. Aber ich weiß nicht, ob noch alles da ist.“"
+   },
+   {
+    "sprecher": "Du",
+    "text": "„Möchtest du selbst nachsehen? Ich kann in der Küche warten.“"
+   }
+  ],
+  "schritte": [
+   "Lass die Person ausreden. Setz dich zu ihr, wenn sie am Tisch sitzt. Stell eine Frage und warte die Antwort ab.",
+   "Kläre zuerst, was fehlt: die ganze Geldbörse, einzelne Scheine oder der Umschlag für den Einkauf? Sucht dann gezielt danach.",
+   "Beginnt an dem Ort, den die Person nennt. Fällt ihr keiner ein, geht einen vertrauten Weg ab, etwa von der Haustür zur Flurablage. Lass die Person selbst in ihre Tasche greifen. Öffne private Schubladen nur mit ihrem Einverständnis. Lehnt die Person ab, bleibt die Schublade zu.",
+   "Trenne Beobachtungen von Vermutungen. Ein Kassenbon kann zeigen, dass deine Mutter bar bezahlt hat. Er zeigt nicht, wo das übrige Geld geblieben ist. Ist der Umschlag da, aber es fehlen Scheine? Wenn die Person möchte, haltet fest, was sie erwartet hat und was noch da ist. Daraus folgt noch nicht, wer Geld genommen hat. Notiere auf Wunsch, was fehlt und was ihr gefunden habt. Bleibt der Verlust ungeklärt, besprecht die Beobachtungen mit einer unbeteiligten Vertrauensperson.",
+   "Lass die Person nach dem Fund entscheiden, wohin das Geld kommt. Räum es nicht von dir aus an einen anderen Platz. Passt der bisherige Platz nicht mehr, sucht gemeinsam einen, den sie selbst gut erreicht. Wenn sie möchte, schreibt ihr den neuen Platz zusammen auf."
+  ],
+  "wenn_nicht": [
+   "Möchte die Person nicht mit dir suchen, frag: „Möchtest du lieber mit jemand anderem suchen?“ Warte ab, wen sie selbst vorschlägt, bevor du jemanden bittest.",
+   "Dreht sich das Gespräch nur noch darum, wer das Geld genommen hat? Schlag eine Pause vor und lass die Suche liegen. Biete später erneut deine Hilfe an.",
+   "Reden andere im Flur mit, biete einen Platz am Küchentisch an. Dort kann die Person weitererzählen, ohne dass alle zuhören."
+  ],
+  "vermeiden": [
+   {
+    "statt": "Das bildest du dir ein.",
+    "besser": "Damit tust du die Sorge ab, bevor klar ist, was fehlt. Sag lieber: „Erzähl mir, was du vermisst.“"
+   },
+   {
+    "statt": "Du musst doch wissen, wann du das Geld zuletzt hattest.",
+    "besser": "Die Person muss sich nicht an den Zeitpunkt erinnern, damit ihr anfangen könnt. Greif ein Detail auf: „Meinst du einen Umschlag wie diesen hier?“"
+   },
+   {
+    "statt": "Dann war es bestimmt die Nachbarin.",
+    "besser": "So machst du aus einer Vermutung einen Vorwurf gegen jemand anderen. Bleib bei dem, was du weißt: „Ich weiß noch nicht, wo dein Geld ist.“"
+   },
+   {
+    "statt": "Siehst du? Es war doch die ganze Zeit in deiner Tasche.",
+    "besser": "Nach dem Fund muss sich niemand rechtfertigen. Sag einfach: „Da ist dein Portemonnaie.“"
+   }
+  ],
+  "fuer_dich": "Wenn dich der Vorwurf trifft, erzähl später einer vertrauten Person davon. Bitte deine Schwester oder einen anderen vertrauten Menschen, den nächsten Besuch zu übernehmen. Beim Pflegestützpunkt kannst du nach einer Angehörigengruppe fragen.",
+  "faq": [
+   {
+    "frage": "Diebstahlvorwürfe bei Demenz: Was tun, wenn Geld vom Konto fehlt?",
+    "antwort": "Frag, ob ihr die Buchung gemeinsam ansehen wollt. Schaut zuerst auf das Datum und den Namen des Empfängers. Bleibt der Eintrag unklar, biete an, mit der Person bei ihrer Bank nachzufragen."
+   },
+   {
+    "frage": "Meine Mutter mit Demenz sagt, mein Bruder habe ihr Geld genommen. Was kann ich tun?",
+    "antwort": "Besprich den Vorwurf nicht beim Familienessen oder im Familienchat. Frag deine Mutter unter vier Augen, was sie vermisst. Wenn deine Mutter mit deinem Bruder sprechen möchte, frag sie, wen sie gern dabeihätte. Wenn dein Bruder das Geld nicht genommen hat, kann er sagen: „Ich habe dein Geld nicht genommen. Was genau fehlt dir?“"
+   },
+   {
+    "frage": "Wo verstecken Menschen mit Demenz ihr Geld?",
+    "antwort": "Einen typischen Versteckplatz gibt es nicht, und nicht jedes vermisste Geld wurde versteckt. Schaut dort nach, wo die Person sonst Bargeld aufbewahrt, etwa im Innenfach ihrer Handtasche. Bewahrt sie Bargeld in Umschlägen auf? Frag sie, wo sie ihre Post ablegt und ob ihr dort nachsehen wollt."
+   },
+   {
+    "frage": "Was sage ich, wenn meine Mutter mich nach dem Suchen weiter beschuldigt?",
+    "antwort": "Du musst dich nicht immer wieder verteidigen. Du kannst sagen: „Ich habe dein Geld nicht genommen. Ich möchte jetzt eine Pause machen. Wenn du magst, komme ich nach dem Essen noch einmal vorbei.“"
+   }
+  ]
+ },
+ {
+  "slug": "demenz-will-sich-nicht-waschen",
+  "crumb": "Körperpflege wird abgelehnt",
+  "published": "2026-09-08",
+  "modified": "2026-12-08",
+  "situation": "waschen",
+  "start": "waschen",
+  "storeCt": "seo_de_waschen",
+  "alternateEn": null,
+  "sources": [
+   {
+    "href": "https://www.alzheimers.org.uk/get-support/living-with-dementia/washing-bathing-showering-tips",
+    "label": "Alzheimer’s Society: Unterstützung beim Waschen und Duschen (Englisch)"
+   }
+  ],
+  "situationLinks": [
+   {
+    "href": "/de/demenz-uebersetzer/ich-will-nicht-duschen.html",
+    "label": "„Ich will nicht duschen.“"
+   },
+   {
+    "href": "/de/demenz-uebersetzer/ich-ziehe-mich-nicht-um.html",
+    "label": "„Ich ziehe mich nicht um.“"
+   }
+  ],
+  "guides": [
+   {
+    "href": "/de/ratgeber/demenz-kommunikation.html",
+    "label": "Kommunikation bei Demenz"
+   },
+   {
+    "href": "/de/ratgeber/pflegende-angehoerige-ueberfordert.html",
+    "label": "Wenn dir alles zu viel wird"
+   }
+  ],
+  "planTitle": "Wenn Waschen im Alltag schwierig bleibt",
+  "title_core": "Demenzkranke will sich nicht waschen – was hilft?",
+  "description": "Ein Mensch mit Demenz will sich nicht waschen? Hier findest du Sätze für den Moment, mögliche Gründe für das Nein und konkrete nächste Schritte.",
+  "h1": "Was tun, wenn ein Mensch mit Demenz sich nicht waschen will?",
+  "lead": "„Ich will nicht duschen.“ Deine Mutter steht schon im Bad und zieht den Bademantel wieder zu. Auch wenn alles bereitliegt, müsst ihr jetzt nicht duschen.",
+  "kurzantwort": "Hör mit dem Waschen auf, wenn die Person Nein sagt, sich wegdreht oder deine Hand wegschiebt. Leg den Waschlappen ab. Wenn die Person sich anziehen möchte, leg ihre Kleidung in Reichweite.",
+  "warum_heading": "Warum will ein Mensch mit Demenz nicht duschen?",
+  "warum": [
+   {
+    "titel": "Die Hilfe ist zu persönlich",
+    "text": "Deine Mutter hat sich vielleicht immer allein hinter geschlossener Tür gewaschen. Auch wenn sie dir vertraut, möchte sie sich vielleicht nicht vor dir ausziehen."
+   },
+   {
+    "titel": "In der Dusche ist zu viel los",
+    "text": "Das Wasser rauscht, der Vorhang bewegt sich oder das Licht blendet. Vielleicht geht deine Mutter gern ins Bad, aber die laufende Brause ist ihr unangenehm."
+   },
+   {
+    "titel": "Der Zeitpunkt passt nicht zur Gewohnheit",
+    "text": "Bei dir passt die Dusche morgens, für deinen Vater gehört sie vielleicht zum Abend. Wenn er lieber erst frühstückt, kann das Nein einfach heißen: jetzt nicht."
+   },
+   {
+    "titel": "Der nächste Schritt ist unklar",
+    "text": "Du willst nur den Ärmel hochschieben, doch die Person weiß nicht, was danach kommt. Liegt der Waschlappen noch im Schrank, kommt dein Griff zum Ärmel vielleicht überraschend."
+   }
+  ],
+  "saetze": [
+   "Nach einem Nein: „Du musst jetzt nicht duschen.“",
+   "„Ich drehe das Wasser ab.“",
+   "„Ich warte draußen, wenn du möchtest.“",
+   "Wenn die Person sich anziehen möchte: „Soll ich dir den Bademantel reichen?“",
+   "„Deine Sachen liegen hier auf dem Stuhl.“",
+   "„Ich decke schon mal den Tisch.“",
+   "Wenn die Person später selbst am Waschbecken anfängt: „Möchtest du deinen Waschlappen haben?“",
+   "„Soll ich das Handtuch hier neben dich legen?“"
+  ],
+  "saetze_sie": [
+   "Nach einem Nein: „Sie müssen jetzt nicht duschen.“",
+   "„Ich drehe das Wasser ab.“",
+   "„Ich warte draußen, wenn Sie möchten.“",
+   "Wenn die Person sich anziehen möchte: „Soll ich Ihnen den Bademantel reichen?“",
+   "„Ihre Sachen liegen hier auf dem Stuhl.“",
+   "„Ich decke schon mal den Tisch.“",
+   "Wenn die Person später selbst am Waschbecken anfängt: „Möchten Sie Ihren Waschlappen haben?“",
+   "„Soll ich das Handtuch hier neben Sie legen?“"
+  ],
+  "beispiel": [
+   {
+    "sprecher": "Person",
+    "text": "„Mach das Wasser aus. Ich geh da nicht rein.“"
+   },
+   {
+    "sprecher": "Du",
+    "text": "„Ja, ich mach das Wasser aus.“"
+   },
+   {
+    "sprecher": "Person",
+    "text": "„Wo ist meine Bluse? Ich will mich wieder anziehen.“"
+   },
+   {
+    "sprecher": "Du",
+    "text": "„Die liegt auf dem Hocker. Soll ich vor der Tür warten?“"
+   },
+   {
+    "sprecher": "Person",
+    "text": "„Ja. Ich ruf dich, wenn ich fertig bin.“"
+   }
+  ],
+  "schritte": [
+   "Nimm die Hände zurück. Hast du schon den Ärmel in der Hand, lass ihn los.",
+   "Stehst du zwischen der Person und der Tür, tritt zur Seite. Lass ihr Platz, damit sie selbst entscheiden kann, ob sie im Bad bleiben möchte.",
+   "Schaffe Privatsphäre. Bitte andere, draußen zu warten, wenn die Person das möchte. Schließ die Tür nicht einfach hinter euch. Vielleicht möchte deine Mutter die Tür selbst schließen und dich erst hereinbitten, wenn sie etwas braucht.",
+   "Lass den Waschlappen erst mal liegen. Spricht deine Mutter vom Frühstück, geh darauf ein.",
+   "Greift dein Vater selbst zur Seife, lass ihn in Ruhe anfangen. Hält er dir den nassen Waschlappen hin, frag: „Soll ich ihn auswringen?“ Warte die Antwort ab, bevor du danach greifst. Ein Ja dazu ist kein Ja zum Ausziehen oder Duschen."
+  ],
+  "wenn_nicht": [
+   "Frag erst später wieder, wenn Zeit ist und deine Mutter nicht gerade mit etwas anderem beschäftigt ist.",
+   "Bleibt das Bad unangenehm, biete später einen Waschlappen an einem vertrauten Platz an, an dem ihr ungestört seid.",
+   "Wenn deine Mutter lieber Hilfe von jemand anderem annimmt, lass diese Person später fragen."
+  ],
+  "vermeiden": [
+   {
+    "statt": "Du hast dich seit Tagen nicht gewaschen.",
+    "besser": "Das kann wie ein Vorwurf klingen. Du musst nicht klären, wann die Person zuletzt im Bad war. Beende lieber den Versuch: „Wir lassen das Waschen jetzt.“"
+   },
+   {
+    "statt": "Erst duschen, dann gibt’s Frühstück.",
+    "besser": "So wird aus der Dusche eine Bedingung. Lass das Frühstück wie gewohnt stattfinden, auch wenn das Waschen ausfällt. Sag zum Beispiel: „Ich decke schon mal den Tisch.“"
+   },
+   {
+    "statt": "Komm, ich zieh dir schnell das Hemd aus.",
+    "besser": "Ein Griff ans Hemd kann überraschen, auch wenn deine Hilfe sonst willkommen ist. Frag vorher: „Möchtest du beim Ausziehen Hilfe?“ Lass das Hemd an, wenn die Person ablehnt."
+   },
+   {
+    "statt": "Du hast doch gerade Ja gesagt.",
+    "besser": "Die Person darf ihre Meinung mitten beim Waschen ändern. Rede ihr das Nein nicht aus. Leg das Handtuch so hin, dass sie es selbst nehmen kann: „Hier ist dein Handtuch.“"
+   }
+  ],
+  "fuer_dich": "Bitte jemanden aus der Familie oder der Nachbarschaft, den Einkauf zu übernehmen. So musst du die Körperpflege nicht noch zwischen Besorgungen unterbringen. Beim Pflegestützpunkt kannst du nach Entlastung im Alltag und nach Angehörigengruppen in deiner Nähe fragen.",
+  "faq": [
+   {
+    "frage": "Meine Mutter will nicht duschen. Soll ich ihr gleich einen Waschlappen anbieten?",
+    "antwort": "Stell die Brause ab. Sagt deine Mutter, dass sie sich lieber am Waschbecken waschen möchte, frag: ‚Soll ich dir den Waschlappen hinlegen?‘ Möchte sie aus dem Bad, lass es dabei."
+   },
+   {
+    "frage": "Mein Vater sagt beim Waschen fast jedes Mal Nein. Was kann ich beim nächsten Mal anders machen?",
+    "antwort": "Achte darauf, wann dein Vater Nein sagt: beim Vorschlag, beim Ausziehen oder erst bei laufender Brause. Ändere beim nächsten Mal nur den Teil, bei dem er ablehnt. Wenn das Ausziehen stört, kann das Hemd beim Gesichtwaschen anbleiben."
+   },
+   {
+    "frage": "Mein Vater will sich weder waschen noch umziehen. Was kann ich tun?",
+    "antwort": "Verbinde das Umziehen nicht mit dem Waschen. Vielleicht möchte dein Vater sein vertrautes Hemd anbehalten, auch wenn er später am Waschbecken steht. Biete frische Kleidung getrennt davon an, etwa wenn er ohnehin nach einem Hemd greift."
+   },
+   {
+    "frage": "Was tun, wenn meine Mutter sich nur von mir waschen lässt?",
+    "antwort": "Wenn du da bist, frag deine Mutter, wobei sie dich im Bad dabeihaben möchte. Wenn du nicht da bist, kann die andere Person fragen: „Soll ich dir die Sachen hinlegen?“ Möchte deine Mutter das nicht, bleibt das Waschen für diesen Moment aus."
+   }
+  ]
+ },
+ {
+  "slug": "demenz-kommunikation",
+  "crumb": "Kommunikation bei Demenz",
+  "published": "2026-07-29",
+  "modified": "2026-12-08",
+  "situation": null,
+  "start": null,
+  "storeCt": "seo_de_kommunikation",
+  "alternateEn": "https://dementiacoachapp.com/guides/dementia-communication.html",
+  "sources": [
+   {
+    "href": "https://www.gesundheit.gv.at/krankheiten/gehirn-nerven/demenz/kommunikation.html",
+    "label": "Gesundheitsportal Österreich: Demenz – Kommunikation mit Betroffenen"
+   },
+   {
+    "href": "https://www.alzheimer-forschung.de/demenz/pflege/umgang/kommunikation/",
+    "label": "Alzheimer Forschung Initiative: Kommunikation und Validation bei Demenz"
+   }
+  ],
+  "situationLinks": [
+   {
+    "href": "/de/demenz-uebersetzer/wer-sind-sie.html",
+    "label": "„Wer sind Sie?“"
+   },
+   {
+    "href": "/de/demenz-uebersetzer/lass-mich-in-ruhe.html",
+    "label": "„Lass mich in Ruhe!“"
+   },
+   {
+    "href": "/de/demenz-uebersetzer/ich-bin-doch-kein-kind.html",
+    "label": "„Ich bin doch kein Kind!“"
+   },
+   {
+    "href": "/de/demenz-uebersetzer/ich-bin-doch-nicht-dement.html",
+    "label": "„Ich bin doch nicht dement!“"
+   }
+  ],
+  "guides": [
+   {
+    "href": "/de/ratgeber/demenz-immer-dieselbe-frage.html",
+    "label": "Immer dieselbe Frage"
+   }
+  ],
+  "planTitle": "Ein Plan für eure Alltagsmomente",
+  "title_core": "Kommunikation bei Demenz – was hilft im Gespräch?",
+  "description": "Kommunikation bei Demenz: Was sagst du, wenn deine Mutter nach Hause will? Beispiele zeigen, wie du antworten kannst, ohne zu streiten.",
+  "h1": "Wie gelingt Kommunikation bei Demenz in schwierigen Momenten?",
+  "lead": "„Ich will nach Hause“, sagt deine Mutter mitten im Wohnzimmer. Statt ihr zu erklären, wo sie ist, fragst du: „Was möchtest du dort machen?“ „Die Wäsche hängt noch draußen“, sagt sie, und du fragst: „Soll ich dir mit der Wäsche helfen?“",
+  "kurzantwort": "Sprich ruhig und sag nur das, worum es gerade geht. Lass der Person Zeit zum Antworten, auch wenn eine Pause entsteht. Geh darauf ein, was ihr wichtig ist, statt darüber zu streiten, wer recht hat.",
+  "warum_heading": "Warum stockt ein Gespräch mit einem Menschen mit Demenz?",
+  "warum": [
+   {
+    "titel": "Hinter den Worten steckt vielleicht eine Sorge",
+    "text": "Deine Mutter fragt nach dem Bus, weil sie vielleicht niemanden warten lassen möchte. Der Fahrplan hilft ihr dann weniger als die Frage, wen sie treffen möchte."
+   },
+   {
+    "titel": "Die Uhrzeit erinnert an eine alte Gewohnheit",
+    "text": "Dein Vater holt morgens seinen Geldbeutel, weil er früher um diese Zeit Brötchen kaufte. Für ihn kann der Aufbruch am Sonntag genauso selbstverständlich sein wie an einem Werktag."
+   },
+   {
+    "titel": "Am Tisch reden mehrere durcheinander",
+    "text": "Deine Schwester fragt nach dem Nachtisch, während andere am Tisch vom Urlaub erzählen. Für deinen Vater ist vielleicht nicht klar, wer gerade mit ihm spricht."
+   },
+   {
+    "titel": "Eine Frage kann wie eine Prüfung klingen",
+    "text": "Du zeigst deiner Mutter ein Foto und fragst nach einem Namen. Fällt er ihr nicht ein, kann die Frage ihr die Freude am Bild nehmen."
+   }
+  ],
+  "saetze": [
+   "Du möchtest nach Hause.",
+   "Möchtest du mir mehr davon erzählen?",
+   "Ich hab Zeit.",
+   "Möchtest du mit mir ans Fenster kommen?",
+   "Zeig mir gern, was du meinst.",
+   "Möchtest du den Brief mit mir öffnen?",
+   "Soll ich dir erzählen, wer auf dem Foto ist?",
+   "Ich habe das letzte Wort nicht verstanden."
+  ],
+  "saetze_sie": [
+   "Sie möchten nach Hause.",
+   "Möchten Sie mir mehr davon erzählen?",
+   "Ich hab Zeit.",
+   "Möchten Sie mit mir ans Fenster kommen?",
+   "Zeigen Sie mir gern, was Sie meinen.",
+   "Möchten Sie den Brief mit mir öffnen?",
+   "Soll ich Ihnen erzählen, wer auf dem Foto ist?",
+   "Ich habe das letzte Wort nicht verstanden."
+  ],
+  "beispiel": [
+   {
+    "sprecher": "Person",
+    "text": "Ich muss los. Die warten in der Werkstatt auf mich."
+   },
+   {
+    "sprecher": "Du",
+    "text": "Wer wartet denn?"
+   },
+   {
+    "sprecher": "Person",
+    "text": "Der Junge hat doch keinen Schlüssel."
+   },
+   {
+    "sprecher": "Du",
+    "text": "Ach, der Junge kommt sonst nicht rein."
+   }
+  ],
+  "schritte": [
+   "Geh zu ihr in die Küche, statt aus dem Flur zu rufen. Läuft der Fernseher, frag: „Darf ich kurz leiser stellen?“ Möchte sie weiterschauen, komm später wieder.",
+   "Sag an der Garderobe, was jetzt ansteht, statt den ganzen Nachmittag zu erklären. Ist der Spaziergang schon verabredet, frag: „Wollen wir los?“ Den Einkauf danach musst du noch nicht erwähnen.",
+   "Deine Mutter zeigt auf den Schal. Halt ihn ihr hin und warte, ob sie ihn nimmt.",
+   "Du fragst: „Suchst du deinen Mantel?“ Dein Vater sagt: „Nein, die Mütze.“ Bleib bei seiner Antwort: „Die Mütze liegt hier.“ Lass ihm Zeit, sie zu nehmen.",
+   "Biete Hilfe für das an, was gerade vor euch liegt. Hält deine Mutter einen Brief fest, frag, ob ihr ihn gemeinsam öffnen sollt. Nimm ihn ihr nicht ungefragt ab. Möchte sie den Brief behalten, lass ihn bei ihr."
+  ],
+  "wenn_nicht": [
+   "Bittet deine Mutter dich, sie in Ruhe zu lassen, sag: „Gut, ich komme später wieder.“ Geh dann. Begrüße sie beim nächsten Mal, statt gleich dieselbe Bitte zu wiederholen.",
+   "Biete einen ruhigeren Platz an, wenn das Gespräch am vollen Esstisch stockt. Vielleicht möchte dein Vater mit ans Fenster kommen. Setz dich dort zu ihm, ohne sofort das vorige Thema aufzunehmen. Bleibt er lieber am Tisch, könnt ihr nach dem Besuch weiterreden.",
+   "Bitte eine vertraute Person zu übernehmen, wenn ihr euch gerade aneinander reibt. Sag deiner Schwester vorher kurz, worum es ging. Bevor sie sich dazusetzt, kann sie fragen: „Soll ich mich zu dir setzen?“"
+  ],
+  "vermeiden": [
+   {
+    "statt": "Das habe ich dir doch gerade erklärt.",
+    "besser": "Der Hinweis auf die Wiederholung beantwortet die Frage nicht. Fragt dein Vater erneut nach dem Besuch, sag: „Klara kommt nach dem Mittagessen.“ Nenne die Zeit nur, wenn sie feststeht. Sonst reicht: „Ich weiß noch nicht, wann Klara kommt.“"
+   },
+   {
+    "statt": "Willst du Tee, Kaffee oder erst mal gar nichts?",
+    "besser": "Bei mehreren Angeboten kann die erste Möglichkeit aus dem Blick geraten. Zeig auf die Kanne und frag: „Möchtest du Tee?“ Lehnt deine Mutter ab, lass ihr Zeit, statt gleich weitere Vorschläge aufzuzählen."
+   },
+   {
+    "statt": "Na, das hast du aber fein gemacht!",
+    "besser": "Ein Lob wie für ein Kind kann herablassend klingen. Hat deine Mutter den Tisch gedeckt, bedank dich wie bei jedem anderen Erwachsenen: „Danke fürs Tischdecken.“"
+   },
+   {
+    "statt": "Jetzt beruhig dich erst mal.",
+    "besser": "Die Aufforderung geht nicht auf den Einwand ein. Widerspricht dein Vater beim Aufräumen, leg zurück, was du gerade wegnehmen wolltest. Frag: „Was möchtest du hier liegen lassen?“"
+   }
+  ],
+  "fuer_dich": "Bitte jemanden aus der Familie um eine feste Ablösung, etwa für den Samstagnachmittag. In einer Angehörigengruppe kannst du auch von Gesprächen erzählen, in denen du laut geworden bist. Beim Pflegestützpunkt kannst du nach Entlastungsangeboten in deiner Nähe fragen.",
+  "faq": [
+   {
+    "frage": "Was sage ich, wenn der Besuch mich statt meiner Mutter fragt?",
+    "antwort": "Lass deiner Mutter den Vortritt, auch wenn der Besuch schon zu dir schaut: „Frag Mama bitte direkt.“ Bittet deine Mutter dich um Hilfe, ergänze nur das, wonach sie fragt. So kann sie selbst entscheiden, ob sie dir das Wort überlässt."
+   },
+   {
+    "frage": "Mein Vater wechselt mitten im Gespräch das Thema. Soll ich nachfragen?",
+    "antwort": "Erzählst du vom Einkauf und dein Vater kommt auf den Garten, geh darauf ein. Knüpf an seine Worte an: Sagt er „Die Rosen blühen“, reicht „Die Rosen vor der Terrasse?“ Wenn du zum Einkauf noch etwas klären willst, komm später darauf zurück."
+   },
+   {
+    "frage": "Wie rede ich mit einem Menschen mit Demenz?",
+    "antwort": "Behalte eure gewohnte Anrede bei und nenne Dinge beim Namen. Sag beim Anziehen lieber „Dein Mantel hängt an der Tür“ als „Der hängt da hinten“. Wenn das nicht reicht, zeig auf den Mantel."
+   },
+   {
+    "frage": "Was ist Validation bei Demenz?",
+    "antwort": "Bei Validation nimmst du das Erleben der Person ernst, ohne jede Aussage als Tatsache zu bestätigen. Wartet deine Mutter auf ihre eigene Mutter, versprich keinen Besuch. Frag stattdessen: „Möchtest du mir von deiner Mutter erzählen?“"
+   }
+  ]
+ },
+ {
+  "slug": "demenz-nachts-zur-arbeit",
+  "crumb": "Nachts zur Arbeit wollen",
+  "published": "2026-09-08",
+  "modified": "2026-12-08",
+  "situation": "arbeit",
+  "start": "arbeit",
+  "storeCt": "seo_de_nachts",
+  "alternateEn": null,
+  "sources": [
+   {
+    "href": "https://www.alzheimers.org.uk/about-dementia/stages-and-symptoms/dementia-symptoms/dementia-walking-about",
+    "label": "Alzheimer’s Society: Gründe für Umhergehen bei Demenz (Englisch)"
+   }
+  ],
+  "situationLinks": [
+   {
+    "href": "/de/demenz-uebersetzer/ich-muss-zur-arbeit.html",
+    "label": "„Ich muss zur Arbeit.“"
+   },
+   {
+    "href": "/de/demenz-uebersetzer/ich-muss-aufstehen-nachts.html",
+    "label": "„Ich muss jetzt aufstehen!“"
+   },
+   {
+    "href": "/de/demenz-uebersetzer/es-wird-dunkel-ich-muss-los.html",
+    "label": "„Es wird dunkel, ich muss jetzt los!“"
+   }
+  ],
+  "guides": [
+   {
+    "href": "/de/ratgeber/demenz-nach-hause-was-sagen.html",
+    "label": "Wenn jemand nach Hause will"
+   },
+   {
+    "href": "/de/ratgeber/pflegende-angehoerige-ueberfordert.html",
+    "label": "Wenn dir alles zu viel wird"
+   }
+  ],
+  "planTitle": "Wenn der Wunsch zur Arbeit wiederkommt",
+  "title_core": "Demenz: Nachts zur Arbeit wollen – was hilft?",
+  "description": "Dein Vater steht nachts mit der Jacke an der Tür. Warum er zur Arbeit will, was du statt »Du bist doch in Rente« sagen kannst und was beim Aufbruch hilft.",
+  "h1": "Was tun, wenn dein Vater mit Demenz nachts zur Arbeit will?",
+  "lead": "„Ich muss los, die anderen warten schon.“ Dein Vater steht nachts mit seiner Jacke im Flur. Er will zur Arbeit, obwohl er längst in Rente ist.",
+  "kurzantwort": "Sag: „Du willst los. Ich bin hier.“ Warte ab, statt gleich eine Frage zu stellen. Die Jacke kann er anlassen.",
+  "warum_heading": "Warum will ein Mensch mit Demenz nachts zur Arbeit?",
+  "warum": [
+   {
+    "titel": "Die Frühschicht gibt den Takt vor",
+    "text": "Vielleicht ist dein Vater jahrelang vor Tagesanbruch zur Frühschicht gefahren. Wacht er im Dunkeln auf, kann sich das wie sein gewohnter Morgen anfühlen."
+   },
+   {
+    "titel": "Ein Kollege wartet auf Ablösung",
+    "text": "Vielleicht denkt dein Vater an einen Kollegen, den er früher abgelöst hat. Dann beschäftigt ihn womöglich vor allem die Frage, wer jetzt übernimmt."
+   },
+   {
+    "titel": "Etwas im Flur erinnert ans Losgehen",
+    "text": "Die alte Arbeitstasche neben der Tür kann deinen Vater an den Aufbruch erinnern. Vielleicht klingt ein Fahrzeug auf der Straße für ihn wie der frühere Werksbus."
+   },
+   {
+    "titel": "Die Aufgabe bedeutet ihm viel",
+    "text": "Vielleicht hat dein Vater gern Lehrlinge eingearbeitet und ihnen gezeigt, was er kann. Diese Aufgabe kann ihm auch im Ruhestand noch wichtig sein."
+   }
+  ],
+  "saetze": [
+   "„Ich bleibe noch ein bisschen bei dir.“",
+   "Nur wenn du wirklich mitgehen kannst: „Warte kurz, ich komme mit.“",
+   "Wenn er selbst einen Kollegen genannt hat: „Was hast du mit ihm zusammen gemacht?“",
+   "„Du kannst in Ruhe weitererzählen.“",
+   "„Magst du mir von deiner Schicht erzählen?“",
+   "Wenn er sich auf die Bank gesetzt hat: „Soll ich deine Tasche halten?“",
+   "„Du kannst die Jacke anlassen.“",
+   "„Soll ich mich zu dir setzen?“"
+  ],
+  "saetze_sie": [
+   "„Ich bleibe noch ein bisschen bei Ihnen.“",
+   "Nur wenn Sie wirklich mitgehen können: „Warten Sie kurz, ich komme mit.“",
+   "Wenn er selbst einen Kollegen genannt hat: „Was haben Sie mit ihm zusammen gemacht?“",
+   "„Sie können in Ruhe weitererzählen.“",
+   "„Mögen Sie mir von Ihrer Schicht erzählen?“",
+   "Wenn er sich auf die Bank gesetzt hat: „Soll ich Ihre Tasche halten?“",
+   "„Sie können die Jacke anlassen.“",
+   "„Soll ich mich zu Ihnen setzen?“"
+  ],
+  "beispiel": [
+   {
+    "sprecher": "Person",
+    "text": "„Wo sind meine Schlüssel? Ich muss in die Werkstatt.“"
+   },
+   {
+    "sprecher": "Du",
+    "text": "„Du willst in die Werkstatt. Ich bin hier.“"
+   },
+   {
+    "sprecher": "Person",
+    "text": "„Der Lehrling kommt gleich. Der steht sonst vor der Tür.“"
+   },
+   {
+    "sprecher": "Du",
+    "text": "(Du wartest und lässt deinen Vater weitererzählen.)"
+   },
+   {
+    "sprecher": "Person",
+    "text": "„Ich hab ihm versprochen, ihm die Maschine zu zeigen.“"
+   },
+   {
+    "sprecher": "Du",
+    "text": "„Was zeigst du ihm da als Erstes?“"
+   }
+  ],
+  "schritte": [
+   "Geh zu deinem Vater in den Flur, statt aus dem Schlafzimmer zu rufen. Stell dich neben ihn, nicht direkt vor ihn. Läuft der Fernseher, stell ihn leiser.",
+   "Achte auf das erste Detail, das dein Vater nennt. Vielleicht erwähnt er einen Kollegen, eine Aufgabe oder einen Ort. Greif seine Worte auf, statt nach seinem letzten Arbeitstag zu fragen. Lass ihn ausreden, auch wenn du nicht weißt, welchen Betrieb er meint.",
+   "Fragt er nach der Uhrzeit, sag ihm, wie spät es ist. Möchte er selbst nachsehen, zeig ihm die Uhr. Widerspricht er dir, lass das Thema ruhen.",
+   "Setz dich selbst hin, wenn du ihm einen Platz angeboten hast. Lass ihn die Tasche festhalten, wenn er sie nicht ablegen möchte.",
+   "Wendet er sich von der Tür ab, frag: „Kommst du mit mir zurück ins Zimmer?“ Er darf dabei weitererzählen."
+  ],
+  "wenn_nicht": [
+   "Öffnet dein Vater die Haustür und du kannst nicht mitgehen, sag, was möglich ist: „Ich kann gerade nicht mit. Wartest du kurz hier bei mir?“ Ist jemand da, der ihn begleiten kann, bitte die Person direkt dazu.",
+   "Bleibt er lieber stehen, bleib bei ihm im Flur und hör ihm dort zu.",
+   "Dreht sich das Gespräch an der Tür im Kreis, kann eine vertraute Person übernehmen. Ist jemand im Haus, bitte die Person, zu deinem Vater zu gehen. Sag ihr kurz, worüber er gerade spricht, damit er nicht von vorn anfangen muss."
+  ],
+  "vermeiden": [
+   {
+    "statt": "Du bist seit Jahren in Rente. Das weißt du doch.",
+    "besser": "Damit wird das Gespräch zur Gedächtnisprüfung. Hat er die Werkstatt erwähnt, kannst du sagen: „Du willst in die Werkstatt. Erzähl mir davon.“"
+   },
+   {
+    "statt": "Dein Chef hat angerufen. Heute fällt die Schicht aus.",
+    "besser": "Eine erfundene Nachricht kann neue Fragen auslösen. Fragt er nach einem Anruf, bleib bei dem, was du weißt: „Ich habe keinen Anruf bekommen.“"
+   },
+   {
+    "statt": "Komm, ich fahre dich nachher zur Arbeit.",
+    "besser": "Dein Vater könnte daraufhin auf die Abfahrt warten. Biete ihm an, was jetzt möglich ist: „Ich kann hier bei dir bleiben.“"
+   },
+   {
+    "statt": "Zieh endlich die Jacke aus und geh wieder ins Bett.",
+    "besser": "So wird die Jacke zum Streitpunkt. Du kannst sie aus dem Gespräch lassen und fragen: „Möchtest du hier kurz mit mir warten?“"
+   }
+  ],
+  "fuer_dich": "Bitte deine Familie nach einer anstrengenden Nacht um eine Ablösung am Morgen. Frag beim Pflegestützpunkt nach Tagespflege, damit du tagsüber Zeit zum Ausruhen hast. In einer Angehörigengruppe kannst du erzählen, was dich an diesen Nächten Kraft kostet.",
+  "faq": [
+   {
+    "frage": "Was tun, wenn mein Vater mit Demenz nachts zur Arbeit hinausgeht?",
+    "antwort": "Geht er gerade hinaus und du kannst mitgehen, geh neben ihm her und lass ihn erst erzählen. Bleibt er stehen, frag: „Möchtest du mit mir wieder reingehen?“ Weißt du nicht, wo er ist, ruf die Polizei unter 110. Sag, wann und wo du ihn zuletzt gesehen hast und welche Jacke er trägt."
+   },
+   {
+    "frage": "Was sagen, wenn jemand mit Demenz zur Arbeit will, obwohl er in Rente ist?",
+    "antwort": "Von dir aus musst du die Rente nicht ansprechen. Fragt er: „Bin ich denn schon in Rente?“, kannst du sagen: „Ja, du bist in Rente.“ Widerspricht er, lass das Thema ruhen, statt ihm seinen letzten Arbeitstag nachzuweisen."
+   },
+   {
+    "frage": "Was tun, wenn mein Vater mit Demenz nachts loswill, aber nicht sagt, wohin?",
+    "antwort": "Wenn er nur sagt, dass er losmuss, frag offen: „Wo möchtest du hin?“ Vielleicht meint er gar nicht die Arbeit, sondern sucht einen anderen vertrauten Ort. Nennt er kein Ziel, biete ihm an, ein Stück durch die Wohnung mitzugehen."
+   },
+   {
+    "frage": "Was hilft, wenn mein Vater mit Demenz jede Nacht zur Arbeit will?",
+    "antwort": "Achte darauf, was direkt vor dem Aufbruch passiert, etwa ob draußen ein Lieferwagen hält. Greift er vor dem Losgehen oft nach der Arbeitstasche? Dann such tagsüber mit ihm einen anderen Platz dafür. Erzähle deiner Familie, auf welchen Satz dein Vater gut reagiert hat."
+   }
+  ]
+ }
+]
