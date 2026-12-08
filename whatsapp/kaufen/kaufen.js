@@ -185,7 +185,9 @@ function render() {
     ["Nicht bis Montag warten", false, true],
     ["Lange Gespräche", false, true],
     ["Sprachnachrichten", true, true],
-    ["Debby merkt sich, um wen es geht", true, true]
+    ["Debby merkt sich, um wen es geht", true, true],
+    // Daniel 8. Dez: „anzahl situationen“. Die Seiten unter /de/demenz-situationen/ sind für alle frei, darum Häkchen in beiden Spalten.
+    ["Tipps zu über 140 Situationen", true, true]
   ];
   const cell = (value, cls) => el("td", { class: cls }, [typeof value === "string" ? value : mark(value)]);
   const comparison = table ? el("table", { class: "wk-table" }, [
@@ -201,7 +203,8 @@ function render() {
   if (table) {
     document.querySelector(".wk-who")?.setAttribute("hidden", "");
     root.append(el("div", { class: "wk-top" }, [
-      el("span", { class: "wk-brand" }, [el("img", { src: "/assets/debby/debby-rund-192.webp", width: "40", height: "40", alt: "" }), "Debby KI"]),
+      // Nur das Profilbild, ohne Schriftzug: der Titel nennt Debby schon (Daniel 8. Dez).
+      el("span", { class: "wk-brand" }, [el("img", { src: "/assets/debby/debby-rund-192.webp", width: "56", height: "56", alt: "Debby" })]),
       el("a", { class: "wk-close", href: WHATSAPP, "aria-label": "Schließen, zurück zu WhatsApp", text: "×" })
     ]));
   }
@@ -314,10 +317,11 @@ function render() {
       fbCancel.textContent = trialDays ? "In den 7 Tagen jederzeit kostenlos kündbar." : "Mit 1 Monat Frist zum Laufzeitende kündbar.";
     } else
     terms.replaceChildren(...(trialDays ? [el("b", { class: "wk-head", text: PLANS[plan].head }), PLANS[plan].trial] : [PLANS[plan].terms]));
-    if (!fb && !color) // C-Titel wie Life360 „Reclaim your peace of mind with Gold trial“ (Daniel 8. Dez: „passende Übersetzung und Adaptierung“).
-    // Titel „Nie mehr allein mit schwierigen Momenten“ (Daniel 8. Dez), ohne „7 Tage gratis“ („macht doch auch nicht Life360“); die Gratis-Tage stehen klein unter dem Knopf.
-    title.textContent = table ? "Nie mehr allein mit schwierigen Momenten"
-      : trialDays ? "Probiere Debby\u00a0KI 7\u00a0Tage gratis aus" : "Schreib Debby, so oft du willst";
+    if (!fb && !color) { // C-Titel wie Life360 „Reclaim your peace of mind with Gold trial“ (Daniel 8. Dez: „passende Übersetzung und Adaptierung“).
+    // Titel (Daniel 8. Dez: „Nie mehr allein mit schwierigen Momenten mit Debby, die Demenz Coach KI“, dann ohne Schriftzug darüber), ohne „7 Tage gratis“ („macht doch auch nicht Life360“); die Gratis-Tage stehen klein unter dem Knopf.
+    if (table) title.replaceChildren("Nie mehr allein mit schwierigen Momenten", el("br"), el("span", { class: "wk-tsub", text: "mit Debby, der Demenz\u00a0Coach\u00a0KI" }));
+    else title.textContent = trialDays ? "Probiere Debby\u00a0KI 7\u00a0Tage gratis aus" : "Schreib Debby, so oft du willst";
+    }
     if (switcher) {
       const next = plansFor(arm)[other()];
       switcher.textContent = other() === "jahr" ? `Lieber 1 Jahr für ${next.line.replace(" im Jahr", "")}?` : `Lieber 3 Monate für ${next.line.replace(" alle 3 Monate", "")}?`;
