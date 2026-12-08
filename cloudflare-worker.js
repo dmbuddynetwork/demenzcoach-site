@@ -226,10 +226,12 @@ export default {
           const headers=new Headers(response.headers);
           headers.set('X-Robots-Tag','noindex, follow');
           const served=new Response(response.body,{status:response.status,statusText:response.statusText,headers});
+          if(response.status!==200||typeof HTMLRewriter==='undefined')return served;
+          // Meta robots sagt dasselbe wie der Header (Search Console 8. Dez 2026: sonst widersprüchlich "index").
+          const rewriter=new HTMLRewriter().on('meta[name="robots"]',{element(meta){meta.setAttribute('content','noindex, follow');}});
           // Zielauswahl (/auswahl/) ohne Flackern (Daniel, 26. Nov): die Antwort bleibt verdeckt, bis translator.js die Zielfrage zeigt.
-          if(generatorTarget.selection&&response.status===200&&typeof HTMLRewriter!=='undefined')
-            return new HTMLRewriter().on('body',{element(body){body.setAttribute('data-translator-pending-goal','');}}).transform(served);
-          return served;
+          if(generatorTarget.selection)rewriter.on('body',{element(body){body.setAttribute('data-translator-pending-goal','');}});
+          return rewriter.transform(served);
         }
         // A missing app asset fails closed; no language-home or arbitrary-path fallback.
         return new Response('Not found',{status:404,headers:{'Content-Type':'text/plain;charset=utf-8'}});
