@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Debby-Chats mitlesen</title>
+  <!-- Mitlese-Seite für Debbys WhatsApp-Chats (Daniel, 8. Dez 2026: „ja, mach das geschützt, die eigene seite“, Karte
+       „Mitlesen und selbst antworten“). Zwei Schlösser: das Team-Passwort des Workers (/intern/) und die Anmeldung mit
+       einer freigeschalteten E-Mail (Server-Liste WHATSAPP_INBOX_ADMINS). Die Seite selbst enthält keine Daten. -->
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+  <link rel="stylesheet" href="/intern/chats/chats.css?v=20261208a">
+  <script src="/abo/abo-config.js"></script>
+  <script type="module" src="/intern/chats/chats.js?v=20261208a"></script>
+</head>
+<body>
+  <header class="top">
+    <h1>Debby-Chats</h1>
+    <p class="who" id="who" hidden></p>
+    <button type="button" class="link" id="logout" hidden>Abmelden</button>
+  </header>
+
+  <main>
+    <section class="card login" id="login" hidden aria-labelledby="login-title">
+      <h2 id="login-title">Anmelden</h2>
+      <p>Nur für Daniel und Deborah. Melde dich mit deiner freigeschalteten E-Mail an.</p>
+      <button type="button" class="primary" id="google">Mit Google anmelden</button>
+      <form id="mailform" novalidate>
+        <label for="mail">Oder Anmelde-Link per E-Mail</label>
+        <input id="mail" type="email" autocomplete="email" inputmode="email" placeholder="deine@email.de" required>
+        <button type="submit" class="secondary" id="mailbutton">Link schicken</button>
+      </form>
+      <p class="note" id="loginnote" role="status"></p>
+    </section>
+
+    <p class="card status" id="status" role="status">Lade …</p>
+
+    <div class="inbox" id="inbox" hidden>
+      <section class="list" id="listpane" aria-label="Alle Chats">
+        <p class="hint" id="listhint"></p>
+        <ul id="chats"></ul>
+      </section>
+
+      <section class="chat" id="chatpane" aria-label="Chat" hidden>
+        <div class="chathead">
+          <button type="button" class="back" id="back">← Alle Chats</button>
+          <div class="chattitle">
+            <h2 id="chatname">Chat</h2>
+            <p id="chatmeta"></p>
+          </div>
+          <button type="button" class="secondary small" id="pause">Debby pausieren</button>
+        </div>
+        <p class="pausebar" id="pausebar" hidden></p>
+        <ol class="messages" id="messages" aria-live="polite"></ol>
+        <form class="composer" id="composer" novalidate>
+          <p class="note" id="composenote"></p>
+          <label class="sr" for="text">Antwort</label>
+          <textarea id="text" rows="2" maxlength="1500" placeholder="Deine Antwort …"></textarea>
+          <div class="confirm" id="confirm" hidden>
+            <p id="confirmtext"></p>
+            <button type="button" class="primary" id="confirmyes">Ja, senden</button>
+            <button type="button" class="secondary" id="confirmno">Abbrechen</button>
+          </div>
+          <button type="submit" class="primary" id="send">Senden</button>
+          <p class="note error" id="senderror" role="alert"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
