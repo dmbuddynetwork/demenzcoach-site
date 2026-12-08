@@ -1,0 +1,42 @@
+/* Einstiegsseite /whatsapp/ (8. Dez 2026): Weg in den WhatsApp-Chat mit Debby. Für 60+: eine Spalte, groß, ruhig.
+   Knopf in WhatsApp-Grün, damit man ihn wiedererkennt (wie Debbys Sprechblasen auf /chat/). Größen: einfach.css
+   setzt font-size hart für alle Elemente, darum hier body.einfach + !important. */
+body.einfach .ws { width: min(560px, calc(100% - 40px)); margin: 0 auto; padding: 28px 0 8px; }
+body.einfach .ws-top { text-align: center; }
+body.einfach .ws-face { display: block; width: 112px; height: 112px; margin: 0 auto 16px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 4px #fff, 0 2px 12px rgba(0,0,0,.12); }
+body.einfach .ws-top h1 { margin: 0 0 12px; text-wrap: balance; }
+body.einfach .ws-lead { color: var(--e-muted); margin: 0 auto 26px; max-width: 30em; text-wrap: balance; }
+body.einfach .ws-cta { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 72px; padding: 14px 20px;
+  border-radius: 999px; background: #1f8a4c; color: #fff !important; font-size: 1.375rem !important; font-weight: 700 !important; text-decoration: none;
+  box-shadow: 0 8px 22px rgba(31, 138, 76, .28); -webkit-tap-highlight-color: transparent; }
+body.einfach .ws-cta:hover { background: #18733f; }
+body.einfach .ws-cta:active { transform: translateY(1px); }
+body.einfach .ws-cta span { font-size: 1.375rem !important; color: #fff; }
+body.einfach .ws-icon { flex: none; width: 30px; height: 30px; }
+body.einfach .ws-hint { margin: 12px 0 0; color: var(--e-muted); font-size: var(--e-small) !important; text-wrap: balance; }
+body.einfach .ws-hint[hidden] { display: none; }
+body.einfach .ws-block { margin-top: 44px; }
+body.einfach .ws-block h2 { font-size: 1.375rem !important; margin: 0 0 14px; }
+body.einfach .ws-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+body.einfach .ws-satz { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 14px 18px; background: #fff; border: 1px solid var(--e-line);
+  border-radius: 16px; color: var(--e-text) !important; text-decoration: none; font-weight: 600 !important; -webkit-tap-highlight-color: transparent; }
+body.einfach .ws-satz:hover, body.einfach .ws-satz:focus-visible { border-color: #1f8a4c; }
+body.einfach .ws-q { flex: 1 1 auto; font-weight: 600 !important; }
+body.einfach .ws-arrow { flex: none; color: #1f8a4c; font-size: 1.75rem !important; line-height: 1 !important; }
+body.einfach .ws-small { margin: 12px 0 0; color: var(--e-muted); font-size: var(--e-small) !important; }
+body.einfach .ws-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+body.einfach .ws-steps li { display: flex; align-items: flex-start; gap: 14px; }
+body.einfach .ws-n { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--e-lav); color: var(--e-lav-text); font-weight: 700 !important; }
+body.einfach .ws-steps li > span:last-child { padding-top: 6px; }
+body.einfach .ws-know { padding: 20px 22px; background: #fff; border: 1px solid var(--e-line); border-radius: 16px; }
+body.einfach .ws-know ul { margin: 0; padding: 0 0 0 1.1em; display: grid; gap: 8px; }
+body.einfach .ws-who { display: flex; gap: 18px; align-items: flex-start; }
+body.einfach .ws-who img { flex: none; width: 120px; height: 150px; object-fit: cover; border-radius: 14px; }
+body.einfach .ws-who p:last-child { margin-bottom: 0; }
+body.einfach .ws-end { text-align: center; }
+body.einfach .ws-num { white-space: nowrap; font-weight: 600 !important; color: var(--e-text); }
+@media (max-width: 380px) {
+  body.einfach .ws { width: calc(100% - 28px); }
+  body.einfach .ws-cta, body.einfach .ws-cta span { font-size: 1.25rem !important; }
+  body.einfach .ws-who img { width: 92px; height: 115px; }
+}

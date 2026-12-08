@@ -22,7 +22,8 @@ const assetPaths = new Set([
   "/intern/kampagnen/index.html",
   "/intern/kampagnen/kampagnen.json",
   "/404.html",
-  "/whatsapp/kaufen/index.html"
+  "/whatsapp/kaufen/index.html",
+  "/whatsapp/index.html"
 ]);
 
 const env = {
@@ -352,4 +353,71 @@ test("WhatsApp-Kurz-Link /k/<Kennung> liefert die Kaufseite", async () => {
     assert.notEqual(await res.clone().text(), "asset:/whatsapp/kaufen/index.html", p);
   }
   assert.equal((await request(`/k/${ref}`, "POST")).status === 200 && (await (await request(`/k/${ref}`, "POST")).text()) === "asset:/whatsapp/kaufen/index.html", false);
+});
+
+// Einstiegsseite in den WhatsApp-Chat (8. Dez 2026): /whatsapp/gruppe und /whatsapp/seite liefern /whatsapp/index.html.
+test("WhatsApp-Einstieg: /whatsapp/gruppe und /whatsapp/seite liefern die Seite, /whatsapp/ ist die Ordner-Seite", async () => {
+  for (const p of ["/whatsapp/gruppe", "/whatsapp/gruppe/", "/whatsapp/seite", "/whatsapp/Seite/"]) {
+    const res = await request(p);
+    assert.equal(res.status, 200, p);
+    assert.equal(await res.text(), "asset:/whatsapp/index.html", p);
+    assert.equal(res.headers.get("x-robots-tag"), "noindex", p);
+  }
+  const home = await request("/whatsapp/");
+  assert.equal(home.status, 200);
+  assert.equal(await home.text(), "asset:/whatsapp/index.html");
+  for (const p of ["/whatsapp/gruppex", "/whatsapp/gruppe/x", "/whatsapp/kaufen/gruppe"]) {
+    const res = await request(p);
+    assert.notEqual(await res.clone().text(), "asset:/whatsapp/index.html", p);
+  }
+  const fs = await import("node:fs");
+  const html = fs.readFileSync(new URL("../whatsapp/index.html", import.meta.url), "utf8");
+  const og = html.match(/<meta property="og:[^>]+>/g).join(" ");
+  assert.match(og, /og:image" content="https:\/\/dementiacoachapp\.com\/whatsapp\/whatsapp-vorschau\.jpg"/);
+  const visible = html.replace(/<!--[\s\S]*?-->/g, "");
+  assert.doesNotMatch(visible, /€|gratis|kostenlos|Preis/);
+  // Ohne og:url/canonical: Facebook soll die geteilte Adresse (/whatsapp/gruppe) als Ziel behalten.
+  assert.doesNotMatch(visible, /og:url|rel="canonical"/);
+  assert.match(html, /Debby ist eine KI, kein Mensch/);
+  for (const href of html.match(/href="https:\/\/wa\.me\/[^"]+"/g)) assert.match(href, /^href="https:\/\/wa\.me\/4915204771388\?text=[^"\s]+"$/, href);
+  assert.ok(fs.existsSync(new URL("../whatsapp/whatsapp-vorschau.jpg", import.meta.url)));
+});
+
+// Daniel 8. Dez 2026: „unser URL nennen und dann direkt WhatsApp öffnen“: Handy → sofort wa.me, Roboter/Computer → Seite.
+test("WhatsApp-Einstieg: Handy springt direkt zu WhatsApp und zählt, Vorschau-Roboter und Computer sehen die Seite", async () => {
+  const sent = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init) => { sent.push({ url: String(url), init }); return new Response(null, { status: 204 }); };
+  try {
+    const waits = [];
+    const ctx = { waitUntil: (p) => waits.push(p) };
+    const as = (path, agent) => worker.fetch(new Request(`https://dementiacoachapp.com${path}`, { headers: { "User-Agent": agent } }), env, ctx);
+    const iphone = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 [FBAN/FBIOS;FBAV/490.0]";
+    const android = "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36";
+    for (const [path, agent, step] of [["/whatsapp/gruppe", iphone, "fbg_direkt"], ["/whatsapp/seite/", android, "fbs_direkt"]]) {
+      const res = await as(path, agent);
+      assert.equal(res.status, 302, path);
+      assert.equal(res.headers.get("location"), "https://wa.me/4915204771388?text=Hallo%20Debby");
+      assert.equal(res.headers.get("cache-control"), "no-store");
+      await Promise.all(waits);
+      assert.equal(sent.at(-1).url, "https://europe-west1-dementica-df17b.cloudfunctions.net/api/v1/quiz-count");
+      assert.equal(JSON.parse(sent.at(-1).init.body).step, step);
+      assert.equal(sent.at(-1).init.headers.Origin, "https://dementiacoachapp.com");
+    }
+    const before = sent.length;
+    const test = await as("/whatsapp/gruppe?src=test", iphone);
+    assert.equal(test.status, 302, "Testaufruf springt auch");
+    assert.equal(sent.length, before, "Testaufruf zählt nicht");
+    for (const agent of ["facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)", "WhatsApp/2.24.1 A", "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/605.1.15 Safari/605.1.15"]) {
+      const res = await as("/whatsapp/gruppe", agent);
+      assert.equal(res.status, 200, agent);
+      assert.equal(await res.text(), "asset:/whatsapp/index.html", agent);
+      assert.equal(res.headers.get("vary"), "User-Agent");
+    }
+    const forced = await as("/whatsapp/gruppe?seite=1", iphone);
+    assert.equal(forced.status, 200, "?seite=1 zeigt die Seite auch auf dem Handy");
+    const home = await as("/whatsapp/", iphone);
+    assert.notEqual(home.status, 302, "/whatsapp/ selbst bleibt die Seite");
+    assert.equal(sent.length, before);
+  } finally { globalThis.fetch = realFetch; }
 });

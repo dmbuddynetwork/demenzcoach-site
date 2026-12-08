@@ -132,6 +132,28 @@ export const listePdfTarget = (request) => {
 // /weiter = Kennung hatte schon ein Abo (der Bot verspricht dann keine Probezeit); die Seite ist dieselbe.
 export const isWhatsappBuyPath = (pathname) => /^\/(?:k|jetzt-freischalten)(?:\/[A-Za-z0-9_-]{0,64})?(?:\/(?:quartal|jahr|weiter))?\/?$/.test(pathname);
 
+// Einstiegsseite in den WhatsApp-Chat mit Debby (Daniel, 8. Dez 2026: „nenn die seite whatsapp … in der url“).
+// /whatsapp/gruppe (Facebook-Gruppe) und /whatsapp/seite (Facebook-Seite) liefern direkt /whatsapp/index.html aus (keine
+// Umleitung: Facebook liest die Vorschau-Karte dieser Adresse). Die Seite liest die Quelle selbst aus der Adresse.
+export const isWhatsappEntryPath = (pathname) => /^\/whatsapp\/(?:gruppe|seite)\/?$/i.test(pathname);
+// Daniel, 8. Dez 2026: „unser URL nennen und dann direkt WhatsApp öffnen“. Auf dem Handy leiten /whatsapp/gruppe und
+// /whatsapp/seite sofort (302) auf wa.me mit „Hallo Debby“ weiter und zählen <weg>_direkt. Vorschau-Roboter (Facebook,
+// WhatsApp usw.) und Computer bekommen die Seite (Vorschau-Karte, Hinweis auf WhatsApp Web). ?seite=1 zeigt die Seite immer.
+export const WHATSAPP_DIRECT_URL = 'https://wa.me/4915204771388?text=Hallo%20Debby';
+const PREVIEW_BOTS = /facebookexternalhit|facebookcatalog|Facebot|meta-externalagent|WhatsApp|Twitterbot|Slackbot|TelegramBot|LinkedInBot|Discordbot|Pinterest|Googlebot|bingbot|Applebot|Embedly|redditbot|SkypeUriPreview/i;
+const PHONE = /iPhone|iPod|Android|Mobile|FBAN|FBAV|Instagram/i;
+export const whatsappEntryAction = (request) => {
+  const url = new URL(request.url);
+  const way = /gruppe/i.test(url.pathname) ? 'fbg' : 'fbs';
+  const agent = request.headers.get('User-Agent') || '';
+  if (url.searchParams.get('seite') === '1' || PREVIEW_BOTS.test(agent) || !PHONE.test(agent) || request.method !== 'GET') return { page: true, way };
+  const test = ['src', 'utm_source'].some((key) => String(url.searchParams.get(key) || '').trim().toLowerCase() === 'test');
+  return { page: false, way, count: !test };
+};
+const COUNT_URL = 'https://europe-west1-dementica-df17b.cloudfunctions.net/api/v1/quiz-count';
+const countStep = (step) => fetch(COUNT_URL, { method: 'POST', body: JSON.stringify({ step }),
+  headers: { 'Content-Type': 'text/plain', Origin: 'https://dementiacoachapp.com' } }).catch(() => {});
+
 // Verwaltung (/intern/…): nur mit Passwort. Das Passwort steht als Secret INTERN_PASSWORD im Cloudflare-Worker, nie im Repo.
 // Fehlt das Secret oder ist es zu kurz, bleibt alles gesperrt (503), nie offen. Nur die Geräte-Markierung /intern/ ist frei,
 // sie speichert nur ein Merkzeichen im eigenen Browser. Antworten werden nie zwischengespeichert und nie indexiert.
@@ -165,7 +187,7 @@ export const internGate = async (request, env) => {
 };
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const blocked = await internGate(request, env);
     if (blocked) return blocked;
@@ -175,6 +197,20 @@ export default {
       headers.set('Cache-Control', 'public, max-age=300');
       headers.set('X-Robots-Tag', 'noindex');
       headers.set('Referrer-Policy', 'no-referrer');
+      return new Response(page.body, { status: page.status, headers });
+    }
+    if (isWhatsappEntryPath(url.pathname) && ['GET', 'HEAD'].includes(request.method)) {
+      const action = whatsappEntryAction(request);
+      if (!action.page) {
+        if (action.count) { const done = countStep(`${action.way}_direkt`); if (ctx?.waitUntil) ctx.waitUntil(done); }
+        return new Response(null, { status: 302, headers: { Location: WHATSAPP_DIRECT_URL, 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer', 'X-Robots-Tag': 'noindex', Vary: 'User-Agent' } });
+      }
+      const page = await env.ASSETS.fetch(new URL('/whatsapp/index.html', url.origin), request);
+      const headers = new Headers(page.headers);
+      // Gleiche Adresse, je Gerät andere Antwort: nie gemeinsam zwischenspeichern.
+      headers.set('Cache-Control', 'private, no-store');
+      headers.set('Vary', 'User-Agent');
+      headers.set('X-Robots-Tag', 'noindex');
       return new Response(page.body, { status: page.status, headers });
     }
     const reel = reelTarget(request) || listePdfTarget(request);
