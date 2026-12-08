@@ -68,6 +68,9 @@ const short = /^\/(?:k|jetzt-freischalten)(?:\/([A-Za-z0-9_-]*))?(?:\/(quartal|j
 const rawRef = (short ? short[1] : params.get("r")) || "";
 const ref = /^[A-Za-z0-9_-]{16,64}$/.test(rawRef) ? rawRef : "";
 let plan = (short ? short[2] : params.get("p")) === "jahr" ? "jahr" : "quartal";
+// …/weiter schickt der Bot nur, wenn die Kennung schon ein Abo hatte: dann gleich ohne „0 €“ und ohne Gratis-Tage zeigen
+// (WhatsApp-Komplett-Test 8. Dez 2026: vorher „Für 0 € ausprobieren“ bis zum Tippen). Der Server entscheidet weiter.
+if (short && short[2] === "weiter") trialDays = 0;
 // Gruppe für Preistests (siehe ARMS). Der Zähler-Weg bleibt die zuerst gezeigte Gruppe.
 let arm = (() => {
   const forced = params.get("t");
