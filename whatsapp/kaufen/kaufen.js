@@ -315,7 +315,8 @@ function render() {
     } else
     terms.replaceChildren(...(trialDays ? [el("b", { class: "wk-head", text: PLANS[plan].head }), PLANS[plan].trial] : [PLANS[plan].terms]));
     if (!fb && !color) // C-Titel wie Life360 „Reclaim your peace of mind with Gold trial“ (Daniel 8. Dez: „passende Übersetzung und Adaptierung“).
-    title.textContent = table ? (trialDays ? "Hol dir deine Ruhe zurück – mit Debby\u00a0KI, 7\u00a0Tage gratis" : "Hol dir deine Ruhe zurück – mit Debby\u00a0KI")
+    // Titel „Nie mehr allein mit schwierigen Momenten“ (Daniel 8. Dez), ohne „7 Tage gratis“ („macht doch auch nicht Life360“); die Gratis-Tage stehen klein unter dem Knopf.
+    title.textContent = table ? "Nie mehr allein mit schwierigen Momenten"
       : trialDays ? "Probiere Debby\u00a0KI 7\u00a0Tage gratis aus" : "Schreib Debby, so oft du willst";
     if (switcher) {
       const next = plansFor(arm)[other()];
