@@ -42,7 +42,9 @@ test('curated food topic has distinct metadata, visible citations, real anchors 
   assert.equal((html.match(/<article class="translator-trick"/g) || []).length, 6);
   for (const item of list.itemListElement) assert.ok(html.includes(`id="${new URL(item.url).hash.slice(1)}"`));
   for (const source of article.citation) assert.ok(html.includes(`href="${source}"`));
-  assert.ok(html.includes('Behandlungsteam'));
+  // Daniel 7. Dez 2026: keine Gesundheits- oder Medizin-Hinweise (kein Medizinprodukt).
+  assert.ok(!/Behandlungsteam|Schluckproblem|Zahnarzt/.test(html));
+  assert.ok(html.includes('Bitte beachten'));
   assert.ok(html.includes('href="/alltagstricks/"'));
   assert.ok(read('alltagstricks/index.html').includes('href="/alltagstricks/essen-trinken.html"'));
   assert.equal((read('sitemap.xml').match(new RegExp(`<loc>${url.replaceAll('.', '\\.')}</loc>`, 'g')) || []).length, 1);
