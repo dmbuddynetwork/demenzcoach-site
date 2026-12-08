@@ -46,7 +46,37 @@ const commonFaqSection = `<section class="e-card situation-faq" id="haeufige-fra
 // SEO-Fragen und ähnliche Situationen je Seite (content/situation-seo.de.json, 7. Dez 2026): sichtbar und im FAQPage-Schema.
 const seoFile = path.join(root, 'content/situation-seo.de.json');
 const seo = fs.existsSync(seoFile) ? JSON.parse(fs.readFileSync(seoFile, 'utf8')) : {};
-const questionsSection = s => `<section class="e-card situation-questions" id="fragen" aria-labelledby="fragen-title"><h2 id="fragen-title">Fragen zu dieser Situation</h2>${s.faq.map(f => `<h3>${escape(f.q)}</h3><p>${escape(f.a)}</p>`).join('')}${s.related?.length ? `<h3>Ähnliche Situationen</h3><ul>${s.related.map(r => `<li><a href="${escape(r.path)}">${escape(r.anchor)}</a></li>`).join('')}</ul>` : ''}<p class="situation-all"><a href="/de/demenz-situationen/">Alle Situationen von A bis Z</a></p></section>`;
+// „Mehr zum Thema …“ (SEO 8. Dez 2026, Daniel „Alle 4 Schritte“): je Seite 3 weitere Links aus derselben Gruppe der
+// Übersicht (content/situation-hub.de.json). Gewählt werden die Seiten mit den wenigsten Links von anderen Situations-Seiten,
+// damit jede Seite mehrere interne Links bekommt (Google indexiert sonst schwach verlinkte Seiten spät). Deterministisch.
+const hubFile = path.join(root, 'content/situation-hub.de.json');
+const hub = fs.existsSync(hubFile) ? JSON.parse(fs.readFileSync(hubFile, 'utf8')) : {groups: [], pages: {}};
+const MORE = 3;
+// Kleine Gruppen füllen mit passenden Nachbargruppen auf, erst danach mit allen Seiten.
+const NEAR = {geld: ['unterwegs', 'konflikte'], heim: ['besuch', 'familie'], besuch: ['familie', 'heim'], feiertage: ['beschaeftigung', 'familie'], familie: ['besuch', 'gefuehle'], unterwegs: ['unruhe', 'wohnung']};
+const moreLinks = (() => {
+  const out = {}, inbound = new Map(Object.keys(hub.pages).map(p => [p, 0]));
+  for (const s of Object.values(seo)) for (const r of s.related || []) if (inbound.has(r.path)) inbound.set(r.path, inbound.get(r.path) + 1);
+  const groupTitle = new Map(hub.groups.map(g => [g.id, g.title]));
+  const order = Object.keys(hub.pages).filter(p => seo[p]).sort((a, b) => a.localeCompare(b));
+  for (const p of order) {
+    const g = hub.pages[p].group, taken = new Set([p, ...(seo[p].related || []).map(r => r.path)]);
+    const pick = pool => pool.filter(q => !taken.has(q)).sort((a, b) => inbound.get(a) - inbound.get(b) || a.localeCompare(b));
+    const links = pick(Object.keys(hub.pages).filter(q => hub.pages[q].group === g)).slice(0, MORE);
+    links.forEach(q => taken.add(q));
+    const sameGroup = links.length === MORE;
+    if (!sameGroup) for (const ng of [...(NEAR[g] || []), null]) {
+      if (links.length >= MORE) break;
+      const extra = pick(Object.keys(hub.pages).filter(q => ng === null || hub.pages[q].group === ng)).slice(0, MORE - links.length);
+      extra.forEach(q => taken.add(q)); links.push(...extra);
+    }
+    for (const q of links) inbound.set(q, inbound.get(q) + 1);
+    out[p] = {title: sameGroup ? `Mehr zum Thema: ${groupTitle.get(g)}` : 'Mehr Situationen', links: links.map(q => ({path: q, anchor: hub.pages[q].label}))};
+  }
+  return out;
+})();
+const moreBlock = m => m?.links.length ? `<h3>${escape(m.title)}</h3><ul>${m.links.map(r => `<li><a href="${escape(r.path)}">${escape(r.anchor)}</a></li>`).join('')}</ul>` : '';
+const questionsSection = (s, more) => `<section class="e-card situation-questions" id="fragen" aria-labelledby="fragen-title"><h2 id="fragen-title">Fragen zu dieser Situation</h2>${s.faq.map(f => `<h3>${escape(f.q)}</h3><p>${escape(f.a)}</p>`).join('')}${s.related?.length ? `<h3>Ähnliche Situationen</h3><ul>${s.related.map(r => `<li><a href="${escape(r.path)}">${escape(r.anchor)}</a></li>`).join('')}</ul>` : ''}${moreBlock(more)}<p class="situation-all"><a href="/de/demenz-situationen/">Alle Situationen von A bis Z</a></p></section>`;
 
 const routes = JSON.parse(fs.readFileSync(path.join(root, 'content/generator-public-routes.json'), 'utf8')).routes;
 let changed = 0, pages = 0;
@@ -96,7 +126,7 @@ for (const [lang, t] of Object.entries(ui)) {
     const sources = next_.indexOf('<details class="translator-sources"');
     const after = next_.indexOf('</details>', sources) + '</details>'.length;
     if (sources < 0 || after < sources) throw new Error(`No sources anchor: ${rel}`);
-    next_ = next_.slice(0, after) + section + (own ? questionsSection(own) : '') + (lang === 'de' ? commonFaqSection : '') + next_.slice(after);
+    next_ = next_.slice(0, after) + section + (own ? questionsSection(own, moreLinks['/' + rel]) : '') + (lang === 'de' ? commonFaqSection : '') + next_.slice(after);
     pages++;
     if (next_ !== html) { fs.writeFileSync(file, next_); changed++; }
   }

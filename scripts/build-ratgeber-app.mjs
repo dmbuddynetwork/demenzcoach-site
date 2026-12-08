@@ -73,6 +73,7 @@ const footer = `  <footer class="e-footer">
       <nav aria-label="Weitere Seiten">
         <a href="/de/demenz-situationen/">Alle Situationen</a>
         <a href="/de/ratgeber/">Alle Ratgeber</a>
+        <a href="/de/app/">Demenz Coach App</a>
         <a href="/de/weihnachten-mit-demenz/">Weihnachten mit Demenz</a>
         <a href="/de/ratgeber/redaktion.html">Redaktionelle Leitlinien</a>
         <a href="/support.html">Support</a>
