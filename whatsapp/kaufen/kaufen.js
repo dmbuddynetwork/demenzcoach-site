@@ -314,7 +314,8 @@ function render() {
       fbCancel.textContent = trialDays ? "In den 7 Tagen jederzeit kostenlos kündbar." : "Mit 1 Monat Frist zum Laufzeitende kündbar.";
     } else
     terms.replaceChildren(...(trialDays ? [el("b", { class: "wk-head", text: PLANS[plan].head }), PLANS[plan].trial] : [PLANS[plan].terms]));
-    if (!fb && !color) title.textContent = table ? (trialDays ? "Probiere Debby\u00a0KI 7\u00a0Tage gratis" : "Schreib Debby\u00a0KI, so oft du willst")
+    if (!fb && !color) // C-Titel wie Life360 „Reclaim your peace of mind with Gold trial“ (Daniel 8. Dez: „passende Übersetzung und Adaptierung“).
+    title.textContent = table ? (trialDays ? "Hol dir deine Ruhe zurück – mit Debby\u00a0KI, 7\u00a0Tage gratis" : "Hol dir deine Ruhe zurück – mit Debby\u00a0KI")
       : trialDays ? "Probiere Debby\u00a0KI 7\u00a0Tage gratis aus" : "Schreib Debby, so oft du willst";
     if (switcher) {
       const next = plansFor(arm)[other()];
