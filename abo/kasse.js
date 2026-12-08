@@ -231,9 +231,46 @@ async function prepareOnce(options) {
   const session = await sessionFor(options, user, token);
   return session;
 }
+// Vorbereiten nur, wenn jemand hinschaut (Daniel, 8. Dez 2026: „Unnötige Live-Kassen aus offenen Tabs stoppen“).
+// Ein offener Tab auf der Angebotsseite erneuert das Willkommensfenster alle 14 Minuten (angebot.js keepFresh). Jede Erneuerung
+// legte eine neue Live-Stripe-Sitzung an, auch im Hintergrund-Tab und am verlassenen Rechner. Das verfälschte die Zahl der
+// geöffneten Kassen. Jetzt: Vorbereiten (und Apple Pay) nur bei sichtbarem Tab und Nutzung in den letzten 5 Minuten. Sonst wartet
+// die neueste Anfrage, bis die Person zurück ist (Tab sichtbar, Maus, Tippen, Wischen). Scrollen zählt nicht (auch die Seite selbst scrollt). Der Klick auf „Kaufen“ legt immer sofort an.
+const IDLE_MS = 5 * 60_000;
+let lastActive = Date.now();
+let waitingPrepare = null;
+const watchWaiters = [];
+const pageHidden = () => document.visibilityState === "hidden";
+const watching = () => !pageHidden() && Date.now() - lastActive < IDLE_MS;
+function markActive() {
+  if (pageHidden()) return;
+  lastActive = Date.now();
+  if (waitingPrepare) { const run = waitingPrepare; waitingPrepare = null; run(); }
+  watchWaiters.splice(0).forEach((done) => done());
+}
+const whenWatching = () => (watching() ? Promise.resolve() : new Promise((resolve) => watchWaiters.push(resolve)));
+{
+  const targets = new Set([window]);
+  try { targets.add(hostWindow()); } catch { /* fremder Rahmen */ }
+  for (const target of targets) {
+    for (const type of ["pointerdown", "pointermove", "keydown", "touchstart", "wheel", "focus", "pageshow"]) target.addEventListener(type, markActive, { passive: true, capture: true });
+    target.document.addEventListener("visibilitychange", markActive);
+  }
+}
+// Ein wartendes Angebot kann inzwischen erneuert sein: dann das aktuelle derselben Art nehmen; ein abgelaufenes nie schicken.
+function freshOptions(options) {
+  if (!options.offer) return options;
+  const now = window.DemenzAngebot?.forCheckout?.();
+  if (now && now.kind === options.offer.kind) return { ...options, offer: now };
+  return Number(options.offer.expiresAt) > Date.now() + 5_000 ? options : null;
+}
 // prepare({ plan, email, offer, source, campaign }): leise im Hintergrund, Fehler werden ignoriert (der Klick versucht es dann selbst).
 export function prepare(options) {
   if (!config.endpoint || !config.firebase?.apiKey) return Promise.resolve(false);
+  if (!watching()) {
+    waitingPrepare = () => { const next = freshOptions(options); if (next) prepare(next); };
+    return Promise.resolve(false);
+  }
   return prepareOnce(options).then(() => true, () => false);
 }
 
@@ -367,6 +404,13 @@ export async function mountApplePay(slot, options) {
     key = `${user.uid}|${options.plan}|${options.preis ?? ""}|${options.offer?.kind ?? ""}|${options.email ?? ""}`;
     publicConfig = loadedConfig;
     await window.DemenzTeller?.ready;
+    if (!quickSessions.has(key)) {
+      await whenWatching();
+      if (!slot.isConnected) return false; // Seite inzwischen neu gezeichnet: der neue Knopf holt sich seine Sitzung selbst
+      const fresh = freshOptions(options);
+      if (!fresh) return false; // Angebot abgelaufen: nach der Erneuerung wird Apple Pay neu vorbereitet
+      options = fresh;
+    }
     if (!quickSessions.has(key)) {
       quickSessions.set(key, (async () => {
         const token = await user.getIdToken();

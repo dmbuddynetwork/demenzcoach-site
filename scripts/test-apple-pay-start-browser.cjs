@@ -46,7 +46,7 @@ const server = http.createServer((req, res) => { try {
       return route.abort();
     });
     try {
-      await page.goto(origin + '/start/' + query);
+      await page.goto(origin + '/start/' + query + (query.includes('entwurf=') ? '' : '&entwurf=heute'));
       const decline = page.getByRole('button', { name:'Nur Notwendiges', exact: true });
       if (await decline.count()) await decline.click();
       page.on('console', m => process.env.DBG && console.log('console:', m.text())); page.on('pageerror', e => process.env.DBG && console.log('pageerror:', e.message));
