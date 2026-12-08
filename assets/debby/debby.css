@@ -33,3 +33,9 @@
 body.einfach .debby-byline { display: flex; align-items: center; gap: 12px; margin: 24px 0 0 !important; color: var(--db-muted); font-size: 1rem !important; line-height: 1.45; }
 .debby-byline img { flex: none; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
 .debby-byline a { white-space: nowrap; }
+
+/* Link zur Facebook-Gruppe unter Deborahs Geschichte (8. Dez 2026). Großer Kasten, gut zu treffen. */
+.debby a.debby-group { display: grid; gap: 4px; padding: 16px 20px; margin: 2px; border-radius: 18px; background: #fff;
+  box-shadow: 0 0 0 2px var(--db-purple); text-decoration: none; text-align: center; }
+.debby-group-title { font-size: 1.25rem; font-weight: 800; color: var(--db-purple); }
+.debby-group-line { font-size: 1rem; font-weight: 600; color: var(--db-muted); }

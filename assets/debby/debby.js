@@ -3,6 +3,7 @@
 // Wichtig: Debby prüft nicht jede KI-Antwort. Darum steht hier nirgends „geprüft von Debby“.
 (() => {
   const BASE = '/assets/debby/';
+  const GROUP = 'https://www.facebook.com/groups/demenz.angehoerige.debby';
   const el = (tag, attrs = {}, kids = []) => {
     const node = document.createElement(tag);
     for (const [key, value] of Object.entries(attrs)) {
@@ -26,6 +27,11 @@
       el('p', { text: 'Meine Oma hatte Alzheimer. Ich weiß, wie anders es sich anfühlt, wenn es der eigene Mensch ist.' }),
       el('p', { text: 'Darum habe ich Demenz Coach gegründet. Damit du im schweren Moment weißt, was du sagen kannst.' }),
       el('p', { class: 'debby-sign', text: 'Deine Deborah' })
+    ]),
+    // Facebook-Gruppe (Daniel, 8. Dez 2026, Karte „Alle 6“): Angehörige tauschen sich dort mit Deborah aus.
+    el('a', { class: 'debby-group', href: GROUP, target: '_blank', rel: 'noopener', onclick: () => track('full', 'gruppe') }, [
+      el('span', { class: 'debby-group-title', text: 'Komm in meine Facebook\u2011Gruppe' }),
+      el('span', { class: 'debby-group-line', text: 'Austausch mit anderen Angehörigen. Kostenlos.' })
     ])
   ]);
 

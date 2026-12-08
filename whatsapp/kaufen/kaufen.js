@@ -172,7 +172,7 @@ function render() {
   const note = el("p", { class: "wk-note", role: "status", hidden: true });
   const table = layout === "tabelle";
   // Gruppe c: Vergleich wie Life360 („Free plan“ gegen „Gold“). Schloss nur dort, wo es in Gratis wirklich fehlt:
-  // Gratis = 3 Fragen pro Woche, jede Antwort zählt (auch Nachfragen). Sprachnachrichten und Hilfe in Notlagen hat auch Gratis.
+  // Gratis = 3 Fragen pro Woche (eine Antwort auf Debbys Rückfrage zählt nicht, nach dem Limit geht jede Nachricht in den Kauf-Weg). Sprachnachrichten und Hilfe in Notlagen hat auch Gratis.
   const mark = (yes) => {
     const svg = icon(yes ? ["M5 12.5l4.5 4.5L19 7.5"] : ["M7 11V8a5 5 0 0 1 10 0v3", "M5 11h14v10H5z"]);
     svg.setAttribute("width", "24"); svg.setAttribute("height", "24");
@@ -181,7 +181,7 @@ function render() {
   // Daniel 8. Dez: mehr Vorteile („dass man sofort Antworten bekommt etc“). Was Gratis auch hat, bekommt dort ein Häkchen.
   const compare = [
     ["Fragen an Debby", "3 pro Woche", "Unbegrenzt"],
-    ["Nachfragen im Gespräch", "zählen mit", "Unbegrenzt"],
+    // Zeile „Nachfragen im Gespräch: zählen mit“ entfernt (8. Dez): Eine Antwort auf Debbys Frage zählt in Gratis nicht, das stimmte so nicht.
     ["Sofort Antwort, jedes Mal", false, true],
     ["Tag und Nacht, ohne Limit", false, true],
     ["Jeden Tag schreiben", false, true],
