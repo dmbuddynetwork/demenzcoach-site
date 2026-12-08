@@ -16,7 +16,7 @@
    "Achte darauf, ob die Farbe unruhig wirkt. Manche mögen es lieber ruhiger.",
    "Prüfe, dass der Teller stabil steht und nicht rutscht."
   ],
-  "stop": "Wirkt die Person verunsichert oder schiebt den Teller weg, lass es und nimm das gewohnte Geschirr. Bei bekannten Kau- oder Schluckproblemen frage das Behandlungsteam, bevor du neue Speisen anbietest.",
+  "stop": "Wirkt die Person verunsichert oder schiebt den Teller weg, lass es und nimm das gewohnte Geschirr.",
   "faq": [
    {
     "q": "Warum hilft ein roter Teller bei Demenz?",
@@ -46,7 +46,7 @@
    "Achte darauf, ob sie den Kopf abwendet oder das Gesicht verzieht.",
    "Halte heiße Speisen nicht zu nah ans Gesicht."
   ],
-  "stop": "Wendet sich die Person ab, lass es sein und biete später etwas anderes an. Bei bekannten Kau- oder Schluckproblemen oder besonderen Ernährungsvorgaben frage vorher das Behandlungsteam.",
+  "stop": "Wendet sich die Person ab, lass es sein und biete später etwas anderes an.",
   "faq": [
    {
     "q": "Warum hilft Riechen vor dem Essen bei Demenz?",
@@ -74,13 +74,13 @@
   "watch": [
    "Beobachte, ob die Person das kräftigere Aroma mag. Manche mögen es lieber mild.",
    "Achte darauf, ob sie eine Zutat früher nicht mochte.",
-   "Nimm Kräuter statt Scharfem, denn Schärfe kann im Mund unangenehm sein."
+   "Nimm lieber Kräuter als Scharfes."
   ],
-  "stop": "Schmeckt es der Person nicht, würze wieder wie früher. Bei bekannten Kau- oder Schluckproblemen oder besonderen Ernährungsvorgaben frage das Behandlungsteam, bevor du Neues anbietest.",
+  "stop": "Schmeckt es der Person nicht, würze wieder wie früher.",
   "faq": [
    {
-    "q": "Warum schmeckt Essen im Alter oft fad?",
-    "a": "Im Alter schmeckt man oft weniger. Mehr Kräuter können dem Essen mehr Duft und Geschmack geben. Ob es hilft, zeigt sich im Alltag."
+    "q": "Wie mache ich das Essen für meinen Angehörigen interessanter?",
+    "a": "Mehr Kräuter können dem Essen mehr Duft und Geschmack geben. Nimm, was die Person von früher kennt. Ob es hilft, zeigt sich im Alltag."
    },
    {
     "q": "Welche Kräuter eignen sich zum Würzen?",
@@ -90,34 +90,34 @@
   "meta": "Kräftiger würzen mit Kräutern: Wie mehr Duft und Geschmack das Essen für Menschen mit Demenz interessanter machen können. Tipp für Angehörige."
  },
  "zaehne-pruefen": {
-  "why": "Wenn Kauen wehtut, meidet man vielleicht das Essen, ohne es sagen zu können. Menschen mit Demenz können Beschwerden oft schlecht in Worte fassen. Ein Blick auf Zähne und Prothese kann zeigen, ob etwas drückt.",
+  "why": "Wenn Dinge jeden Tag woanders stehen, muss die Person suchen. Ein fester Platz macht den Ablauf vertraut. So kann sie beim Zähneputzen mehr selbst machen.",
   "steps": [
-   "Frag die Person freundlich, ob du kurz nachsehen darfst.",
-   "Leuchte bei gutem Licht vorsichtig in den Mund.",
-   "Achte auf eine verrutschte Prothese, wackelnde Zähne oder gerötete Stellen.",
-   "Drückt etwas, bitte die Zahnarztpraxis um einen Termin."
+   "Such einen Platz am Waschbecken, der gut zu sehen und leicht zu greifen ist.",
+   "Stell Becher, Zahnbürste und Zahnpasta immer dorthin.",
+   "Trägt die Person eine Prothese, gib auch der Dose einen festen Platz daneben.",
+   "Räume nach dem Putzen alles an denselben Platz zurück."
   ],
   "say": [
-   "Ich würde gern sehen, ob beim Kauen etwas drückt.",
-   "Du bestimmst, ob ich nachschauen darf."
+   "Hier steht alles fürs Zähneputzen.",
+   "Dein Becher steht wieder an seinem Platz."
   ],
   "watch": [
-   "Beobachte, ob die Person beim Kauen das Gesicht verzieht oder Hartes liegen lässt.",
-   "Achte darauf, ob sie an der Prothese zupft oder sie herausnimmt.",
-   "Der Mund ist ein sehr privater Bereich. Geh behutsam vor und halte es kurz."
+   "Beobachte, ob die Person die Sachen von selbst findet.",
+   "Achte darauf, dass nichts dazwischen steht, zum Beispiel Cremes oder Reiniger.",
+   "Frag die Person, welcher Platz für sie gut passt."
   ],
-  "stop": "Mag die Person nicht, dass du nachsiehst, lass es und versuche es ein andermal ruhig noch einmal. Bei bekannten Kau- oder Schluckproblemen frage das Behandlungsteam, welche Speisen jetzt passen.",
+  "stop": "Gefällt der Person der Platz nicht, nimm den Platz, den sie selbst wählt.",
   "faq": [
    {
-    "q": "Warum isst mein Angehöriger mit Demenz plötzlich nicht mehr?",
-    "a": "Dafür gibt es viele Gründe. Einer kann sein, dass das Kauen wehtut, weil etwas drückt. Ein Blick auf Zähne und Prothese ist ein guter erster Schritt."
+    "q": "Wie kann ich das Zähneputzen bei Demenz leichter machen?",
+    "a": "Stell alles an einen festen Platz und lass die Person so viel wie möglich selbst machen. Zeig den nächsten Schritt, statt viel zu erklären."
    },
    {
-    "q": "Was tun, wenn die Person den Mund nicht öffnen will?",
-    "a": "Zwinge sie nicht. Erkläre ruhig, was du vorhast, und warte auf einen besseren Moment. Du kannst auch in der Zahnarztpraxis anrufen und schildern, was dir auffällt."
+    "q": "Was mache ich, wenn die Person ihre Prothese verlegt?",
+    "a": "Gib der Dose einen festen Platz am Waschbecken. Sucht gemeinsam an den üblichen Stellen, ohne Vorwürfe."
    }
   ],
-  "meta": "Zähne und Prothese nachsehen: Wenn Kauen schwerfällt, kann ein Blick helfen, Beschwerden früh zu erkennen. Hinweise für Angehörige."
+  "meta": "Fester Platz für Becher, Zahnbürste und Prothese: So findet ein Mensch mit Demenz beim Zähneputzen alles leichter selbst. Tipp für Angehörige."
  },
  "unterlage-einfarbig": {
   "why": "Muster auf dem Tisch können ablenken oder sogar wie Essen aussehen. Eine einfarbige Unterlage macht den Tisch ruhiger. Dann bleibt der Blick vielleicht eher auf dem Essen.",
@@ -136,7 +136,7 @@
    "Achte darauf, dass ein heller Teller nicht auf heller Unterlage verschwindet.",
    "Denk ans Getränk: Es gehört zur Mahlzeit und soll in Sichtweite stehen."
   ],
-  "stop": "Wirkt der Tisch auf die Person kahl oder fremd, nimm das gewohnte Gedeck zurück. Bei bekannten Kau- oder Schluckproblemen frage das Behandlungsteam, bevor du neue Speisen anbietest.",
+  "stop": "Wirkt der Tisch auf die Person kahl oder fremd, nimm das gewohnte Gedeck zurück.",
   "faq": [
    {
     "q": "Warum soll der Tisch bei Demenz leer sein?",
@@ -166,7 +166,7 @@
    "Achte darauf, dass die Wartezeit nicht zu lang wird, sonst wird die Person unruhig.",
    "Halte das nächste Gericht warm oder kühl, je nachdem, was passt."
   ],
-  "stop": "Wird die Person ungeduldig oder will alles auf einmal, stell es zusammen hin. Bei bekannten Kau- oder Schluckproblemen oder Vorgaben zur Ernährung frage das Behandlungsteam, bevor du etwas änderst.",
+  "stop": "Wird die Person ungeduldig oder will alles auf einmal, stell es zusammen hin.",
   "faq": [
    {
     "q": "Warum nur ein Gericht auf einmal servieren?",
@@ -192,11 +192,11 @@
    "Du kannst dir nehmen, was du magst."
   ],
   "watch": [
-   "Achte darauf, dass die Stücke weich und klein genug sind, damit sich niemand verschluckt.",
+   "Schneide die Stücke so, dass sie gut in eine Hand passen.",
    "Beobachte, ob die Person lieber Besteck möchte. Manche fühlen sich sonst wie ein Kind behandelt.",
    "Biete bei Bedarf eine Möglichkeit, die Hände zu säubern."
   ],
-  "stop": "Wirkt es der Person unangenehm, gib das gewohnte Besteck zurück. Bei bekannten Kau- oder Schluckproblemen frage das Behandlungsteam, welche Speisen und Stückgrößen passen.",
+  "stop": "Wirkt es der Person unangenehm, gib das gewohnte Besteck zurück.",
   "faq": [
    {
     "q": "Was ist Fingerfood bei Demenz?",
@@ -226,7 +226,7 @@
    "Achte auf deine eigene Ruhe. Eile kann sich übertragen.",
    "Merke, ob sie sich beobachtet fühlt und eher zurückzieht."
   ],
-  "stop": "Wirkt die Person genervt oder beobachtet, iss in Ruhe weiter und lass ihr Raum. Bei bekannten Kau- oder Schluckproblemen frage das Behandlungsteam und dränge niemanden zum Essen.",
+  "stop": "Wirkt die Person genervt oder beobachtet, iss in Ruhe weiter und lass ihr Raum. Dränge niemanden zum Essen.",
   "faq": [
    {
     "q": "Warum soll ich bei Demenz mitessen?",
@@ -256,7 +256,7 @@
    "Achte darauf, ob die Person den Löffel füllen und zum Mund führen kann.",
    "Merke, ob ihr das fehlende Besteck ungewohnt vorkommt."
   ],
-  "stop": "Fehlt der Person das gewohnte Besteck, gib es zurück. Bei bekannten Kau- oder Schluckproblemen oder besonderen Ernährungsvorgaben frage das Behandlungsteam, welche Speisen jetzt passen.",
+  "stop": "Fehlt der Person das gewohnte Besteck, gib es zurück.",
   "faq": [
    {
     "q": "Warum nur einen Löffel zum Essen geben?",
@@ -286,7 +286,7 @@
    "Achte auf Herd und heiße Töpfe, wenn die Person in der Küche zusehen möchte.",
    "Merke, ob Küchengeräusche und Hitze die Person unruhig machen."
   ],
-  "stop": "Mag die Person das Gericht nicht, nimm es leicht und biete etwas anderes an. Bei bekannten Kau- oder Schluckproblemen oder besonderen Ernährungsvorgaben frage das Behandlungsteam.",
+  "stop": "Mag die Person das Gericht nicht, nimm es leicht und biete etwas anderes an.",
   "faq": [
    {
     "q": "Warum hilft das Lieblingsessen von früher bei Demenz?",
@@ -316,7 +316,7 @@
    "Achte darauf, wie oft das passiert und zu welcher Uhrzeit.",
    "Merke, ob es besondere Vorgaben zur Ernährung gibt."
   ],
-  "stop": "Wirkt die Person danach nicht zufrieden, lenke sanft auf etwas anderes, zum Beispiel einen Spaziergang. Bei bekannten Kau- oder Schluckproblemen oder Ernährungsvorgaben frage das Behandlungsteam.",
+  "stop": "Wirkt die Person danach nicht zufrieden, lenke sanft auf etwas anderes, zum Beispiel einen Spaziergang.",
   "faq": [
    {
     "q": "Mein Angehöriger fragt ständig nach dem Frühstück, obwohl er schon gegessen hat. Was tun?",
@@ -330,7 +330,7 @@
   "meta": "Noch ein Frühstück anbieten: Wie du gelassen reagierst, wenn Menschen mit Demenz erneut nach dem Essen fragen. Alltagstipp für Angehörige."
  },
  "erst-selbst-probieren": {
-  "why": "Hitze wird nicht immer rechtzeitig bemerkt. Eine Suppe oder ein Tee kann zu heiß sein, bevor es jemand sagt. Wenn du vorher probierst, kannst du das Risiko senken.",
+  "why": "Suppe oder Tee sind manchmal heißer, als sie aussehen. Wenn du vorher probierst, servierst du alles angenehm warm.",
   "steps": [
    "Rühre Suppe oder Brei um, damit sich die Wärme verteilt.",
    "Probiere vorsichtig eine kleine Menge selbst.",
@@ -344,20 +344,20 @@
   "watch": [
    "Beobachte, ob die Person zugreift, bevor das Essen abgekühlt ist.",
    "Achte darauf, dass Essen nicht lange steht und die Temperatur sich ändert.",
-   "Merke, ob die Person Heißes überhaupt bemerkt, etwa am Gesicht."
+   "Merke dir, wie warm die Person ihr Essen am liebsten mag."
   ],
-  "stop": "Bist du unsicher, stell nichts Heißes hin und lass es abkühlen. Bei bekannten Kau- oder Schluckproblemen oder Ernährungsvorgaben frage das Behandlungsteam.",
+  "stop": "Bist du unsicher, stell nichts Heißes hin und lass es abkühlen.",
   "faq": [
    {
     "q": "Warum soll ich das Essen vor dem Servieren probieren?",
-    "a": "Menschen mit Demenz merken Hitze manchmal nicht rechtzeitig. Deine Probe kann helfen, Verbrühungen im Mund zu vermeiden."
+    "a": "So weißt du, dass es angenehm warm ist. Die Person kann dann in Ruhe essen, ohne zu warten oder zu pusten."
    },
    {
     "q": "Wie erkenne ich, ob ein Getränk zu heiß ist?",
     "a": "Fühle die Tasse außen und probiere einen kleinen Schluck. Rühre um, denn oben kann es kälter sein als unten."
    }
   ],
-  "meta": "Essen vor dem Servieren probieren: Wie du Verbrühungen bei Menschen mit Demenz vorbeugen kannst, die Hitze nicht sofort spüren. Für Angehörige."
+  "meta": "Essen vor dem Servieren probieren: So stellst du Suppe und Tee angenehm warm auf den Tisch. Ein kleiner Alltagstipp für Angehörige."
  },
  "essen-im-gehen": {
   "why": "Manche Menschen können beim Essen nicht lange sitzen. Das Gehen gehört dann zum Tag. Häppchen am Weg nutzen die Bewegung, statt dagegen anzukämpfen.",
@@ -373,18 +373,18 @@
   ],
   "watch": [
    "Achte darauf, dass der Weg frei ist, ohne Teppichkanten, Kabel oder Möbel vor Türen.",
-   "Beobachte, ob die Person im Gehen kaut und schluckt, ohne sich zu verschlucken.",
-   "Merke, ob Essen liegen bleibt und verdirbt."
+   "Beobachte, ob die Person die Häppchen nimmt.",
+   "Stell nur wenig hin und räume Reste bald weg."
   ],
-  "stop": "Verschluckt sich die Person oder geht sie unsicher, biete das Essen im Sitzen an. Bei bekannten Kau- oder Schluckproblemen frage das Behandlungsteam, bevor du Häppchen auslegst.",
+  "stop": "Mag die Person lieber sitzen, biete das Essen am Tisch an.",
   "faq": [
    {
     "q": "Was tun, wenn mein Angehöriger beim Essen nicht sitzen bleibt?",
-    "a": "Drück ihn nicht auf den Stuhl. Stell kleine Häppchen und ein Getränk an seinen Weg. Manche essen so mehr."
+    "a": "Biete einen Sitzplatz an, ohne zu drängen. Stell kleine Häppchen und ein Getränk an seinen Weg. Manche essen so mehr."
    },
    {
-    "q": "Ist Essen im Gehen bei Demenz sicher?",
-    "a": "Nicht immer. Wer sich leicht verschluckt oder unsicher geht, isst besser im Sitzen. Beobachte genau und frage im Zweifel das Behandlungsteam."
+    "q": "Welche Häppchen eignen sich für den Weg durch die Wohnung?",
+    "a": "Kleine Stücke, die nicht kleckern und die die Person kennt, etwa Käsewürfel, Brotstücke oder Obst. Stell nur wenig hin und räume Reste bald weg."
    }
   ],
   "meta": "Essen im Gehen bei Demenz: Wie kleine Häppchen am Weg helfen können, wenn die Person beim Essen nicht sitzen bleibt. Tipp für Angehörige."
@@ -406,7 +406,7 @@
    "Scharfe Messer, heiße Herdplatten und Strom bleiben bei dir.",
    "Achte darauf, dass die Aufgabe nicht zu schwer ist."
   ],
-  "stop": "Lässt die Lust nach, höre auf, ohne etwas zu bemängeln. Bei bekannten Kau- oder Schluckproblemen oder besonderen Ernährungsvorgaben frage das Behandlungsteam, bevor du den Speiseplan änderst.",
+  "stop": "Lässt die Lust nach, höre auf, ohne etwas zu bemängeln.",
   "faq": [
    {
     "q": "Wie kann mein Angehöriger mit Demenz beim Kochen helfen?",
@@ -436,7 +436,7 @@
    "Achte darauf, ob die Berührung angenehm ist. Manche möchten das nicht.",
    "Halte das Tempo ruhig und mache Pausen."
   ],
-  "stop": "Ist Berührung unangenehm, lass es sofort und führe die Hand nie gegen den Willen der Person. Biete stattdessen Fingerfood an. Bei bekannten Kau- oder Schluckproblemen frage das Behandlungsteam.",
+  "stop": "Ist Berührung unangenehm, lass es sofort und führe die Hand nie gegen den Willen der Person. Biete stattdessen Fingerfood an.",
   "faq": [
    {
     "q": "Wie helfe ich beim Essen, wenn die Person das Besteck nicht führen kann?",
@@ -464,9 +464,9 @@
   "watch": [
    "Beobachte, zu welcher Uhrzeit die Person mehr Appetit hat, und richte die Mahlzeiten danach.",
    "Achte darauf, ob ständiges Anbieten die Person nervt.",
-   "Prüfe, ob die Person das Obst gut kauen kann."
+   "Biete Obst an, das die Person kennt und mag."
   ],
-  "stop": "Findet die Person die vielen Angebote lästig, kehre zu festen Zeiten zurück. Bei bekannten Kau- oder Schluckproblemen oder besonderen Ernährungsvorgaben frage das Behandlungsteam. Dräng niemanden.",
+  "stop": "Findet die Person die vielen Angebote lästig, kehre zu festen Zeiten zurück. Dräng niemanden.",
   "faq": [
    {
     "q": "Warum sind kleine Portionen bei Demenz oft besser?",
@@ -496,7 +496,7 @@
    "Achte auf Geräusche aus der Küche, etwa Geschirr oder Spülmaschine.",
    "Merke, ob sie sich ohne das gewohnte Programm unruhig fühlt."
   ],
-  "stop": "Wird die Person durch die Stille unruhig, probiere sehr leise, vertraute Musik oder lass es sein. Bei bekannten Kau- oder Schluckproblemen frage das Behandlungsteam.",
+  "stop": "Wird die Person durch die Stille unruhig, probiere sehr leise, vertraute Musik oder lass es sein.",
   "faq": [
    {
     "q": "Soll bei Demenz der Fernseher beim Essen aus sein?",
@@ -526,7 +526,7 @@
    "Achte darauf, dass die Unterlage selbst nicht wegrutscht.",
    "Prüfe, ob das Geschirr leicht genug ist."
   ],
-  "stop": "Stört die Person die Unterlage oder der Rand, nimm das gewohnte Geschirr. Bei bekannten Kau- oder Schluckproblemen oder besonderen Ernährungsvorgaben frage das Behandlungsteam.",
+  "stop": "Stört die Person die Unterlage oder der Rand, nimm das gewohnte Geschirr.",
   "faq": [
    {
     "q": "Wie verhindere ich, dass der Teller beim Essen rutscht?",
@@ -556,7 +556,7 @@
    "Achte darauf, ob eine Tellerseite übersehen wird.",
    "Halte deine Worte kurz. Zu viel Erklären kann stören."
   ],
-  "stop": "Wirken die Erklärungen auf die Person wie Bevormundung, lass sie weg. Bei bekannten Kau- oder Schluckproblemen oder besonderen Ernährungsvorgaben frage das Behandlungsteam.",
+  "stop": "Wirken die Erklärungen auf die Person wie Bevormundung, lass sie weg.",
   "faq": [
    {
     "q": "Warum soll ich sagen, was auf dem Teller liegt?",
@@ -586,7 +586,7 @@
    "Achte auf einen freien, gut sichtbaren Weg zur Toilette und nach draußen.",
    "Merke, ob Musik oder Küchengeräusche stören."
   ],
-  "stop": "Ist der Tisch nicht ruhig oder fühlt sich die Person unwohl, wechsle den Platz oder esst lieber zu Hause. Bei bekannten Kau- oder Schluckproblemen frage das Behandlungsteam, was zu bestellen passt.",
+  "stop": "Ist der Tisch nicht ruhig oder fühlt sich die Person unwohl, wechsle den Platz oder esst lieber zu Hause. Bestellt, was die Person von zu Hause kennt.",
   "faq": [
    {
     "q": "Wie gehe ich mit Demenz im Restaurant um?",
@@ -613,10 +613,9 @@
   ],
   "watch": [
    "Beobachte, ob die Person den Becher gut greifen und halten kann.",
-   "Achte darauf, dass Getränk und Menge zu den Vorgaben passen.",
    "Prüfe, ob der Becher auf der Unterlage gut zu sehen ist."
   ],
-  "stop": "Mag die Person den Becher nicht, nimm das gewohnte Gefäß. Bei Schluckproblemen oder Vorgaben zur Trinkmenge frage das Behandlungsteam, welche Getränke und Gefäße passen.",
+  "stop": "Mag die Person den Becher nicht, nimm das gewohnte Gefäß.",
   "faq": [
    {
     "q": "Warum hilft ein bunter Becher beim Trinken?",
@@ -646,7 +645,7 @@
    "Achte darauf, dass nichts verwechselt werden kann. Putzmittel bleiben außer Sicht.",
    "Prüfe, dass Gläser nicht kippen und keine Pfützen entstehen."
   ],
-  "stop": "Findet die Person es lästig, stell nur an die wichtigsten Orte etwas hin. Bei Schluckproblemen oder Vorgaben zur Trinkmenge frage das Behandlungsteam, welche Getränke passen.",
+  "stop": "Findet die Person es lästig, stell nur an die wichtigsten Orte etwas hin.",
   "faq": [
    {
     "q": "Wie bringe ich meinen Angehörigen mit Demenz zum Trinken?",
@@ -654,7 +653,7 @@
    },
    {
     "q": "Was mache ich, wenn die Gläser immer voll bleiben?",
-    "a": "Probiere ein anderes Getränk oder ein anderes Gefäß aus. Trink selbst etwas dazu und frag das Behandlungsteam, wenn du dir Sorgen machst."
+    "a": "Probiere ein anderes Getränk oder ein anderes Gefäß aus. Trink selbst etwas dazu, dann trinkt die Person oft mit."
    }
   ],
   "meta": "Getränke überall in der Wohnung: Gut sichtbare Gläser in jedem Raum können Menschen mit Demenz ans Trinken erinnern. Tipp für Angehörige."
@@ -674,10 +673,10 @@
   "watch": [
    "Beobachte, ob die Person das Glas sicher hält.",
    "Nimm Becher statt dünner Gläser, wenn Anstoßen zu heftig werden kann.",
-   "Wähle ein Getränk, das die Person mag und verträgt.",
+   "Wähle ein Getränk, das die Person mag.",
    "Achte darauf, ob die Person nach dem Anstoßen auch wirklich trinkt."
   ],
-  "stop": "Mag die Person das Ritual nicht, lass es und trink einfach zusammen mit ihr. Bei Schluckproblemen oder Vorgaben zur Trinkmenge frage das Behandlungsteam, welche Getränke passen.",
+  "stop": "Mag die Person das Ritual nicht, lass es und trink einfach zusammen mit ihr.",
   "faq": [
    {
     "q": "Warum hilft Anstoßen beim Trinken?",
@@ -704,10 +703,9 @@
   ],
   "watch": [
    "Beobachte, ob die Person die Konsistenz mag. Götterspeise ist zum Beispiel glitschig.",
-   "Achte darauf, ob Kauen und Schlucken gut gehen.",
-   "Merke, ob etwas nicht vertragen wird."
+   "Merke dir, was die Person gern isst."
   ],
-  "stop": "Mag die Person das nicht, lass es und biete etwas anderes an. Bei bekannten Kau- oder Schluckproblemen, besonderen Ernährungsvorgaben oder Vorgaben zur Trinkmenge frage das Behandlungsteam.",
+  "stop": "Mag die Person das nicht, lass es und biete etwas anderes an.",
   "faq": [
    {
     "q": "Welche Lebensmittel enthalten viel Wasser?",
@@ -715,13 +713,13 @@
    },
    {
     "q": "Meine Mutter mit Demenz trinkt kaum. Was kann ich anbieten?",
-    "a": "Probiere wasserreiche Speisen wie Melone oder eine klare Suppe. Sie sind eine Möglichkeit zusätzlich zum Getränk. Frage im Zweifel das Behandlungsteam."
+    "a": "Probiere wasserreiche Speisen wie Melone oder eine klare Suppe. Sie sind eine Möglichkeit zusätzlich zum Getränk."
    }
   ],
   "meta": "Wasserreiches Essen statt Trinken: Melone, Gurke, Joghurt oder klare Suppe als Idee für Angehörige, wenn Menschen mit Demenz kaum trinken."
  },
  "kleine-becher-halb-voll": {
-  "why": "Ein voller, schwerer Becher kann zittern und schwappen. Ein leichtes, gut greifbares Gefäß mit wenig Inhalt ist leichter zu halten. Kleine Mengen wirken auch weniger anstrengend. Und du kannst über den Tag oft frisch nachfüllen.",
+  "why": "Ein voller Becher ist schwer, und beim Anheben schwappt leicht etwas über. Ein leichtes, gut greifbares Gefäß mit wenig Inhalt ist leichter zu halten. Kleine Mengen wirken auch weniger anstrengend. Und du kannst über den Tag oft frisch nachfüllen.",
   "steps": [
    "Wähle einen leichten Becher, am besten mit Griff.",
    "Fülle ihn nur halb.",
@@ -735,10 +733,10 @@
   "watch": [
    "Beobachte, ob die Person das Gefäß sicher greifen kann.",
    "Achte darauf, ob oft etwas verschüttet wird. Dann hilft vielleicht ein anderer Becher.",
-   "Merke, ob sie sich beim Trinken verschluckt.",
+   "Merke dir, welcher Becher am besten ankommt.",
    "Beobachte, ob die Person den Becher selbst zum Mund führt oder Hilfe möchte."
   ],
-  "stop": "Passt das Gefäß nicht, probiere ein anderes oder lass es. Bei Schluckproblemen frage das Behandlungsteam, welche Gefäße und Hilfsmittel geeignet sind.",
+  "stop": "Passt das Gefäß nicht, probiere ein anderes oder lass es.",
   "faq": [
    {
     "q": "Welcher Becher ist für Menschen mit Demenz gut geeignet?",
@@ -915,7 +913,7 @@
   ],
   "watch": [
    "Beobachte, ob die Person die Hände zurückzieht oder entspannt wirkt.",
-   "Achte auf die Wassertemperatur, denn Haut kann empfindlich sein.",
+   "Prüfe die Wassertemperatur vorher mit deiner eigenen Hand.",
    "Trockne zwischen den Fingern gut ab."
   ],
   "stop": "Mag die Person den Lappen nicht, lass es für jetzt. Probiere es später oder an einem anderen Tag noch einmal, vielleicht mit etwas Handcreme.",
@@ -945,7 +943,7 @@
   ],
   "watch": [
    "Beobachte, ob die Person deine Bewegungen nachmacht.",
-   "Achte darauf, dass sie die Zahnpasta ausspuckt und nicht schluckt.",
+   "Zeig das Ausspülen und Ausspucken einfach vor.",
    "Bleib in der Nähe und hilf nur, wenn sie es möchte."
   ],
   "stop": "Lehnt die Person das Putzen ab, bleib gelassen und hör auf. Probiere es später noch einmal oder wähle eine andere Zeit, etwa nach dem Frühstück.",
@@ -975,8 +973,8 @@
   ],
   "watch": [
    "Beobachte, ob die Person den Geruch mag, denn manche mögen keinen Duft.",
-   "Achte auf gerötete oder wunde Haut und lass diese Stellen aus.",
-   "Nimm eine Creme, die die Person kennt und gut verträgt."
+   "Frag, ob sich die Creme angenehm anfühlt.",
+   "Nimm eine Creme, die die Person kennt und gern mag."
   ],
   "stop": "Zieht die Person die Hand weg, lass es sein. Setz dich einfach daneben und halte kurz ihre Hand, wenn sie das mag.",
   "faq": [
@@ -986,7 +984,7 @@
    },
    {
     "q": "Welche Handcreme eignet sich für ältere Menschen mit Demenz?",
-    "a": "Nimm eine milde, am besten duftarme Creme, die die Person schon kennt. Ist sie neu, probiere sie zuerst an einer kleinen Stelle."
+    "a": "Nimm eine Creme, die die Person schon kennt und deren Duft sie mag. Vertrautes wird oft eher angenommen."
    }
   ],
   "meta": "Handcreme: Das sanfte Eincremen der Hände ist eine ruhige Berührung und kann Angehörigen helfen, Nähe ohne viele Worte zu schenken."
@@ -1455,7 +1453,7 @@
   ],
   "watch": [
    "Beobachte, ob die Person das Summen oder die Vibration mag.",
-   "Achte auf Anzeichen von Unbehagen im Mund.",
+   "Frag zwischendurch, ob es angenehm ist.",
    "Wechsle zur Handbürste, wenn das Geräusch erschreckt."
   ],
   "stop": "Erschreckt die Bürste oder lehnt die Person sie ab, nimm die gewohnte Handbürste. Wichtig ist, dass das Putzen für beide ruhig bleibt.",
@@ -1485,7 +1483,7 @@
   ],
   "watch": [
    "Beobachte, ob die Person weiß, was sie mit der Bürste tun möchte.",
-   "Achte darauf, dass sie die Zahnpasta nicht schluckt.",
+   "Zeig das Ausspucken einfach vor.",
    "Lass Tuben außer Reichweite, damit sie nicht verwechselt werden."
   ],
   "stop": "Wehrt die Person ab oder verschmiert die Paste, nimm die Bürste ohne Kommentar zurück. Versuche es später noch einmal oder putzt gemeinsam.",
@@ -1908,7 +1906,7 @@
    "Geh immer mit, damit die Person nicht allein den Weg verliert, und achte auf Wetter und Glätte.",
    "Achte darauf, ob ihr der Weg Freude macht, und behalte die schönen Stellen bei."
   ],
-  "stop": "Lass es, wenn die Person nicht möchte, Schmerzen hat oder das Wetter schlecht ist. Setzt euch dann ans offene Fenster oder auf den Balkon und genießt das Tageslicht dort.",
+  "stop": "Lass es, wenn die Person nicht möchte, müde ist oder das Wetter schlecht ist. Setzt euch dann ans offene Fenster oder auf den Balkon und genießt das Tageslicht dort.",
   "faq": [
    {
     "q": "Wie lange sollte ein Spaziergang bei Demenz dauern?",
@@ -2145,7 +2143,7 @@
   ],
   "watch": [
    "Beobachte, ob die Person abends satt und zufrieden wirkt oder nachts hungrig aufwacht.",
-   "Bei Kau- oder Schluckproblemen oder besonderen Ernährungsvorgaben frag das Behandlungsteam.",
+   "Biete nur an, was die Person sonst auch gern isst.",
    "Achte auf Vorlieben und was die Person früher gern gegessen hat."
   ],
   "stop": "Lass es, wenn die Person abends lieber warm isst oder hungrig bleibt. Dann tausche die Mahlzeiten oder gib eine kleine Zwischenmahlzeit, die ihr schmeckt.",
@@ -2156,7 +2154,7 @@
    },
    {
     "q": "Was mache ich, wenn die Person mittags nicht viel isst?",
-    "a": "Biete kleine Portionen und Lieblingsgerichte an, und lass ihr Zeit. Dränge nicht. Frag bei Sorgen das Behandlungsteam."
+    "a": "Biete kleine Portionen und Lieblingsgerichte an, und lass ihr Zeit. Dränge nicht."
    }
   ],
   "meta": "Mittags die größere Mahlzeit, abends etwas Leichtes: Eine einfache Esseridee für Angehörige von Menschen mit Demenz zum Ausprobieren."
@@ -2192,7 +2190,7 @@
   "meta": "Ein ruhiges, dunkles Schlafzimmer mit wenig Kram und kleinem Nachtlicht: Tipps für Angehörige von Menschen mit Demenz zum Einschlafen."
  },
  "wasser-am-bett": {
-  "why": "Wer nachts aufwacht, hat vielleicht Durst oder Hunger. Ein Glas Wasser in Reichweite zeigt, dass für alles gesorgt ist. Die Person muss dann nicht suchen und bleibt eher im Bett.",
+  "why": "Wer nachts aufwacht, hat vielleicht Durst oder Hunger. Steht ein Glas Wasser in Reichweite, kommt die Person selbst daran und muss nicht suchen.",
   "steps": [
    "Stelle ein Glas Wasser auf den Nachttisch, gut zu greifen.",
    "Nimm ein Glas, das standfest ist und nicht leicht kippt.",
@@ -2204,19 +2202,18 @@
    "Wenn du Hunger hast, hole ich dir etwas Kleines."
   ],
   "watch": [
-   "Bei Kau- oder Schluckproblemen oder besonderen Ernährungsvorgaben frag das Behandlungsteam.",
-   "Achte auf Unverträglichkeiten und darauf, was die Person gern trinkt und isst.",
+   "Biete nur an, was die Person sonst auch gern trinkt und isst.",
    "Beobachte, ob das Glas verschüttet wird, und wähle dann einen Becher mit Griff."
   ],
-  "stop": "Lass es, wenn die Person das Glas umwirft oder das Trinken nachts stört. Dann bleibe lieber in der Nähe und biete Getränke nur an, wenn die Person danach fragt.",
+  "stop": "Wird auch der Becher mit Griff umgeworfen, lass den Nachttisch frei. Ist die Person nachts wach, frag kurz, ob sie etwas trinken möchte.",
   "faq": [
    {
     "q": "Soll ich meinem Vater mit Demenz Wasser ans Bett stellen?",
-    "a": "Das kann praktisch sein, wenn er nachts Durst hat. Wähle ein standfestes Glas und frag ihn, ob er es möchte. Bei Trinkvorgaben frag das Behandlungsteam."
+    "a": "Das kann praktisch sein, wenn er nachts Durst hat. Wähle ein standfestes Glas und frag ihn, ob er es möchte."
    },
    {
     "q": "Was gebe ich, wenn die Person nachts hungrig aufwacht?",
-    "a": "Oft reicht ein Glas Milch oder ein Joghurt. Probier aus, was ihr schmeckt. Bei Schluckproblemen oder Ernährungsvorgaben frag zuerst das Behandlungsteam."
+    "a": "Oft reicht ein Glas Milch oder ein Joghurt. Probier aus, was ihr schmeckt."
    }
   ],
   "meta": "Ein Glas Wasser am Bett und bei nächtlichem Hunger etwas Kleines: Eine einfache Idee für Angehörige von Menschen mit Demenz."
@@ -2714,7 +2711,7 @@
    "Du drückst den Klett einfach an, schon hält es."
   ],
   "watch": [
-   "Achte auf die Passform und auf Druckstellen.",
+   "Achte darauf, dass die Schuhe gut passen.",
    "Die Person soll ihren gewohnten Stil behalten dürfen.",
    "Beim Toilettengang braucht sie Privatsphäre, der Gummibund hilft ihr dabei."
   ],
@@ -2846,7 +2843,7 @@
    },
    {
     "q": "Warum zieht meine Mutter drinnen die Jacke nicht aus?",
-    "a": "Vielleicht merkt sie die Wärme nicht oder fühlt sich geschützt. Biete freundlich an, eine Schicht abzulegen, und frage, ob es so angenehmer ist."
+    "a": "Vielleicht fühlt sie sich mit Jacke geschützt. Biete freundlich an, eine Schicht abzulegen, und frage, ob es so angenehmer ist."
    }
   ],
   "meta": "Mehrere dünne Schichten statt einer dicken Jacke: So kann dein Angehöriger leichter etwas ausziehen und es fühlt sich angenehmer an."
@@ -2956,7 +2953,7 @@
   "watch": [
    "Zieht die Person die Hand zurück oder verkrampft sie sich?",
    "Berührung ist nicht für jeden angenehm, auch nicht jeden Tag.",
-   "Halte locker, falls Hände oder Gelenke empfindlich sind."
+   "Halte locker und sanft."
   ],
   "stop": "Lass es, wenn die Person die Hand wegzieht oder angespannt wirkt. Bleib dann einfach in der Nähe, schau mit ihr aus dem Fenster oder hört leise Musik.",
   "faq": [
@@ -3074,9 +3071,9 @@
    "Ist dir kalt? Ich hole dir gern eine Jacke."
   ],
   "watch": [
-   "Achte auf Lippen lecken, Bauch halten, Zupfen an der Hose oder ständiges Auf- und Abgehen.",
+   "Achte auf Zupfen an der Hose oder ständiges Auf- und Abgehen.",
    "Frag diskret nach der Toilette, damit sich die Person nicht schämt.",
-   "Bei Kau- oder Schluckproblemen oder besonderen Ernährungsvorgaben frag das Behandlungsteam, was passt."
+   "Biete an, was die Person kennt und mag."
   ],
   "stop": "Passt nichts davon oder lehnt die Person ab, dränge nicht. Bleib freundlich bei ihr und probiere etwas anderes aus, etwa leise Musik.",
   "faq": [
@@ -3136,7 +3133,7 @@
   "watch": [
    "Der Hund sollte ruhig und freundlich sein, das Kind nicht zu wild.",
    "Lass Tier und Kind nie allein mit der Person.",
-   "Beobachte, ob Lärm oder Geruch zu viel werden, und denk an Allergien oder Ängste."
+   "Beobachte, ob Lärm oder Geruch zu viel werden, und achte auf Ängste."
   ],
   "stop": "Weicht die Person zurück oder wird angespannt, beende den Besuch freundlich. Ihr könnt stattdessen gemeinsam ein Tierbuch ansehen.",
   "faq": [
@@ -3286,7 +3283,7 @@
   "watch": [
    "Achte auf Blicke und Gesten, nicht nur auf Worte.",
    "Biete nur an, was wirklich da ist und passt.",
-   "Bei Kau- oder Schluckproblemen oder besonderen Ernährungsvorgaben frag das Behandlungsteam, was erlaubt ist."
+   "Biete nur an, was wirklich da ist und passt."
   ],
   "stop": "Wirkt die Person überfordert oder lehnt beides ab, nimm den Druck raus. Gib ihr Zeit oder biete später etwas Vertrautes an.",
   "faq": [
@@ -3326,7 +3323,7 @@
    },
    {
     "q": "Warum soll ich leise sprechen statt laut?",
-    "a": "Laute Stimmen können erschrecken oder wie Ärger klingen. Eine leise, freundliche Stimme wirkt oft ruhiger. Hört die Person schlecht, komm näher, statt zu rufen."
+    "a": "Laute Stimmen können erschrecken oder wie Ärger klingen. Eine leise, freundliche Stimme wirkt oft ruhiger. Versteht die Person dich schlecht, komm näher, statt zu rufen."
    }
   ],
   "meta": "Auf Augenhöhe, langsam und leise sprechen, nur einen Satz nach dem anderen: So gehst du als Angehöriger respektvoll auf Menschen mit Demenz zu."

@@ -81,7 +81,7 @@ const copy = {
       "Du siehst, ob es hilft. Die Person antwortet."
     ],
     safetyTitle: "Sicherheit zuerst",
-    safety: "Nur eine Übung. Kein ärztlicher Rat. Bei Schmerzen, Sturz, Atemnot oder Gefahr: Notruf 112, Bereitschaftsdienst 116 117.",
+    safety: "Nur eine Übung. Kein ärztlicher Rat. Bei Gefahr: Notruf 112. Plötzliche starke Veränderungen ärztlich abklären lassen.",
     noscript: "Der Gesprächs-Simulator braucht JavaScript. Situationen und Sätze ohne Übung findest du im Demenz-Übersetzer.",
     ui: {
       more: "Mehr Situationen",

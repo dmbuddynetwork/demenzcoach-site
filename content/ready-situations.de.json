@@ -129,7 +129,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -372,7 +372,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -616,7 +616,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -848,7 +848,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -998,20 +998,11 @@
       {
         "id": "kraeftig-wuerzen",
         "title": "Kräftiger würzen",
-        "text": "Würze ruhig etwas kräftiger, zum Beispiel mit Kräutern. Im Alter schmeckt man oft weniger.",
+        "text": "Würze ruhig etwas kräftiger, zum Beispiel mit Kräutern. Das Essen duftet dann mehr.",
         "image": "/alltagstricks/img/illu-trick-wuerzen.webp",
         "imageWidth": 600,
         "imageHeight": 449,
         "href": "/alltagstricks/#kraeftig-wuerzen"
-      },
-      {
-        "id": "zaehne-pruefen",
-        "title": "Zähne und Prothese nachsehen",
-        "text": "Fällt das Kauen schwer, schau nach Zähnen und Prothese. Drückt etwas, lass es in der Zahnarztpraxis nachsehen.",
-        "image": "/alltagstricks/img/illu-trick-zaehne.webp",
-        "imageWidth": 600,
-        "imageHeight": 467,
-        "href": "/alltagstricks/#zaehne-pruefen"
       },
       {
         "id": "unterlage-einfarbig",
@@ -1051,14 +1042,14 @@
         "Gesundheitsportal Österreich: Demenz – Kommunikation mit Betroffenen"
       ],
       "legacySourceSHA256": "f213ed4798e607926a8b68071840154243c813eaa48ec58a30d73433d646e1a0",
-      "clinicalSHA256": "b54e2b483b6642611f55bd52d703bf5513341d04ffd8f11656b9b805c867b27e"
+      "clinicalSHA256": "01dda1f2bf0725b0d90d7bbc5fcad8b59dd8aa9a4b5ff45a6f74f6afff38903b"
     },
     "view": {
       "key": "hunger",
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -1287,7 +1278,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -1524,7 +1515,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -1555,7 +1546,7 @@
           "translator.css": "7f60951052f85c1ef57adf2148d96dab32800dfe2128d3c22e596d9523c469d0"
         }
       },
-      "html": "<div class=\"translator-said translator-said-with-art\"><div class=\"translator-said-text\"><p class=\"translator-said-label\">Die Situation</p><h1 tabindex=\"-1\" class=\"translator-said-bubble\">„Lass mich in Ruhe!“</h1></div><img class=\"translator-said-art\" src=\"/assets/zeichnungen/wuetend-ruhig.webp\" alt=\"\" width=\"480\" height=\"319\" decoding=\"async\"></div><div class=\"translator-answer\"><p class=\"translator-goal-chosen\">Dein Ziel: Jetzt Ruhe und Abstand geben</p><details class=\"translator-change-goal\"><summary>Ziel ändern</summary><div class=\"translator-ai-goal-choices\" role=\"group\" aria-label=\"Ziel wechseln\"><button class=\"translator-ai-goal-choice\" type=\"button\" aria-pressed=\"true\">Jetzt Ruhe und Abstand geben</button><button class=\"translator-ai-goal-choice\" type=\"button\" aria-pressed=\"false\">Verstehen, woher die Wut kommt</button><button class=\"translator-ai-goal-choice\" type=\"button\" aria-pressed=\"false\">Tipps, damit es seltener eskaliert</button></div></details><h3 class=\"translator-step\">Das kannst du sagen</h3><div class=\"translator-phrases\"><div class=\"translator-phrase\"><q>Gut. Ich lasse dich kurz in Ruhe und komme gleich wieder.</q><div class=\"translator-phrase-actions\"><button class=\"translator-save\" type=\"button\" aria-pressed=\"false\" aria-label=\"Satz merken\" title=\"Merken\"><span aria-hidden=\"true\">♡</span></button><button class=\"translator-phrase-share\" type=\"button\" aria-label=\"Satz teilen\" title=\"Satz teilen\"></button></div></div><div class=\"translator-phrase\"><q>Ich merke, das ist gerade zu viel. Ich bin nebenan.</q><div class=\"translator-phrase-actions\"><button class=\"translator-save\" type=\"button\" aria-pressed=\"false\" aria-label=\"Satz merken\" title=\"Merken\"><span aria-hidden=\"true\">♡</span></button><button class=\"translator-phrase-share\" type=\"button\" aria-label=\"Satz teilen\" title=\"Satz teilen\"></button></div></div><div class=\"translator-phrase\"><q>Du entscheidest. Sag mir, wenn ich helfen darf.</q><div class=\"translator-phrase-actions\"><button class=\"translator-save\" type=\"button\" aria-pressed=\"false\" aria-label=\"Satz merken\" title=\"Merken\"><span aria-hidden=\"true\">♡</span></button><button class=\"translator-phrase-share\" type=\"button\" aria-label=\"Satz teilen\" title=\"Satz teilen\"></button></div></div></div><aside class=\"translator-signup translator-signup-fridge\" aria-label=\"Kostenlose Liste per E-Mail\"><form class=\"translator-signup-form\" novalidate=\"\"><h3 class=\"translator-signup-title\">Alle Sätze als Liste für den Kühlschrank</h3><label for=\"translator-email-1\">Alle Situationen mit Sätzen auf einer Liste. Zum Ausdrucken. Kostenlos per E-Mail:</label><input id=\"translator-email-1\" type=\"email\" name=\"EMAIL\" autocomplete=\"email\" placeholder=\"Deine E-Mail-Adresse\" required=\"\" inputmode=\"email\"><button class=\"button\" type=\"submit\">Liste kostenlos holen</button><small>Du bekommst die Liste, ab und zu einen neuen Satz und Hinweise auf Demenz Coach per E-Mail. Abmelden jederzeit mit einem Klick. <a class=\"text-link\" href=\"/datenschutz.html#e-mail-liste\">Datenschutz</a></small></form><p class=\"translator-signup-status\" role=\"status\"></p></aside><img class=\"translator-scene-art\" src=\"/assets/zeichnungen/ruhig-ruhe.webp\" alt=\"\" width=\"480\" height=\"409\" decoding=\"async\"><h3 class=\"translator-step\">Das kannst du tun</h3><p class=\"translator-meaning translator-do\">Geh einen Schritt zurück, behalte die Person aber im Blick, wenn das für ihre Sicherheit nötig ist.</p><div class=\"translator-trick\" aria-live=\"polite\"><img class=\"translator-trick-art\" src=\"/alltagstricks/img/illu-noise.webp\" alt=\"\" width=\"600\" height=\"527\" decoding=\"async\"><div class=\"translator-trick-text\"><p class=\"translator-trick-label\">Dieser Trick hilft</p><p class=\"translator-trick-title\">Ruhige Ecke</p><p>Richte einen Platz ein, an den man sich zurückziehen kann, mit Sessel, Decke und wenig Lärm.</p><div class=\"translator-trick-links\"><button class=\"translator-trick-next\" type=\"button\">Noch ein Trick</button><a class=\"text-link translator-trick-link\" href=\"/alltagstricks/#ruhige-ecke\">Alle Tricks</a></div></div></div><h3 class=\"translator-step\">Was dahintersteckt</h3><p class=\"translator-meaning\">Abwehr zeigt oft Überforderung, Schmerz, Angst oder zu viel Nähe in diesem Moment.</p></div><div class=\"translator-next\"><p class=\"translator-next-title\">Mehr zu dieser Situation</p><div class=\"translator-next-rows\" role=\"group\" aria-label=\"Mehr zu dieser Situation\"><button class=\"translator-copy\" type=\"button\">Verstehen, woher die Wut kommt</button><button class=\"translator-copy\" type=\"button\">Tipps, damit es seltener eskaliert</button><button class=\"translator-copy translator-retry-toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"translator-retry-ruhe\">Hat nicht geholfen? Zweiter Versuch</button><a class=\"translator-copy\" href=\"/de/demenz-uebersetzer/lass-mich-in-ruhe.html\" data-related-link=\"ruhe\">Ausführlich lesen</a><a class=\"translator-copy\" href=\"/de/demenz-uebersetzer/gespraechstrainer.html#frage-ruhe\" data-related-link=\"gespraechstrainer\">Diese Situation üben</a></div></div><div class=\"translator-retry\" id=\"translator-retry-ruhe\" tabindex=\"-1\" hidden=\"\"><h3>Zweiter Versuch</h3><img class=\"translator-scene-art\" src=\"/assets/zeichnungen/schritt-zurueck.webp\" alt=\"\" width=\"480\" height=\"496\" decoding=\"async\"><div class=\"translator-phrase\"><q>Ich habe dir einen Tee mitgebracht. Möchtest du einen Schluck?</q></div><p>Gib wirklich Abstand: nichts mehr sagen, den Raum verlassen, wenn es sicher ist, und nach einer Weile mit einem ganz neuen Einstieg wiederkommen – etwa mit einem Getränk.</p><p class=\"translator-retry-stop\"><strong>Du darfst aufhören. </strong>Wenn es lauter oder heftiger wird: nicht weiterreden, nichts mehr verlangen, Abstand nehmen, wenn es sicher ist, und später neu anfangen. Bei Gefahr für die Person oder andere: Notruf 112.</p></div><div class=\"translator-notes\" role=\"note\"><aside class=\"safety-note safety-quiet\"><strong>Wann ein Gespräch nicht ausreicht</strong><span>Bei Gefahr: Notruf <a class=\"translator-call-link\" href=\"tel:112\">112</a>. Plötzliche starke Veränderungen ärztlich abklären lassen.</span></aside><p class=\"translator-disclaimer\">Allgemeine Hinweise ohne Gewähr, kein Ersatz für ärztlichen Rat. <a class=\"text-link\" href=\"/nutzungsbedingungen.html\">Nutzungsbedingungen</a></p></div><div class=\"translator-feedback\" role=\"group\" aria-label=\"War das hilfreich?\"><span>War das hilfreich?</span><button class=\"translator-copy\" type=\"button\"><span aria-hidden=\"true\">👍</span> Ja</button><button class=\"translator-copy\" type=\"button\"><span aria-hidden=\"true\">👎</span> Nein</button><span role=\"status\" aria-live=\"polite\"></span></div><aside class=\"translator-plan-cta\"><img class=\"translator-plan-art\" src=\"/assets/zeichnungen/app-tablet.webp\" width=\"480\" height=\"409\" alt=\"\" decoding=\"async\"><div><h2>Und wenn dieser Satz wiederkommt?</h2><p>Passende Worte und nächste Schritte für schwierige Alltagssituationen. Wähle, wobei du Unterstützung brauchst.</p><a class=\"button\" href=\"/start/?src=ergebnis&amp;direkt=1&amp;s=ruhe\" data-related-link=\"plan_ergebnis\" data-direct-situation=\"ruhe\">Persönliche Hilfe ansehen</a></div></aside><aside class=\"article-cta translator-app-cta\"><div><h2>Für eure eigene Situation</h2><p>Kommt „Lass mich in Ruhe“ bei euch öfter vor? In der App Demenz Coach beschreibst du eure Lage und bekommst passende Sätze. Kostenlos laden, Abo nur, wenn du willst.</p></div><div class=\"translator-app-visual\"><img src=\"/assets/app-de-help.webp\" width=\"720\" height=\"1566\" loading=\"lazy\" decoding=\"async\" alt=\"Demenz Coach App: Hilfe für eine konkrete Situation\"><a class=\"button\" href=\"https://apps.apple.com/app/apple-store/id6790763941?pt=120702089&amp;ct=seo_de_tr_ruhe&amp;mt=8\" data-store-link=\"translator-result-ruhe\">Kostenlos im App Store</a></div></aside>",
+      "html": "<div class=\"translator-said translator-said-with-art\"><div class=\"translator-said-text\"><p class=\"translator-said-label\">Die Situation</p><h1 tabindex=\"-1\" class=\"translator-said-bubble\">„Lass mich in Ruhe!“</h1></div><img class=\"translator-said-art\" src=\"/assets/zeichnungen/wuetend-ruhig.webp\" alt=\"\" width=\"480\" height=\"319\" decoding=\"async\"></div><div class=\"translator-answer\"><p class=\"translator-goal-chosen\">Dein Ziel: Jetzt Ruhe und Abstand geben</p><details class=\"translator-change-goal\"><summary>Ziel ändern</summary><div class=\"translator-ai-goal-choices\" role=\"group\" aria-label=\"Ziel wechseln\"><button class=\"translator-ai-goal-choice\" type=\"button\" aria-pressed=\"true\">Jetzt Ruhe und Abstand geben</button><button class=\"translator-ai-goal-choice\" type=\"button\" aria-pressed=\"false\">Verstehen, woher die Wut kommt</button><button class=\"translator-ai-goal-choice\" type=\"button\" aria-pressed=\"false\">Tipps, damit es seltener eskaliert</button></div></details><h3 class=\"translator-step\">Das kannst du sagen</h3><div class=\"translator-phrases\"><div class=\"translator-phrase\"><q>Gut. Ich lasse dich kurz in Ruhe und komme gleich wieder.</q><div class=\"translator-phrase-actions\"><button class=\"translator-save\" type=\"button\" aria-pressed=\"false\" aria-label=\"Satz merken\" title=\"Merken\"><span aria-hidden=\"true\">♡</span></button><button class=\"translator-phrase-share\" type=\"button\" aria-label=\"Satz teilen\" title=\"Satz teilen\"></button></div></div><div class=\"translator-phrase\"><q>Ich merke, das ist gerade zu viel. Ich bin nebenan.</q><div class=\"translator-phrase-actions\"><button class=\"translator-save\" type=\"button\" aria-pressed=\"false\" aria-label=\"Satz merken\" title=\"Merken\"><span aria-hidden=\"true\">♡</span></button><button class=\"translator-phrase-share\" type=\"button\" aria-label=\"Satz teilen\" title=\"Satz teilen\"></button></div></div><div class=\"translator-phrase\"><q>Du entscheidest. Sag mir, wenn ich helfen darf.</q><div class=\"translator-phrase-actions\"><button class=\"translator-save\" type=\"button\" aria-pressed=\"false\" aria-label=\"Satz merken\" title=\"Merken\"><span aria-hidden=\"true\">♡</span></button><button class=\"translator-phrase-share\" type=\"button\" aria-label=\"Satz teilen\" title=\"Satz teilen\"></button></div></div></div><aside class=\"translator-signup translator-signup-fridge\" aria-label=\"Kostenlose Liste per E-Mail\"><form class=\"translator-signup-form\" novalidate=\"\"><h3 class=\"translator-signup-title\">Alle Sätze als Liste für den Kühlschrank</h3><label for=\"translator-email-1\">Alle Situationen mit Sätzen auf einer Liste. Zum Ausdrucken. Kostenlos per E-Mail:</label><input id=\"translator-email-1\" type=\"email\" name=\"EMAIL\" autocomplete=\"email\" placeholder=\"Deine E-Mail-Adresse\" required=\"\" inputmode=\"email\"><button class=\"button\" type=\"submit\">Liste kostenlos holen</button><small>Du bekommst die Liste, ab und zu einen neuen Satz und Hinweise auf Demenz Coach per E-Mail. Abmelden jederzeit mit einem Klick. <a class=\"text-link\" href=\"/datenschutz.html#e-mail-liste\">Datenschutz</a></small></form><p class=\"translator-signup-status\" role=\"status\"></p></aside><img class=\"translator-scene-art\" src=\"/assets/zeichnungen/ruhig-ruhe.webp\" alt=\"\" width=\"480\" height=\"409\" decoding=\"async\"><h3 class=\"translator-step\">Das kannst du tun</h3><p class=\"translator-meaning translator-do\">Geh einen Schritt zurück, behalte die Person aber im Blick, wenn das für ihre Sicherheit nötig ist.</p><div class=\"translator-trick\" aria-live=\"polite\"><img class=\"translator-trick-art\" src=\"/alltagstricks/img/illu-noise.webp\" alt=\"\" width=\"600\" height=\"527\" decoding=\"async\"><div class=\"translator-trick-text\"><p class=\"translator-trick-label\">Dieser Trick hilft</p><p class=\"translator-trick-title\">Ruhige Ecke</p><p>Richte einen Platz ein, an den man sich zurückziehen kann, mit Sessel, Decke und wenig Lärm.</p><div class=\"translator-trick-links\"><button class=\"translator-trick-next\" type=\"button\">Noch ein Trick</button><a class=\"text-link translator-trick-link\" href=\"/alltagstricks/#ruhige-ecke\">Alle Tricks</a></div></div></div><h3 class=\"translator-step\">Was dahintersteckt</h3><p class=\"translator-meaning\">Abwehr zeigt oft Überforderung, Angst oder zu viel Nähe in diesem Moment.</p></div><div class=\"translator-next\"><p class=\"translator-next-title\">Mehr zu dieser Situation</p><div class=\"translator-next-rows\" role=\"group\" aria-label=\"Mehr zu dieser Situation\"><button class=\"translator-copy\" type=\"button\">Verstehen, woher die Wut kommt</button><button class=\"translator-copy\" type=\"button\">Tipps, damit es seltener eskaliert</button><button class=\"translator-copy translator-retry-toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"translator-retry-ruhe\">Hat nicht geholfen? Zweiter Versuch</button><a class=\"translator-copy\" href=\"/de/demenz-uebersetzer/lass-mich-in-ruhe.html\" data-related-link=\"ruhe\">Ausführlich lesen</a><a class=\"translator-copy\" href=\"/de/demenz-uebersetzer/gespraechstrainer.html#frage-ruhe\" data-related-link=\"gespraechstrainer\">Diese Situation üben</a></div></div><div class=\"translator-retry\" id=\"translator-retry-ruhe\" tabindex=\"-1\" hidden=\"\"><h3>Zweiter Versuch</h3><img class=\"translator-scene-art\" src=\"/assets/zeichnungen/schritt-zurueck.webp\" alt=\"\" width=\"480\" height=\"496\" decoding=\"async\"><div class=\"translator-phrase\"><q>Ich habe dir einen Tee mitgebracht. Möchtest du einen Schluck?</q></div><p>Gib wirklich Abstand: nichts mehr sagen, den Raum verlassen, wenn es sicher ist, und nach einer Weile mit einem ganz neuen Einstieg wiederkommen – etwa mit einem Getränk.</p><p class=\"translator-retry-stop\"><strong>Du darfst aufhören. </strong>Wenn es lauter oder heftiger wird: nicht weiterreden, nichts mehr verlangen, Abstand nehmen, wenn es sicher ist, und später neu anfangen. Bei Gefahr für die Person oder andere: Notruf 112.</p></div><div class=\"translator-notes\" role=\"note\"><aside class=\"safety-note safety-quiet\"><strong>Wann ein Gespräch nicht ausreicht</strong><span>Bei Gefahr: Notruf <a class=\"translator-call-link\" href=\"tel:112\">112</a>. Plötzliche starke Veränderungen ärztlich abklären lassen.</span></aside><p class=\"translator-disclaimer\">Allgemeine Hinweise ohne Gewähr, kein Ersatz für ärztlichen Rat. <a class=\"text-link\" href=\"/nutzungsbedingungen.html\">Nutzungsbedingungen</a></p></div><div class=\"translator-feedback\" role=\"group\" aria-label=\"War das hilfreich?\"><span>War das hilfreich?</span><button class=\"translator-copy\" type=\"button\"><span aria-hidden=\"true\">👍</span> Ja</button><button class=\"translator-copy\" type=\"button\"><span aria-hidden=\"true\">👎</span> Nein</button><span role=\"status\" aria-live=\"polite\"></span></div><aside class=\"translator-plan-cta\"><img class=\"translator-plan-art\" src=\"/assets/zeichnungen/app-tablet.webp\" width=\"480\" height=\"409\" alt=\"\" decoding=\"async\"><div><h2>Und wenn dieser Satz wiederkommt?</h2><p>Passende Worte und nächste Schritte für schwierige Alltagssituationen. Wähle, wobei du Unterstützung brauchst.</p><a class=\"button\" href=\"/start/?src=ergebnis&amp;direkt=1&amp;s=ruhe\" data-related-link=\"plan_ergebnis\" data-direct-situation=\"ruhe\">Persönliche Hilfe ansehen</a></div></aside><aside class=\"article-cta translator-app-cta\"><div><h2>Für eure eigene Situation</h2><p>Kommt „Lass mich in Ruhe“ bei euch öfter vor? In der App Demenz Coach beschreibst du eure Lage und bekommst passende Sätze. Kostenlos laden, Abo nur, wenn du willst.</p></div><div class=\"translator-app-visual\"><img src=\"/assets/app-de-help.webp\" width=\"720\" height=\"1566\" loading=\"lazy\" decoding=\"async\" alt=\"Demenz Coach App: Hilfe für eine konkrete Situation\"><a class=\"button\" href=\"https://apps.apple.com/app/apple-store/id6790763941?pt=120702089&amp;ct=seo_de_tr_ruhe&amp;mt=8\" data-store-link=\"translator-result-ruhe\">Kostenlos im App Store</a></div></aside>",
       "formExcluded": true
     }
   },
@@ -1772,7 +1763,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -1922,7 +1913,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -2123,7 +2114,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -2344,7 +2335,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -2481,7 +2472,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -2696,7 +2687,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -2887,7 +2878,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -3028,7 +3019,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -3059,7 +3050,7 @@
           "translator.css": "7f60951052f85c1ef57adf2148d96dab32800dfe2128d3c22e596d9523c469d0"
         }
       },
-      "html": "<div class=\"translator-said translator-said-with-art\"><div class=\"translator-said-text\"><p class=\"translator-said-label\">Die Situation</p><h1 tabindex=\"-1\" class=\"translator-said-bubble\">„Ich nehme keine Tabletten.“</h1></div><img class=\"translator-said-art\" src=\"/assets/zeichnungen/s-meds.webp\" alt=\"\" width=\"480\" height=\"270\" decoding=\"async\"></div><div class=\"translator-answer\"><p class=\"translator-goal-chosen\">Dein Ziel: Jetzt ohne Druck reagieren</p><details class=\"translator-change-goal\"><summary>Ziel ändern</summary><div class=\"translator-ai-goal-choices\" role=\"group\" aria-label=\"Ziel wechseln\"><button class=\"translator-ai-goal-choice\" type=\"button\" aria-pressed=\"true\">Jetzt ohne Druck reagieren</button><button class=\"translator-ai-goal-choice\" type=\"button\" aria-pressed=\"false\">Verstehen, warum Tabletten abgelehnt werden</button><button class=\"translator-ai-goal-choice\" type=\"button\" aria-pressed=\"false\">Tipps, damit es weniger Streit gibt</button></div></details><h3 class=\"translator-step\">Das kannst du sagen</h3><div class=\"translator-phrases\"><div class=\"translator-phrase\"><q>Wir können erst mal eine Pause machen.</q><div class=\"translator-phrase-actions\"><button class=\"translator-save\" type=\"button\" aria-pressed=\"false\" aria-label=\"Satz merken\" title=\"Merken\"><span aria-hidden=\"true\">♡</span></button><button class=\"translator-phrase-share\" type=\"button\" aria-label=\"Satz teilen\" title=\"Satz teilen\"></button></div></div><div class=\"translator-phrase\"><q>Ich sehe, du willst das gerade nicht. Das ist in Ordnung.</q><div class=\"translator-phrase-actions\"><button class=\"translator-save\" type=\"button\" aria-pressed=\"false\" aria-label=\"Satz merken\" title=\"Merken\"><span aria-hidden=\"true\">♡</span></button><button class=\"translator-phrase-share\" type=\"button\" aria-label=\"Satz teilen\" title=\"Satz teilen\"></button></div></div><div class=\"translator-phrase\"><q>Magst du mir sagen, was dich daran stört?</q><div class=\"translator-phrase-actions\"><button class=\"translator-save\" type=\"button\" aria-pressed=\"false\" aria-label=\"Satz merken\" title=\"Merken\"><span aria-hidden=\"true\">♡</span></button><button class=\"translator-phrase-share\" type=\"button\" aria-label=\"Satz teilen\" title=\"Satz teilen\"></button></div></div><div class=\"translator-phrase\"><q>Magst du selbst entscheiden, was als Nächstes passiert?</q><div class=\"translator-phrase-actions\"><button class=\"translator-save\" type=\"button\" aria-pressed=\"false\" aria-label=\"Satz merken\" title=\"Merken\"><span aria-hidden=\"true\">♡</span></button><button class=\"translator-phrase-share\" type=\"button\" aria-label=\"Satz teilen\" title=\"Satz teilen\"></button></div></div></div><aside class=\"translator-signup translator-signup-fridge\" aria-label=\"Kostenlose Liste per E-Mail\"><form class=\"translator-signup-form\" novalidate=\"\"><h3 class=\"translator-signup-title\">Alle Sätze als Liste für den Kühlschrank</h3><label for=\"translator-email-1\">Alle Situationen mit Sätzen auf einer Liste. Zum Ausdrucken. Kostenlos per E-Mail:</label><input id=\"translator-email-1\" type=\"email\" name=\"EMAIL\" autocomplete=\"email\" placeholder=\"Deine E-Mail-Adresse\" required=\"\" inputmode=\"email\"><button class=\"button\" type=\"submit\">Liste kostenlos holen</button><small>Du bekommst die Liste, ab und zu einen neuen Satz und Hinweise auf Demenz Coach per E-Mail. Abmelden jederzeit mit einem Klick. <a class=\"text-link\" href=\"/datenschutz.html#e-mail-liste\">Datenschutz</a></small></form><p class=\"translator-signup-status\" role=\"status\"></p></aside><img class=\"translator-scene-art\" src=\"/assets/zeichnungen/ruhig-tabletten.webp\" alt=\"\" width=\"480\" height=\"369\" decoding=\"async\"><h3 class=\"translator-step\">Das kannst du tun</h3><p class=\"translator-meaning translator-do\">Ob und wann ein neues Gespräch passt, klärst du mit der Person.</p><h3 class=\"translator-step\">Was dahintersteckt</h3><p class=\"translator-meaning\">Die Ablehnung kann aus Misstrauen, Schluckproblemen oder dem Gefühl entstehen, bevormundet zu werden.</p></div><div class=\"translator-next\"><p class=\"translator-next-title\">Mehr zu dieser Situation</p><div class=\"translator-next-rows\" role=\"group\" aria-label=\"Mehr zu dieser Situation\"><button class=\"translator-copy\" type=\"button\">Verstehen, warum Tabletten abgelehnt werden</button><button class=\"translator-copy\" type=\"button\">Tipps, damit es weniger Streit gibt</button><button class=\"translator-copy translator-retry-toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"translator-retry-tabletten\">Hat nicht geholfen? Zweiter Versuch</button><a class=\"translator-copy\" href=\"/de/demenz-uebersetzer/ich-nehme-keine-tabletten.html\" data-related-link=\"tabletten\">Ausführlich lesen</a></div></div><div class=\"translator-retry\" id=\"translator-retry-tabletten\" tabindex=\"-1\" hidden=\"\"><h3>Zweiter Versuch</h3><img class=\"translator-scene-art\" src=\"/assets/zeichnungen/schritt-zurueck.webp\" alt=\"\" width=\"480\" height=\"496\" decoding=\"async\"><div class=\"translator-phrase\"><q>Ist gut. Du musst das jetzt nicht. Ich bin da.</q></div><p>Nicht drängen und nichts über den Kopf der Person hinweg entscheiden. Ob und wann ein neues Gespräch passt, klärst du mit der Person.</p><p class=\"translator-retry-stop\"><strong>Du darfst aufhören. </strong>Wenn es lauter oder heftiger wird: nicht weiterreden, nichts mehr verlangen, Abstand nehmen, wenn es sicher ist, und später neu anfangen. Bei Gefahr für die Person oder andere: Notruf 112.</p></div><div class=\"translator-notes\" role=\"note\"><aside class=\"safety-note safety-quiet\"><strong>Wann ein Gespräch nicht ausreicht</strong><span>Fragen zu Medikamenten klärst du mit Arztpraxis oder Apotheke. Bei Gefahr: Notruf <a class=\"translator-call-link\" href=\"tel:112\">112</a>.</span></aside><p class=\"translator-disclaimer\">Allgemeine Hinweise ohne Gewähr, kein Ersatz für ärztlichen Rat. <a class=\"text-link\" href=\"/nutzungsbedingungen.html\">Nutzungsbedingungen</a></p></div><div class=\"translator-feedback\" role=\"group\" aria-label=\"War das hilfreich?\"><span>War das hilfreich?</span><button class=\"translator-copy\" type=\"button\"><span aria-hidden=\"true\">👍</span> Ja</button><button class=\"translator-copy\" type=\"button\"><span aria-hidden=\"true\">👎</span> Nein</button><span role=\"status\" aria-live=\"polite\"></span></div><aside class=\"translator-plan-cta\"><img class=\"translator-plan-art\" src=\"/assets/zeichnungen/app-tablet.webp\" width=\"480\" height=\"409\" alt=\"\" decoding=\"async\"><div><h2>Und wenn dieser Satz wiederkommt?</h2><p>Passende Worte und nächste Schritte für schwierige Alltagssituationen. Wähle, wobei du Unterstützung brauchst.</p><a class=\"button\" href=\"/start/?src=ergebnis&amp;direkt=1&amp;s=tabletten\" data-related-link=\"plan_ergebnis\" data-direct-situation=\"tabletten\">Persönliche Hilfe ansehen</a></div></aside><aside class=\"article-cta translator-app-cta\"><div><h2>Für eure eigene Situation</h2><p>Kommt „Ich nehme keine Tabletten“ bei euch öfter vor? In der App Demenz Coach beschreibst du eure Lage und bekommst passende Sätze. Kostenlos laden, Abo nur, wenn du willst.</p></div><div class=\"translator-app-visual\"><img src=\"/assets/app-de-help.webp\" width=\"720\" height=\"1566\" loading=\"lazy\" decoding=\"async\" alt=\"Demenz Coach App: Hilfe für eine konkrete Situation\"><a class=\"button\" href=\"https://apps.apple.com/app/apple-store/id6790763941?pt=120702089&amp;ct=seo_de_tr_tabletten&amp;mt=8\" data-store-link=\"translator-result-tabletten\">Kostenlos im App Store</a></div></aside>",
+      "html": "<div class=\"translator-said translator-said-with-art\"><div class=\"translator-said-text\"><p class=\"translator-said-label\">Die Situation</p><h1 tabindex=\"-1\" class=\"translator-said-bubble\">„Ich nehme keine Tabletten.“</h1></div><img class=\"translator-said-art\" src=\"/assets/zeichnungen/s-meds.webp\" alt=\"\" width=\"480\" height=\"270\" decoding=\"async\"></div><div class=\"translator-answer\"><p class=\"translator-goal-chosen\">Dein Ziel: Jetzt ohne Druck reagieren</p><details class=\"translator-change-goal\"><summary>Ziel ändern</summary><div class=\"translator-ai-goal-choices\" role=\"group\" aria-label=\"Ziel wechseln\"><button class=\"translator-ai-goal-choice\" type=\"button\" aria-pressed=\"true\">Jetzt ohne Druck reagieren</button><button class=\"translator-ai-goal-choice\" type=\"button\" aria-pressed=\"false\">Verstehen, warum Tabletten abgelehnt werden</button><button class=\"translator-ai-goal-choice\" type=\"button\" aria-pressed=\"false\">Tipps, damit es weniger Streit gibt</button></div></details><h3 class=\"translator-step\">Das kannst du sagen</h3><div class=\"translator-phrases\"><div class=\"translator-phrase\"><q>Wir können erst mal eine Pause machen.</q><div class=\"translator-phrase-actions\"><button class=\"translator-save\" type=\"button\" aria-pressed=\"false\" aria-label=\"Satz merken\" title=\"Merken\"><span aria-hidden=\"true\">♡</span></button><button class=\"translator-phrase-share\" type=\"button\" aria-label=\"Satz teilen\" title=\"Satz teilen\"></button></div></div><div class=\"translator-phrase\"><q>Ich sehe, du willst das gerade nicht. Das ist in Ordnung.</q><div class=\"translator-phrase-actions\"><button class=\"translator-save\" type=\"button\" aria-pressed=\"false\" aria-label=\"Satz merken\" title=\"Merken\"><span aria-hidden=\"true\">♡</span></button><button class=\"translator-phrase-share\" type=\"button\" aria-label=\"Satz teilen\" title=\"Satz teilen\"></button></div></div><div class=\"translator-phrase\"><q>Magst du mir sagen, was dich daran stört?</q><div class=\"translator-phrase-actions\"><button class=\"translator-save\" type=\"button\" aria-pressed=\"false\" aria-label=\"Satz merken\" title=\"Merken\"><span aria-hidden=\"true\">♡</span></button><button class=\"translator-phrase-share\" type=\"button\" aria-label=\"Satz teilen\" title=\"Satz teilen\"></button></div></div><div class=\"translator-phrase\"><q>Magst du selbst entscheiden, was als Nächstes passiert?</q><div class=\"translator-phrase-actions\"><button class=\"translator-save\" type=\"button\" aria-pressed=\"false\" aria-label=\"Satz merken\" title=\"Merken\"><span aria-hidden=\"true\">♡</span></button><button class=\"translator-phrase-share\" type=\"button\" aria-label=\"Satz teilen\" title=\"Satz teilen\"></button></div></div></div><aside class=\"translator-signup translator-signup-fridge\" aria-label=\"Kostenlose Liste per E-Mail\"><form class=\"translator-signup-form\" novalidate=\"\"><h3 class=\"translator-signup-title\">Alle Sätze als Liste für den Kühlschrank</h3><label for=\"translator-email-1\">Alle Situationen mit Sätzen auf einer Liste. Zum Ausdrucken. Kostenlos per E-Mail:</label><input id=\"translator-email-1\" type=\"email\" name=\"EMAIL\" autocomplete=\"email\" placeholder=\"Deine E-Mail-Adresse\" required=\"\" inputmode=\"email\"><button class=\"button\" type=\"submit\">Liste kostenlos holen</button><small>Du bekommst die Liste, ab und zu einen neuen Satz und Hinweise auf Demenz Coach per E-Mail. Abmelden jederzeit mit einem Klick. <a class=\"text-link\" href=\"/datenschutz.html#e-mail-liste\">Datenschutz</a></small></form><p class=\"translator-signup-status\" role=\"status\"></p></aside><img class=\"translator-scene-art\" src=\"/assets/zeichnungen/ruhig-tabletten.webp\" alt=\"\" width=\"480\" height=\"369\" decoding=\"async\"><h3 class=\"translator-step\">Das kannst du tun</h3><p class=\"translator-meaning translator-do\">Ob und wann ein neues Gespräch passt, klärst du mit der Person.</p><h3 class=\"translator-step\">Was dahintersteckt</h3><p class=\"translator-meaning\">Die Ablehnung kann aus Misstrauen, einem ungewohnten Ablauf oder dem Gefühl entstehen, bevormundet zu werden.</p></div><div class=\"translator-next\"><p class=\"translator-next-title\">Mehr zu dieser Situation</p><div class=\"translator-next-rows\" role=\"group\" aria-label=\"Mehr zu dieser Situation\"><button class=\"translator-copy\" type=\"button\">Verstehen, warum Tabletten abgelehnt werden</button><button class=\"translator-copy\" type=\"button\">Tipps, damit es weniger Streit gibt</button><button class=\"translator-copy translator-retry-toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"translator-retry-tabletten\">Hat nicht geholfen? Zweiter Versuch</button><a class=\"translator-copy\" href=\"/de/demenz-uebersetzer/ich-nehme-keine-tabletten.html\" data-related-link=\"tabletten\">Ausführlich lesen</a></div></div><div class=\"translator-retry\" id=\"translator-retry-tabletten\" tabindex=\"-1\" hidden=\"\"><h3>Zweiter Versuch</h3><img class=\"translator-scene-art\" src=\"/assets/zeichnungen/schritt-zurueck.webp\" alt=\"\" width=\"480\" height=\"496\" decoding=\"async\"><div class=\"translator-phrase\"><q>Ist gut. Du musst das jetzt nicht. Ich bin da.</q></div><p>Nicht drängen und nichts über den Kopf der Person hinweg entscheiden. Ob und wann ein neues Gespräch passt, klärst du mit der Person.</p><p class=\"translator-retry-stop\"><strong>Du darfst aufhören. </strong>Wenn es lauter oder heftiger wird: nicht weiterreden, nichts mehr verlangen, Abstand nehmen, wenn es sicher ist, und später neu anfangen. Bei Gefahr für die Person oder andere: Notruf 112.</p></div><div class=\"translator-notes\" role=\"note\"><aside class=\"safety-note safety-quiet\"><strong>Wann ein Gespräch nicht ausreicht</strong><span>Fragen zu Medikamenten klärst du mit Arztpraxis oder Apotheke. Bei Gefahr: Notruf <a class=\"translator-call-link\" href=\"tel:112\">112</a>.</span></aside><p class=\"translator-disclaimer\">Allgemeine Hinweise ohne Gewähr, kein Ersatz für ärztlichen Rat. <a class=\"text-link\" href=\"/nutzungsbedingungen.html\">Nutzungsbedingungen</a></p></div><div class=\"translator-feedback\" role=\"group\" aria-label=\"War das hilfreich?\"><span>War das hilfreich?</span><button class=\"translator-copy\" type=\"button\"><span aria-hidden=\"true\">👍</span> Ja</button><button class=\"translator-copy\" type=\"button\"><span aria-hidden=\"true\">👎</span> Nein</button><span role=\"status\" aria-live=\"polite\"></span></div><aside class=\"translator-plan-cta\"><img class=\"translator-plan-art\" src=\"/assets/zeichnungen/app-tablet.webp\" width=\"480\" height=\"409\" alt=\"\" decoding=\"async\"><div><h2>Und wenn dieser Satz wiederkommt?</h2><p>Passende Worte und nächste Schritte für schwierige Alltagssituationen. Wähle, wobei du Unterstützung brauchst.</p><a class=\"button\" href=\"/start/?src=ergebnis&amp;direkt=1&amp;s=tabletten\" data-related-link=\"plan_ergebnis\" data-direct-situation=\"tabletten\">Persönliche Hilfe ansehen</a></div></aside><aside class=\"article-cta translator-app-cta\"><div><h2>Für eure eigene Situation</h2><p>Kommt „Ich nehme keine Tabletten“ bei euch öfter vor? In der App Demenz Coach beschreibst du eure Lage und bekommst passende Sätze. Kostenlos laden, Abo nur, wenn du willst.</p></div><div class=\"translator-app-visual\"><img src=\"/assets/app-de-help.webp\" width=\"720\" height=\"1566\" loading=\"lazy\" decoding=\"async\" alt=\"Demenz Coach App: Hilfe für eine konkrete Situation\"><a class=\"button\" href=\"https://apps.apple.com/app/apple-store/id6790763941?pt=120702089&amp;ct=seo_de_tr_tabletten&amp;mt=8\" data-store-link=\"translator-result-tabletten\">Kostenlos im App Store</a></div></aside>",
       "formExcluded": true
     }
   },
@@ -3241,7 +3232,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -3450,7 +3441,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -3691,7 +3682,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -3869,7 +3860,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -4074,7 +4065,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -4290,7 +4281,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -4441,20 +4432,11 @@
       {
         "id": "kraeftig-wuerzen",
         "title": "Kräftiger würzen",
-        "text": "Würze ruhig etwas kräftiger, zum Beispiel mit Kräutern. Im Alter schmeckt man oft weniger.",
+        "text": "Würze ruhig etwas kräftiger, zum Beispiel mit Kräutern. Das Essen duftet dann mehr.",
         "image": "/alltagstricks/img/illu-trick-wuerzen.webp",
         "imageWidth": 600,
         "imageHeight": 449,
         "href": "/alltagstricks/#kraeftig-wuerzen"
-      },
-      {
-        "id": "zaehne-pruefen",
-        "title": "Zähne und Prothese nachsehen",
-        "text": "Fällt das Kauen schwer, schau nach Zähnen und Prothese. Drückt etwas, lass es in der Zahnarztpraxis nachsehen.",
-        "image": "/alltagstricks/img/illu-trick-zaehne.webp",
-        "imageWidth": 600,
-        "imageHeight": 467,
-        "href": "/alltagstricks/#zaehne-pruefen"
       },
       {
         "id": "unterlage-einfarbig",
@@ -4494,14 +4476,14 @@
         "Gesundheitsportal Österreich: Demenz – Kommunikation mit Betroffenen"
       ],
       "legacySourceSHA256": "936cf60bc9637b5c99106e93b08b8822b7ba05c4ec28fbaa4a93a9ecc043a100",
-      "clinicalSHA256": "cb6d803fac657ca806708da5ea680c4a4ae6d175f4cc3a0bd04ce9a68d24b52e"
+      "clinicalSHA256": "68eef44f6e612aaeb641d6a0610730b0443fe34cd773beefba287cf9f188296b"
     },
     "view": {
       "key": "vergiftet",
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -4695,7 +4677,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -4899,7 +4881,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -5047,7 +5029,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -5214,7 +5196,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -5362,7 +5344,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -5588,7 +5570,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -5775,7 +5757,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -5964,7 +5946,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -6204,7 +6186,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -6394,20 +6376,11 @@
       {
         "id": "kraeftig-wuerzen",
         "title": "Kräftiger würzen",
-        "text": "Würze ruhig etwas kräftiger, zum Beispiel mit Kräutern. Im Alter schmeckt man oft weniger.",
+        "text": "Würze ruhig etwas kräftiger, zum Beispiel mit Kräutern. Das Essen duftet dann mehr.",
         "image": "/alltagstricks/img/illu-trick-wuerzen.webp",
         "imageWidth": 600,
         "imageHeight": 449,
         "href": "/alltagstricks/#kraeftig-wuerzen"
-      },
-      {
-        "id": "zaehne-pruefen",
-        "title": "Zähne und Prothese nachsehen",
-        "text": "Fällt das Kauen schwer, schau nach Zähnen und Prothese. Drückt etwas, lass es in der Zahnarztpraxis nachsehen.",
-        "image": "/alltagstricks/img/illu-trick-zaehne.webp",
-        "imageWidth": 600,
-        "imageHeight": 467,
-        "href": "/alltagstricks/#zaehne-pruefen"
       },
       {
         "id": "unterlage-einfarbig",
@@ -6456,14 +6429,14 @@
         "Gesundheitsportal Österreich: Demenz – Kommunikation mit Betroffenen"
       ],
       "legacySourceSHA256": "8b830cd09b7541e343cd27daf4019c6cc9624c2b17bbc9853142be34dcdfaa5f",
-      "clinicalSHA256": "243ae36b554f57a9bf7c94d58b9286bd908f146efddcaf01e35dde7a37290079"
+      "clinicalSHA256": "86fb9574b79dde12ae1d163118f9d948356e1c9b0faebb0a0d65a5efc0303e71"
     },
     "view": {
       "key": "schongegessen",
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -6670,7 +6643,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -6880,7 +6853,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -7101,7 +7074,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -7305,7 +7278,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -7516,7 +7489,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -7697,7 +7670,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -7897,7 +7870,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -8085,7 +8058,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -8315,7 +8288,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -8493,7 +8466,7 @@
       "language": "de",
       "goal": "",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -8610,8 +8583,6 @@
     "urgentLead": null,
     "sources": [
       "https://www.alzheimers.org.uk/get-support/living-with-dementia/what-equipment-improve-adapt-home-person-dementia",
-      "https://www.nhs.uk/conditions/urinary-tract-infections-utis/",
-      "https://www.nhs.uk/symptoms/confusion/",
       "https://gesund.bund.de/notfallnummern"
     ],
     "page": {
@@ -8637,7 +8608,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -8740,7 +8711,7 @@
       "language": "de",
       "goal": "",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -8895,7 +8866,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -9051,7 +9022,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -9207,7 +9178,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -9373,7 +9344,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -9529,7 +9500,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -9683,7 +9654,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -9839,7 +9810,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -9995,7 +9966,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -10151,7 +10122,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -10305,7 +10276,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -10460,7 +10431,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -10615,7 +10586,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -10788,7 +10759,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -10943,7 +10914,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -11108,7 +11079,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -11272,7 +11243,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -11435,7 +11406,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -11590,7 +11561,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -11753,7 +11724,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -11909,7 +11880,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -12073,7 +12044,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -12230,7 +12201,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -12394,7 +12365,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -12547,7 +12518,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -12710,7 +12681,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -12874,7 +12845,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -13027,7 +12998,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -13190,7 +13161,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -13344,7 +13315,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",
@@ -13509,7 +13480,7 @@
       "language": "de",
       "goal": "jetzt",
       "bindings": {
-        "dataHash": "37070bb9d84af8a3ed2902204f918f7a110a2ba6e85871be297191dbd652addc",
+        "dataHash": "a58a3d6c040fea3940686f22da76c2bd043992b743f40f9db105d9026329b2fd",
         "sources": {
           "abo/abo-config.js": "d171c66c34d4c07adfdc1ac6ba833423a640aed185e6bcd0907b5d924b9769c7",
           "abo/email-account.js": "a384fc48d9f08a7c9a6f05bf15d8957a9b9281f360a2ed11b2bb1668a4ac11b7",

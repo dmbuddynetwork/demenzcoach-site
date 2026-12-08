@@ -24,6 +24,7 @@
     "zaehne-nebeneinander": "zaehne",
     "elektrische-zahnbuerste": "zaehne",
     "zahnpasta-vorbereiten": "zaehne",
+    "zaehne-pruefen": "zaehne",
     "nachtlicht-weg": "schlaf",
     "handcreme": "beschaeftigung",
     "leichtes-abendessen": "essen",
@@ -37,7 +38,7 @@
   "notes": {
     "bad": "Achte auf Einverständnis, Privatsphäre und eine sichere Umgebung. Prüfe die Wassertemperatur vor dem Kontakt und hole Unterstützung, wenn die Person unsicher steht.",
     "toilette": "Achte auf Würde und Privatsphäre. Hole Unterstützung, wenn die Person unsicher steht oder stürzen könnte.",
-    "zaehne": "Putze nur mit Einverständnis der Person und achte auf ihre Privatsphäre. Bei Schmerzen oder Fragen zu den Zähnen frage die Zahnarztpraxis."
+    "zaehne": "Putze nur mit Einverständnis der Person und achte auf ihre Privatsphäre. Klappt es heute nicht, versucht es später noch einmal."
   },
   "sources": {
     "toilette": ["bathing", "home"],
