@@ -50,7 +50,7 @@ const idOf = trick => reviewedFor(trick)?.id || trick.id;
 
 // Situation der App -> Kachel (Schlüssel wie im Übersetzer) mit der passenden Seite.
 const situationKeys = {
-  eat: ['schongegessen', 'hunger'], drink: ['schongegessen'], wash: ['waschen'], bath: ['waschen', 'toilette'], teeth: ['waschen'],
+  eat: ['schongegessen', 'hunger'], drink: ['schongegessen'], wash: ['waschen', 'haare'], bath: ['waschen', 'toilette'], teeth: ['zaehne', 'waschen'],
   bathroom: ['toilette', 'toilettefinden'], accident: ['toilettefinden'], dress: ['umziehen', 'ausziehen'], shoes: ['umziehen'], coat: ['uhrzeit'],
   getup: ['liegen'], morning: ['liegen'], night: ['aufstehen', 'bett'], evening: ['abend', 'bett'], sunset: ['abend', 'jemand'], fear: ['jemand'],
   walk: ['uhrzeit'], leave: ['abend', 'nachhause'], home: ['wobin', 'nachhause'], work: ['arbeit'], car: ['auto'], keys: ['auto'],
@@ -59,7 +59,7 @@ const situationKeys = {
   accuse: ['geld', 'luegen'], money: ['geld'], rummage: ['geld'], jealous: ['untreue'], help: ['hilfe'], doctor: ['krank'], cold: ['kalt'],
 };
 const categoryKeys = {
-  essen: ['schongegessen', 'hunger'], trinken: ['schongegessen', 'hunger'], bad: ['waschen'], toilette: ['toilette', 'toilettefinden'], zaehne: ['waschen'], orientierung: ['wobin', 'wer'],
+  essen: ['schongegessen', 'hunger'], trinken: ['schongegessen', 'hunger'], bad: ['waschen', 'haare'], toilette: ['toilette', 'toilettefinden'], zaehne: ['zaehne', 'waschen'], orientierung: ['wobin', 'wer'],
   schlaf: ['bett', 'aufstehen'], sicherheit: ['wobin', 'eingesperrt'], kleidung: ['umziehen', 'ausziehen'], beschaeftigung: ['langweilig', 'dumm'],
   gespraech: ['wer', 'ruhe'],
 };
@@ -130,7 +130,9 @@ const footer = `  <footer class="e-footer">
       <nav aria-label="Weitere Seiten">
         <a href="/alltagstricks/">Alltagstricks</a>
         <a href="/de/demenz-uebersetzer/">Alle Sätze</a>
+        <a href="/de/demenz-situationen/">Alle Situationen</a>
         <a href="/de/ratgeber/">Ratgeber</a>
+        <a href="/de/weihnachten-mit-demenz/">Weihnachten mit Demenz</a>
         <a href="/impressum.html">Impressum</a>
         <a href="/abo/kuendigen.html">Verträge hier kündigen</a>
         <a href="/datenschutz.html">Datenschutz</a>

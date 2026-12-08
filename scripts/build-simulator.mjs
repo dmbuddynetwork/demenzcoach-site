@@ -66,7 +66,7 @@ const copy = {
     planHref: "/start/?src=ueben",
     termsHref: "/nutzungsbedingungen.html",
     privacyHref: "/datenschutz.html",
-    footerNav: [["/de/demenz-uebersetzer/", "Alle Sätze"], ["/de/ratgeber/", "Ratgeber"], ["/impressum.html", "Impressum"], ["/abo/kuendigen.html", "Verträge hier kündigen"], ["/datenschutz.html", "Datenschutz"], ["/nutzungsbedingungen.html", "Nutzungsbedingungen"]],
+    footerNav: [["/de/demenz-uebersetzer/", "Alle Sätze"], ["/de/demenz-situationen/", "Alle Situationen"], ["/de/ratgeber/", "Ratgeber"], ["/impressum.html", "Impressum"], ["/abo/kuendigen.html", "Verträge hier kündigen"], ["/datenschutz.html", "Datenschutz"], ["/nutzungsbedingungen.html", "Nutzungsbedingungen"]],
     footerNote: "Allgemeine Hinweise ohne Gewähr, kein Ersatz für ärztlichen Rat. Kein Medizinprodukt. Bei Gefahr: Notruf 112.",
     otherLabel: "English",
     app: "https://apps.apple.com/app/apple-store/id6790763941?pt=120702089&mt=8&ct=",

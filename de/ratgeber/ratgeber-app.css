@@ -1,0 +1,55 @@
+/* Ratgeber im Design der Web-App (einfach.css). Alle Regeln mit body.einfach, weil einfach.css Links und Listen global stylt. */
+body.einfach .rg-main{padding-top:20px;padding-bottom:44px}
+body.einfach .rg-main h1{font-size:var(--e-title);line-height:1.2;margin:8px 0 12px;color:var(--e-text)}
+body.einfach .rg-main h2{font-size:1.375rem;line-height:1.3;margin:0 0 12px;color:var(--e-text)}
+body.einfach .rg-main h3{font-size:var(--e-size);line-height:1.35;margin:0 0 4px;color:var(--e-text)}
+body.einfach .rg-main p{font-size:var(--e-size);line-height:1.55;margin:0 0 12px;color:var(--e-text)}
+body.einfach .rg-main ul,body.einfach .rg-main ol{margin:0;padding:0}
+body.einfach .rg-main li{margin:0}
+body.einfach .rg-crumbs{font-size:var(--e-small);color:var(--e-muted);margin:0 0 8px}
+body.einfach .rg-crumbs a{color:var(--e-muted)}
+body.einfach .rg-lead{color:var(--e-muted)}
+body.einfach .rg-main p.rg-meta,body.einfach .rg-main p.rg-small{font-size:var(--e-small);color:var(--e-muted)}
+body.einfach .rg-meta a,body.einfach .rg-small a{color:var(--e-muted)}
+body.einfach .rg-quick{background:var(--e-lav);color:var(--e-lav-text);border-radius:var(--e-radius);padding:18px 18px 8px;margin:20px 0}
+body.einfach .rg-quick h2{color:var(--e-lav-text);font-size:1.125rem}
+body.einfach .rg-quick p{color:var(--e-lav-text)}
+body.einfach .rg-jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+body.einfach .rg-jump a{display:inline-block;padding:8px 14px;border-radius:999px;border:1px solid var(--e-line);background:var(--e-card);color:var(--e-purple);text-decoration:none;font-size:var(--e-small);font-weight:600}
+body.einfach .rg-sec{margin:32px 0 0;scroll-margin-top:80px}
+body.einfach .rg-reason{background:var(--e-card);border:1px solid var(--e-line);border-radius:var(--e-radius);padding:14px 16px 4px;margin:0 0 10px}
+body.einfach .rg-phrases{list-style:none;display:grid;gap:10px;margin:0 0 12px}
+body.einfach .rg-phrases li{background:var(--e-card);border:1px solid var(--e-line);border-left:4px solid var(--e-purple);border-radius:var(--e-radius);padding:12px 16px;font-size:var(--e-size);line-height:1.45}
+body.einfach .rg-sie{margin:4px 0 0}
+body.einfach .rg-sie summary,body.einfach .rg-faq summary{cursor:pointer;font-weight:650;font-size:var(--e-size);color:var(--e-purple);padding:10px 0}
+body.einfach .rg-sie[open] summary{margin-bottom:8px}
+body.einfach .rg-dialog{display:grid;gap:8px}
+body.einfach .rg-main p.rg-line{max-width:88%;padding:10px 14px;border-radius:18px;margin:0;line-height:1.45}
+body.einfach .rg-line span{display:block;font-size:var(--e-small);font-weight:650;color:var(--e-muted);margin-bottom:2px}
+body.einfach .rg-person{background:var(--e-card);border:1px solid var(--e-line);justify-self:start}
+body.einfach .rg-du{background:var(--e-lav);color:var(--e-lav-text);justify-self:end}
+body.einfach .rg-main p.rg-note{font-size:var(--e-small);color:var(--e-muted);font-style:italic;text-align:center;margin:0}
+body.einfach .rg-cta,body.einfach .rg-plan{background:var(--e-card);border:1px solid var(--e-line);border-radius:var(--e-radius);padding:18px;margin:32px 0 0}
+body.einfach .rg-button{display:inline-block;padding:13px 20px;border-radius:999px;background:var(--e-purple);color:#fff;text-decoration:none;font-weight:650;font-size:var(--e-size)}
+body.einfach .rg-button-light{background:#fff;color:var(--e-purple)}
+body.einfach .rg-steps{list-style:none;counter-reset:s;display:grid;gap:10px}
+body.einfach .rg-steps li{counter-increment:s;position:relative;padding:12px 16px 12px 52px;background:var(--e-card);border:1px solid var(--e-line);border-radius:var(--e-radius);font-size:var(--e-size);line-height:1.5}
+body.einfach .rg-steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--e-purple);color:#fff;font-weight:700;font-size:.95rem;display:flex;align-items:center;justify-content:center}
+body.einfach .rg-list{list-style:none;display:grid;gap:8px}
+body.einfach .rg-list li{padding-left:22px;position:relative;font-size:var(--e-size);line-height:1.5}
+body.einfach .rg-list li::before{content:"•";position:absolute;left:4px;color:var(--e-purple);font-weight:700}
+body.einfach .rg-avoid{border-bottom:1px solid var(--e-line);padding:0 0 4px;margin:0 0 12px}
+body.einfach .rg-main p.rg-statt{color:var(--e-red);margin-bottom:4px}
+body.einfach .rg-statt span{font-weight:650}
+body.einfach .rg-safety{background:#fff6f4;border:1px solid #f0d5cf;border-radius:var(--e-radius);padding:16px 16px 6px}
+body.einfach .rg-faq{border-bottom:1px solid var(--e-line)}
+body.einfach .rg-faq p{padding:0 0 4px}
+body.einfach .rg-links{list-style:none;display:grid;gap:8px}
+body.einfach .rg-links a{display:block;padding:12px 16px;background:var(--e-card);border:1px solid var(--e-line);border-radius:var(--e-radius);color:var(--e-purple);text-decoration:none;font-weight:600;font-size:var(--e-size)}
+body.einfach .rg-app{background:var(--e-purple);color:#fff;border-radius:var(--e-radius);padding:18px;margin:32px 0 0}
+body.einfach .rg-app h2,body.einfach .rg-app p{color:#fff}
+body.einfach .article-sources a{color:var(--e-purple);word-break:break-word}
+body.einfach .rg-cards{list-style:none;display:grid;gap:10px;margin:20px 0 0}
+body.einfach .rg-cards a{display:block;padding:14px 16px;background:var(--e-card);border:1px solid var(--e-line);border-radius:var(--e-radius);color:var(--e-text);text-decoration:none;line-height:1.4}
+body.einfach .rg-cards strong{display:block;font-size:var(--e-size);font-weight:650}
+body.einfach .rg-cards span{display:block;font-size:var(--e-small);color:var(--e-muted);margin-top:2px}

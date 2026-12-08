@@ -11,11 +11,17 @@ body { margin: 0; background: #faf8f5; color: var(--ink); font: 18px/1.5 -apple-
 .wk h1 { font-size: 29px; line-height: 1.18; margin: 0 0 8px; text-wrap: balance; }
 .wk-sub { font-size: 18px; color: var(--ink-2); margin: 0 0 34px; }
 .wk-sub[hidden] { display: none; }
-/* 7 Tage gratis gut sichtbar (Daniel 7. Dez), grün wie „bezahlt nichts“. Darunter viel Platz bis zu den Plänen. */
-.wk-free { display: flex; align-items: center; gap: 12px; margin: 14px 0 36px; padding: 14px 16px; border-radius: 16px; background: #e6f4ea; color: #145c33; font-size: 19px; line-height: 1.3; }
-.wk-free[hidden] { display: none; }
-.wk-free b { font-weight: 800; }
-.wk-free-icon { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--green); color: #fff; font-weight: 800; font-size: 18px; }
+/* 7 Tage gratis als Zeitleiste wie Headspace/Blinkist: Heute → Nach 7 Tagen. */
+.wk-steps { list-style: none; margin: 18px 0 34px; padding: 0; display: grid; gap: 14px; position: relative; }
+.wk-steps[hidden] { display: none; }
+.wk-steps::before { content: ""; position: absolute; left: 19px; top: 30px; bottom: 30px; width: 3px; background: #d9d5ef; border-radius: 2px; }
+.wk-steps li { display: flex; align-items: flex-start; gap: 14px; position: relative; }
+.wk-steps b { display: block; font-size: 19px; }
+.wk-steps li span:last-child span { display: block; color: var(--ink-2); font-size: 17px; line-height: 1.35; }
+.wk-step-icon { flex: none; display: grid; place-items: center; width: 41px; height: 41px; border-radius: 50%; background: var(--lila); color: #fff; }
+.wk-gratis { display: block; color: #145c33 !important; font-weight: 700; font-size: 15px !important; }
+.wk-gratis[hidden] { display: none; }
+.wk-head { display: block; color: var(--ink); font-size: 17px; margin-bottom: 2px; }
 .wk-plans { display: grid; gap: 14px; margin: 0; padding: 0; border: 0; }
 .wk-plan { position: relative; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 76px; padding: 14px 16px; text-align: left;
   font: inherit; color: inherit; background: #fff; border: 2px solid var(--line); border-radius: 16px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -23,13 +29,13 @@ body { margin: 0; background: #faf8f5; color: var(--ink); font: 18px/1.5 -apple-
 .wk-plan:focus-visible { outline: 3px solid #b9b2ee; outline-offset: 2px; }
 .wk-radio { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 2px solid #9a95a8; }
 .wk-plan[aria-checked="true"] .wk-radio { border: 8px solid var(--lila); }
-.wk-plan b { display: block; font-size: 19px; }
+.wk-plan b { display: block; font-size: 21px; }
 .wk-plan small { display: block; color: var(--mute); font-size: 16px; }
 .wk-price { margin-left: auto; text-align: right; white-space: nowrap; }
-.wk-price b { font-size: 20px; }
-.wk-badge { position: absolute; top: -12px; left: 54px; background: var(--lila); color: #fff; font-size: 14px; font-weight: 700; line-height: 1; border-radius: 99px; padding: 5px 10px; }
+.wk-price b { font-size: 25px; line-height: 1.15; }
+.wk-price small { font-size: 16px; }
+.wk-badge { position: absolute; top: -13px; right: 14px; background: var(--lila); color: #fff; font-size: 14px; font-weight: 700; line-height: 1; border-radius: 99px; padding: 5px 10px; }
 .wk-terms { font-size: 15px; line-height: 1.45; color: var(--mute); text-align: center; margin: 14px 0 0; text-wrap: balance; }
-.wk-terms b { color: #145c33; }
 .wk-cta-wrap { position: relative; margin-top: 44px; }
 .wk-cta { display: block; width: 100%; height: 70px; border: 0; border-radius: 999px; background: var(--lila); color: #fff; font: inherit; font-size: 21px; font-weight: 700; white-space: nowrap; padding: 0 12px;
   box-shadow: 0 8px 22px rgba(71, 64, 140, .32); cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -59,8 +65,12 @@ body { margin: 0; background: #faf8f5; color: var(--ink); font: 18px/1.5 -apple-
   .wk-who span { font-size: 14px; }
   .wk h1 { font-size: 23px; margin-bottom: 4px; }
   .wk-sub { font-size: 16px; margin-bottom: 24px; }
-  .wk-free { margin: 10px 0 32px; padding: 10px 12px; font-size: 17px; gap: 10px; }
-  .wk-free-icon { width: 26px; height: 26px; font-size: 15px; }
+  .wk-steps { margin: 12px 0 28px; gap: 10px; }
+  .wk-steps b { font-size: 17px; }
+  .wk-steps li span:last-child span { font-size: 15px; }
+  .wk-step-icon { width: 34px; height: 34px; }
+  .wk-step-icon svg { width: 17px; height: 17px; }
+  .wk-steps::before { left: 16px; }
   .wk-plans { gap: 12px; }
   .wk-plan { min-height: 62px; padding: 10px 12px; }
   .wk-terms { font-size: 14px; margin: 8px 0 0; }
@@ -71,8 +81,118 @@ body { margin: 0; background: #faf8f5; color: var(--ink); font: 18px/1.5 -apple-
 @media (max-height: 600px) {
   .wk-sub { display: none; }
   .wk h1 { font-size: 22px; margin-bottom: 0; }
-  .wk-free { margin: 8px 0 22px; }
+  .wk-steps { margin: 8px 0 22px; gap: 4px; }
+  .wk-plan .wk-line { white-space: nowrap; font-size: 13px; }
+  .wk-price small { font-size: 13px; }
+  .wk-plan { gap: 8px; }
+  .wk-who { margin-bottom: 6px; }
+  .wk-steps li span:last-child span { font-size: 14px; }
   .wk-plans { gap: 10px; }
   .wk-cta-wrap { margin-top: 24px; }
   .wk-plan small { font-size: 15px; }
 }
+/* Gruppe c: Vergleich Gratis gegen Debby Plus wie Life360 (Kopf mit Marke und ×, Tabelle, „Vielleicht später“). */
+.wk-who[hidden] { display: none; }
+.wk-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.wk-brand { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 800; color: var(--lila); }
+.wk-brand img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.wk-close { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: #fff; color: var(--ink); font-size: 32px; line-height: 1;
+  text-decoration: none; box-shadow: 0 2px 10px rgba(0, 0, 0, .08); }
+.wk-table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 18px 0 0; font-size: 17px; }
+.wk-table th, .wk-table td { padding: 14px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.wk-table thead th { color: var(--mute); font-size: 16px; font-weight: 700; border-bottom: 0; padding-top: 16px; }
+.wk-table thead th:first-child, .wk-table tbody th { text-align: left; padding-left: 0; }
+.wk-table tbody th { font-weight: 400; line-height: 1.3; }
+.wk-table .wk-free { text-align: center; color: var(--ink-2); font-weight: 700; width: 24%; }
+.wk-table .wk-plus { text-align: center; color: var(--lila); font-weight: 700; width: 31%; background: var(--lila-bg); border-left: 2px solid var(--lila); border-right: 2px solid var(--lila); }
+.wk-table thead .wk-plus { color: var(--lila); font-size: 16px; white-space: nowrap; border-top: 2px solid var(--lila); border-radius: 16px 16px 0 0; }
+.wk-table tbody tr:last-child .wk-plus { border-bottom: 2px solid var(--lila); border-radius: 0 0 16px 16px; }
+.wk-table tbody tr:last-child th, .wk-table tbody tr:last-child .wk-free { border-bottom: 0; }
+.wk-lock, .wk-yes { display: inline-grid; place-items: center; }
+.wk-lock { color: var(--ink-2); }
+.wk-yes { color: var(--lila); }
+.wk-later { display: block; width: fit-content; margin: 16px auto 0; padding: 8px; color: var(--lila); font-weight: 700; font-size: 19px; text-decoration: none; }
+.wk-switch { display: block; margin: 6px auto 0; padding: 8px; background: none; border: 0; color: var(--lila); font: inherit; font-size: 16px; text-decoration: underline; cursor: pointer; }
+.wk-cfoot { position: sticky; bottom: 0; z-index: 3; margin: 0 -20px; padding: 26px 20px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(to bottom, rgba(250, 248, 245, 0), #faf8f5 34%); }
+.wk-cfoot .wk-cta-wrap { margin-top: 0; }
+@media (max-width: 370px) { .wk-table { font-size: 15px; } .wk-table th, .wk-table td { padding: 10px 4px; } .wk-table thead .wk-plus { white-space: normal; font-size: 15px; } }
+@media (max-height: 700px) {
+  .wk-top { margin-bottom: 8px; }
+  .wk-table { font-size: 15px; margin-top: 8px; }
+  .wk-table th, .wk-table td { padding: 9px 4px; }
+  .wk-later { margin-top: 8px; font-size: 17px; }
+}
+@media (max-height: 600px) {
+  .wk-brand { font-size: 19px; } .wk-brand img { width: 32px; height: 32px; }
+  .wk-close { width: 40px; height: 40px; font-size: 26px; }
+  .wk-top { margin-bottom: 4px; }
+  .wk-table { font-size: 14px; margin-top: 4px; }
+  .wk-table th, .wk-table td { padding: 7px 4px; }
+  .wk-table thead th { font-size: 14px; padding-top: 8px; }
+}
+/* Gruppe d: wie Facebook Plus (Adapty-Bibliothek). Lila Kopf mit Bild, weißes Blatt, Häkchen-Liste, fester Knopf unten. */
+.wk.wk-fbmode { padding: 0 0 0; max-width: 560px; }
+.wk-hero { position: relative; height: 40vh; min-height: 190px; max-height: 380px; background: var(--lila); display: grid; place-items: center; }
+.wk-hero img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid #fff; box-shadow: 0 6px 20px rgba(0, 0, 0, .18); }
+.wk-hero-close { position: absolute; top: 14px; left: 14px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(255, 255, 255, .22); color: #fff; font-size: 28px; line-height: 1; text-decoration: none; }
+.wk-allplans { position: absolute; top: 16px; right: 14px; height: 40px; padding: 0 16px; border: 0; border-radius: 99px; background: #fff; color: var(--ink);
+  font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.wk-sheet { position: relative; margin: -26px 8px 0; background: #fff; border-radius: 26px 26px 0 0; padding: 12px 16px 0; text-align: center; min-height: 60vh; }
+.wk-handle { display: block; width: 44px; height: 5px; border-radius: 3px; background: #d6d3de; margin: 0 auto 18px; }
+.wk-fbmode h1 { font-size: 27px; line-height: 1.2; font-weight: 500; margin: 0 0 6px; }
+.wk-fbmode h1 span { color: var(--lila); font-weight: 700; }
+.wk-fbsub { margin: 0; font-size: 16px; color: var(--ink); }
+.wk-fbprice { margin: 4px 0 8px; font-size: 15px; color: var(--mute); }
+.wk-pill { display: inline-block; background: var(--lila-bg); color: var(--lila); font-size: 14px; font-weight: 700; border-radius: 8px; padding: 4px 10px; }
+.wk-fbmode .wk-plans { margin: 18px 0 0; text-align: left; }
+.wk-fbmode .wk-plans[hidden] { display: none; }
+.wk-checks { list-style: none; margin: 18px 0 0; padding: 0; border: 1px solid var(--line); border-radius: 16px; text-align: left; }
+.wk-checks li { display: flex; align-items: center; gap: 14px; padding: 14px 16px; font-size: 18px; border-top: 1px solid var(--line); }
+.wk-checks li:first-child { border-top: 0; }
+.wk-checks .wk-yes { color: var(--ink); flex: none; }
+.wk-fbmode .wk-fine { margin: 20px 0 0; padding-bottom: 8px; }
+.wk-foot { position: sticky; bottom: 0; margin: 0 -16px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: #fff; box-shadow: 0 -6px 18px rgba(0, 0, 0, .07); }
+.wk-fbmode .wk-terms { margin: 0 0 10px; font-size: 13px; }
+.wk-fbmode .wk-terms a { color: var(--lila); font-weight: 700; text-decoration: none; }
+.wk-fbmode .wk-cta-wrap { margin-top: 0; }
+.wk-fbmode .wk-cta { height: 56px; font-size: 19px; font-weight: 600; box-shadow: none; }
+.wk-fbcancel { margin: 8px 0 0; font-size: 14px; color: var(--mute); }
+.wk-fbmode .wk-alt { margin-top: 2px; font-size: 15px; padding: 4px; }
+.wk-fbmode .wk-note { margin-top: 6px; }
+@media (max-height: 700px) {
+  .wk-hero { min-height: 150px; height: 26vh; }
+  .wk-hero img { width: 88px; height: 88px; }
+  .wk-fbmode h1 { font-size: 23px; }
+  .wk-handle { margin-bottom: 12px; }
+  .wk-checks li { padding: 10px 14px; font-size: 16px; }
+  .wk-fbmode .wk-cta { height: 52px; }
+}
+/* Gruppe e: wie Color Premium. Weiß, mittig, viel Luft. */
+.wk.wk-colormode { text-align: center; padding-top: 11vh; padding-bottom: 18px; min-height: 100svh; display: flex; flex-direction: column; }
+.wk-colormode .wk-clinks { margin-top: auto; padding-top: 28px; }
+body:has(.wk-colormode) { background: #fff; }
+.wk-cimg { width: 168px; height: 168px; border-radius: 50%; object-fit: cover; margin: 0 auto 26px; display: block; }
+.wk-colormode h1 { font-size: 34px; margin: 0 0 22px; }
+.wk-cdash { list-style: none; margin: 0 auto 30px; padding: 0; display: inline-block; text-align: left; font-size: 19px; line-height: 1.6; }
+.wk-coffer { font-size: 17px; line-height: 1.6; margin: 0 0 26px; color: var(--ink); }
+.wk-colormode .wk-cta-wrap { margin-top: 0; }
+.wk-colormode .wk-cta { font-size: 24px; box-shadow: none; }
+.wk-clinks { margin: 0; font-size: 14px; line-height: 1.8; color: var(--mute); }
+.wk-clinks a { color: #8f9bd6; margin: 0 4px; }
+@media (max-height: 700px) {
+  .wk.wk-colormode { padding-top: 4vh; }
+  .wk-cimg { width: 120px; height: 120px; margin-bottom: 14px; }
+  .wk-colormode h1 { font-size: 28px; margin-bottom: 12px; }
+  .wk-cdash { font-size: 17px; margin-bottom: 18px; }
+  .wk-coffer { font-size: 15px; margin-bottom: 16px; }
+  .wk-colormode .wk-clinks { padding-top: 16px; }
+}
+/* D: Bedingungen zweizeilig (Daniel 8. Dez). */
+.wk-fbmode .wk-terms .wk-line1, .wk-fbmode .wk-terms .wk-line2 { display: block; }
+.wk-fbmode .wk-terms .wk-line1 { color: var(--ink); font-size: 14px; }
+/* E: Angebot zweizeilig wie Color. */
+.wk-colormode .wk-coffer { font-size: 16px; }
+/* E: Fußzeile zweizeilig (Daniel 8. Dez): Links, darunter Laufzeit und KI-Hinweis. */
+.wk-colormode .wk-clinks { font-size: 12px; line-height: 1.9; }
+.wk-colormode .wk-clinks a { margin: 0 3px; }
