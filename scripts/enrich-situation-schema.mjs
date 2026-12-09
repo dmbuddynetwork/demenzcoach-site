@@ -93,7 +93,7 @@ for (const [lang, t] of Object.entries(ui)) {
     if (!result) throw new Error(`No answer block: ${rel}`);
     // "„Ich habe nichts gegessen.“?" reads badly: drop a final period inside the quote.
     const quote = decode(result.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] || '').replace(/\.(?=[“”"]$)/, '');
-    const phrases = [...(result.match(/<div class="translator-phrases">[\s\S]*?(?=<img class="translator-scene-art"|<h3)/)?.[0] || '').matchAll(/<q>([\s\S]*?)<\/q>/g)].map(m => decode(m[1]));
+    const phrases = [...(result.match(/<div class="translator-phrases">[\s\S]*?(?=<img class="translator-scene-art"|<h[23])/)?.[0] || '').matchAll(/<q>([\s\S]*?)<\/q>/g)].map(m => decode(m[1]));
     if (!quote || !phrases.length) throw new Error(`Missing quote/phrases: ${rel}`);
     const meanings = (entry.meanings || []).map(item), avoid = (entry.avoid || []).map(item), next = (entry.next || []).map(item);
     const list = (title, items) => items.length ? `<h3>${escape(title)}</h3><ul>${items.map(i => `<li>${escape(i)}</li>`).join('')}</ul>` : '';
