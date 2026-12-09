@@ -19,6 +19,9 @@
 .translator-result { scroll-margin-top: 96px; }
 .translator-result h2 { margin: 8px 0 14px; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.15; }
 .translator-result h3 { margin: 26px 0 10px; font-family: var(--serif); font-size: 1.35rem; }
+/* Schritt-Überschriften sind seit 9. Dez 2026 h2 (Reihenfolge h1 → h2), sehen aber aus wie vorher die h3. */
+.translator-result h2.translator-step { margin: 26px 0 10px; font-family: var(--serif); font-size: 1.35rem; line-height: inherit; }
+.translator-result > h2.translator-step { margin: 10px 0 6px; font-size: 1.05rem; }
 .translator-result ul { margin: 0; padding-left: 1.2em; line-height: 1.6; }
 .translator-result li + li { margin-top: 6px; }
 .translator-result .quick-answer { margin: 14px 0 0; }

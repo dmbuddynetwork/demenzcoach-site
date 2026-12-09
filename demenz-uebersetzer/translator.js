@@ -202,7 +202,7 @@
   // „Wenn das nicht hilft“: zweiter Versuch für den Moment, mit persönlichem Satz.
   // Ruhige Zeichnung im Ergebnis (Daniel, 8. Nov 17:16: „lockert die Textwüste auf“). Kommt fest aus den Seitendaten.
   const sceneArt = (image) => (image?.src
-    ? element('img', { className: 'translator-scene-art', attributes: { src: image.src, alt: '', width: String(image.width ?? 480), height: String(image.height ?? 400), decoding: 'async' } })
+    ? element('img', { className: 'translator-scene-art', attributes: { loading: 'lazy', src: image.src, alt: '', width: String(image.width ?? 480), height: String(image.height ?? 400), decoding: 'async' } })
     : null);
   const retryBlock = (result) => {
     const block = element('div', { className: 'translator-retry', attributes: { id: `translator-retry-${result.key}`, tabindex: '-1' } });
@@ -468,7 +468,7 @@
     const link = element('a', { className: 'button', text: 'Persönliche Hilfe ansehen', attributes: { href: `/start/?src=${place}&direkt=1${moment}`, 'data-related-link': `plan_${place}` } });
     link.addEventListener('click', () => track('plan_start_click', { place, result_key: result?.key ?? '' }));
     return element('aside', { className: `translator-plan-cta${place === 'ergebnis' ? '' : ' translator-plan-up'}` }, [
-      data.planImage ? element('img', { className: 'translator-plan-art', attributes: { src: data.planImage.src, width: String(data.planImage.width), height: String(data.planImage.height), alt: '', decoding: 'async' } }) : null,
+      data.planImage ? element('img', { className: 'translator-plan-art', attributes: { loading: 'lazy', src: data.planImage.src, width: String(data.planImage.width), height: String(data.planImage.height), alt: '', decoding: 'async' } }) : null,
       element('div', {}, [
         element('h2', { text: planTitles[place] ?? planTitles.ergebnis }),
         element('p', { text: 'Passende Worte und nächste Schritte für schwierige Alltagssituationen. Wähle, wobei du Unterstützung brauchst.' }),
@@ -522,7 +522,7 @@
   const fallbackIllustration = '/assets/zeichnungen/chat-helferin-fragend-lossless.png';
   const saidBlock = (says, entry, heading) => {
     const art = !entry?.safetyOnly
-      ? element('img', { className: 'translator-said-art', attributes: { src: entry?.image || fallbackIllustration, alt: '', width: String(entry?.imageWidth ?? (entry?.image ? 480 : 200)), height: String(entry?.imageHeight ?? (entry?.image ? 400 : 200)), decoding: 'async' } })
+      ? element('img', { className: 'translator-said-art', attributes: { fetchpriority: 'high', src: entry?.image || fallbackIllustration, alt: '', width: String(entry?.imageWidth ?? (entry?.image ? 480 : 200)), height: String(entry?.imageHeight ?? (entry?.image ? 400 : 200)), decoding: 'async' } })
       : null;
     if (art) {
       let fallbackUsed = !entry?.image;
@@ -864,6 +864,7 @@
     if (ui || (!item && !share)) return bubble;
     bubble.classList.add('translator-phrase-tappable');
     bubble.setAttribute('tabindex', '0');
+    bubble.setAttribute('role', 'button');
     bubble.setAttribute('aria-expanded', 'false');
     bubble.setAttribute('aria-label', `${bubble.querySelector('q')?.textContent ?? ''} – ${tr('antippen zum Merken oder Teilen')}`);
     const open = () => {
@@ -1172,7 +1173,7 @@
   const generalInfoNote = result => {
     const info = ai?.generalSafetyInfo?.(result.generalSafetyInfo);
     return info ? element('section', { className: 'translator-general-safety-info', attributes: { role: 'note' } }, [
-      element('h3', { className: 'translator-step', text: generalInfoTitle() }), element('p', { className: 'translator-meaning', text: info.text })
+      element('h2', { className: 'translator-step', text: generalInfoTitle() }), element('p', { className: 'translator-meaning', text: info.text })
     ]) : null;
   };
   // Care display metadata belongs to one original situation/address/goal flow,
@@ -1208,7 +1209,7 @@
     if (generalNote) nodes.push(generalNote);
     if (saved) nodes.push(element('p', { className: 'translator-ai-label', text: helpfulCopy.history }));
     if (goal) nodes.push(element('p', { className: 'translator-chosen-ai-goal', text: `${ui?.lang === 'en' ? 'Your goal' : 'Dein Ziel'}: ${goal.label}` }));
-    const first = element('h3', { className: 'translator-step', text: selfSupport
+    const first = element('h2', { className: 'translator-step', text: selfSupport
       ? (ui?.lang === 'en' ? 'What can help you now' : 'Das kann dir jetzt helfen') : 'Das kannst du sagen', attributes: { tabindex: '-1' } });
     nodes.push(first, selfSupport
       ? element('ol', { className: 'translator-self-support-steps' }, result.steps.map(text => element('li', { className: 'translator-meaning', text })))
@@ -1217,10 +1218,10 @@
         item: savedStore && !ui ? () => ({ key: 'ki', says: (output.querySelector('.translator-said-bubble')?.textContent ?? '').replace(/^[„"]|[“"]$/gu, '').trim().slice(0, 200), text: phrase }) : null,
         share: ui ? null : () => shareAction({ text: `„${phrase}“ – ein Satz aus dem Demenz Coach. Mehr Sätze und Tipps:`, url: 'https://dementiacoachapp.com/de/', key: 'ki' })
       }))));
-    const context = [element('h3', { className: 'translator-step', text: 'Was dahintersteckt' }), element('p', { className: 'translator-meaning translator-ai-meaning', text: result.meaning })];
+    const context = [element('h2', { className: 'translator-step', text: 'Was dahintersteckt' }), element('p', { className: 'translator-meaning translator-ai-meaning', text: result.meaning })];
     // Communication answers keep their next step; self-support already has its concrete steps.
     if (!selfSupport && typeof result.nextStep === 'string' && result.nextStep) {
-      nodes.push(element('h3', { className: 'translator-step', text: 'Das kannst du tun' }));
+      nodes.push(element('h2', { className: 'translator-step', text: 'Das kannst du tun' }));
       nodes.push(element('p', { className: 'translator-meaning translator-ai-next', text: result.nextStep }));
     }
     nodes.push(...context);
@@ -1478,7 +1479,7 @@
         if (source === 'unknown' && !ui && !localSafetyHit) {
           const iceQuestion = /^\s*sie\s+(?:ist|isst)\s+mein\s+eis\s+(?:weg|auf)\s*[.!?]*\s*$/i.test(text);
           note.after(element('section', { className: 'translator-clarify' }, [
-            element('h3', { className: 'translator-step', text: 'Was genau ist passiert?' }),
+            element('h2', { className: 'translator-step', text: 'Was genau ist passiert?' }),
             element('p', { text: iceQuestion ? 'Meinst du „Sie isst mein Eis auf“? Oder meinst du etwas anderes? Schreib bitte kurz dazu, was passiert ist.' : 'Was ist gerade passiert? Beschreibe bitte kurz die Situation.' })
           ]));
           form.hidden = false;
@@ -1538,7 +1539,7 @@
     const heading = element('h2', { className: 'translator-goal-question', text: en ? 'What would you like to achieve now?' : 'Was möchtest du jetzt erreichen?' });
     const status = element('p', { className: 'translator-ai-status', attributes: { role: 'status', 'aria-live': 'polite' } });
     const choices = element('div', { className: 'translator-ai-goal-choices' });
-    const changeGoals = element('section', { className: 'translator-other-goals' }, [element('h3', { className: 'translator-step', text: en ? 'Try another goal' : 'Ein anderes Ziel ausprobieren' })]);
+    const changeGoals = element('section', { className: 'translator-other-goals' }, [element('h2', { className: 'translator-step', text: en ? 'Try another goal' : 'Ein anderes Ziel ausprobieren' })]);
     let busy = false, selectedKey = '', selectedGoal = null, planningText = text;
     // Optional answer links (config flag, off by default). The chain only keeps signed proofs in memory.
     const snapshotChain = window.DEMENZ_ABO_CONFIG?.snapshotLinks?.enabled === true ? (() => {
@@ -1833,7 +1834,7 @@
     // Mit KI-Knopf ist die Gefühle-Auswahl ein Weg zu viel. Sie erscheint erst,
     // wenn die KI nicht antworten kann (oder es keinen KI-Knopf gibt).
     const feelings = element('div', { className: 'translator-feelings-step' }, [
-      element('h3', { className: 'translator-step', text: 'Was spürst du bei der Person?' }),
+      element('h2', { className: 'translator-step', text: 'Was spürst du bei der Person?' }),
       feelingPicker('')
     ]);
     const box = aiBox(typed, contextual ? 'context' : 'unknown', () => {
@@ -1846,13 +1847,13 @@
     const similar = typed && !contextual ? [...new Set([hint, ...core.near(typed, data)].filter(Boolean))].slice(0, 2) : [];
     if (similar.length) {
       nodes.push(element('div', { className: 'translator-near-group' }, [
-        element('h3', { className: 'translator-step', text: 'Meinst du vielleicht:' }),
+        element('h2', { className: 'translator-step', text: 'Meinst du vielleicht:' }),
         element('div', { className: 'translator-chips translator-near' }, similar.map((candidate) => button(`„${candidate.says}“`, 'translator-chip', () => show(candidate, 'alternative'))))
       ]));
     }
     // Während die KI schreibt, steht hier nichts Allgemeines – erst wenn sie nicht antworten kann.
     const fallbackBox = element('div', { className: 'translator-fallback' }, [
-      element('h3', { className: 'translator-step', text: 'Das kannst du sagen' }),
+      element('h2', { className: 'translator-step', text: 'Das kannst du sagen' }),
       element('div', { className: 'translator-phrases' }, [
         element('div', { className: 'translator-phrase' }, [element('q', { text: core.personalize(fallback.phrases[0], personal, data.formal) })])
       ]),
@@ -2000,7 +2001,7 @@
       ]));
     }
     const presetOtherGoals = chosenGoal ? element('section', { className: 'translator-other-goals translator-preset-other-goals' }, [
-      element('h3', { className: 'translator-step', text: 'Ein anderes Ziel ausprobieren' }),
+      element('h2', { className: 'translator-step', text: 'Ein anderes Ziel ausprobieren' }),
       element('div', { className: 'translator-ai-goal-choices', attributes: { role: 'group', 'aria-label': 'Ziel wechseln' } }, goals.filter(option => option.id !== goal).map(option => goalChoice(option, () => {
         track('translator_goal', { goal: option.id, result_key: result.key, step: 'switch' });
         setPage(result, option.id, false);
@@ -2011,7 +2012,7 @@
     // Bausteine der Karte; die Reihenfolge richtet sich nach dem Ziel.
     const meaningBlock = [];
     if (lead) {
-      meaningBlock.push(element('h3', { className: 'translator-step', text: result.meaningTitle || (result.feeling ? 'Was jetzt hilft' : 'Was dahintersteckt') }));
+      meaningBlock.push(element('h2', { className: 'translator-step', text: result.meaningTitle || (result.feeling ? 'Was jetzt hilft' : 'Was dahintersteckt') }));
       meaningBlock.push(element('p', { className: 'translator-meaning', text: lead }));
       // Ziel „Verstehen“: Hintergrund und mögliche Gründe direkt in der Karte statt in einer Klappe.
       if (goal === 'verstehen') {
@@ -2022,7 +2023,7 @@
     const phraseBlock = [];
     const doBlock = [];
     if (result.phrases.length) {
-      phraseBlock.push(element('h3', { className: 'translator-step', text: result.phrasesTitle || 'Das kannst du sagen' }));
+      phraseBlock.push(element('h2', { className: 'translator-step', text: result.phrasesTitle || 'Das kannst du sagen' }));
       const phraseList = element('div', { className: 'translator-phrases' });
       const paint = () => {
         // Bei Wut, Tränen oder Angst kommt zuerst ein kurzer beruhigender Satz.
@@ -2055,14 +2056,14 @@
       const doNow = !result.selfCare && !result.safetyOnly && result.next?.length ? result.next[0] : '';
       if (goal === 'tipps' && result.next?.length) {
         // Ziel „Tipps“: alle Tipps und „Eher vermeiden“ direkt in der Karte.
-        doBlock.push(element('h3', { className: 'translator-step', text: 'Das kannst du tun' }));
+        doBlock.push(element('h2', { className: 'translator-step', text: 'Das kannst du tun' }));
         doBlock.push(element('ul', { className: 'translator-goal-list' }, result.next.map((item) => element('li', { text: item }))));
         if (result.avoid?.length) {
-          doBlock.push(element('h3', { className: 'translator-step', text: 'Eher vermeiden' }));
+          doBlock.push(element('h2', { className: 'translator-step', text: 'Eher vermeiden' }));
           doBlock.push(element('ul', { className: 'translator-goal-list' }, result.avoid.map((item) => element('li', { text: item }))));
         }
       } else if (doNow) {
-        doBlock.push(element('h3', { className: 'translator-step', text: 'Das kannst du tun' }));
+        doBlock.push(element('h2', { className: 'translator-step', text: 'Das kannst du tun' }));
         doBlock.push(element('p', { className: 'translator-meaning translator-do', text: doNow }));
       }
       nodes.push(alsoWrapper);
@@ -2077,7 +2078,7 @@
     let trickBlock = [];
     if (trick) {
       let shown = 0;
-      const art = element('img', { className: 'translator-trick-art', attributes: { src: trick.image, alt: '', width: String(trick.imageWidth ?? 480), height: String(trick.imageHeight ?? 400), decoding: 'async' } });
+      const art = element('img', { className: 'translator-trick-art', attributes: { loading: 'lazy', src: trick.image, alt: '', width: String(trick.imageWidth ?? 480), height: String(trick.imageHeight ?? 400), decoding: 'async' } });
       const title = element('p', { className: 'translator-trick-title', text: trick.title });
       const body = element('p', { text: trick.text });
       const trickLink = element('a', { className: 'text-link translator-trick-link', text: 'Alle Tricks', attributes: { href: trick.href } });
@@ -2101,7 +2102,7 @@
         element('div', { className: 'translator-trick-text' }, [element('p', { className: 'translator-trick-label', text: 'Dieser Trick hilft' }), title, body, links])
       ])];
     }
-    if (trick && !doBlock.length) trickBlock.unshift(element('h3', { className: 'translator-step', text: 'Das kannst du tun' }));
+    if (trick && !doBlock.length) trickBlock.unshift(element('h2', { className: 'translator-step', text: 'Das kannst du tun' }));
     const doWithTrick = [...doBlock, ...trickBlock];
     const order = goal === 'jetzt' ? [phraseBlock, doWithTrick, meaningBlock]
       : goal === 'tipps' ? [doWithTrick, phraseBlock, meaningBlock]

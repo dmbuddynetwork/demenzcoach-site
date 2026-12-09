@@ -19,7 +19,8 @@ const move = html => {
   const start = without.indexOf('<div class="translator-phrases">');
   if (start < 0) return null;
   const art = without.indexOf('<img class="translator-scene-art"', start);
-  const step = without.indexOf('<h3', start);
+  const stepMatch = /<h[23]\b/.exec(without.slice(start)); // Schritt-Überschriften sind seit 9. Dez 2026 h2
+  const step = stepMatch ? start + stepMatch.index : -1;
   const at = art >= 0 && (step < 0 || art < step) ? art : step;
   if (at < 0) return null;
   return without.slice(0, at) + fridge(id, box[0].includes('<form inert')) + without.slice(at);

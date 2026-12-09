@@ -63,7 +63,7 @@ ${alternates.map(a => `  <link rel="alternate" hreflang="${a.lang}" href="${a.hr
 const header = `  <a class="skip-link" href="#main">Zum Inhalt springen</a>
   <header class="e-header">
     <div class="e-wrap">
-      <a class="e-brand" href="/de/" aria-label="Demenz Coach App Startseite"><img src="/assets/lovable-logo.jpg" width="40" height="40" alt=""><span>Demenz Coach App</span></a>
+      <a class="e-brand" href="/de/" aria-label="Demenz Coach App Startseite"><img src="/assets/logo-128.webp" width="40" height="40" alt=""><span>Demenz Coach App</span></a>
       <nav aria-label="Hauptnavigation"><button type="button" class="e-font-toggle" data-font-toggle aria-pressed="false" aria-label="Schrift größer" title="Schrift größer">Schrift größer</button><a href="/de/">Zur Alltagshilfe</a></nav>
     </div>
   </header>
@@ -219,3 +219,7 @@ ${cards.map(c => `      <li><a href="${c.href}" data-content-link="${c.href.spli
 ` + footer;
 write('de/ratgeber/index.html', index);
 console.log(JSON.stringify({guides: pages.length, index: cards.length}));
+
+// Titel, Schema-Datum, Stand-Zeile (scripts/page-meta.mjs, 9. Dez 2026).
+import {execFileSync as runPageMeta} from 'node:child_process';
+runPageMeta(process.execPath, [path.join(root, 'scripts/page-meta.mjs'), root], {stdio: 'inherit'});

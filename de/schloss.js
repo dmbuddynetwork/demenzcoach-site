@@ -86,7 +86,7 @@ export function mountLockTest({ answerBuy, track = () => {}, counterReady = Prom
     const walk = node => {
       for (const child of node.children) {
         if (child.matches('.translator-goal-row, .translator-signup, .translator-scene-art, .translator-notes, .translator-feedback, .translator-phrase-actions, .translator-trick-links, .dz-lock, button, img, .translator-ai-label')) continue;
-        if (child.matches('h3')) blocks.push(['h', child.textContent.trim()]);
+        if (child.matches('h2.translator-step, h3')) blocks.push(['h', child.textContent.trim()]);
         else if (child.matches('.translator-phrase')) blocks.push(['q', (child.querySelector('q')?.textContent || child.textContent).trim()]);
         else if (child.matches('p, li')) { const text = child.textContent.replace(/\s+/g, ' ').trim(); if (text) blocks.push(['p', text]); }
         else walk(child);
@@ -232,7 +232,7 @@ export function mountLockTest({ answerBuy, track = () => {}, counterReady = Prom
         continue;
       }
       list = null;
-      const node = document.createElement(kind === 'h' ? 'h3' : 'p'); node.className = kind === 'h' ? 'translator-step' : 'translator-meaning'; node.textContent = text; answer.append(node);
+      const node = document.createElement(kind === 'h' ? 'h2' : 'p'); node.className = kind === 'h' ? 'translator-step' : 'translator-meaning'; node.textContent = text; answer.append(node);
     }
     card.append(answer);
     const buy = typeof answerBuy === 'function' && window.DemenzKiFreigabe?.isPaid?.() !== true ? answerBuy() : null;

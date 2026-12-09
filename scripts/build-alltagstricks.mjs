@@ -119,7 +119,7 @@ const head = ({ pageURL, pageTitle, pageDescription, pageImage, pageSchema, slug
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
   <header class="e-header">
     <div class="e-wrap">
-      <a class="e-brand" href="/de/" aria-label="Demenz Coach App Startseite"><img src="/assets/lovable-logo.jpg" width="40" height="40" alt=""><span>Demenz Coach App</span></a>
+      <a class="e-brand" href="/de/" aria-label="Demenz Coach App Startseite"><img src="/assets/logo-128.webp" width="40" height="40" alt=""><span>Demenz Coach App</span></a>
       <nav aria-label="Hauptnavigation"><button type="button" class="e-font-toggle" data-font-toggle aria-pressed="false" aria-label="Schrift größer" title="Schrift größer">Schrift größer</button><a href="${store('seo_de_tricks_nav')}" data-store-link="seo-de-tricks-nav">Zur App</a></nav>
     </div>
   </header>
@@ -321,13 +321,13 @@ for (const trick of data.tricks) {
   const inner = `          ${said(`Alltagstrick · ${categoryName}`, esc(trick.title), image)}
           <div class="translator-answer tricks-answer">
             <p class="translator-goal-chosen">Dein Ziel: ${esc(goals[trick.category])}</p>
-            <h3 class="translator-step">So geht’s</h3>
+            <h2 class="translator-step">So geht’s</h2>
             <p class="translator-meaning translator-do">${esc(trick.text)}</p>
             ${listHTML(more.steps, 'ol', 'trick-steps')}
             <img class="translator-scene-art trick-scene-art" src="${image}" alt="" width="300" height="220" decoding="async">
-            <h3 class="translator-step">Das kannst du dazu sagen</h3>
+            <h2 class="translator-step">Das kannst du dazu sagen</h2>
             <div class="translator-phrases">${more.say.map(line => `<div class="translator-phrase"><q>${esc(line.replace(/^[„“"]|[“”"]$/g, ''))}</q></div>`).join('')}</div>
-            <h3 class="translator-step">Warum das helfen kann</h3>
+            <h2 class="translator-step">Warum das helfen kann</h2>
             <p class="translator-meaning">${esc(more.why)}</p>
             ${notes.map(note => `<p class="tricks-safety">${esc(note)}</p>`).join('')}
           </div>
@@ -368,3 +368,7 @@ if (!sitemap.includes(`<loc>${pageURL}</loc>`)) {
 }
 }
 console.log(`Alltagstricks: ${data.tricks.length} entries with topic sources; Essen/Trinken: ${selected.length} curated entries.`);
+
+// Titel, Schema-Datum, Stand-Zeile (scripts/page-meta.mjs, 9. Dez 2026).
+import {execFileSync as runPageMeta} from 'node:child_process';
+runPageMeta(process.execPath, [path.join(root, 'scripts/page-meta.mjs'), root], {stdio: 'inherit'});
