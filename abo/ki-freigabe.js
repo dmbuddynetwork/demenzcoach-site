@@ -94,7 +94,7 @@
     try {
       const readHeaders = async () => {
         authModule ||= await import('/abo/web-auth.js');
-        const { auth } = await authModule.webAuth({ anonymous: false });
+        const { auth } = await authModule.webAuth({ anonymous: false, now: anonymous });
         observeAuth(auth);
         if (origin !== authGeneration) throw new Error('auth_changed');
         let user = auth.currentUser;
