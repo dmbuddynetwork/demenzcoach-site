@@ -48,7 +48,7 @@ const copy = {
     path: "/de/gespraeche-ueben/",
     otherPath: "/en/practice-conversations/",
     title: "Gespräche bei Demenz üben: Was sagst du? | Demenz Coach",
-    description: "Übe ruhige Sätze im Gespräch mit einer erfundenen Person. Wähle eine Alltagssituation oder beschreibe deine eigene. Die Person reagiert, du bekommst eine kurze Rückmeldung. Kostenlos.",
+    description: "Übe ruhige Sätze mit einer erfundenen Person: Alltagssituation wählen oder eigene beschreiben. Die Person reagiert, du bekommst Rückmeldung. Kostenlos.",
     ogLocale: "de_DE",
     ogImage: `${baseURL}/assets/og-de.webp`,
     h1: "Gespräche üben",

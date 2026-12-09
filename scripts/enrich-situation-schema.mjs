@@ -132,3 +132,7 @@ for (const [lang, t] of Object.entries(ui)) {
   }
 }
 console.log(JSON.stringify({pages, changed}));
+
+// Titel, Schema-Datum, Stand-Zeile (scripts/page-meta.mjs, 9. Dez 2026).
+import {execFileSync as runPageMeta} from 'node:child_process';
+runPageMeta(process.execPath, [path.join(root, 'scripts/page-meta.mjs'), root], {stdio: 'inherit'});

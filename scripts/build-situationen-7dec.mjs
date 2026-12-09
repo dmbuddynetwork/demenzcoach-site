@@ -170,5 +170,6 @@ for (const i of items) {
 write('sitemap.xml', sitemap);
 // Alte Situationsseiten wieder leicht machen (nur eigener Eintrag), dataHash je Seite neu.
 execFileSync(process.execPath, [path.join(root, 'scripts/make-situation-pages-light.mjs'), root], {stdio: 'inherit'});
+execFileSync(process.execPath, [path.join(root, 'scripts/page-meta.mjs'), root], {stdio: 'inherit'});
 
 console.log(JSON.stringify({pages: items.length, appPages: dePages.length, views: items.filter(i => i.view).length, dataHash, changed: changed.size}));

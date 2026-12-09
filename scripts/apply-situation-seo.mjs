@@ -73,3 +73,7 @@ for (const e of ready) {
 }
 writeJSON('content/ready-situations.de.json', ready);
 console.log(JSON.stringify({pages: Object.keys(seo).length, changed, catalogs}));
+
+// Titel, Schema-Datum, Stand-Zeile (scripts/page-meta.mjs, 9. Dez 2026).
+import {execFileSync as runPageMeta} from 'node:child_process';
+runPageMeta(process.execPath, [path.join(root, 'scripts/page-meta.mjs'), root], {stdio: 'inherit'});

@@ -6,11 +6,50 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
   Strict-Transport-Security: max-age=31536000
 
+# Browser-Cache (9. Dez 2026, SEO-Technik PR A). HTML bleibt ohne Cache (Standard von Cloudflare).
+# Bilder: 1 Tag frisch, danach bis 7 Tage aus dem Cache zeigen und im Hintergrund neu laden.
+/*.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/*.jpg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/*.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/*.svg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/*.woff2
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+# CSS und JS: 10 Minuten. Neue Versionen sind nach spätestens 10 Minuten bei allen.
+/*.css
+  Cache-Control: public, max-age=600
+/*.js
+  Cache-Control: public, max-age=600
+# Kasse, Konto und Kauf-Seiten: immer frisch prüfen (Fehlerbehebungen sofort bei allen).
+/abo/*
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+/start/*
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+/whatsapp/*
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+/hilfe/*
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+/de/verkauf.js
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+/en/sales.js
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+
 # Authentication action links must not leave cached/referrer copies.
 /abo/konto.html
+  ! Cache-Control
   Cache-Control: private, no-store
   Referrer-Policy: no-referrer
 /abo/email-link.html
+  ! Cache-Control
   Cache-Control: private, no-store
   Referrer-Policy: no-referrer
 

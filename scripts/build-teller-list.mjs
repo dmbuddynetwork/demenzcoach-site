@@ -40,3 +40,7 @@ const html = `<!doctype html>
 </body></html>\n`;
 fs.writeFileSync(path.join(root, 'de/demenz-alltagstipps.html'), html);
 console.log('Built the fixed five-tip public list without auth, experiment or analytics scripts.');
+
+// Titel, Schema-Datum, Stand-Zeile (scripts/page-meta.mjs, 9. Dez 2026).
+import {execFileSync as runPageMeta} from 'node:child_process';
+runPageMeta(process.execPath, [path.join(root, 'scripts/page-meta.mjs'), root], {stdio: 'inherit'});

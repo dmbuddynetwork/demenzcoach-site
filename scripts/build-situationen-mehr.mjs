@@ -153,3 +153,7 @@ for (const i of items) {
 write('sitemap.xml', sitemap);
 
 console.log(JSON.stringify({pages: items.length, views: items.filter(i => i.view).length, changed: changed.size}));
+
+// Titel, Schema-Datum, Stand-Zeile (scripts/page-meta.mjs, 9. Dez 2026).
+import {execFileSync as runPageMeta} from 'node:child_process';
+runPageMeta(process.execPath, [path.join(root, 'scripts/page-meta.mjs'), root], {stdio: 'inherit'});

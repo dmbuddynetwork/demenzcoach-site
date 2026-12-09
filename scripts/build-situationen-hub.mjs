@@ -139,3 +139,7 @@ if (!sitemap.includes(`<loc>${url}</loc>`)) {
   fs.writeFileSync(path.join(root, 'sitemap.xml'), sitemap);
 }
 console.log(JSON.stringify({pages: byPath.size, groups: hub.groups.length}));
+
+// Titel, Schema-Datum, Stand-Zeile (scripts/page-meta.mjs, 9. Dez 2026).
+import {execFileSync as runPageMeta} from 'node:child_process';
+runPageMeta(process.execPath, [path.join(root, 'scripts/page-meta.mjs'), root], {stdio: 'inherit'});
