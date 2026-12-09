@@ -5,7 +5,7 @@ export const inspectPrintListLayout = ({ pathname, html, css = '' }) => {
   const errors = [];
   const require = (condition, message) => { if (!condition) errors.push(message); };
   require(/<link\b[^>]*rel="stylesheet"[^>]*href="\/teller\/liste\.css"/.test(html), 'print list missing its local stylesheet');
-  require(/<header>[\s\S]*?<a class="brand" href="\/de\/">[\s\S]*?<img[^>]*src="\/assets\/lovable-logo\.jpg"/.test(html), 'print list missing branded home navigation');
+  require(/<header>[\s\S]*?<a class="brand" href="\/de\/">[\s\S]*?<img[^>]*src="\/assets\/(?:lovable-logo\.jpg|logo-128\.webp)"/.test(html), 'print list missing branded home navigation');
   require(/<details class="site-menu">[\s\S]*?<summary>Menü<\/summary>[\s\S]*?<nav aria-label="Hauptnavigation">/.test(html), 'print list missing native accessible menu');
   require(/<button[^>]*data-font-toggle[^>]*aria-pressed="(?:false|true)"/.test(html), 'print list missing accessible text-size control');
   require(/<button[^>]*data-print-list/.test(html), 'print list missing print action');

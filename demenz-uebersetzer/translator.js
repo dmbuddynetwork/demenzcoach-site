@@ -202,7 +202,7 @@
   // „Wenn das nicht hilft“: zweiter Versuch für den Moment, mit persönlichem Satz.
   // Ruhige Zeichnung im Ergebnis (Daniel, 8. Nov 17:16: „lockert die Textwüste auf“). Kommt fest aus den Seitendaten.
   const sceneArt = (image) => (image?.src
-    ? element('img', { className: 'translator-scene-art', attributes: { src: image.src, alt: '', width: String(image.width ?? 480), height: String(image.height ?? 400), decoding: 'async' } })
+    ? element('img', { className: 'translator-scene-art', attributes: { loading: 'lazy', src: image.src, alt: '', width: String(image.width ?? 480), height: String(image.height ?? 400), decoding: 'async' } })
     : null);
   const retryBlock = (result) => {
     const block = element('div', { className: 'translator-retry', attributes: { id: `translator-retry-${result.key}`, tabindex: '-1' } });
@@ -468,7 +468,7 @@
     const link = element('a', { className: 'button', text: 'Persönliche Hilfe ansehen', attributes: { href: `/start/?src=${place}&direkt=1${moment}`, 'data-related-link': `plan_${place}` } });
     link.addEventListener('click', () => track('plan_start_click', { place, result_key: result?.key ?? '' }));
     return element('aside', { className: `translator-plan-cta${place === 'ergebnis' ? '' : ' translator-plan-up'}` }, [
-      data.planImage ? element('img', { className: 'translator-plan-art', attributes: { src: data.planImage.src, width: String(data.planImage.width), height: String(data.planImage.height), alt: '', decoding: 'async' } }) : null,
+      data.planImage ? element('img', { className: 'translator-plan-art', attributes: { loading: 'lazy', src: data.planImage.src, width: String(data.planImage.width), height: String(data.planImage.height), alt: '', decoding: 'async' } }) : null,
       element('div', {}, [
         element('h2', { text: planTitles[place] ?? planTitles.ergebnis }),
         element('p', { text: 'Passende Worte und nächste Schritte für schwierige Alltagssituationen. Wähle, wobei du Unterstützung brauchst.' }),
@@ -522,7 +522,7 @@
   const fallbackIllustration = '/assets/zeichnungen/chat-helferin-fragend-lossless.png';
   const saidBlock = (says, entry, heading) => {
     const art = !entry?.safetyOnly
-      ? element('img', { className: 'translator-said-art', attributes: { src: entry?.image || fallbackIllustration, alt: '', width: String(entry?.imageWidth ?? (entry?.image ? 480 : 200)), height: String(entry?.imageHeight ?? (entry?.image ? 400 : 200)), decoding: 'async' } })
+      ? element('img', { className: 'translator-said-art', attributes: { fetchpriority: 'high', src: entry?.image || fallbackIllustration, alt: '', width: String(entry?.imageWidth ?? (entry?.image ? 480 : 200)), height: String(entry?.imageHeight ?? (entry?.image ? 400 : 200)), decoding: 'async' } })
       : null;
     if (art) {
       let fallbackUsed = !entry?.image;
@@ -2078,7 +2078,7 @@
     let trickBlock = [];
     if (trick) {
       let shown = 0;
-      const art = element('img', { className: 'translator-trick-art', attributes: { src: trick.image, alt: '', width: String(trick.imageWidth ?? 480), height: String(trick.imageHeight ?? 400), decoding: 'async' } });
+      const art = element('img', { className: 'translator-trick-art', attributes: { loading: 'lazy', src: trick.image, alt: '', width: String(trick.imageWidth ?? 480), height: String(trick.imageHeight ?? 400), decoding: 'async' } });
       const title = element('p', { className: 'translator-trick-title', text: trick.title });
       const body = element('p', { text: trick.text });
       const trickLink = element('a', { className: 'text-link translator-trick-link', text: 'Alle Tricks', attributes: { href: trick.href } });

@@ -474,7 +474,7 @@ consentBanner.setAttribute('aria-labelledby', 'consent-title');
 consentBanner.tabIndex = -1;
 consentBanner.innerHTML = `
   <div class="consent-copy">
-    <p class="consent-face"><img src="/assets/lovable-logo.jpg" alt="" width="40" height="40"><span>Demenz Coach</span></p>
+    <p class="consent-face"><img src="/assets/logo-128.webp" alt="" width="40" height="40"><span>Demenz Coach</span></p>
     <strong id="consent-title">${websiteAnalytics.askMarketing ? analyticsCopy.marketingTitle : analyticsCopy.title}</strong>
     ${consentLead ? `<p class="consent-lead">${consentLead}</p>` : ''}
     <p${consentLead ? ' class="consent-fine"' : ''}>${consentText} <a href="${privacyURL}">${analyticsCopy.privacy}</a></p>
