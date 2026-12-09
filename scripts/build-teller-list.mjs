@@ -26,7 +26,7 @@ const html = `<!doctype html>
 </head>
 <body>
  <a class="skip" href="#liste">Zur Liste springen</a>
- <header><div class="nav-wrap"><a class="brand" href="/de/"><img src="/assets/lovable-logo.jpg" width="34" height="34" alt="">Demenz Coach App</a>
+ <header><div class="nav-wrap"><a class="brand" href="/de/"><img src="/assets/logo-128.webp" width="34" height="34" alt="">Demenz Coach App</a>
   <details class="site-menu"><summary>Menü</summary><nav aria-label="Hauptnavigation"><a href="/de/">Zur Alltagshilfe</a><a href="https://apps.apple.com/app/apple-store/id6790763941?pt=120702089&amp;ct=web_de_home_nav&amp;mt=8" target="_blank" rel="noopener noreferrer">Zur App</a><button type="button" data-font-toggle aria-pressed="false">Schrift größer</button></nav></details>
  </div></header>
  <main id="liste"><h1>${escape(data.title)}</h1><p class="intro">${escape(data.description)}</p>

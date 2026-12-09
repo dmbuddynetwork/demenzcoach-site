@@ -266,7 +266,7 @@ const page = (language) => {
   <a class="skip-link" href="#main">${escape(c.skip)}</a>
   <header class="e-header">
     <div class="e-wrap">
-      <a class="e-brand" href="${c.home}" aria-label="${escape(c.brandLabel)}"><img src="/assets/lovable-logo.jpg" width="40" height="40" alt=""><span>${escape(c.brand)}</span></a>
+      <a class="e-brand" href="${c.home}" aria-label="${escape(c.brandLabel)}"><img src="/assets/logo-128.webp" width="40" height="40" alt=""><span>${escape(c.brand)}</span></a>
       <nav aria-label="${language === "en" ? "Main navigation" : "Hauptnavigation"}"><button type="button" class="e-font-toggle" data-font-toggle aria-pressed="false" aria-label="${escape(c.fontLabel)}" title="${escape(c.fontLabel)}">${escape(c.fontLabel)}</button><a href="${c.app}web_${c.lang}_simulator_nav" data-store-link="simulator-nav">${escape(c.appNav)}</a></nav>
     </div>
   </header>

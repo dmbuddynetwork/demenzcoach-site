@@ -54,6 +54,7 @@ const STAND_RE = /\n?\s*<p class="page-stand"[^>]*>Stand: [^<]*<\/p>/g;
 const breadcrumb = (items) => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url })) });
 
 function transform(html, rel, date) {
+  html = tileLazy(imageMarkup(html));
   // 1. Titel
   // Nur die Marken-Endung abschneiden, den Rest des Titels unverändert lassen (Entities bleiben wie sie sind).
   html = html.replace(/<title>([\s\S]*?)<\/title>/, (m, t) => {
@@ -118,6 +119,16 @@ function transform(html, rel, date) {
   return html;
 }
 
+// 4. Bilder (SEO-Technik PR B): Situationsbild zuerst laden, Bilder weiter unten erst beim Scrollen.
+//    Gleiche Reihenfolge der Attribute wie translator.js, damit geprüfte Ansichten gleich bleiben.
+export const imageMarkup = (text, q = '"') => {
+  const Q = q.replace(/\\/g, '\\\\');
+  text = text.replace(new RegExp(`<img class=${Q}translator-said-art${Q} (?!fetchpriority)`, 'g'), `<img class=${q}translator-said-art${q} fetchpriority=${q}high${q} `);
+  text = text.replace(new RegExp(`<img class=${Q}translator-(scene|plan|trick)-art${Q} ([^>]*)>`, 'g'), (m, kind, rest) => (rest.includes('loading=') ? m : `<img class=${q}translator-${kind}-art${q} loading=${q}lazy${q} ${rest}>`));
+  return text;
+};
+const tileLazy = (html) => (/data-translator-state="answer"/.test(html) ? html.replace(/(<a class="e-tile"[^>]*>\s*)<img (?![^>]*loading=)/g, '$1<img loading="lazy" ') : html);
+
 const datePattern = /"dateModified":"\d{4}-\d{2}-\d{2}"|Stand: [A-Za-zä]+ \d{4}/g;
 const neutral = (html) => html.replace(datePattern, (m) => (m.startsWith('"') ? `"dateModified":"${PLACEHOLDER}"` : 'Stand: X'));
 
@@ -132,6 +143,15 @@ for (const rel of pages) {
   }
   const after = transform(before, rel, date);
   if (after !== before) { fs.writeFileSync(path.join(root, rel), after); changed++; }
+}
+
+// Bild-Attribute auch in den geprüften Ansichten (seo-generator-guard vergleicht Seite und Ansicht).
+for (const rel of ['content/ready-situations.de.json', 'content/ready-situations.en.json', 'content/situationen-7dec.de.json', 'content/situationen-mehr.de.json']) {
+  const file = path.join(root, rel);
+  if (!fs.existsSync(file)) continue;
+  const before = fs.readFileSync(file, 'utf8');
+  const after = imageMarkup(before, '\\"');
+  if (after !== before) { fs.writeFileSync(file, after); changed++; }
 }
 
 // Titel auch in den Routen-Daten kürzen (Client setzt Titel daraus).

@@ -119,7 +119,7 @@ const head = ({ pageURL, pageTitle, pageDescription, pageImage, pageSchema, slug
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
   <header class="e-header">
     <div class="e-wrap">
-      <a class="e-brand" href="/de/" aria-label="Demenz Coach App Startseite"><img src="/assets/lovable-logo.jpg" width="40" height="40" alt=""><span>Demenz Coach App</span></a>
+      <a class="e-brand" href="/de/" aria-label="Demenz Coach App Startseite"><img src="/assets/logo-128.webp" width="40" height="40" alt=""><span>Demenz Coach App</span></a>
       <nav aria-label="Hauptnavigation"><button type="button" class="e-font-toggle" data-font-toggle aria-pressed="false" aria-label="Schrift größer" title="Schrift größer">Schrift größer</button><a href="${store('seo_de_tricks_nav')}" data-store-link="seo-de-tricks-nav">Zur App</a></nav>
     </div>
   </header>

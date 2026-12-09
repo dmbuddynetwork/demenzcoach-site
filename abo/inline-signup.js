@@ -23,7 +23,7 @@ export function signupStyles() {
 export async function mountInlineSignup(card, { bonus, en, onBegin, returnTo, purpose = 'intro', creditActive = false, signupCopy, sentEmail = '', asSheet = false, canPresent = () => true, onPresented = () => {}, returnFocus = null, stayAfterEmail = false }) {
   const config = window.DEMENZ_ABO_CONFIG;
   if (config?.signIn?.emailLink !== true) return;
-  const [{ auth }] = await Promise.all([webAuth({ anonymous: false }), signupStyles()]);
+  const [{ auth }] = await Promise.all([webAuth({ anonymous: false, now: true }), signupStyles()]);
   if (!card.isConnected) return;
   if (!canPresent({ auth })) { card.remove(); return; }
   // Recheck after lazy resources: stale status never creates a new-credit promise.
@@ -70,7 +70,7 @@ export async function mountInlineSignup(card, { bonus, en, onBegin, returnTo, pu
   const authChanged = async () => {
     const requested = view.requestedEmail?.(); if (!requested || dismissed) return;
     try {
-      const latest = await webAuth({ anonymous: false });
+      const latest = await webAuth({ anonymous: false, now: true });
       const expected = confirmed(latest.auth.currentUser);
       if (expected?.normalizedEmail === requested.toLowerCase()) await finishInPlace(expected, latest.auth);
     } catch { /* Keep the pending-email screen; never assert success without verified state. */ }
