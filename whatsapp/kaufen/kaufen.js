@@ -8,6 +8,7 @@
 // - 7 Tage gratis (Daniel, Karte „Ja, 7 Tage gratis“), nur beim ersten Abo je Chat. Meldet der Server trialDays 0, zeigt die Seite
 //   die Texte ohne Probezeit. Die alten Zahlungslinks (ohne Probezeit) nutzt die Seite darum nicht mehr.
 // - Nach dem Kauf: ?status=fertig öffnet WhatsApp von selbst („Ich habe gebucht“), wie die Weiterleitung der Zahlungslinks.
+// Apple Pay also in Chrome/Edge/Firefox on a Mac (QR code), see applePayDevice.
 // Tests: ?ap=1 erzwingt Apple Pay, ?ap=0 schaltet es ab. Zähler ohne Einwilligung (abo/zaehler.js): wa_view, wa_price (anderer Plan),
 // wa_cta (Knopf getippt), wa_jahr (Kauf mit 1 Jahr begonnen), wa_checkout (zur Stripe-Seite), wa_applepay (Apple-Pay-Knopf getippt),
 // wa_applepay_ok (Apple Pay bestätigt), wa_fertig (Kauf fertig). Gruppen b–d zählen als wab_*, wac_*, wad_*.
@@ -113,11 +114,19 @@ function el(tag, props = {}, children = []) {
   return node;
 }
 
+// Apple Pay also works in Chrome, Edge and Firefox on a Mac: Stripe shows the Apple Pay button there and opens Apple's
+// Apple Pay window with a QR code for the iPhone (paymentMethods.applePay "always"). Those browsers have no ApplePaySession,
+// so an Apple device is enough to try. Stripe then decides (availablepaymentmethodschange); without Apple Pay the purple
+// button keeps opening the Stripe page. Windows and Android are not supported by Stripe, so they skip the extra session.
+const nativeApplePay = (() => { try { return window.ApplePaySession?.canMakePayments?.() === true; } catch { return false; } })();
 const applePayDevice = (() => {
   if (params.get("ap") === "0") return false;
   if (params.get("ap") === "1") return true;
-  try { return window.ApplePaySession?.canMakePayments?.() === true; } catch { return false; }
+  return nativeApplePay || /Macintosh|Mac OS X|iPhone|iPad/.test(navigator.userAgent || "");
 })();
+// Outside Safari, Apple's button ignores taps while it is invisible (tested in Chrome on a Mac, 11 Dec 2026).
+// There the real black Apple Pay button replaces the purple one instead of lying invisibly on top of it.
+const visibleApplePay = !nativeApplePay;
 
 // ---- Fertig und „schon ein Abo“ ------------------------------------------------------------------------------------
 function finalScreen({ title, text, button, href, auto }) {
@@ -167,7 +176,7 @@ function render() {
     step(["M4 6h16v15H4z", "M4 10h16", "M8 3v4", "M16 3v4"], "Nach 7 Tagen", "Dein Abo beginnt. Vorher kostenlos kündbar.")
   ]);
   const cta = el("button", { type: "button", class: "wk-cta", id: "wk-cta", "aria-describedby": "wk-terms", onclick: () => toStripe("cta") });
-  const slots = Object.fromEntries(Object.keys(PLANS).map((key) => [key, el("div", { class: "wk-slot", "data-ap-slot": key, hidden: true })]));
+  const slots = Object.fromEntries(Object.keys(PLANS).map((key) => [key, el("div", { class: visibleApplePay ? "wk-slot wk-slot-visible" : "wk-slot", "data-ap-slot": key, hidden: true })]));
   const alt = el("button", { type: "button", class: "wk-alt", hidden: true, text: "Andere Zahlungsmöglichkeiten", onclick: () => toStripe("alt") });
   const note = el("p", { class: "wk-note", role: "status", hidden: true });
   const table = layout === "tabelle";
@@ -334,6 +343,7 @@ function render() {
     sub.hidden = Boolean(trialDays) && layout !== "ohne";
     if (!leaving) cta.textContent = color ? "Weiter" : trialDays ? (fb ? "Für 0 € ausprobieren" : CTA_TRIAL) : "Jetzt freischalten →";
     for (const [key, slot] of Object.entries(slots)) slot.hidden = key !== plan || !ready[key];
+    cta.classList.toggle("wk-under-ap", visibleApplePay && Boolean(ready[plan]));
     alt.hidden = !ready[plan];
   };
   function choose(key) {
