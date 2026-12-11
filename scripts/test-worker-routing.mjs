@@ -333,10 +333,11 @@ test("Kauflink: Vorschaukarte ohne Preis und ohne „7 Tage gratis“, …/weite
   const fs = await import("node:fs");
   const html = fs.readFileSync(new URL("../whatsapp/kaufen/index.html", import.meta.url), "utf8");
   const og = html.match(/<meta property="og:[^>]+>/g).join(" ");
-  assert.match(og, /og:image" content="https:\/\/dementiacoachapp\.com\/whatsapp\/kaufen\/debby-weiter\.jpg"/);
+  assert.match(og, /og:image" content="https:\/\/dementiacoachapp\.com\/whatsapp\/kaufen\/debby-link-v2\.jpg"/);
+  assert.match(og, /og:image:height" content="1200"/, "square photo: WhatsApp shows a small square thumbnail (Daniel 11 Dec 2026)");
   assert.doesNotMatch(og, /7 Tage|gratis|kostenlos|€/);
   assert.ok(isWhatsappBuyPath("/jetzt-freischalten/AbCdEfGhIjKlMnOpQrStUv/weiter"));
-  assert.ok(fs.existsSync(new URL("../whatsapp/kaufen/debby-weiter.jpg", import.meta.url)));
+  assert.ok(fs.existsSync(new URL("../whatsapp/kaufen/debby-link-v2.jpg", import.meta.url)));
 });
 
 test("WhatsApp-Kurz-Link /k/<Kennung> liefert die Kaufseite", async () => {

@@ -395,7 +395,7 @@ function render() {
     }
     void why;
   }
-  onSubscribed = () => finalScreen({ title: "Du hast schon ein Abo 💜", text: "Schreib Debby einfach weiter in WhatsApp. Zum Verwalten oder Kündigen schreib ihr „Abo“.",
+  onSubscribed = () => finalScreen({ title: "Du hast schon ein Abo", text: "Schreib Debby einfach weiter in WhatsApp. Zum Verwalten oder Kündigen schreib ihr „Abo“.",
     button: "Zurück zu WhatsApp", href: WHATSAPP, auto: false });
   onTrial = () => sync();
   addEventListener("pageshow", () => { leaving = false; sync(); });
@@ -527,7 +527,7 @@ if (params.get("status") === "fertig") {
   // Weg der gezeigten Seite (Speicher). Sonst aus ?t= (Server: Gruppe mit eigenen Preisen), sonst a.
   const backArm = params.get("t");
   counter.once(`${storedWay() || (backArm && /^[b-h]$/.test(backArm) ? `wa${backArm}` : "wa")}_fertig`);
-  finalScreen({ title: "Danke! Dein Kauf hat geklappt. 💜", text: "Schreib Debby jetzt einfach weiter in WhatsApp. Du kannst so oft fragen, wie du willst.",
+  finalScreen({ title: "Danke! Dein Kauf hat geklappt.", text: "Schreib Debby jetzt einfach weiter in WhatsApp. Du kannst so oft fragen, wie du willst.",
     button: "Zurück zu WhatsApp", href: WHATSAPP_BOOKED, auto: true });
 } else {
   render();
