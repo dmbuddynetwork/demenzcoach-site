@@ -113,10 +113,15 @@ function el(tag, props = {}, children = []) {
   return node;
 }
 
+// Chrome, Edge und Firefox auf dem iPhone/iPad (ab iOS 16) und WhatsApps eigener Browser können Apple Pay, melden aber oft
+// kein ApplePaySession (Daniel 11. Dez 2026: „in Chrome nicht direkt Apple Pay bekommen“). Auf iPhone/iPad fragt die Seite
+// darum immer Stripe. Zeigt Stripe kein Apple Pay (keine Karte im Wallet), bleibt der lila Knopf zur Stripe-Seite.
+const iosDevice = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const applePayDevice = (() => {
   if (params.get("ap") === "0") return false;
   if (params.get("ap") === "1") return true;
-  try { return window.ApplePaySession?.canMakePayments?.() === true; } catch { return false; }
+  try { if (window.ApplePaySession?.canMakePayments?.() === true) return true; } catch { /* weiter unten */ }
+  return iosDevice;
 })();
 
 // ---- Fertig und „schon ein Abo“ ------------------------------------------------------------------------------------
@@ -385,7 +390,7 @@ function render() {
     }
     void why;
   }
-  onSubscribed = () => finalScreen({ title: "Du hast schon ein Abo 💜", text: "Schreib Debby einfach weiter in WhatsApp. Zum Verwalten oder Kündigen schreib ihr „Abo“.",
+  onSubscribed = () => finalScreen({ title: "Du hast schon ein Abo", text: "Schreib Debby einfach weiter in WhatsApp. Zum Verwalten oder Kündigen schreib ihr „Abo“.",
     button: "Zurück zu WhatsApp", href: WHATSAPP, auto: false });
   onTrial = () => sync();
   addEventListener("pageshow", () => { leaving = false; sync(); });
@@ -517,7 +522,7 @@ if (params.get("status") === "fertig") {
   // Weg der gezeigten Seite (Speicher). Sonst aus ?t= (Server: Gruppe mit eigenen Preisen), sonst a.
   const backArm = params.get("t");
   counter.once(`${storedWay() || (backArm && /^[b-h]$/.test(backArm) ? `wa${backArm}` : "wa")}_fertig`);
-  finalScreen({ title: "Danke! Dein Kauf hat geklappt. 💜", text: "Schreib Debby jetzt einfach weiter in WhatsApp. Du kannst so oft fragen, wie du willst.",
+  finalScreen({ title: "Danke! Dein Kauf hat geklappt.", text: "Schreib Debby jetzt einfach weiter in WhatsApp. Du kannst so oft fragen, wie du willst.",
     button: "Zurück zu WhatsApp", href: WHATSAPP_BOOKED, auto: true });
 } else {
   render();
