@@ -72,7 +72,7 @@ async function buy(source, where, count, stripePage = false) {
 addEventListener('popstate', () => { if (window.DemenzKasse?.isOpen?.()) window.DemenzKasse.close(); });
 
 // Apple Pay: Stripes unsichtbarer Express-Knopf liegt über unserem Knopf (wie /de/). Erst wenn der Preis feststeht.
-const canApplePay = (() => { try { return window.ApplePaySession?.canMakePayments?.() === true; } catch { return false; } })();
+const canApplePay = (() => { try { if (window.ApplePaySession?.canMakePayments?.() === true) return true; } catch { /* Apple-Gerät prüfen */ } return /Macintosh|Mac OS X|iPhone|iPad|iPod/.test(navigator.userAgent || ''); })();
 const slotOptions = new WeakMap();
 async function mountSlot(slot) {
   const options = slotOptions.get(slot);

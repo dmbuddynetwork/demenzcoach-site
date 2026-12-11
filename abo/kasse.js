@@ -390,7 +390,23 @@ export async function open(options) {
 // --- Apple Pay direkt auf der Angebotsseite (Test mit ?ap=1, Daniel 24. Nov 2026: wie Tolan, ein Tipp) -------------------
 // Nur der Express-Knopf von Stripe, kein Kartenformular. Geräte ohne Apple Pay sehen nichts und lösen weder Stripe.js noch eine Sitzung aus.
 const quickSessions = new Map();
-const quickSupported = () => { try { return window.ApplePaySession?.canMakePayments?.() === true; } catch { return false; } };
+// Apple Pay geht auch in Chrome, Edge und Firefox auf iPhone, iPad und Mac (Stripe Express Checkout; am Mac mit QR-Code fürs
+// iPhone). Diese Browser kennen kein ApplePaySession. Darum genügt ein Apple-Gerät für den Versuch; Stripe entscheidet dann
+// (availablepaymentmethodschange). Ohne Apple Pay bleibt unser Knopf zur Stripe-Seite. Windows/Android: keine Extra-Sitzung.
+// Daniel 11. Dez 2026: „habe hier in chrome nicht direkt Apple Pay bekommen“ (WhatsApp-Kaufseite #303), dann „Weiter“ für alle Kassen.
+const nativeApplePay = () => { try { return window.ApplePaySession?.canMakePayments?.() === true; } catch { return false; } };
+export const applePayPossible = () => nativeApplePay() || /Macintosh|Mac OS X|iPhone|iPad|iPod/.test(navigator.userAgent || "");
+const quickSupported = applePayPossible;
+// Außerhalb von Safari reagiert Apples Knopf nicht, solange er unsichtbar über unserem Knopf liegt (getestet in Chrome am Mac,
+// 11. Dez 2026). Dort ersetzt der echte schwarze Apple-Pay-Knopf sichtbar unseren Knopf (gleicher Platz, gleiche Größe).
+const VISIBLE_AP_STYLE = ".dc-ap-visible{opacity:1!important;display:flex!important;flex-direction:column;justify-content:center}"
+  + ".dc-ap-visible[hidden]{display:none!important}.dc-ap-visible>*{width:100%}"
+  + ":has(> .dc-ap-visible:not([hidden])) > :not(.dc-ap-visible){opacity:0}";
+function showApplePayVisibly(slot) {
+  if (nativeApplePay()) return;
+  if (!document.getElementById("dc-ap-visible-style")) document.head.append(Object.assign(document.createElement("style"), { id: "dc-ap-visible-style", textContent: VISIBLE_AP_STYLE }));
+  slot.classList.add("dc-ap-visible");
+}
 // Derselbe Lader wie die eingebettete Kasse (kasse-embedded.js): Stripe.js nur einmal, auch wenn Formular-Vorladen und
 // Apple Pay gleichzeitig starten (vorher zwei Skript-Tags, Kaufweg-Test 1. Dez 2026).
 const loadStripeScript = () => loadStripe(window);
@@ -441,7 +457,7 @@ export async function mountApplePay(slot, options) {
     });
     const visible = new Promise((resolve) => {
       express.on("availablepaymentmethodschange", ({ paymentMethods }) => {
-        if (paymentMethods?.applePay) { options.track?.("apple_pay_quick_shown"); resolve(true); } else resolve(false);
+        if (paymentMethods?.applePay) { showApplePayVisibly(slot); options.track?.("apple_pay_quick_shown"); resolve(true); } else resolve(false);
       });
     });
     express.on("confirm", async (event) => {
@@ -610,4 +626,4 @@ if (window.top === window && /[?&]zurueck=1\b/u.test(location.search)) {
 }
 
 export const isOpen = () => Boolean(sheet || embedded);
-window.DemenzKasse = Object.freeze({ open, close, isOpen, mountApplePay, prepare, offerLater });
+window.DemenzKasse = Object.freeze({ open, close, isOpen, mountApplePay, prepare, offerLater, applePayPossible });

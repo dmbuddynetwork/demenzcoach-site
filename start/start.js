@@ -1052,7 +1052,7 @@
     // + „unter dem Button ein Link für andere Zahlungsmöglichkeiten“. Auf Geräten mit Apple Pay liegt der unsichtbare Express-Knopf von
     // Stripe genau über unserem Knopf (wie /hilfe/): Ein Tipp öffnet direkt das Apple-Pay-Fenster. Der Hinweistext bleibt unter dem Knopf
     // (Daniel 26. Nov: „Zeige den Text unter dem Button“); Preise stehen in den Kacheln darüber. ?ap=1 erzwingt, ?ap=0 schaltet ab.
-    const applePayDevice = (() => { try { return window.ApplePaySession?.canMakePayments?.() === true; } catch { return false; } })();
+    const applePayDevice = (() => { try { if (window.ApplePaySession?.canMakePayments?.() === true) return true; } catch { /* Apple-Gerät prüfen */ } return /Macintosh|Mac OS X|iPhone|iPad|iPod/.test(navigator.userAgent || ""); })();
     const applePayHere = params.get("ap") === "1" || (params.get("ap") !== "0" && applePayDevice);
     const applePayCta = () => {
       const button = cta();

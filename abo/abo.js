@@ -200,7 +200,7 @@ for (const back of document.querySelectorAll("[data-back]")) back.addEventListen
 // Es ist nur der Express-Knopf von Stripe, kein Kartenformular (Daniel, 24. Nov 2026). Preis, Laufzeit und Kündigung stehen
 // direkt über dem Knopf (§ 312j BGB). Alle anderen Geräte und Zahlarten gehen wie bisher über die gehostete Stripe-Seite.
 const quick = { enabled: params.get("ap") === "1", slots: {}, timer: null, dead: false };
-const quickSupported = () => { try { return window.ApplePaySession?.canMakePayments?.() === true; } catch { return false; } };
+const quickSupported = () => { try { if (window.ApplePaySession?.canMakePayments?.() === true) return true; } catch { /* Apple-Gerät prüfen */ } return /Macintosh|Mac OS X|iPhone|iPad|iPod/.test(navigator.userAgent || ""); };
 function loadStripe() {
   if (window.Stripe) return Promise.resolve();
   return new Promise((resolve, reject) => {
