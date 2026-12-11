@@ -45,6 +45,11 @@ body { margin: 0; background: #faf8f5; color: var(--ink); font: 18px/1.5 -apple-
 /* Stripes Apple-Pay-Knopf liegt unsichtbar über unserem Knopf (wie /start/): ein Tipp öffnet Apple Pay. */
 .wk-slot { position: absolute; inset: 0; opacity: 0; overflow: hidden; border-radius: 999px; z-index: 2; }
 .wk-slot[hidden] { display: none; }
+/* Chrome, Edge, Firefox on a Mac: Apple's button only works when visible, so it replaces the purple button there. */
+.wk-slot.wk-slot-visible { opacity: 1; display: flex; flex-direction: column; justify-content: center; }
+.wk-slot.wk-slot-visible[hidden] { display: none; }
+.wk-slot.wk-slot-visible > * { width: 100%; }
+.wk-cta.wk-under-ap { visibility: hidden; }
 .wk-alt { display: block; margin: 10px auto 0; padding: 8px; background: none; border: 0; color: var(--lila); font: inherit; font-size: 17px; text-decoration: underline; cursor: pointer; }
 .wk-alt[hidden] { display: none; }
 .wk-note { text-align: center; color: #8a2a2a; font-size: 16px; margin: 12px 0 0; }
