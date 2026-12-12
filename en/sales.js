@@ -65,7 +65,7 @@ function mount() {
   const buyButton = (plan, where, label) => el('button', { type: 'button', class: 'hs-btn', 'data-hs-buy': where, 'data-plan': plan, text: label || startText() });
   // Apple Pay sofort auf jedem Jahres-Knopf (Daniel 28 Nov): Stripes unsichtbarer Express-Knopf liegt über unserem Knopf.
   // Nur auf Geräten mit Apple Pay. Alle Knöpfe teilen eine Stripe-Sitzung (kasse.js merkt sie sich je Konto und Plan).
-  const canApplePay = (() => { try { return window.ApplePaySession?.canMakePayments?.() === true; } catch { return false; } })();
+  const canApplePay = (() => { try { if (window.ApplePaySession?.canMakePayments?.() === true) return true; } catch { /* Apple-Gerät prüfen */ } return /Macintosh|Mac OS X|iPhone|iPad|iPod/.test(navigator.userAgent || ''); })();
   let apObserver = null;
   // Beobachtet wird die Hülle: Der Platz für Apple Pay ist bis zum Einbau versteckt und hätte keine Fläche.
   const apWatch = wrap => {

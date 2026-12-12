@@ -2613,5 +2613,5 @@
 (() => {
   if (!/^\/de\/demenz-uebersetzer\/[a-z0-9-]+\.html$/.test(location.pathname)) return;
   const key = String(document.body?.dataset.translatorInitialSituation || location.pathname.split('/').pop().replace(/\.html$/, '')).replace(/[^a-z0-9_-]/g, '').slice(0, 30);
-  import('/abo/kauf-block.js?v=20261201a').then(() => window.DemenzKaufBlock?.place({ source: `sit_${key}` })).catch(() => {});
+  import('/abo/kauf-block.js?v=20261211a').then(() => window.DemenzKaufBlock?.place({ source: `sit_${key}` })).catch(() => {});
 })();

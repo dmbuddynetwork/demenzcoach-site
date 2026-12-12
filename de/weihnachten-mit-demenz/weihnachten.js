@@ -55,7 +55,7 @@ for (const link of document.querySelectorAll('[data-xm-offer]')) {
 // Kaufweg-Test (Daniel, 1. Dez 2026): Kasse direkt auf dieser Seite statt Umweg über /start/ (ein Tipp weniger), gleicher
 // Willkommenspreis wie /de/. Die Preiszeile ersetzt „Du siehst den Preis, bevor du startest“. Ohne Kasse bleibt der Link.
 if (clean(params.get('src')) !== 'test') {
-  import('/abo/kauf-block.js?v=20261201a').then(() => {
+  import('/abo/kauf-block.js?v=20261211a').then(() => {
     for (const link of document.querySelectorAll('[data-xm-offer]')) {
       const where = link.closest('#offer') ? 'answer' : 'band';
       link.nextElementSibling?.classList.contains('xm-note') && link.nextElementSibling.remove();
