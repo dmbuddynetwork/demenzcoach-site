@@ -56,6 +56,8 @@ export function mountSharedNavigation(doc = document) {
   if (![...items.querySelectorAll('a')].some(a => a.getAttribute('href') === homePath)) { const home = doc.createElement('a'); home.href = homePath; home.textContent = en ? 'Everyday help' : 'Zur Alltagshilfe'; items.prepend(home); }
   // „Abo verwalten“ im Menü: Stripe-Kundenportal mit E-Mail-Login, für alle Web-Käufer (Daniel, 27. Nov 2026). Link wie in /abo/abo-config.js.
   if (!items.querySelector('.dc-navigation-portal')) { const portal = doc.createElement('a'); portal.className = 'dc-navigation-portal'; portal.href = globalThis.SITE_BRAND?.stripe?.portalLoginURL || 'https://billing.stripe.com/p/login/dRmbJ17QQ8TP85s79Z1ZS00'; portal.textContent = en ? 'Manage subscription' : 'Abo verwalten'; items.append(portal); }
+  // „Gutschein einlösen“ (Daniel, 15. Dez 2026): Seite /gutschein/, nur deutsch.
+  if (!en && !items.querySelector('.dc-navigation-voucher')) { const voucher = doc.createElement('a'); voucher.className = 'dc-navigation-voucher'; voucher.href = '/gutschein/'; voucher.textContent = 'Gutschein einlösen'; items.append(voucher); }
   const label = doc.createElement('label'); label.className = 'dc-navigation-language'; label.textContent = en ? 'Language' : 'Sprache';
   const select = doc.createElement('select'); select.setAttribute('aria-label', label.textContent);
   for (const item of languageDestinations(doc)) {

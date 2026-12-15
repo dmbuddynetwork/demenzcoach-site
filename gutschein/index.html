@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gutschein einlösen | Demenz Coach</title>
+  <meta name="description" content="Löse deinen Gutschein für den Demenz Coach ein. Du bekommst Gratis-Zugang ohne Zahlungsdaten. Er endet von selbst.">
+  <!-- Gutschein einlösen (Daniel, 15. Dez 2026, Karte „Ja, ein Code für viele“). Codes: GRATIS7, GRATIS30, GRATIS90.
+       Server: POST /v1/web-checkout/gutschein (backend/vouchers.mjs im App-Repo). Ohne Konto reicht der Gast-Zugang;
+       Anmelden mit E-Mail ist freiwillig und behält den Zugang auf anderen Geräten. ?code=GRATIS30 füllt das Feld. -->
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://dementiacoachapp.com/gutschein/">
+  <meta name="theme-color" content="#f6f5f2">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/einfach.css">
+  <link rel="stylesheet" href="/gutschein/gutschein.css?v=20261215a">
+  <script src="/abo/abo-config.js"></script>
+  <script type="module" src="/gutschein/gutschein.js?v=20261215a"></script>
+</head>
+<body class="einfach gs-page">
+  <header class="e-header">
+    <div class="e-wrap">
+      <a class="e-brand" href="/de/" aria-label="Demenz Coach App Startseite"><img src="/assets/logo-128.webp" width="40" height="40" alt=""><span>Demenz Coach App</span></a>
+    </div>
+  </header>
+  <main id="main" class="gs">
+    <section class="gs-card" id="gs-form-card" aria-labelledby="gs-title">
+      <div class="gs-gift" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="64" height="64"><rect x="10" y="26" width="44" height="30" rx="4" fill="#ece9f7" stroke="#47408c" stroke-width="3"/><rect x="6" y="18" width="52" height="10" rx="3" fill="#47408c"/><path d="M32 18v38" stroke="#47408c" stroke-width="3"/><path d="M32 17c-4-9-15-10-15-3 0 5 9 4 15 3Zm0 0c4-9 15-10 15-3 0 5-9 4-15 3Z" fill="none" stroke="#47408c" stroke-width="3" stroke-linejoin="round"/></svg>
+      </div>
+      <h1 id="gs-title">Gutschein einlösen</h1>
+      <p class="gs-lead">Gib deinen Code ein. Du bekommst Gratis-Zugang. Du brauchst keine Zahlungsdaten. Der Zugang endet von selbst.</p>
+      <form id="gs-form" novalidate>
+        <label class="gs-label" for="gs-code">Dein Gutschein-Code</label>
+        <input id="gs-code" name="code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="zum Beispiel GRATIS30" required>
+        <p class="gs-error" id="gs-error" role="alert" hidden></p>
+        <button class="gs-cta" id="gs-submit" type="submit">Gutschein einlösen</button>
+      </form>
+      <p class="gs-small">Du nutzt Debby auf WhatsApp? <a id="gs-wa" href="https://wa.me/4915204771388?text=Gutschein%20">Schick Debby einfach den Code.</a></p>
+    </section>
+
+    <section class="gs-card gs-done" id="gs-done" aria-labelledby="gs-done-title" hidden>
+      <div class="gs-check" aria-hidden="true"><svg viewBox="0 0 48 48" width="56" height="56"><circle cx="24" cy="24" r="22" fill="#1f8a4c"/><path d="m14 25 7 7 13-15" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h2 class="gs-h" id="gs-done-title" tabindex="-1">Dein Gratis‑Zugang ist aktiv</h2>
+      <p class="gs-lead" id="gs-done-text"></p>
+      <a class="gs-cta" href="/de/">Jetzt Frage stellen</a>
+      <ul class="gs-list">
+        <li>Schreib, was gerade passiert. Du bekommst sofort Sätze, die helfen.</li>
+        <li>Am Enddatum endet der Zugang von selbst. Es kostet nichts.</li>
+      </ul>
+      <p class="gs-small" id="gs-keep" hidden>Tipp: <a id="gs-keep-link" href="/abo/konto.html?returnTo=%2Fde%2F&amp;intent=link">Melde dich mit deiner E-Mail an.</a> Dann hast du den Zugang auch auf anderen Geräten.</p>
+    </section>
+  </main>
+  <footer class="e-footer">
+    <div class="e-wrap">
+      <nav aria-label="Weitere Seiten">
+        <a href="/de/">Startseite</a>
+        <a href="/impressum.html">Impressum</a>
+        <a href="/datenschutz.html">Datenschutz</a>
+        <a href="/recht/">Nutzungsbedingungen</a>
+      </nav>
+      <p>Allgemeine Hinweise ohne Gewähr, kein Ersatz für ärztlichen Rat. Kein Medizinprodukt. Bei Gefahr: Notruf 112.</p>
+    </div>
+  </footer>
+</body>
+</html>
