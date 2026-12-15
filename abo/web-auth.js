@@ -3,7 +3,7 @@ let context, anonymousSignIn;
 // SEO-Technik PR C (9. Dez 2026): Auf Inhaltsseiten lädt Firebase (~150 KB) nicht mehr sofort beim Öffnen, sondern
 // beim ersten Antippen/Tippen oder spätestens 3 Sekunden nach dem Laden. So kommt das Hauptbild schneller.
 // Sofort wie bisher: Kasse/Konto/Kauf-Seiten und alle, die Firebase schon einmal geladen haben (Wiederkehrer, Mitglieder).
-const IMMEDIATE = /^\/(abo|start|intern|k|whatsapp|hilfe|chat)(\/|$)/;
+const IMMEDIATE = /^\/(abo|start|intern|k|whatsapp|hilfe|chat|gutschein)(\/|$)/;
 let gate, openGate = () => {};
 function firebaseGate() {
   gate ||= new Promise((resolve) => {
