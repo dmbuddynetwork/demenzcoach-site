@@ -1653,7 +1653,7 @@
         choice.hidden = selected;
       });
       const otherCount = [...choices.querySelectorAll('button')].filter(choice => !choice.hidden).length;
-      changeGoals.querySelector('h3').textContent = otherCount ? (en ? 'Try another goal' : 'Ein anderes Ziel ausprobieren') : (en ? 'Adjust your goal' : 'Dein Ziel anpassen');
+      changeGoals.querySelector('.translator-step').textContent = otherCount ? (en ? 'Try another goal' : 'Ein anderes Ziel ausprobieren') : (en ? 'Adjust your goal' : 'Dein Ziel anpassen');
       setViewState('answer');
       answerSlot.replaceChildren(aiBox(planningText, source, onFail, { auto: true, allowHelpful, goal, requestAnswer, snapshot: snapshotChain, requestState: requestStates.get(key), displayResult: displayFor(key), onRequestState: state => requestStates.set(key, state), onAnswerRendered: node => {
         if (node.isConnected && selectedKey === key) node.after(changeGoals);
