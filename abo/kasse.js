@@ -190,9 +190,13 @@ function measureFields() {
   let landingAd = "";
   try { landingAd = hostWindow().document.documentElement.dataset.homeAd || ""; } catch { /* fremder Rahmen */ }
   const ad = String(params.get("utm_content") || params.get("a") || landingAd || "").toLowerCase().replace(/[^a-z0-9_-]/gu, "").slice(0, 60);
+  // Zielgruppe = Anzeigengruppe (utm_term, Daniel 16. Dez 2026: „custom Anzeigen-Links je Ad/Zielgruppe“).
+  let landingAdset = "";
+  try { landingAdset = hostWindow().document.documentElement.dataset.homeAdset || ""; } catch { /* fremder Rahmen */ }
+  const adset = String(params.get("utm_term") || landingAdset || "").toLowerCase().replace(/[^a-z0-9_-]/gu, "").slice(0, 60);
   let test = [params.get("src"), params.get("utm_source")].some((value) => String(value || "").trim().toLowerCase() === "test");
   try { test ||= localStorage.getItem("demenzcoach.internal.v1") === "1"; } catch { /* privater Modus */ }
-  return { ...(ad ? { ad } : {}), ...(test ? { test: true } : {}) };
+  return { ...(ad ? { ad } : {}), ...(adset ? { adset } : {}), ...(test ? { test: true } : {}) };
 }
 function sessionBody(options) {
   const stripePage = toStripePage(options);

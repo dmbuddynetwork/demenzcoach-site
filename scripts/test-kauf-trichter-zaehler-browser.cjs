@@ -43,7 +43,7 @@ const server = http.createServer((req, res) => { try {
       if (u.hostname === 'js.stripe.com') return route.fulfill({ contentType: 'text/javascript', body: stripe });
       if (u.hostname === 'checkout.stripe.com') return route.fulfill({ contentType: 'text/html', body: '<h1>Stripe hosted fixture</h1>' });
       if (u.hostname.endsWith('cloudfunctions.net')) {
-        if (u.pathname.endsWith('/quiz-count')) { counts.push(JSON.parse(req.postData()).step); return route.fulfill({ status: 204, headers, body: '' }); }
+        if (u.pathname.endsWith('/quiz-count')) { const step = JSON.parse(req.postData()).step; if (!/^consent_/.test(step)) counts.push(step); /* Einwilligungs-Zähler (4. Dez) gehören nicht zum Kauf-Trichter */ return route.fulfill({ status: 204, headers, body: '' }); }
         if (u.pathname.endsWith('/config')) return route.fulfill({ headers, json: { checkoutMode: 'elements', hostedFallback: true, walletEmail: true, plans: { yearly: { amount: 6999, currency: 'eur' }, monthly: { amount: 1299, currency: 'eur' } }, trialDays: 7, textVersions: { terms: 'fx' }, publishableKey: 'pk_test_fx' } });
         if (u.pathname.endsWith('/offer')) return route.fulfill({ headers, json: {} });
         if (u.pathname.endsWith('/session')) { const body = req.postDataJSON(); sessions.push(body); return route.fulfill({ headers, json: body.hostedFallback ? { checkoutMode: 'hosted', url: 'https://checkout.stripe.com/c/pay/cs_fx', trialDays: 7, plan: body.plan, firstYear: null } : { clientSecret: 'cs_fx_secret', trialDays: 7, plan: body.plan, firstYear: null } }); }
@@ -54,7 +54,7 @@ const server = http.createServer((req, res) => { try {
     try {
       page.on('pageerror', e => process.env.DBG && console.log('pageerror:', e.message));
       await page.goto(origin + url);
-      const decline = page.getByRole('button', { name: 'Ablehnen', exact: true });
+      const decline = page.getByRole('button', { name: /^(Nur Notwendiges|Ablehnen)$/ });
       if (await decline.count()) await decline.click();
       await check({ page, counts, sessions });
       cases++;
@@ -73,6 +73,17 @@ const server = http.createServer((req, res) => { try {
       assert.equal(last.ad, 'oma-bus');
       assert.equal(last.campaign, 'reel');
       assert.equal(last.test, undefined);
+      assert.equal(last.adset, undefined);
+    });
+
+    // 1b) Meta-Anzeigenlink mit IDs (16. Dez 2026): Anzeige, Anzeigengruppe (utm_term) und Kampagne gehen in die Kasse.
+    await run({ url: '/start/?direkt=1&utm_source=meta&utm_campaign=120211111111111111&utm_term=120222222222222222&utm_content=120233333333333333' }, async ({ page, sessions }) => {
+      await page.locator('.start-cta').first().click({ force: true });
+      await page.waitForURL(/checkout\.stripe\.com/);
+      const last = sessions.at(-1);
+      assert.equal(last.ad, '120233333333333333');
+      assert.equal(last.adset, '120222222222222222');
+      assert.equal(last.campaign, '120211111111111111');
     });
 
     // 2) Testlauf über die Adresse: nichts gezählt, Kasse trägt test=true.
