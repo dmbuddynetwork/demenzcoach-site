@@ -1,4 +1,4 @@
-// Test „Schloss auf der Antwort“ auf /de/ (Daniel, 3. Dez 2026: „Nur /de/, Test 50/50“). Nur lokale Testdaten:
+// „Schloss auf der Antwort“ auf /de/ (Daniel, 3. Dez 2026: „Nur /de/, Test 50/50“; seit 16. Dez 2026 für alle). Nur lokale Testdaten:
 // Server-Antworten, Zähler und Anmeldung sind nachgebildet, nichts geht an den echten Dienst.
 // Lauf: CHROME_PATH=/opt/pw-browsers/chromium node scripts/test-schloss-antwort-browser.cjs  (SCHLOSS_SHOTS=<ordner> für Bilder)
 const { chromium, devices } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
@@ -30,7 +30,7 @@ async function page(b, { phone = true, user = null, arm = 'b', storage = {} } = 
 }
 async function tile(p) {
   await p.goto(BASE + '/de/', { waitUntil: 'networkidle' });
-  await p.getByRole('button', { name: 'Ablehnen' }).first().click().catch(() => {});
+  await p.getByRole('button', { name: /Nur Notwendiges|Ablehnen/ }).first().click().catch(() => {});
   await p.getByText('Will nach Hause').first().click();
   await p.waitForTimeout(600);
   await p.getByText('Jetzt beruhigen').first().click();
@@ -71,17 +71,39 @@ async function kacheln(b) {
     ok('b: keine JS-Fehler', errors.length === 0, errors.join(' | '));
     await ctx.close();
   }
-  // 2. Arm a, anonym: wie heute.
+  // 2. Test beendet (16. Dez 2026): Ein Gerät mit früher gespeichertem Arm a bekommt jetzt auch das Schloss.
   {
     const { ctx, p, counts, errors } = await page(b, { arm: 'a' });
     await tile(p);
-    ok('a: kein Schloss', await p.locator('.dz-locked').count() === 0);
-    ok('a: Kauf-Block sichtbar', await p.locator('.hs-answer-buy').first().isVisible().catch(() => false));
-    ok('a: Zähler schlossa_antwort', counts.includes('schlossa_antwort'), counts.join(','));
-    await p.locator('.hs-answer-buy [data-hs-buy^="antwort"]').first().click({ trial: false }).catch(() => {});
-    await p.waitForTimeout(500);
-    ok('a: Zähler schlossa_cta', counts.includes('schlossa_cta'), counts.join(','));
-    ok('a: keine JS-Fehler', errors.length === 0, errors.join(' | '));
+    ok('früher a: jetzt Schloss', await p.locator('.dz-locked').count() === 1);
+    ok('früher a: Kauf-Block versteckt', !(await p.locator('.hs-answer-buy').first().isVisible().catch(() => false)));
+    ok('früher a: zählt als schlossb', counts.includes('schlossb_antwort') && !counts.some(c => c.startsWith('schlossa')), counts.join(','));
+    ok('früher a: alter Arm gelöscht', await p.evaluate(() => localStorage.getItem('demenzcoach.schlossTest.v1')) === null);
+    ok('früher a: keine JS-Fehler', errors.length === 0, errors.join(' | '));
+    await ctx.close();
+  }
+  // 2b. Neues Gerät ohne gespeicherten Arm: Schloss.
+  {
+    const { ctx, p, counts, errors } = await page(b, { arm: '' });
+    await tile(p);
+    ok('neu: Schloss', await p.locator('.dz-locked').count() === 1);
+    ok('neu: zählt als schlossb', counts.includes('schlossb_antwort'), counts.join(','));
+    ok('neu: keine JS-Fehler', errors.length === 0, errors.join(' | '));
+    await ctx.close();
+  }
+  // 2c. ?schloss=a zeigt die alte Ansicht zum Vergleichen und zählt nicht.
+  {
+    const { ctx, p, counts, errors } = await page(b, { arm: '' });
+    await p.goto(BASE + '/de/?schloss=a', { waitUntil: 'networkidle' });
+    await p.getByRole('button', { name: /Nur Notwendiges|Ablehnen/ }).first().click().catch(() => {});
+    await p.getByText('Will nach Hause').first().click();
+    await p.waitForTimeout(600);
+    await p.getByText('Jetzt beruhigen').first().click();
+    await p.waitForTimeout(1500);
+    ok('?schloss=a: kein Schloss', await p.locator('.dz-locked').count() === 0);
+    ok('?schloss=a: Kauf-Block sichtbar', await p.locator('.hs-answer-buy').first().isVisible().catch(() => false));
+    ok('?schloss=a: nicht gezählt', !counts.some(c => c.startsWith('schloss')), counts.join(','));
+    ok('?schloss=a: keine JS-Fehler', errors.length === 0, errors.join(' | '));
     await ctx.close();
   }
   // 3. Arm b, angemeldet: kein Schloss, nicht gezählt.
@@ -99,7 +121,7 @@ async function kacheln(b) {
     const pending = JSON.stringify({ arm: 'b', at: Date.now() - 60000, said: '„Ich will nach Hause.“', blocks: [['h', 'Das kannst du sagen'], ['q', '„Du möchtest nach Hause. Erzähl mir, wie es da ist.“'], ['q', '„Du fühlst dich hier gerade nicht wohl. Ich bin bei dir.“'], ['h', 'Das kannst du tun'], ['p', 'Geht zusammen ein paar Schritte.'], ['h', 'Was dahintersteckt'], ['p', '„Zuhause“ meint oft ein Gefühl.']] });
     const { ctx, p, counts, errors } = await page(b, { arm: 'b', user: { uid: 'u1', isAnonymous: false, emailVerified: true, email: 'x@netsetter.de' }, storage: { 'demenzcoach.schlossOffen.v1': pending } });
     await p.goto(BASE + '/de/', { waitUntil: 'networkidle' });
-    await p.getByRole('button', { name: 'Ablehnen' }).first().click().catch(() => {});
+    await p.getByRole('button', { name: /Nur Notwendiges|Ablehnen/ }).first().click().catch(() => {});
     await p.waitForTimeout(800);
     ok('Rückkehr: Antwort oben gezeigt', await p.locator('.dz-restored').isVisible().catch(() => false));
     ok('Rückkehr: 2 Sätze', await p.locator('.dz-restored .translator-phrase').count() === 2);
@@ -144,7 +166,7 @@ async function run(b, arm, { safety = false, selfSupport = false } = {}) {
   await ctx.addInitScript(a => { try { localStorage.setItem('demenzcoach.schlossTest.v1', a); } catch {} }, arm);
   const p = await ctx.newPage(); const errors = []; p.on('pageerror', e => errors.push(e.message));
   await p.goto(BASE + '/de/', { waitUntil: 'networkidle' });
-  await p.getByRole('button', { name: 'Ablehnen' }).first().click().catch(() => {});
+  await p.getByRole('button', { name: /Nur Notwendiges|Ablehnen/ }).first().click().catch(() => {});
   await p.fill('#translator-input', 'Mein Vater versteckt seine Autoschlüssel im Kühlschrank und wird wütend.');
   await p.locator('#translator-form').evaluate(f => f.requestSubmit());
   await p.waitForTimeout(2500);
@@ -170,11 +192,11 @@ async function kiAntworten(b) {
   }
   {
     const { ctx, p, counts, errors } = await run(b, 'a');
-    ok('KI a: kein Schloss', await p.locator('.dz-locked').count() === 0);
+    ok('KI früher a: jetzt Schloss', await p.locator('.dz-locked').count() === 1);
     await p.waitForTimeout(7000);
-    ok('KI a: Anmelde-Fenster nach 6 s wie heute', await p.locator('dialog.dc-signup-sheet[open]').count() === 1);
-    ok('KI a: Zähler', counts.includes('schlossa_antwort'), counts.join(','));
-    ok('KI a: keine JS-Fehler', errors.length === 0, errors.join(' | '));
+    ok('KI früher a: kein Anmelde-Fenster von selbst', await p.locator('dialog.dc-signup-sheet[open]').count() === 0);
+    ok('KI früher a: Zähler schlossb', counts.includes('schlossb_antwort') && !counts.some(c => c.startsWith('schlossa')), counts.join(','));
+    ok('KI früher a: keine JS-Fehler', errors.length === 0, errors.join(' | '));
     await ctx.close();
   }
   {

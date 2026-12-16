@@ -1,4 +1,4 @@
-// Test „Schloss auf der Antwort“ (Daniel, 3. Dez 2026: „Nur /de/, Test 50/50“; Vorlage Entwurf A der Angebotsseite).
+// „Schloss auf der Antwort“ (Daniel, 3. Dez 2026: „Nur /de/, Test 50/50“; seit 16. Dez 2026 für alle).
 // Arm b: Der erste Satz der Antwort ist lesbar, der Rest verschwommen mit Schloss. „Kostenlos freischalten“ öffnet das
 // bestehende Anmelde-Fenster. Nach der Anmeldung ist die ganze Antwort sichtbar, danach kommt der Kauf-Block wie heute.
 // Arm a: alles wie heute (ganze Antwort, Anmelde-Fenster nach 6 s). Nur auf /de/ (verkauf.js lädt dieses Modul).
@@ -18,15 +18,14 @@ const storage = {
   remove(key) { try { localStorage.removeItem(key); } catch { /* privater Modus */ } }
 };
 
-// Arm je Gerät fest (zufällig 50/50). ?schloss=a|b legt ihn für diesen Aufruf fest und zählt dann nicht.
-export function chooseArm({ params = new URLSearchParams(location.search), random = Math.random } = {}) {
+// Test beendet (Daniel, 16. Dez 2026, Karte „Ja, so umsetzen“): Alle sehen das Schloss (Arm b). Gezählt wird weiter als
+// schlossb_* (Antwort, Freischalten-Tipp, Konto, Kaufknopf). Ein früher gespeicherter Arm a zählt nicht mehr.
+// ?schloss=a|b legt die Ansicht für diesen Aufruf fest und zählt dann nicht (zum Vergleichen).
+export function chooseArm({ params = new URLSearchParams(location.search) } = {}) {
   const forced = params.get('schloss') || document.documentElement.dataset.schloss;
   if (forced === 'a' || forced === 'b') return { arm: forced, forced: true };
-  const saved = storage.get(armKey);
-  if (saved === 'a' || saved === 'b') return { arm: saved, forced: false };
-  const arm = random() < 0.5 ? 'a' : 'b';
-  storage.set(armKey, arm);
-  return { arm, forced: false };
+  if (storage.get(armKey) === 'a') storage.remove(armKey);
+  return { arm: 'b', forced: false };
 }
 
 export function mountLockTest({ answerBuy, track = () => {}, counterReady = Promise.resolve() } = {}) {

@@ -123,12 +123,9 @@
   // Gratis-Tage, die Probewoche geht danach in den Monatsplan über. Die Kasse sendet preis="probe" mit; der Server braucht dafür den
   // Tarif „probe“ (Kassen-Thread). Bis dahin nur über den Link mit ?preis=probe zu sehen.
   const probeMode = params.get("preis") === "probe";
-  // Test der Angebotsseite (Daniel, 3. Dez 2026: erst Karte „B: Knopf früher“, dann „stelle es live und teste es mit dem Schloss“):
-  // 50 % heutige Seite, 50 % Entwurf A mit verschwommener Antwort und Schloss.
-  // Nur Direkt-Angebot auf eigener Seite (nicht im Layer, nicht vom Üben, nicht mit Probeabo). Zufall je Seitenaufruf,
-  // nichts wird im Browser gespeichert (wie der Zähler). ?entwurf=… erzwingt eine Fassung und zählt nicht als Testgruppe.
-  const testWay = !forcedDraft && params.get("entwurf") !== "heute" && directMode && !embedded && !probeMode && source !== "simulator"
-    ? (Math.random() < 0.5 ? "a" : "heute") : "";
+  // Test der Angebotsseite (3. Dez 2026: heute gegen Entwurf A mit Schloss) beendet (Daniel, 16. Dez 2026, Karte „Ja, so
+  // umsetzen“): Alle sehen die heutige Seite. ?entwurf=a|b|c zeigt einen Entwurf weiter zum Ansehen (ohne Testgruppe).
+  const testWay = "";
   if (testWay === "a") draft = "a";
   const probeFrom = (data) => (probeMode ? { amount: Number.isInteger(data?.amount) ? data.amount : 100, days: Number.isInteger(data?.days) ? data.days : 7 } : null);
   let plan = params.get("plan") === "monthly" ? "monthly" : probeMode && params.get("plan") === "probe" ? "probe" : "yearly";
