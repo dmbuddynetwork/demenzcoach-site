@@ -202,7 +202,7 @@ const websiteAnalytics = (() => {
     let landing;
     try { landing = new URLSearchParams(document.documentElement.dataset.homeUtm || ''); } catch { return {}; }
     if (!landing.get('utm_source')) return {};
-    const fields = { campaign_source: 'utm_source', campaign_medium: 'utm_medium', campaign_name: 'utm_campaign', campaign_content: 'utm_content' };
+    const fields = { campaign_source: 'utm_source', campaign_medium: 'utm_medium', campaign_name: 'utm_campaign', campaign_content: 'utm_content', campaign_term: 'utm_term' };
     return Object.fromEntries(Object.entries(fields).map(([field, key]) => [field, landing.get(key)]).filter(([, value]) => value));
   };
 
