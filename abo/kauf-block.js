@@ -98,11 +98,22 @@ function remountApplePay() {
     mountSlot(slot);
   }
 }
+// Apple Pay erst vorbereiten, wenn der Kaufblock 1 s lang wirklich im Bild ist (Daniel, 17. Dez 2026). Vorher reichten 400 px
+// Abstand: Wer Situationsseiten schnell durchklickte, legte je Seite eine Stripe-Sitzung an. Nach 10 in 10 Minuten kam 429
+// (16. Dez 2026, 11× checkout_quick_429_rate_limited). Der Kaufknopf selbst funktioniert immer, auch ohne vorbereitetes Apple Pay.
+const AP_DWELL_MS = 1000;
 let apObserver = null;
+const apTimers = new WeakMap();
 const watchSlot = (wrap, slot) => {
   if (!canApplePay) return;
   if (!('IntersectionObserver' in window)) { mountSlot(slot); return; }
-  apObserver ||= new IntersectionObserver(entries => { for (const entry of entries) if (entry.isIntersecting) { apObserver.unobserve(entry.target); mountSlot(entry.target.querySelector('.kb-ap')); } }, { rootMargin: '400px 0px' });
+  apObserver ||= new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      clearTimeout(apTimers.get(entry.target));
+      if (!entry.isIntersecting) continue;
+      apTimers.set(entry.target, setTimeout(() => { apObserver.unobserve(entry.target); mountSlot(entry.target.querySelector('.kb-ap')); }, AP_DWELL_MS));
+    }
+  }, { threshold: 0.5 });
   apObserver.observe(wrap);
 };
 // Knopf + Apple-Pay-Platz + Preiszeile + „andere Zahlart“.
