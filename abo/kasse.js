@@ -482,7 +482,8 @@ export async function mountApplePay(slot, options) {
     return await visible;
   } catch (problem) {
     quickSessions.delete(key);
-    if (problem?.code !== "already_subscribed") reportCheckoutFault(`checkout_quick_${faultName(problem)}`);
+    // 429 = Schutz gegen zu viele Sitzungen je Adresse, kein Fehler der Seite (17. Dez 2026). Der Kaufknopf bleibt nutzbar.
+    if (problem?.code !== "already_subscribed" && problem?.status !== 429) reportCheckoutFault(`checkout_quick_${faultName(problem)}`);
     options.onUnavailable?.(problem);
     return false;
   }
