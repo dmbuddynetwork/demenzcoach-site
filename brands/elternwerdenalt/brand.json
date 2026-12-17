@@ -519,6 +519,45 @@
           448
         ]
       }
+    },
+    "claims": {
+      "headline": "Was steht euch zu?",
+      "intro": "Mit Pflegegrad zahlt die Pflegekasse mehr, als viele Familien wissen. Tippe an, was dich interessiert.",
+      "items": [
+        {
+          "key": "pflegegeld",
+          "label": "Pflegegeld",
+          "amount": "347–990 € im Monat",
+          "note": "Ab Pflegegrad 2. Die Familie kann es frei verwenden, zum Beispiel für Hilfe im Haushalt."
+        },
+        {
+          "key": "hausnotruf",
+          "label": "Hausnotruf",
+          "amount": "27 € im Monat",
+          "note": "Ab Pflegegrad 1. Ein Knopf am Handgelenk ruft im Notfall Hilfe. Den Rest zahlt ihr selbst."
+        },
+        {
+          "key": "umbau",
+          "label": "Umbau der Wohnung",
+          "amount": "bis 4.180 €",
+          "note": "Zum Beispiel eine bodengleiche Dusche oder ein Treppenlift. Den Antrag stellt ihr vor dem Umbau."
+        },
+        {
+          "key": "hilfsmittel",
+          "label": "Pflegehilfsmittel",
+          "amount": "42 € im Monat",
+          "note": "Handschuhe, Desinfektion, Bettschutz. Ab Pflegegrad 1. Für 2027 ist eine Änderung geplant."
+        },
+        {
+          "key": "pflegegrad",
+          "label": "Noch kein Pflegegrad?",
+          "amount": "Antrag kostenlos",
+          "note": "Den Antrag stellt ihr bei der Pflegekasse. Ein Anruf oder ein formloser Brief genügt."
+        }
+      ],
+      "button": "Für uns prüfen lassen",
+      "comingSoon": "Danke! Der Anspruchs-Check startet in Kürze. Die Beträge oben gelten schon heute.",
+      "footnote": "Allgemeine Information, Stand Dezember 2026. Keine Rechts- oder Pflegeberatung. Verbindlich ist eure Pflegekasse."
     }
   }
 }

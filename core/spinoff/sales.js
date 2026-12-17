@@ -205,4 +205,13 @@ if (form && input && result) {
     });
   }
 }
+// „Was steht euch zu?“: Aufklappen zählt je Betrag, der Knopf zeigt im Rauchtest nur „startet bald“.
+for (const item of document.querySelectorAll('[data-claim]')) {
+  item.addEventListener('toggle', () => { if (item.open) track('claim', item.dataset.claim); });
+}
+document.querySelector('[data-claim-cta]')?.addEventListener('click', () => {
+  track('claimcta');
+  const note = document.querySelector('[data-claim-soon]');
+  if (note) { note.hidden = false; note.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+});
 track('view', 'home');
