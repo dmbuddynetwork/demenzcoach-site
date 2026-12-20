@@ -121,7 +121,7 @@ const faultName = (problem) => {
 function reportFault(kind) {
   if (faults.has(kind) || faults.size >= 8) return;
   faults.add(kind);
-  const gate = config.translatorGate?.endpoint || "https://europe-west1-dementica-df17b.cloudfunctions.net/api/v1/translator-web";
+  const gate = config.translatorGate?.endpoint || globalThis.SITE_BRAND?.backend?.translatorEndpoint || "https://europe-west1-dementica-df17b.cloudfunctions.net/api/v1/translator-web";
   try {
     fetch(gate.replace(/\/v1\/translator-web$/u, "/v1/client-error"), { method: "POST", headers: { "Content-Type": "text/plain" },
       body: JSON.stringify({ kind, page: FAULT_PAGE }), keepalive: true, credentials: "omit", referrerPolicy: "no-referrer" }).catch(() => {});
