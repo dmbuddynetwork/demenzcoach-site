@@ -12,6 +12,8 @@
 // Tests: ?ap=1 erzwingt Apple Pay, ?ap=0 schaltet es ab. Zähler ohne Einwilligung (abo/zaehler.js): wa_view, wa_price (anderer Plan),
 // wa_cta (Knopf getippt), wa_jahr (Kauf mit 1 Jahr begonnen), wa_checkout (zur Stripe-Seite), wa_applepay (Apple-Pay-Knopf getippt),
 // wa_applepay_ok (Apple Pay bestätigt), wa_fertig (Kauf fertig). Gruppen b–d zählen als wab_*, wac_*, wad_*.
+// Seit 20. Dez 2026 (Abbrüche sehen): wa_close (× oben getippt), wa_apready (Apple-Pay-Knopf erschien), wa_zurueck (von der
+// Stripe-Seite ohne Kauf zurück). Planwechsel = wa_price. Fehler gehen an /v1/client-error (siehe reportFault).
 // Seiten-Test (Daniel 8. Dez 2026): Gruppe a = „Jetzt kostenlos ausprobieren!“ + Zeitleiste, b = ohne Zeitleiste,
 // c = Vergleichstabelle Gratis/Debby KI wie Life360, d = wie Facebook Plus (Adapty-Bibliothek: lila Kopf mit Bild, Blatt mit
 // „Probiere Debby KI 7 Tage gratis“, Häkchen-Liste, fester Knopf „Für 0 € ausprobieren“ unten). Gleiche Preise in a–d.
@@ -102,6 +104,41 @@ const config = window.DEMENZ_ABO_CONFIG || {};
 const root = document.getElementById("wk");
 const counter = window.DemenzZaehler || { once() {}, count() {} };
 
+// Fehler der Kaufseite zählen (Daniel 20. Dez 2026, Karte „Ja, Messung einbauen“: „Kaufseite meldet Fehler (Apple Pay, Stripe)“).
+// Wie abo/kasse.js: nur Art und ein fester Seitenname an /v1/client-error (backend/client-error-counter.mjs), nie Text, Konto
+// oder Kennung. Die Kauf-Kennung steht im Pfad (/k/<ref>), darum immer „/jetzt-freischalten/“ statt location.pathname.
+// Je Seitenaufruf jede Art einmal, höchstens 8. Arten: checkout_wa_session_<status>_<code> (Stripe-Seite), checkout_wa_stripejs,
+// checkout_wa_ap_session_…, checkout_wa_ap_init_…, checkout_wa_ap_timeout, checkout_wa_ap_confirm_… (Apple Pay).
+const FAULT_PAGE = "/jetzt-freischalten/";
+const faults = new Set();
+const faultName = (problem) => {
+  if (problem?.name === "AbortError") return "timeout";
+  if (problem instanceof TypeError && /fetch|network|load failed/iu.test(problem.message || "")) return "network";
+  if (problem instanceof TypeError) return "typeerror";
+  return [problem?.status, problem?.code || (problem?.status ? "" : problem?.message)].filter(Boolean).join("_").toLowerCase()
+    .replace(/[^a-z0-9_]+/gu, "_").replace(/^_+|_+$/gu, "").slice(0, 36) || "error";
+};
+function reportFault(kind) {
+  if (faults.has(kind) || faults.size >= 8) return;
+  faults.add(kind);
+  const gate = config.translatorGate?.endpoint || "https://europe-west1-dementica-df17b.cloudfunctions.net/api/v1/translator-web";
+  try {
+    fetch(gate.replace(/\/v1\/translator-web$/u, "/v1/client-error"), { method: "POST", headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify({ kind, page: FAULT_PAGE }), keepalive: true, credentials: "omit", referrerPolicy: "no-referrer" }).catch(() => {});
+  } catch { /* Zählen darf nie etwas kaputt machen */ }
+}
+// Zurück von der Stripe-Seite ohne Kauf (Abbruch): Vor dem Sprung zu Stripe merkt sich die Seite kurz den Weg (Sitzungsspeicher).
+// Kommt der Kunde ohne ?status=fertig zurück, zählt sie einmal <weg>_zurueck. Schritte ohne Einwilligung wie die übrigen Zähler.
+const LEFT_KEY = "demenzcoach.wk.left";
+const markLeft = () => { try { sessionStorage.setItem(LEFT_KEY, String(Date.now())); } catch { /* privat */ } };
+const clearLeft = () => { try { sessionStorage.removeItem(LEFT_KEY); } catch { /* privat */ } };
+function countReturn() {
+  let at = 0;
+  try { at = Number(sessionStorage.getItem(LEFT_KEY)) || 0; } catch { /* privat */ }
+  clearLeft();
+  if (at && Date.now() - at < 2 * 3600_000) counter.once(`${way}_zurueck`);
+}
+
 function el(tag, props = {}, children = []) {
   const node = document.createElement(tag);
   for (const [key, value] of Object.entries(props)) {
@@ -144,6 +181,7 @@ function finalScreen({ title, text, button, href, auto }) {
 // ---- Kaufseite -----------------------------------------------------------------------------------------------------
 function render() {
   counter.once(`${way}_view`);
+  countReturn();
   const rows = Object.entries(PLANS).map(([key, item]) => el("button", {
     type: "button", class: "wk-plan", role: "radio", "aria-checked": String(key === plan), "data-plan": key,
     onclick: () => choose(key)
@@ -217,7 +255,7 @@ function render() {
     root.append(el("div", { class: "wk-top" }, [
       // Nur das Profilbild, ohne Schriftzug: der Titel nennt Debby schon (Daniel 8. Dez).
       el("span", { class: "wk-brand" }, [el("img", { src: "/assets/debby/debby-rund-192.webp", width: "56", height: "56", alt: "Debby" })]),
-      el("a", { class: "wk-close", href: WHATSAPP, "aria-label": "Schließen, zurück zu WhatsApp", text: "×" })
+      el("a", { class: "wk-close", href: WHATSAPP, "aria-label": "Schließen, zurück zu WhatsApp", text: "×", onclick: () => counter.once(`${way}_close`) })
     ]));
   }
   // Gruppe d: wie Facebook Plus. Alles, was in der Liste steht, ist im Abo wirklich dabei.
@@ -235,7 +273,7 @@ function render() {
     const check = () => { const svg = icon(["M5 12.5l4.5 4.5L19 7.5"]); svg.setAttribute("width", "22"); svg.setAttribute("height", "22"); return svg; };
     root.append(
       el("div", { class: "wk-hero" }, [
-        el("a", { class: "wk-hero-close", href: WHATSAPP, "aria-label": "Schließen, zurück zu WhatsApp", text: "×" }),
+        el("a", { class: "wk-hero-close", href: WHATSAPP, "aria-label": "Schließen, zurück zu WhatsApp", text: "×", onclick: () => counter.once(`${way}_close`) }),
         // „Alle Abos“ oben rechts entfernt (Daniel 8. Dez). D verkauft 3 Monate, der Link /k/<ref>/jahr zeigt 1 Jahr.
         el("img", { src: "/assets/debby/debby-rund-192.webp", width: "112", height: "112", alt: "" })
       ]),
@@ -360,7 +398,7 @@ function render() {
   let waiting = null;
   async function toStripe(why) {
     if (leaving) return;
-    if (waiting && waiting.plan === plan) { leaving = true; counter.once(`${way}_checkout`); rememberWay(); location.href = waiting.url; setTimeout(() => { leaving = false; }, 4000); return; }
+    if (waiting && waiting.plan === plan) { leaving = true; counter.once(`${way}_checkout`); rememberWay(); markLeft(); location.href = waiting.url; setTimeout(() => { leaving = false; }, 4000); return; }
     leaving = true;
     note.hidden = true;
     counter.once(`${way}_cta`);
@@ -384,10 +422,12 @@ function render() {
       }
       counter.once(`${way}_checkout`);
       rememberWay();
+      markLeft();
       location.href = session.url;
       // Zurück-Taste aus Stripe (bfcache): Knopf wieder freigeben.
       setTimeout(() => { leaving = false; sync(); }, 4000);
-    } catch {
+    } catch (problem) {
+      reportFault(`checkout_wa_session_${faultName(problem)}`);
       leaving = false;
       sync();
       note.textContent = "Das hat nicht geklappt. Du hast nichts bezahlt. Bitte tippe noch einmal.";
@@ -398,7 +438,8 @@ function render() {
   onSubscribed = () => finalScreen({ title: "Du hast schon ein Abo", text: "Schreib Debby einfach weiter in WhatsApp. Zum Verwalten oder Kündigen schreib ihr „Abo“.",
     button: "Zurück zu WhatsApp", href: WHATSAPP, auto: false });
   onTrial = () => sync();
-  addEventListener("pageshow", () => { leaving = false; sync(); });
+  // Zurück-Taste aus Stripe mit bfcache: Das Modul läuft nicht neu, darum hier den Abbruch zählen.
+  addEventListener("pageshow", (event) => { if (event.persisted) countReturn(); leaving = false; sync(); });
 
   async function mount(key) {
     if (!applePayDevice || ready[key] || mounting[key]) return;
@@ -407,7 +448,7 @@ function render() {
         const shown = await mountApplePay(slots[key], key, {
           onError: (message) => { note.textContent = message; note.hidden = false; }
         });
-        if (shown) { ready[key] = true; sync(); }
+        if (shown) { ready[key] = true; counter.once(`${way}_apready`); sync(); }
       } finally { mounting[key] = null; }
     })();
   }
@@ -481,7 +522,8 @@ async function createSession(planKey, { hosted }) {
 async function mountApplePay(slot, planKey, { onError }) {
   if (!config.endpoint) return false;
   try {
-    const [session] = await Promise.all([createSession(planKey, { hosted: false }), loadStripe()]);
+    const tag = (where) => (problem) => { throw Object.assign(problem instanceof Error ? problem : new Error(String(problem)), { where }); };
+    const [session] = await Promise.all([createSession(planKey, { hosted: false }).catch(tag("session")), loadStripe().catch(tag("stripejs"))]);
     if (session?.subscribed) return false;
     if (!session?.clientSecret || !session.publishableKey) return false;
     const stripe = window.Stripe(session.publishableKey, { locale: "de" });
@@ -493,8 +535,9 @@ async function mountApplePay(slot, planKey, { onError }) {
       paymentMethods: { applePay: "always", googlePay: "never", link: "never", paypal: "never", amazonPay: "never", klarna: "never" }
     });
     const visible = new Promise((resolve) => {
-      express.on("availablepaymentmethodschange", ({ paymentMethods }) => resolve(Boolean(paymentMethods?.applePay)));
-      setTimeout(() => resolve(false), 12_000);
+      let answered = false;
+      express.on("availablepaymentmethodschange", ({ paymentMethods }) => { answered = true; resolve(Boolean(paymentMethods?.applePay)); });
+      setTimeout(() => { if (!answered) reportFault("checkout_wa_ap_timeout"); resolve(false); }, 12_000);
     });
     express.on("confirm", async (event) => {
       counter.once(`${way}_applepay_ok`);
@@ -502,8 +545,10 @@ async function mountApplePay(slot, planKey, { onError }) {
       try {
         const loaded = await checkout.loadActions?.();
         const result = await (loaded?.actions ?? checkout).confirm({ expressCheckoutConfirmEvent: event });
+        if (result?.type === "error" || result?.error) reportFault(`checkout_wa_ap_confirm_${faultName({ code: result?.error?.code || result?.error?.type || "error" })}`);
         if (result?.type === "error" || result?.error) onError("Die Zahlung hat nicht geklappt. Du hast nichts bezahlt. Versuch es noch einmal oder tippe auf „Andere Zahlungsmöglichkeiten“.");
-      } catch {
+      } catch (problem) {
+        reportFault(`checkout_wa_ap_confirm_${faultName(problem)}`);
         onError("Die Zahlung hat nicht geklappt. Du hast nichts bezahlt. Versuch es noch einmal oder tippe auf „Andere Zahlungsmöglichkeiten“.");
       }
     });
@@ -517,6 +562,10 @@ async function mountApplePay(slot, planKey, { onError }) {
     return await visible;
   } catch (problem) {
     if (params.has("debug")) console.warn("apple pay", problem?.code || problem?.message);
+    // 429 bei der Vorbereitung ist gewollt (Limit) und kein Fehler für den Kunden, wie in abo/kasse.js.
+    if (problem?.where === "stripejs") reportFault("checkout_wa_stripejs");
+    else if (problem?.where === "session") { if (problem?.code !== "already_subscribed" && problem?.status !== 429) reportFault(`checkout_wa_ap_session_${faultName(problem)}`); }
+    else reportFault(`checkout_wa_ap_init_${faultName(problem)}`);
     // Apple Pay geht nicht: Der lila Knopf öffnet weiter die Stripe-Seite. Nichts für den Kunden zu tun.
     return false;
   }
@@ -525,6 +574,7 @@ async function mountApplePay(slot, planKey, { onError }) {
 // ---- Start (am Ende: alle Werte oben sind dann initialisiert) -------------------------------------------------------
 if (params.get("status") === "fertig") {
   // Weg der gezeigten Seite (Speicher). Sonst aus ?t= (Server: Gruppe mit eigenen Preisen), sonst a.
+  clearLeft();
   const backArm = params.get("t");
   counter.once(`${storedWay() || (backArm && /^[b-h]$/.test(backArm) ? `wa${backArm}` : "wa")}_fertig`);
   finalScreen({ title: "Danke! Dein Kauf hat geklappt.", text: "Schreib Debby jetzt einfach weiter in WhatsApp. Du kannst so oft fragen, wie du willst.",
