@@ -33,6 +33,22 @@ body.einfach.sp-sales .e-brand img { border-radius: 10px; }
 body.einfach.sp-sales .safety-note p { margin: 0 0 8px; }
 body.einfach.sp-sales .safety-note p:last-child { margin-bottom: 0; }
 
+/* „Was steht euch zu?“ (texts.claims) unter den Kacheln, im Demenz-Look. */
+body.einfach.sp-sales .sp-claims { display: flex; flex-direction: column; gap: 10px; margin-top: 32px; border-top: 1px solid var(--e-line); padding-top: 24px; }
+body.einfach.sp-sales .sp-claims h2 { margin: 0; font-size: 1.375rem; color: var(--e-text); }
+body.einfach.sp-sales .sp-claims-intro { margin: 0 0 4px; color: var(--e-text); }
+body.einfach.sp-sales .sp-claim { background: var(--e-card); border: 2px solid var(--e-line); border-radius: 14px; }
+body.einfach.sp-sales .sp-claim summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 56px; padding: 12px 16px; cursor: pointer; font-weight: 700; list-style: none; }
+body.einfach.sp-sales .sp-claim summary::-webkit-details-marker { display: none; }
+body.einfach.sp-sales .sp-claim summary strong { color: var(--e-purple-dark); white-space: nowrap; }
+body.einfach.sp-sales .sp-claim[open] { border-color: var(--e-purple); background: var(--e-lav); }
+body.einfach.sp-sales .sp-claim p { margin: 0; padding: 0 16px 14px; }
+body.einfach.sp-sales .sp-claim summary:focus-visible, body.einfach.sp-sales .sp-claim-cta:focus-visible { outline: 3px solid var(--e-purple); outline-offset: 2px; }
+body.einfach.sp-sales .sp-claim-cta { display: flex; justify-content: center; align-items: center; width: 100%; min-height: 56px; padding: 0 24px; border: 0; border-radius: 14px; background: var(--e-purple); color: #fff; font: 700 1.1rem/1 var(--e-font); cursor: pointer; }
+body.einfach.sp-sales .sp-claim-cta:hover { background: var(--e-purple-dark); }
+body.einfach.sp-sales .sp-claims .sp-soon { margin: 0; background: var(--e-lav); border: 2px solid var(--e-purple); border-radius: 14px; padding: 16px 18px; font-weight: 700; color: var(--e-lav-text); }
+body.einfach.sp-sales .sp-claims-note { margin: 0; font-size: var(--e-small); color: var(--e-muted); }
+
 /* Demo-Handys: Höhe kommt aus dem Inhalt (core/spinoff/verkauf.js). Die Zeile bleibt zusammen,
    damit neben dem kurzen Text kein breiter leerer Streifen steht (Daniel, 7. Dez: „zu viel freier Platz“). */
 body.einfach.sp-sales .hs-steps { gap: 36px; }

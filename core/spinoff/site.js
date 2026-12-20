@@ -112,6 +112,20 @@ function tilesPage() {
   }
 }
 
+// „Was steht euch zu?“: Aufklappen zählt je Betrag, Knopf zeigt im Rauchtest nur „startet bald“.
+function claimsPage() {
+  for (const item of document.querySelectorAll("[data-claim]")) {
+    item.addEventListener("toggle", () => { if (item.open) track("claim", item.dataset.claim); });
+  }
+  const cta = $("[data-claim-cta]");
+  if (!cta) return;
+  cta.addEventListener("click", () => {
+    track("claimcta");
+    const note = $("[data-claim-soon]");
+    if (note) { note.hidden = false; note.scrollIntoView({ behavior: "smooth", block: "center" }); }
+  });
+}
+
 function offerPage() {
   const buttons = document.querySelectorAll("[data-plan]");
   if (!buttons.length) return;
@@ -140,4 +154,5 @@ function offerPage() {
 track("view", location.pathname === "/" ? "home" : location.pathname.replace(/[^a-z0-9]+/gu, "-").replace(/^-|-$/gu, "").slice(0, 40));
 askPage();
 tilesPage();
+claimsPage();
 offerPage();
