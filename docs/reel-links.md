@@ -9,6 +9,24 @@ Reel ─► dementiacoachapp.com/fb/<reel> ─► /de/?src=fbreel&utm_source=fac
                          erste Antwort ohne Anmeldung ─► Preis ─► Kasse (Stripe: source home_fbreel, ad <reel>)
 ```
 
+## iPhone: direkt in den App Store (26. Dez 2026, Entwurf bis zu Daniels Ja)
+
+```
+ein Link ─► iPhone            ─► App Store (Kampagne ct = <weg>-<name>, z. B. fb-mama-nach-hause)
+         └► Android, Computer ─► /de/ mit Quelle, wie bisher
+```
+
+| Link | Wofür | Kampagne im App Store | Quelle auf der Website |
+| --- | --- | --- | --- |
+| `/fb/<reel>`, `/ig`, `/tt`, `/yt` | Reels (alte Links gehen mit) | `fb-<reel>` usw. | wie unten |
+| `/app`, `/app/<name>` | Endkarte, Bio | `app-bio`, `app-<name>` | `src=app` |
+| `/ad/<name>` | Anzeigen | `ad-<name>` | `src=fbads`, `utm_medium=paid`; `utm_campaign`, `utm_content`, `utm_term`, `fbclid` bleiben |
+
+- Vorschau-Roboter bekommen die Website. `?weg=web` zeigt auch auf dem iPhone die Website.
+- iPads melden sich als Mac und bekommen die Website.
+- Code: `appLinkTarget()` in `cloudflare-worker.js`. Test: `node --test scripts/test-worker-routing.mjs`.
+- Zahlen: App Store Connect → App-Analysen → Kampagnen (kleine Zahlen zeigt Apple nicht an).
+
 ## Links
 
 | Plattform | Link im Reel | Quelle (`src`) | `utm_source` |

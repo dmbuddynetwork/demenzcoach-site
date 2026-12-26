@@ -28,9 +28,12 @@ export function chooseArm({ params = new URLSearchParams(location.search) } = {}
   return { arm: 'b', forced: false };
 }
 
-export function mountLockTest({ answerBuy, track = () => {}, counterReady = Promise.resolve() } = {}) {
+export function mountLockTest({ answerBuy, track = () => {}, counterReady = Promise.resolve(), appFirst = false } = {}) {
   const root = document.getElementById('translator-result');
   if (!root || document.documentElement.lang !== 'de') return null;
+  // iPhone (Daniel, 26. Dez 2026): Die Antwort ist offen, darunter steht der Knopf zur App. Kein Schloss, kein Anmelde-Fenster
+  // von selbst. ?schloss=a|b gewinnt zum Vergleichen.
+  if (appFirst && !document.documentElement.dataset.schloss) { openForApp(root); track('schloss_arm', { schloss_arm: 'app' }); return { arm: 'app', forced: false }; }
   const { arm, forced } = chooseArm();
   const way = `schloss${arm}`;
   const counted = new Set();
@@ -244,6 +247,17 @@ export function mountLockTest({ answerBuy, track = () => {}, counterReady = Prom
   void restore();
   track('schloss_arm', { schloss_arm: arm });
   return { arm, forced };
+}
+
+// Das Anmelde-Fenster aus abo/ki-freigabe.js käme 6 Sekunden nach der Antwort und läge über dem Knopf zur App.
+// Nur die Einladung direkt neben einer fertigen Antwort entfällt; ohne Antwort (Zugang nötig) bleibt sie stehen.
+function openForApp(root) {
+  const clean = () => {
+    for (const card of root.querySelectorAll('.ki-angebot')) {
+      if (card.querySelector('a.ki-angebot-knopf[href*="konto"]') && card.parentElement?.querySelector(':scope > .translator-ai-answer')) card.remove();
+    }
+  };
+  new MutationObserver(clean).observe(root, { childList: true, subtree: true });
 }
 
 function addStyles() {
