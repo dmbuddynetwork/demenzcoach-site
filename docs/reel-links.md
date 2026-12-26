@@ -9,7 +9,7 @@ Reel ─► dementiacoachapp.com/fb/<reel> ─► /de/?src=fbreel&utm_source=fac
                          erste Antwort ohne Anmeldung ─► Preis ─► Kasse (Stripe: source home_fbreel, ad <reel>)
 ```
 
-## iPhone: direkt in den App Store (26. Dez 2026, Entwurf bis zu Daniels Ja)
+## iPhone: direkt in den App Store (live seit 26. Dez 2026)
 
 ```
 ein Link ─► iPhone            ─► App Store (Kampagne ct = <weg>-<name>, z. B. fb-mama-nach-hause)
@@ -49,7 +49,7 @@ Regeln für `<reel>`:
 1. **Erster Kommentar** unter dem Reel (anheften): „Hier tippen und deine Situation eintragen: dementiacoachapp.com/fb/<reel>“.
 2. **Beschreibung** (Caption), erste Zeile: derselbe Link.
 3. **Bio**: `dementiacoachapp.com/fb` bzw. `/ig`, `/tt`.
-4. **Endkarte** (letzte 2 Sekunden): „dementiacoachapp.com/fb“ groß ins Bild, dazu „Link im Kommentar“. Kurzer Pfad, weil Leute ihn abtippen.
+4. **Endkarte** (letzte 2 Sekunden): Abspann A „Was sage ich jetzt?“ mit `dementiacoachapp.com/app` (Daniel, 26. Dez 2026). Er ersetzt den Abspann mit der WhatsApp-Gruppe.
 
 Der Link führt auf die Verkaufs-Startseite. Oben steht nur das Eingabefeld. Die erste Antwort kommt ohne Anmeldung. Preis und Kauf kommen erst weiter unten.
 
