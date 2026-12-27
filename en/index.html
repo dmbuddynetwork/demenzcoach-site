@@ -107,6 +107,8 @@
       ]
     }
   </script>
+<link rel="stylesheet" href="/abo/ki-freigabe.css">
+<link rel="stylesheet" href="/abo/web-access.css">
 </head>
 <body class="einfach" data-page-type="translator-home" data-page-language="en" data-page-slug="home-en">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -222,6 +224,9 @@
   <script src="/demenz-uebersetzer/translator-core.js"></script>
   <script src="/demenz-uebersetzer/translator-core-en.js"></script>
   <script src="/demenz-uebersetzer/translator-locale.js"></script>
+  <script src="/abo/abo-config.js"></script>
+  <script src="/abo/web-experiments.js"></script>
+  <script src="/abo/ki-freigabe.js"></script>
   <script src="/demenz-uebersetzer/translator-ai.js"></script>
   <script src="/demenz-uebersetzer/translator.js"></script>
   <script>(function(){var list=document.getElementById('e-tiles'),end=document.getElementById('e-tiles-end');if(!list||!end||!('IntersectionObserver' in window))return;var step=6,items=[].slice.call(list.children);items.forEach(function(li,i){if(i>=step)li.hidden=true;});function rest(){return list.querySelectorAll('li[hidden]');}var io=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;var h=rest();for(var i=0;i<step&&i<h.length;i++)h[i].hidden=false;if(!rest().length)io.disconnect();else{io.unobserve(end);io.observe(end);}},{rootMargin:'400px 0px'});io.observe(end);})();</script>
