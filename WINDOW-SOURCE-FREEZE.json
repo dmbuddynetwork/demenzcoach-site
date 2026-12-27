@@ -1,0 +1,36 @@
+{
+  "base": "4a239564755aa80d9ebd8182f046950846eeb406",
+  "head": "a4a18ea938f75a6381c5a053336b0c00cc15cb9e",
+  "branch": "codex/checkout-compact-window-20261111",
+  "root": "/Users/daniel/Developer/Codex-Arbeit/demenzcoach-checkout-branding-20261111/site",
+  "writerStopped": true,
+  "files": {
+    "abo/abo.js": "56fd38949840786c0a69ef26be2fd833c5ae3bf531e4761888c44aecf48d2b1b",
+    "abo/checkout-opening.html": "b5bee1cd5dfd1ec44ffaa2735b28fbfccf943db198200b70c74971ec2c479008",
+    "abo/checkout-redirect.js": "36981fa3dea766196bc6ba04d11094f56eb5acb653f935246c0d9281249db338",
+    "abo/kasse.js": "7beadf5500ccab1774b526423df305ff58ad3cdb0fe03f6fa52696099f9aa0ed",
+    "scripts/test-checkout-window-browser.cjs": "02a7788b55b5f8d59d756d676026ca3c50c82a28e583dff0319452b19a349e7c",
+    "scripts/test-hosted-checkout-browser.cjs": "11fc1c80e34ea8ad24e6b2310d7233047a96ec62f45cf54a3020982e1cab9b7f",
+    "scripts/test-hosted-checkout.mjs": "2d17806d296f57a2399e9215a0105759f6d5fc72444dd502b3c5424465419368",
+    "scripts/test-payment-status.mjs": "4b93351b2d53e6a0c6ffb6d2eec74353a14f4668a8c80194074dea5fdc46a18c"
+  },
+  "existingChecks": {
+    "unitAndActualReturnBrowser": {
+      "passed": 17,
+      "skipped": 0
+    },
+    "sameTabFallbackBrowser": {
+      "passed": 9
+    },
+    "desktopPopupBrowser": "final13-case run in progress"
+  },
+  "notChanged": [
+    "backend",
+    "auth modules",
+    "prices",
+    "trial",
+    "payment method configuration",
+    "prompts"
+  ],
+  "published": false
+}
