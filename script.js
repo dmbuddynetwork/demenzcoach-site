@@ -33,6 +33,14 @@ document.addEventListener('keydown', (event) => {
   menuButton?.focus();
 });
 
+const accountConsentDisclosed = /^(de|en)(-|$)/iu.test(document.documentElement.lang);
+const accountLinkingDisclosure = usesEnglish
+  ? 'When signed in, technical usage data from the website and app is also linked to your account. Your input is never included.'
+  : 'Wenn du angemeldet bist, werden technische Nutzungsdaten von Website und App auch deinem Konto zugeordnet. Deine Eingaben gehören nie dazu.';
+const accountConsentChoice = granted => {
+  try { window.localStorage.setItem('demenzcoach.accountAnalyticsConsent.v1', granted && accountConsentDisclosed ? 'granted' : 'denied'); } catch {}
+};
+
 const websiteAnalytics = (() => {
   const measurementID = 'G-5NRN1EMJDC';
   const consentKey = 'demenzcoach.analyticsConsent.v1';
@@ -100,12 +108,16 @@ const websiteAnalytics = (() => {
   };
 
   const grant = () => {
+    accountConsentChoice(true);
     storeConsent('granted');
     loadTag();
+    window.dispatchEvent(new Event('demenz-analytics-consent-changed'));
   };
 
   const deny = () => {
+    accountConsentChoice(false);
     storeConsent('denied');
+    window.dispatchEvent(new Event('demenz-analytics-consent-changed'));
     if (tagLoaded) {
       gtag('consent', 'update', {
         analytics_storage: 'denied',
@@ -120,6 +132,7 @@ const websiteAnalytics = (() => {
   const track = (name, parameters = {}) => {
     if (readConsent() !== 'granted') return;
     loadTag();
+    if (name === 'translator_ai' && ['answer', 'self_support'].includes(parameters.step)) window.dispatchEvent(new CustomEvent('demenz-account-milestone', { detail: 'success' }));
     gtag('event', name, { ...pageContext, ...parameters });
   };
 
@@ -158,7 +171,7 @@ consentBanner.setAttribute('aria-labelledby', 'consent-title');
 consentBanner.innerHTML = `
   <div class="consent-copy">
     <strong id="consent-title">${analyticsCopy.title}</strong>
-    <p>${analyticsCopy.text} <a href="${privacyURL}">${analyticsCopy.privacy}</a></p>
+    <p>${analyticsCopy.text}${accountConsentDisclosed ? ` ${accountLinkingDisclosure}` : ''} <a href="${privacyURL}">${analyticsCopy.privacy}</a></p>
   </div>
   <div class="consent-actions">
     <button class="consent-button consent-decline" type="button">${analyticsCopy.decline}</button>

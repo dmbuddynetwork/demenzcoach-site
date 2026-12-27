@@ -1,3 +1,4 @@
+import { startAccountInsights } from './account-insights.js';
 // Web-Kasse: Angebot wählen, mit demselben Firebase-Konto wie die App anmelden, über Stripe bezahlen.
 // Netzwerk nur zu unserem Backend (DEMENZ_ABO_CONFIG.endpoint), zu Firebase Auth und zu Stripe.
 import { createPaymentStatusController, paymentStatusText } from "./payment-status.js";
@@ -169,6 +170,8 @@ async function ensureFirebase() {
     const stop = auth.onAuthStateChanged(state.auth, (user) => { state.user = user; stop(); resolve(); });
   });
   auth.onAuthStateChanged(state.auth, (user) => { state.user = user; $("manage-button").hidden = !user; });
+  try { startAccountInsights({ host: window, auth: state.auth, sdk: auth, endpoint: config.insightsEndpoint }); }
+  catch { /* Optional measurement never blocks checkout. */ }
   return state.auth;
 }
 

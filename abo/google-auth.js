@@ -13,11 +13,13 @@ export function createGoogleAccess({ webAuth, config, host = window }) {
     const { auth, sdk } = await webAuth({ anonymous: true });
     const original = auth.currentUser;
     if (!original?.uid) throw Object.assign(new Error(), { code: 'auth_unavailable' });
+    const wasAnonymous = original.isAnonymous === true;
     const provider = new sdk.GoogleAuthProvider();
-    let expectedUser;
+    let expectedUser, authResult;
+    const take = result => { authResult = result; return result?.user; };
     try {
-      if (original.providerData?.some(item => item.providerId === 'google.com')) expectedUser = (await sdk.reauthenticateWithPopup(original, provider))?.user;
-      else expectedUser = (await sdk.linkWithPopup(original, provider))?.user;
+      if (original.providerData?.some(item => item.providerId === 'google.com')) expectedUser = take(await sdk.reauthenticateWithPopup(original, provider));
+      else expectedUser = take(await sdk.linkWithPopup(original, provider));
       if (expectedUser?.uid !== original.uid) throw Object.assign(new Error(), { code: 'identity_changed' });
     } catch (error) {
       if (!['auth/credential-already-in-use', 'auth/email-already-in-use'].includes(error?.code)) throw error;
@@ -25,13 +27,16 @@ export function createGoogleAccess({ webAuth, config, host = window }) {
       // No merge or silent loss of a paid/pending/unknown guest identity.
       if (!original.isAnonymous || !credential || auth.currentUser?.uid !== original.uid || await hasBinding(original) !== false) throw Object.assign(new Error(), { code: 'account_collision' });
       if (auth.currentUser?.uid !== original.uid || !auth.currentUser?.isAnonymous) throw Object.assign(new Error(), { code: 'identity_changed' });
-      expectedUser = (await sdk.signInWithCredential(auth, credential))?.user;
+      expectedUser = take(await sdk.signInWithCredential(auth, credential));
     }
     const user = expectedUser;
     if (!user?.uid || auth.currentUser?.uid !== user.uid) throw Object.assign(new Error(), { code: 'identity_changed' });
     await user.getIdToken(true);
     if (auth.currentUser?.uid !== user.uid) throw Object.assign(new Error(), { code: 'identity_changed' });
     if (!user.emailVerified || !user.email || !user.providerData?.some(item => item.providerId === 'google.com')) throw Object.assign(new Error(), { code: 'verification_pending' });
+    if ((wasAnonymous && user.uid === original.uid) || sdk.getAdditionalUserInfo?.(authResult)?.isNewUser === true) {
+      try { host.dispatchEvent(new Event('demenz-account-registered')); } catch {}
+    }
     return { user, signedIn: true };
   }
   return { begin() { pending ||= start().finally(() => { pending = null; }); return pending; } };

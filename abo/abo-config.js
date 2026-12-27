@@ -3,6 +3,7 @@
 // Einrichtung: docs/WEB_CHECKOUT.md, Schritt "Firebase-Web-App".
 window.DEMENZ_ABO_CONFIG = Object.freeze({
   endpoint: "https://europe-west1-dementica-df17b.cloudfunctions.net/webCheckout/v1/web-checkout",
+  insightsEndpoint: "https://europe-west1-dementica-df17b.cloudfunctions.net/accountInsights",
   firebase: Object.freeze({
     apiKey: "AIzaSyCluQdOJVa-tMvWnHj6AAajwD0x-FVJFKk",
     authDomain: "dementica-df17b.firebaseapp.com",

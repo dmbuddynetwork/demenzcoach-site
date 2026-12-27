@@ -134,6 +134,14 @@ const mobileLayout = window.matchMedia('(max-width: 720px)');
 // Ohne Einwilligung lädt nichts davon. Eingetippte Texte gehen nie an diese Dienste.
 const marketingPixelIDs = { meta: '', tiktok: '' };
 
+const accountConsentDisclosed = /^(de|en)(-|$)/iu.test(document.documentElement.lang);
+const accountLinkingDisclosure = usesEnglish
+  ? 'When signed in, technical usage data from the website and app is also linked to your account. Your input is never included.'
+  : 'Wenn du angemeldet bist, werden technische Nutzungsdaten von Website und App auch deinem Konto zugeordnet. Deine Eingaben gehören nie dazu.';
+const accountConsentChoice = granted => {
+  try { window.localStorage.setItem('demenzcoach.accountAnalyticsConsent.v1', granted && accountConsentDisclosed ? 'granted' : 'denied'); } catch {}
+};
+
 const websiteAnalytics = (() => {
   const measurementID = 'G-5NRN1EMJDC';
   const consentKey = 'demenzcoach.analyticsConsent.v1';
@@ -264,7 +272,7 @@ const websiteAnalytics = (() => {
     loadTag();
   };
 
-  const grant = () => { remember(consentKey, 'granted'); startStatistics(); };
+  const grant = () => { accountConsentChoice(true); remember(consentKey, 'granted'); startStatistics(); window.dispatchEvent(new Event('demenz-analytics-consent-changed')); };
 
   // Also used for another tab's withdrawal/clear without recreating its removed choice.
   const stopStatistics = () => {
@@ -280,7 +288,7 @@ const websiteAnalytics = (() => {
     clearCookies(['_ga']);
   };
 
-  const deny = () => { remember(consentKey, 'denied'); stopStatistics(); };
+  const deny = () => { accountConsentChoice(false); remember(consentKey, 'denied'); stopStatistics(); window.dispatchEvent(new Event('demenz-analytics-consent-changed')); };
 
   const grantMarketing = () => {
     remember(marketingKey, 'granted');
@@ -299,6 +307,7 @@ const websiteAnalytics = (() => {
   const track = (name, parameters = {}) => {
     if (readConsent() !== 'granted' || window.DemenzTeller?.redirecting()) return;
     loadTag();
+    if (name === 'translator_ai' && ['answer', 'self_support'].includes(parameters.step)) window.dispatchEvent(new CustomEvent('demenz-account-milestone', { detail: 'success' }));
     gtag('event', name, { ...pageContext, ...parameters, ...window.DemenzTeller?.parameters() });
   };
 
@@ -398,7 +407,7 @@ if (!tellerContext && websiteAnalytics.readConsent() === 'granted') {
 }
 const tellerLanguage = document.documentElement.lang.split('-')[0];
 const tellerConsentCopy = localizedSiteCopy.analytics?.tellerText ?? tellerConsentTexts[tellerLanguage];
-const consentText = baseConsentText + (tellerContext && tellerConsentCopy ? ` ${tellerConsentCopy}` : '');
+const consentText = baseConsentText + (accountConsentDisclosed ? ` ${accountLinkingDisclosure}` : '') + (tellerContext && tellerConsentCopy ? ` ${tellerConsentCopy}` : '');
 // Absolute Adresse, damit der Link auch in Unterordnern wie /start/ oder /ratgeber/ stimmt.
 const privacyURL = new URL(localizedSiteCopy.privacyURL ?? (usesEnglish ? 'privacy-en.html' : 'datenschutz.html'), `${location.origin}/`).pathname;
 

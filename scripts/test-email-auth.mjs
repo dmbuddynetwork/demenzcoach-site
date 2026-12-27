@@ -28,7 +28,8 @@ function fixture({ customer = false, status = 200, collision = false, uid = 'gue
     async signInWithCredential(_, credential) { calls.push({ kind: 'signin' }); consume(credential); auth.currentUser = user('existing-email-user', credential.email); },
     async reauthenticateWithCredential(current, credential) { calls.push({ kind: 'reauth', uid: current.uid }); consume(credential); auth.currentUser = user(current.uid, credential.email); }
   };
-  const host = { document: { documentElement: { lang: locale } }, location: { origin: 'https://dementiacoachapp.com' }, crypto: webcrypto,
+  const events = [];
+  const host = { dispatchEvent: event => events.push(event.type), document: { documentElement: { lang: locale } }, location: { origin: 'https://dementiacoachapp.com' }, crypto: webcrypto,
     localStorage: { getItem: (key) => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value), removeItem: (key) => storage.delete(key) },
     sessionStorage: { getItem: (key) => session.get(key) ?? null, setItem: (key, value) => session.set(key, value), removeItem: (key) => session.delete(key) },
     fetch: async (url, options) => { calls.push({ kind: 'binding', url, options }); return new Response(JSON.stringify(customer === 'malformed' ? {} : { hasCustomer: customer }), { status }); }
@@ -38,7 +39,7 @@ function fixture({ customer = false, status = 200, collision = false, uid = 'gue
     const url = new URL(calls.findLast((call) => call.kind === 'send').settings.url);
     url.searchParams.set('mode', 'signIn'); url.searchParams.set('oobCode', 'synthetic-action-code'); return url.href;
   };
-  return { api, auth, host, storage, session, calls, link, advance: (ms) => { time += ms; } };
+  return { api, auth, host, storage, session, calls, events, link, advance: (ms) => { time += ms; } };
 }
 
 test('native send has fixed callback, no password/phone, no care/UID/email/checkout reference in the link', async () => {
@@ -183,4 +184,18 @@ test('setup offer is voluntary fresh-intro presentation, excluding account, paid
   const fresh = { purpose: 'intro', creditActive: true, entry: { uid: 'guest-one', anonymous: true }, user: { uid: 'guest-one', emailVerified: true }, access: { enabled: true, verified: true, paid: false } };
   assert.equal(mayOfferSignupSetup(fresh), true);
   for (const override of [{ purpose: 'account' }, { purpose: 'invitation' }, { creditActive: false }, { entry: { uid: 'guest-one', anonymous: false } }, { user: { uid: 'existing-returning-account', emailVerified: true } }, { user: { uid: 'guest-one', emailVerified: false } }, { access: { enabled: true, verified: true, paid: true } }, { access: undefined }]) assert.equal(mayOfferSignupSetup({ ...fresh, ...override }), false);
+});
+
+test('new email link emits registration, an existing account reauthentication does not', async () => {
+  for (const existing of [false, true]) {
+    const f = fixture({ initialEmail: existing ? address : null });
+    await f.api.begin({ email: address });
+    await f.api.finish({ url: f.link(), state: f.api.attempt().nonce });
+    assert.equal(f.events.filter(name => name === 'demenz-account-registered').length, existing ? 0 : 1);
+  }
+});
+test('signing into an existing account after a collision is not a new registration', async () => {
+  const f = fixture({ collision: true }); await f.api.begin({ email: address, intent: 'signin' });
+  await f.api.finish({ url: f.link(), state: f.api.attempt().nonce });
+  assert.equal(f.events.length, 0);
 });

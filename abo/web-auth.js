@@ -1,3 +1,4 @@
+import { startAccountInsights } from './account-insights.js';
 // Functional account access only; never uploads answers or enrolls a newsletter.
 let context, anonymousSignIn;
 export async function webAuth({ anonymous = true } = {}) {
@@ -18,6 +19,8 @@ export async function webAuth({ anonymous = true } = {}) {
       const next = identity(user);
       if (next !== signature) { signature = next; window.dispatchEvent(new Event('demenz-auth-changed')); }
     });
+    try { startAccountInsights({ host: window, auth, sdk, endpoint: config.insightsEndpoint }); }
+    catch { /* Optional measurement never blocks account access. */ }
     return { sdk, auth };
   })().catch((error) => { context = null; throw error; });
   const value = await context;

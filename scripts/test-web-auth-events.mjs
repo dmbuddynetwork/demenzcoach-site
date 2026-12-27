@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createContext, SourceTextModule, SyntheticModule } from 'node:vm';
 
+const insightsSource = await readFile(new URL('../abo/account-insights.js', import.meta.url), 'utf8');
 const source = await readFile(new URL('../abo/web-auth.js', import.meta.url), 'utf8');
 const signed = () => ({ uid: 'same-account', isAnonymous: false, emailVerified: true,
   email: 'caregiver@example.test', metadata: { lastSignInTime: 'Thu, 12 Nov 2026 08:51:00 GMT' } });
@@ -30,7 +31,7 @@ async function fixture(initial = signed()) {
     if (specifier.endsWith('/firebase-auth.js')) return dependencies[1];
     throw new Error('Unexpected dependency');
   } });
-  await module.link(() => {}); await module.evaluate();
+  await module.link(() => new SourceTextModule(insightsSource, { context })); await module.evaluate();
   await module.namespace.webAuth({ anonymous: false });
   return { auth, events, emit(user = auth.currentUser) { auth.currentUser = user; observer(user); },
     anonymousCalls: () => anonymousCalls };
