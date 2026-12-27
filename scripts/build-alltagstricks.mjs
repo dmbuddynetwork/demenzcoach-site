@@ -165,6 +165,10 @@ const renderPage = ({ pageURL = url, pageTitle = title, pageDescription = descri
         <div class="translator-result">
           <div class="translator-answer">${content}
           </div>
+          <section data-funnel-entry aria-label="Persönliche Alltagshilfe">
+            <h2>Für wen suchst du Hilfe?</h2>
+            <a href="/start/?src=tricks_inline">Persönliche Alltagshilfe finden</a>
+          </section>
           <div class="translator-result-links">
             <a class="translator-copy" href="/demenz-uebersetzer/" data-related-link="demenz-uebersetzer">Satz übersetzen</a>
           </div>
@@ -201,6 +205,7 @@ const renderPage = ({ pageURL = url, pageTitle = title, pageDescription = descri
   </footer>
   <script>window.demenzCoachSiteLocale={"menuOpen":"Menü öffnen","menuClose":"Menü schließen","privacyURL":"/datenschutz.html"};</script>
   <script src="/lovable-home.js?v=20261108a"></script>
+  <script type="module" src="/start/inline-entry.js"></script>
 </body>
 </html>
 `.replace(/[ \t]+$/gm, '');

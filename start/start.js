@@ -130,8 +130,8 @@
   const bare = (quote) => quote.replace(/[.!?]+$/u, "");
 
   // Kurzlebige Wiederaufnahme im selben Tab. Keine Namen, E-Mail-Adressen oder freien Sätze.
-  const progressKey = "demenzCoachQuizProgress.v1";
-  const progressMaxAge = 30 * 60 * 1000;
+  const progressKey = data.quizProgress.key;
+  const progressMaxAge = data.quizProgress.maxAge;
   let progressExpiryTimer;
   const progressContext = JSON.stringify([source, preset?.key || ""]);
   const choiceSets = { relation: relations, situation: situations, frequency: frequencies,

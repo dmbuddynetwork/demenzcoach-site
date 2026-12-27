@@ -297,6 +297,13 @@
       }
       upgraded.add(link);
       link.dataset.directSituation = context?.key || 'general';
+      if (isAnswer) {
+        // The first existing quiz question is optional and comes after the answer.
+        // Never derive the caregiver's relation from the public patient's words.
+        void import('./inline-entry.js').then(({ createInlineEntry }) => {
+          if (link.isConnected) box.replaceWith(createInlineEntry({ contextKey: context?.key || '' }));
+        }).catch(() => { /* Keep the original optional link if enhancement cannot load. */ });
+      }
     }
   }
   upgrade();
