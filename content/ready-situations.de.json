@@ -1,0 +1,237 @@
+[
+  {
+    "key": "toilettefinden",
+    "says": "Ich finde die Toilette nicht.",
+    "selfCare": false,
+    "variants": [
+      "Meine Mutter findet die Toilette nicht.",
+      "Mein Vater sucht die Toilette."
+    ],
+    "keywords": [
+      "finde die toilette nicht",
+      "findet die toilette nicht",
+      "findet das klo nicht",
+      "finde das klo nicht",
+      "toilette nicht finden",
+      "klo nicht finden",
+      "sucht die toilette",
+      "sucht das klo",
+      "wo ist die toilette",
+      "wo ist das klo",
+      "toilette nicht erkennen",
+      "erkennt die toilette nicht"
+    ],
+    "short": "Die passende Tür oder der vertraute Weg kann gerade schwer zu erkennen sein. Biete ruhig an, den Weg zu zeigen, und frage, welche Unterstützung gewünscht ist.",
+    "meanings": [
+      "Die passende Tür ist möglicherweise schwer zu erkennen.",
+      "Der Weg zur Toilette ist möglicherweise nicht eindeutig.",
+      "Licht oder die Gestaltung der Umgebung können die Orientierung erschweren."
+    ],
+    "avoid": [
+      "den Weg abzufragen: „Du weißt doch, wo sie ist“,",
+      "zu ziehen, zu drängen oder vor anderen bloßzustellen,",
+      "mehrere Schritte gleichzeitig zu erklären."
+    ],
+    "phrases": [
+      "Ich zeige dir gern den Weg zur Toilette.",
+      "Hier ist die Toilette. Möchtest du allein hineingehen?",
+      "Soll ich in der Nähe bleiben?"
+    ],
+    "next": [
+      "Frag, ob du den Weg zeigen darfst, und gib Zeit für eine Antwort.",
+      "Zeige den nächsten Schritt und achte auf einen freien, gut beleuchteten Weg.",
+      "Frage vor der Tür, ob weitere Hilfe gewünscht ist, und schütze die Privatsphäre."
+    ],
+    "safety": "Bei neu auftretenden Schmerzen oder Brennen beim Wasserlassen sowie bei Fieber noch am selben Tag ärztlichen Rat holen. Bei plötzlicher Verwirrtheit oder plötzlich stärkerer Verwirrtheit als sonst in Deutschland 112 rufen. Die Veränderung nicht einfach der Demenz zuordnen.",
+    "retry": {
+      "tip": "Wenn die Begleitung abgelehnt wird, halte kurz inne. Biete eine einzelne, konkrete Hilfe an.",
+      "phrase": "Soll ich dir nur zeigen, welche Tür es ist?",
+      "formal": "Soll ich Ihnen nur zeigen, welche Tür es ist?"
+    },
+    "goals": [
+      "Den Weg zur Toilette zeigen",
+      "Verstehen, was die Orientierung erschwert",
+      "Die Toilette leichter erkennbar machen"
+    ],
+    "tricks": [
+      {
+        "id": "toilettefinden-schild",
+        "title": "Die Tür kenntlich machen",
+        "text": "Probiere ein gut lesbares Wort wie „Toilette“ zusammen mit einem klaren Bild. Entscheidend ist, ob die Person den Hinweis erkennt.",
+        "href": "https://dementiacoachapp.com/alltagstricks/#tuer-bild"
+      },
+      {
+        "id": "toilettefinden-licht",
+        "title": "Auf Licht achten",
+        "text": "Achte besonders abends auf einen gut erkennbaren Weg und ausreichendes Licht. Halte den Weg frei von Stolperstellen.",
+        "href": "https://dementiacoachapp.com/alltagstricks/#nachtlicht-weg"
+      },
+      {
+        "id": "toilettefinden-privat",
+        "title": "Privatsphäre schützen",
+        "text": "Ein unbesetzt offener Zugang kann beim Erkennen helfen, wenn die Person damit einverstanden ist. Beim Toilettengang richten sich Nähe und Unterstützung nach ihren Wünschen.",
+        "href": "https://dementiacoachapp.com/alltagstricks/#tuer-bild"
+      }
+    ],
+    "url": "https://dementiacoachapp.com/de/demenz-uebersetzer/ich-finde-die-toilette-nicht.html",
+    "href": "/de/demenz-uebersetzer/ich-finde-die-toilette-nicht.html",
+    "linkLabel": "Mehr zu dieser Situation",
+    "safetyFirst": [],
+    "safetyOnly": false,
+    "urgentLead": null,
+    "sources": [
+      "https://www.alzheimers.org.uk/get-support/living-with-dementia/what-equipment-improve-adapt-home-person-dementia",
+      "https://www.nhs.uk/conditions/urinary-tract-infections-utis/",
+      "https://www.nhs.uk/symptoms/confusion/",
+      "https://gesund.bund.de/notfallnummern"
+    ],
+    "page": {
+      "topicId": "finding-toilet",
+      "path": "/de/demenz-uebersetzer/ich-finde-die-toilette-nicht.html",
+      "alternatePath": "/en/dementia-translator/i-cant-find-the-toilet.html",
+      "title": "Demenz: Toilette nicht finden – was hilft? | Demenz Coach",
+      "heading": "Wenn ein Mensch mit Demenz die Toilette nicht findet",
+      "description": "Bei Demenz die Toilette nicht finden: ruhige Satzvorschläge, Orientierungshilfen, Privatsphäre und Warnzeichen, bei denen ärztliche Hilfe wichtig ist.",
+      "label": "Toilette nicht finden",
+      "sections": [
+        {
+          "heading": "Orientierung erleichtern, ohne Druck zu machen",
+          "paragraphs": [
+            "Eine vertraute Wohnung kann sich für einen Menschen mit Demenz zeitweise unübersichtlich anfühlen. Möglicherweise ist die richtige Tür schwer zu erkennen oder der nächste Schritt nicht klar. Daraus lässt sich allein keine Ursache ableiten. Frage zunächst ruhig, ob Unterstützung gewünscht ist.",
+            "Zeige bei Zustimmung einen Schritt nach dem anderen. Ein Angebot wie „Ich zeige dir den Weg“ verlangt weniger Erklärung als eine ganze Wegbeschreibung. Gib der Person Zeit und beobachte, ob dein Angebot passt."
+          ]
+        },
+        {
+          "heading": "Tür, Licht und Weg gemeinsam prüfen",
+          "paragraphs": [
+            "Ein gut lesbares Wort wie „Toilette“ zusammen mit einem klaren Bild kann beim Erkennen helfen. Probiere den Hinweis gemeinsam aus: Nicht jedes Bild oder jede Beschriftung ist für jede Person verständlich.",
+            "Achte auf ausreichendes Licht und einen freien Weg ohne Stolperstellen. Ein offener Zugang kann die Orientierung erleichtern, solange die Toilette unbesetzt ist und die Person damit einverstanden ist. Privatsphäre geht vor: Frage vor der Tür, ob und welche weitere Hilfe gewünscht ist."
+          ]
+        },
+        {
+          "heading": "Wenn die erste Hilfe nicht passt",
+          "paragraphs": [
+            "Wird deine Begleitung abgelehnt, halte kurz inne. Biete eine kleinere Hilfe an, statt weiter zu drängen: „Soll ich dir nur zeigen, welche Tür es ist?“ Wenn die Person Abstand möchte, respektiere das und bleibe bei Bedarf ansprechbar.",
+            "Die Situation unterscheidet sich von „Ich muss nicht aufs Klo“: Dort wird ein Toilettengang abgelehnt. Hier geht es um das Finden und Erkennen des Weges. Wähle die Hilfe, die zur tatsächlichen Situation passt."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Soll ich die Person einfach zur Toilette begleiten?",
+          "answer": "Biete die Begleitung an und warte auf Zustimmung. Frage vor der Tür, ob die Person allein hineingehen möchte oder weitere Hilfe braucht."
+        },
+        {
+          "question": "Ist eine neue Orientierungsstörung immer die Demenz?",
+          "answer": "Nein. Eine neue oder plötzliche Veränderung sollte nicht einfach der Demenz zugeordnet werden. Beachte die Hinweise zu ärztlicher Hilfe auf dieser Seite."
+        }
+      ],
+      "sourceLabels": [
+        "Alzheimer’s Society: Die Wohnung anpassen",
+        "NHS: Harnwegsinfektionen",
+        "NHS: Plötzliche Verwirrtheit",
+        "gesund.bund.de: Notfallnummern"
+      ]
+    },
+    "reviewStatus": "reviewed",
+    "reviewedOn": "2026-11-10",
+    "campaign": "seo_de_toilettefinden"
+  },
+  {
+    "key": "pflegeaufteilen",
+    "says": "Meine Geschwister helfen nicht bei der Pflege.",
+    "selfCare": true,
+    "meaningTitle": "Wie du Unterstützung vereinbaren kannst",
+    "phrasesTitle": "So kannst du deine Geschwister konkret fragen",
+    "safetyTitle": "Unterstützung für dich",
+    "variants": [
+      "Mein Bruder hilft nicht bei der Pflege.",
+      "Meine Schwester hilft nicht bei der Pflege."
+    ],
+    "keywords": [],
+    "short": "Wenn viele Aufgaben bei dir bleiben, kannst du eine konkrete Unterstützung mit deinen Geschwistern besprechen. Unterschiedliche Möglichkeiten sind dabei ebenso wichtig wie deine Grenzen und die Wünsche der pflegebedürftigen Person. Bleiben Aufgaben offen, kannst du zusätzlich Beratung einbeziehen.",
+    "meanings": [],
+    "avoid": [
+      "Motive zu unterstellen oder mit Vorwürfen zu beginnen,",
+      "aus einer unklaren Antwort eine feste Zusage zu machen,",
+      "vertrauliche Angaben ohne geklärte Berechtigung weiterzugeben."
+    ],
+    "phrases": [
+      "Ich brauche Entlastung. Kannst du diese Woche den Einkauf übernehmen?",
+      "Welche Aufgabe kannst du verlässlich übernehmen?",
+      "Lass uns festhalten, wer was bis wann erledigt."
+    ],
+    "next": [
+      "Schreibe die wiederkehrenden Aufgaben auf und wähle eine aus, bei der du Unterstützung brauchst.",
+      "Bitte konkret um diese Aufgabe und besprecht Zeitpunkt, Möglichkeiten und Grenzen.",
+      "Haltet die Zusage und den Rückmeldeweg fest. Bleibt die Aufgabe offen, frage eine Pflegeberatung nach weiteren Möglichkeiten."
+    ],
+    "safety": "Wenn Erschöpfung, Schlafprobleme oder anhaltende Niedergeschlagenheit dich belasten, suche auch für deine eigene Gesundheit fachliche Unterstützung. Bei unmittelbarer Gefahr für dich oder eine andere Person hole sofort örtliche Notfallhilfe.",
+    "retry": {
+      "tip": "Wenn die Bitte unbeantwortet bleibt, frage noch einmal nach einer konkreten Aufgabe und einer Antwort bis zu einem vereinbarten Zeitpunkt.",
+      "phrase": "Kannst du mir bis morgen sagen, ob du den Einkauf am Freitag übernimmst?",
+      "formal": "Können Sie mir bis morgen sagen, ob Sie den Einkauf am Freitag übernehmen?"
+    },
+    "url": "https://dementiacoachapp.com/de/angehoerige/pflege-mit-geschwistern-aufteilen.html",
+    "href": "/de/angehoerige/pflege-mit-geschwistern-aufteilen.html",
+    "linkLabel": "Mehr zu dieser Situation",
+    "safetyFirst": [],
+    "safetyOnly": false,
+    "urgentLead": null,
+    "sources": [
+      "https://www.alz.org/help-support/caregiving/resolving-family-conflicts",
+      "https://gesund.bund.de/belastungen-pflegende-angehoerige",
+      "https://www.deutsche-alzheimer.de/angebote-zur-unterstuetzung/entlastungsangebote"
+    ],
+    "page": {
+      "topicId": "sharing-family-care",
+      "path": "/de/angehoerige/pflege-mit-geschwistern-aufteilen.html",
+      "alternatePath": "/en/caregivers/share-dementia-care-with-siblings.html",
+      "title": "Demenzpflege mit Geschwistern aufteilen | Demenz Coach",
+      "heading": "Pflege mit Geschwistern aufteilen: konkret um Hilfe bitten",
+      "description": "Wenn Geschwister bei der Demenzpflege wenig helfen: konkrete Bitten formulieren, Aufgaben und Grenzen besprechen und Unterstützung für dich finden.",
+      "label": "Für dich: Pflege mit Geschwistern aufteilen",
+      "sections": [
+        {
+          "heading": "Mit einer konkreten Aufgabe beginnen",
+          "paragraphs": [
+            "Wenn viele Aufgaben bei dir bleiben, kann ein Gespräch mit deinen Geschwistern ein erster Schritt sein. Wähle eine wiederkehrende Aufgabe aus, bei der du Entlastung brauchst, statt gleich die gesamte Pflege neu verteilen zu wollen.",
+            "Beschreibe, was gebraucht wird und bis wann du eine Antwort möchtest. Eine Bitte um den Einkauf am Freitag ist leichter zu besprechen als „Ihr müsst euch mehr kümmern“. Eine Bitte ist noch keine Zusage: Klärt gemeinsam, was tatsächlich übernommen werden kann."
+          ]
+        },
+        {
+          "heading": "Möglichkeiten, Grenzen und Wünsche besprechen",
+          "paragraphs": [
+            "Geschwister können unterschiedliche zeitliche, räumliche oder persönliche Möglichkeiten haben. Frage danach, statt Motive zu unterstellen. Du darfst ebenso deine eigenen Grenzen benennen. Aus einer unklaren Antwort entsteht keine verlässliche Vereinbarung.",
+            "Die Wünsche der pflegebedürftigen Person gehören in die Absprachen. Gebt vertrauliche Informationen nur mit geklärter Berechtigung weiter. Es geht um Unterstützung in eurer konkreten Lage, nicht um Schuld oder darum, wer mehr leistet."
+          ]
+        },
+        {
+          "heading": "Vereinbarungen festhalten und Unterstützung erweitern",
+          "paragraphs": [
+            "Haltet fest, wer welche Aufgabe bis wann übernimmt und wie eine Rückmeldung erfolgt. Bleibt etwas offen, frage gezielt nach. Ein ruhiger zweiter Versuch kann helfen, eine unklare Bitte in eine konkrete Antwort zu verwandeln.",
+            "Ein Familiengespräch löst nicht jedes Problem. Bleiben wichtige Aufgaben ungedeckt, kann eine Pflegeberatung mit dir weitere Möglichkeiten besprechen. Diese Seite verspricht weder eine bestimmte Leistung noch eine Verpflichtung deiner Geschwister. Achte auch auf deine eigene Gesundheit."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Was kann ich sagen, wenn mein Bruder oder meine Schwester nicht hilft?",
+          "answer": "Beschreibe eine konkrete Aufgabe und frage nach einer verlässlichen Zusage. Zum Beispiel: „Kannst du diese Woche den Einkauf übernehmen?“ Besprecht dabei Möglichkeiten und Grenzen."
+        },
+        {
+          "question": "Was mache ich, wenn keine Zusage kommt?",
+          "answer": "Frage nach einer klaren Antwort bis zu einem vereinbarten Zeitpunkt. Bleibt die Aufgabe offen, kannst du eine Pflegeberatung nach weiteren Möglichkeiten fragen."
+        }
+      ],
+      "sourceLabels": [
+        "Alzheimer’s Association: Familienkonflikte klären",
+        "gesund.bund.de: Belastungen pflegender Angehöriger",
+        "Deutsche Alzheimer Gesellschaft: Entlastungsangebote"
+      ]
+    },
+    "reviewStatus": "reviewed",
+    "reviewedOn": "2026-11-10",
+    "campaign": "seo_de_pflegeaufteilen"
+  }
+]

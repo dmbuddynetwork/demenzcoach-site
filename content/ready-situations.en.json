@@ -1,0 +1,232 @@
+[
+  {
+    "key": "findtoilet",
+    "says": "I can't find the toilet.",
+    "selfCare": false,
+    "variants": [
+      "My mother can't find the bathroom.",
+      "My father is looking for the toilet."
+    ],
+    "keywords": [
+      "cannot find the toilet",
+      "cannot find toilet",
+      "find the toilet",
+      "finding the toilet",
+      "where is the toilet",
+      "looking for the toilet",
+      "cannot find the bathroom"
+    ],
+    "short": "The right door or a familiar route may be hard to recognise right now. Offer to show the way calmly and ask what support the person wants.",
+    "meanings": [
+      "The right door may be hard to recognise.",
+      "The route to the toilet may be unclear.",
+      "Lighting or the surroundings may make orientation harder."
+    ],
+    "avoid": [
+      "testing the person by saying, “You know where it is”,",
+      "pulling, rushing or embarrassing the person in front of others,",
+      "giving several instructions at once."
+    ],
+    "phrases": [
+      "I'm happy to show you the way to the toilet.",
+      "Here is the toilet. Would you like to go in on your own?",
+      "Would you like me to stay nearby?"
+    ],
+    "next": [
+      "Ask whether you may show the way, then give the person time to answer.",
+      "Show one step at a time and check that the route is clear and well lit.",
+      "Ask at the door whether any more help is wanted, and protect the person’s privacy."
+    ],
+    "safety": "Seek urgent medical advice the same day for new pain or burning when passing urine, or a fever. Sudden confusion, or a sudden increase in confusion, needs immediate medical help: call your local emergency number (999 in the UK). Do not simply put the change down to dementia.",
+    "retry": {
+      "tip": "If your company is declined, pause. Offer one smaller, specific kind of help.",
+      "phrase": "Would you like me just to show you which door it is?",
+      "formal": "Would you like me just to show you which door it is?"
+    },
+    "goals": [
+      "Show the way to the toilet",
+      "Understand what makes finding it harder",
+      "Make the toilet easier to recognise"
+    ],
+    "tricks": [
+      {
+        "id": "findtoilet-sign",
+        "title": "Make the door easier to recognise",
+        "text": "Try the word “Toilet” with a clear picture. Check whether this particular person understands the sign.",
+        "href": "https://dementiacoachapp.com/alltagstricks/#tuer-bild"
+      },
+      {
+        "id": "findtoilet-light",
+        "title": "Check the lighting",
+        "text": "Keep the route clear and well lit, especially in the evening. Remove trip hazards.",
+        "href": "https://dementiacoachapp.com/alltagstricks/#nachtlicht-weg"
+      },
+      {
+        "id": "findtoilet-privacy",
+        "title": "Protect privacy",
+        "text": "An open, unoccupied doorway may help with recognition if the person agrees. Let their wishes guide how close you stay and what help you offer.",
+        "href": "https://dementiacoachapp.com/alltagstricks/#tuer-bild"
+      }
+    ],
+    "safetyFirst": [],
+    "safetyOnly": false,
+    "urgentLead": null,
+    "sources": [
+      "https://www.alzheimers.org.uk/get-support/living-with-dementia/what-equipment-improve-adapt-home-person-dementia",
+      "https://www.nhs.uk/conditions/urinary-tract-infections-utis/",
+      "https://www.nhs.uk/symptoms/confusion/",
+      "https://gesund.bund.de/notfallnummern"
+    ],
+    "page": {
+      "topicId": "finding-toilet",
+      "path": "/en/dementia-translator/i-cant-find-the-toilet.html",
+      "alternatePath": "/de/demenz-uebersetzer/ich-finde-die-toilette-nicht.html",
+      "title": "Dementia: Can't find the toilet? What helps | Dementia Coach",
+      "heading": "When a person with dementia can't find the toilet",
+      "description": "Practical help when a person with dementia cannot find the toilet: calm phrases, signs and lighting, privacy, and changes that need medical help.",
+      "label": "Can't find the toilet",
+      "sourceLabels": [
+        "Alzheimer’s Society: Equipment and adapting the home",
+        "NHS: Urinary tract infections",
+        "NHS: Sudden confusion",
+        "gesund.bund.de: Emergency numbers in Germany"
+      ],
+      "sections": [
+        {
+          "heading": "Make finding the way easier, without pressure",
+          "paragraphs": [
+            "A familiar home can sometimes feel difficult to navigate for a person with dementia. The right door may be hard to recognise, or the next step may be unclear. This alone does not establish a cause. Start by asking calmly whether help is wanted.",
+            "If the person agrees, show one step at a time. An offer such as “I can show you the way” asks less of them than a long set of directions. Give the person time and notice whether your offer is helpful."
+          ]
+        },
+        {
+          "heading": "Check the door, lighting and route together",
+          "paragraphs": [
+            "A clearly written word such as “Toilet” alongside a simple picture may help with recognition. Try the sign together: not every picture or label makes sense to every person.",
+            "Check for sufficient light and a route free of trip hazards. An open doorway may help when the toilet is unoccupied and the person agrees. Protect privacy: ask at the door whether any further support is wanted."
+          ]
+        },
+        {
+          "heading": "If the first offer does not help",
+          "paragraphs": [
+            "If the person declines company, pause. Offer a smaller kind of help rather than insisting: “Would you like me just to show you which door it is?” Respect a wish for space and stay available if needed.",
+            "This differs from “I don’t need the bathroom”, which is about declining a toilet visit. Here the difficulty is finding or recognising the route. Choose the support that fits what is actually happening."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Should I simply take the person to the toilet?",
+          "answer": "Offer to show the way and wait for agreement. At the door, ask whether the person wants to go in alone or would like more help."
+        },
+        {
+          "question": "Is a new difficulty finding the way always dementia?",
+          "answer": "No. A new or sudden change should not simply be put down to dementia. Follow the medical-help guidance on this page."
+        }
+      ]
+    },
+    "reviewStatus": "reviewed",
+    "reviewedOn": "2026-11-10",
+    "href": "/en/dementia-translator/i-cant-find-the-toilet.html",
+    "url": "https://dementiacoachapp.com/en/dementia-translator/i-cant-find-the-toilet.html",
+    "linkLabel": "More about this situation",
+    "campaign": "seo_en_findtoilet"
+  },
+  {
+    "key": "sharecare",
+    "says": "My siblings aren't helping with care.",
+    "selfCare": true,
+    "meaningTitle": "How to agree on support",
+    "phrasesTitle": "Ways to ask your siblings for specific help",
+    "safetyTitle": "Support for you",
+    "variants": [
+      "My brother isn't helping with care.",
+      "My sister isn't helping with care."
+    ],
+    "keywords": [],
+    "short": "If many tasks are falling to you, you can discuss a specific kind of support with your siblings. Your limits, everyone’s practical options and the wishes of the person receiving care all matter. If tasks remain uncovered, consider asking for care advice.",
+    "meanings": [],
+    "avoid": [
+      "assuming motives or opening with blame,",
+      "treating an unclear answer as a firm commitment,",
+      "sharing private information without making sure you have permission."
+    ],
+    "phrases": [
+      "I need some help. Could you do the shopping this week?",
+      "Which task could you reliably take on?",
+      "Let's write down who will do what, and by when."
+    ],
+    "next": [
+      "List the recurring tasks and choose one where you need support.",
+      "Ask specifically about that task and discuss timing, practical options and limits.",
+      "Write down the agreement and how you will check in. If the task remains uncovered, ask a care adviser about further options."
+    ],
+    "safety": "If exhaustion, poor sleep or persistent low mood are affecting you, seek professional support for your own health too. If you or someone else is in immediate danger, call your local emergency number.",
+    "retry": {
+      "tip": "If the request goes unanswered, ask again about one specific task and agree on a time for a reply.",
+      "phrase": "Could you let me know by tomorrow whether you can do the shopping on Friday?",
+      "formal": "Could you let me know by tomorrow whether you can do the shopping on Friday?"
+    },
+    "safetyFirst": [],
+    "safetyOnly": false,
+    "urgentLead": null,
+    "sources": [
+      "https://www.alz.org/help-support/caregiving/resolving-family-conflicts",
+      "https://gesund.bund.de/belastungen-pflegende-angehoerige",
+      "https://www.deutsche-alzheimer.de/angebote-zur-unterstuetzung/entlastungsangebote"
+    ],
+    "page": {
+      "topicId": "sharing-family-care",
+      "path": "/en/caregivers/share-dementia-care-with-siblings.html",
+      "alternatePath": "/de/angehoerige/pflege-mit-geschwistern-aufteilen.html",
+      "title": "Share dementia care with siblings | Dementia Coach",
+      "heading": "Sharing dementia care with siblings: ask for specific help",
+      "description": "When siblings are not helping with dementia care: make specific requests, agree on tasks and boundaries, and find further support for yourself.",
+      "label": "For you: Share care with siblings",
+      "sourceLabels": [
+        "Alzheimer’s Association: Resolving family conflicts",
+        "gesund.bund.de: Pressures on family caregivers",
+        "German Alzheimer Society: Support and respite services"
+      ],
+      "sections": [
+        {
+          "heading": "Start with one specific task",
+          "paragraphs": [
+            "If many tasks are falling to you, a conversation with your siblings may be a first step. Choose one recurring task where you need support rather than trying to reorganise all care at once.",
+            "Explain what is needed and when you would like an answer. Shopping on Friday is easier to discuss than “You need to do more”. A request is not yet an agreement: check together what the other person can actually take on."
+          ]
+        },
+        {
+          "heading": "Discuss practical options, boundaries and wishes",
+          "paragraphs": [
+            "Siblings may have different limits relating to time, distance or personal circumstances. Ask about these rather than assuming motives. You can also state your own boundaries. An unclear answer does not make a reliable arrangement.",
+            "The wishes of the person receiving care belong in the discussion. Share confidential information only when you have established permission. The aim is support for your particular situation, rather than blame or a comparison of who does most."
+          ]
+        },
+        {
+          "heading": "Write down agreements and widen your support",
+          "paragraphs": [
+            "Record who will do which task, by when, and how you will check in. If something is left unclear, ask a specific follow-up question. A calm second attempt may help turn a vague request into a clear answer.",
+            "A family conversation cannot solve every problem. If important tasks remain uncovered, a care adviser or local support service can discuss further options with you. This page does not promise any benefit or impose an obligation on your siblings. Take your own health seriously too."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "What can I say when my brother or sister does not help?",
+          "answer": "Name one task and ask for a clear commitment, for example: “Could you do the shopping this week?” Discuss practical options and limits."
+        },
+        {
+          "question": "What if nobody commits to helping?",
+          "answer": "Ask for a clear answer by an agreed time. If the task is still uncovered, a care adviser or local support service can help you explore further options."
+        }
+      ]
+    },
+    "reviewStatus": "reviewed",
+    "reviewedOn": "2026-11-10",
+    "href": "/en/caregivers/share-dementia-care-with-siblings.html",
+    "url": "https://dementiacoachapp.com/en/caregivers/share-dementia-care-with-siblings.html",
+    "linkLabel": "More about this situation",
+    "campaign": "seo_en_sharecare"
+  }
+]
