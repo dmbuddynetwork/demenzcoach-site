@@ -97,7 +97,7 @@ export async function open(options) {
   const fail = (message) => { error.textContent = message; error.hidden = false; error.scrollIntoView({ block: "nearest", behavior: "smooth" }); };
   const summary = el("p", { text: "Einen Moment, die Kasse lädt …" });
   const terms = el("p");
-  const short = el("p", { class: "kasse-short" });
+  const short = el("p", { class: "kasse-short", hidden: "" });
   const divider = el("p", { class: "abo-divider", text: "oder", hidden: "" });
   const express = el("div", { id: "kasse-express" });
   const payment = el("div", { id: "kasse-payment" });
@@ -107,14 +107,14 @@ export async function open(options) {
   const card = el("div", { class: "kasse-card" }, [
     el("div", { class: "kasse-head" }, [title, el("button", { type: "button", class: "kasse-close", "aria-label": "Schließen", text: "×", onclick: () => close() })]),
     error,
-    el("div", { class: "abo-card abo-summary" }, [summary, terms,
-      el("p", { class: "abo-muted" }, ["Online kündbar, ohne Anmeldung (", el("a", { href: "/abo/kuendigen.html", text: "Verträge hier kündigen" }), "). 30 Tage ",
+    payment, emailLine,
+    el("div", { class: "abo-summary", role: "group", "aria-label": "Preis und Laufzeit" }, [summary, terms]),
+    express, divider, short, payButton,
+    el("p", { class: "abo-checkout-details" }, ["Online kündbar, ohne Anmeldung (", el("a", { href: "/abo/kuendigen.html", text: "Verträge hier kündigen" }), "). 30 Tage ",
         el("a", { href: "/abo/garantie.html", target: "_blank", text: "Geld-zurück-Garantie" }), ". Es gelten die ",
         el("a", { href: "/nutzungsbedingungen.html", target: "_blank", text: "Nutzungsbedingungen" }), ". ",
         el("a", { href: "/abo/widerruf.html", target: "_blank", text: "Widerrufsbelehrung" }), ". ",
         el("a", { href: "/datenschutz.html", target: "_blank", text: "Datenschutz" }), "."])
-    ]),
-    express, divider, payment, emailLine, short, payButton
   ]);
   const node = el("div", { class: "kasse", role: "dialog", "aria-modal": "true", "aria-labelledby": "kasse-title",
     onclick: (event) => { if (event.target === node) close(); } }, card);
