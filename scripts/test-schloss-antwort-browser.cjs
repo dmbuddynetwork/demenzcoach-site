@@ -144,7 +144,7 @@ async function kacheln(b) {
     await ctx.close();
   }
 }
-const access = { enabled: true, contract: 'signup-bonus-v1', verified: false, paid: false, remaining: 0, registeredAdditional: 3, signupBeforePaywall: true, signupPlacement: 'after-first' };
+const access = { enabled: true, contract: 'signup-bonus-v1', verified: false, paid: false, remaining: 0, registeredAdditional: 0, signupBeforePaywall: true, signupPlacement: 'after-first' };
 async function run(b, arm, { safety = false, selfSupport = false } = {}) {
   const ctx = await b.newContext({ ...devices['Pixel 7'] });
   const counts = [];

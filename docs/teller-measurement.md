@@ -1,5 +1,7 @@
 # /teller: 50/50-Einstieg und Kaufvergleich
 
+**Beendet am 31. Dezember 2026** (Daniel: „wähle gewinner auc bei zu wneig daten“). Gewinner: die Startseite. `/teller` leitet alle auf `/de/` (oder die Sprache aus `lang`), ohne neue Zuordnung. Bis zum Ende gekommen: Quiz 6 von 123, Startseite 2 von 85 (Zufall in 48 von 100 Fällen); das einzige zahlende Web-Abo kam über die Startseite. Der Rest dieser Seite beschreibt den früheren Test.
+
 Stand: 9. November 2026. Implementierungskandidat, noch nicht veröffentlicht.
 
 ## Verhalten

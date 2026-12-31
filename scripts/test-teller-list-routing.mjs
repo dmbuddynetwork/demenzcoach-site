@@ -22,11 +22,11 @@ test('exact existing mail links skip allocation for either old arm and preserve 
   for(const path of paths) for(const mail of mailValues) assert.equal((await worker.fetch(new Request(origin + path + '?q=' + mail, { method:'POST' }), {})).status, 405);
 });
 
-test('other, malformed and duplicate mail parameters keep the existing ad experiment', async () => {
+test('other, malformed and duplicate mail parameters go to the homepage, also with an old arm cookie', async () => {
   for (const path of paths) for (const query of otherQueries) for(const arm of ['website','funnel']) {
     const response = await worker.fetch(new Request(origin + path + query, { headers:{ Cookie:'dc_teller_v1='+arm } }), {});
     assert.equal(response.status, 302);
-    assert.equal(response.headers.get('Location'), origin + (arm==='website'?'/de/':'/start/') + '?teller='+arm, path+query);
+    assert.equal(response.headers.get('Location'), origin + '/de/', path+query);
     assert.match(response.headers.get('Cache-Control'), /no-store/);
   }
 });
@@ -59,12 +59,12 @@ test('static fallback repairs both exact links before storage reads or random al
 });
 
 
-test('static fallback leaves all other and duplicate mail queries in both original allocation arms', () => {
+test('static fallback sends all other and duplicate mail queries to the homepage without allocation', () => {
   const script=fs.readFileSync(new URL('../teller/index.html',import.meta.url),'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
-  for(const path of paths) for(const query of otherQueries) for(const sample of [0,2**31]) {
-    const redirects=[];let samples=0;
-    vm.runInNewContext(script,{URL,location:{href:origin+path+query,replace:value=>redirects.push(value)},localStorage:{getItem(){return null;}},crypto:{getRandomValues(array){samples++;array[0]=sample;return array;}}});
-    assert.deepEqual(redirects,[sample===0?'/de/?teller=website':'/start/?teller=funnel'],path+query);assert.equal(samples,1);
+  for(const path of paths) for(const query of otherQueries) {
+    const redirects=[];
+    vm.runInNewContext(script,{URL,location:{href:origin+path+query,replace:value=>redirects.push(value)},localStorage:{getItem(){throw Error('Must not read assignment');}},crypto:{getRandomValues(){throw Error('Must not allocate');}}});
+    assert.deepEqual(redirects,['/de/'],path+query);
   }
 });
 
