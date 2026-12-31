@@ -18,6 +18,12 @@ Cloudflare is the only website publisher. GitHub Actions runs the legal-address
 and SEO/link checks on pull requests and pushes to `main`, without deploying a
 GitHub Pages site.
 
+A push to `main` starts a build in Cloudflare (Workers & Pages, worker
+`dementiacoachapp`, deploy command `npx wrangler deploy`). If a merge does not
+go live, check Settings > Builds > Git repository first: between 27 and 31 Dec
+2026 the connection to this repository was missing and no build started. After
+reconnecting, only the next push to `main` starts a build.
+
 The homepage has 33 stable language URLs: `/de/`, `/en/`, `/fr/`, etc.
 `/` and `/index.html` permanently redirect to `/de/`; the former
 `/index-xx.html` addresses redirect to `/xx/`. Cloudflare's Worker preserves
