@@ -145,7 +145,9 @@ const marketingPixelIDs = { meta: globalThis.SITE_BRAND?.analytics?.metaPixel ??
 const websiteAnalytics = (() => {
   const measurementID = globalThis.SITE_BRAND?.analytics?.ga4 ?? 'G-5NRN1EMJDC';
   const consentKey = 'demenzcoach.analyticsConsent.v1';
-  const marketingKey = 'demenzcoach.marketingConsent.v1';
+  // v2 seit 31. Dez 2026: Der Text nennt jetzt den Abgleich mit Kontaktdaten. Ein altes Nein gilt weiter, ein altes Ja fragen wir neu.
+  const marketingKey = 'demenzcoach.marketingConsent.v2';
+  const oldMarketingKey = 'demenzcoach.marketingConsent.v1';
   const marketingOnPage = document.body?.hasAttribute('data-marketing-pixels') === true
     && Boolean(marketingPixelIDs.meta || marketingPixelIDs.tiktok);
   // Daniel, 26. Nov 2026: Die Einwilligung kommt komplett beim Aufruf der Seite, nicht erst im Quiz-Layer.
@@ -172,7 +174,8 @@ const websiteAnalytics = (() => {
   };
   let sessionChoice = {};
   const readConsent = () => read(consentKey) ?? sessionChoice[consentKey] ?? null;
-  const readMarketing = () => read(marketingKey) ?? sessionChoice[marketingKey] ?? null;
+  const readMarketing = () => read(marketingKey) ?? sessionChoice[marketingKey]
+    ?? (read(oldMarketingKey) === 'denied' ? 'denied' : null);
   const remember = (key, value) => {
     sessionChoice = { ...sessionChoice, [key]: value };
     store(key, value);
@@ -326,6 +329,7 @@ const websiteAnalytics = (() => {
   };
 
   const track = (name, parameters = {}) => {
+    forwardToAds(name, parameters);
     if (readConsent() !== 'granted' || window.DemenzTeller?.redirecting()) return;
     loadTag();
     gtag('event', name, { ...pageContext, ...parameters, ...window.DemenzTeller?.parameters() });
@@ -341,6 +345,27 @@ const websiteAnalytics = (() => {
     if (eventOptions) window.fbq?.(metaStandard.has(name) ? 'track' : 'trackCustom', name, parameters, eventOptions);
     else window.fbq?.(metaStandard.has(name) ? 'track' : 'trackCustom', name, parameters);
     window.ttq?.track?.(name === 'Purchase' ? 'CompletePayment' : name, parameters);
+  };
+
+  // Aus unseren Seiten-Schritten werden Werbe-Ereignisse, je Seitenaufruf höchstens einmal. Meta bekommt nur den Namen,
+  // nie Frage, Antwort oder Ziel. Notfall-Hinweise und Fehler lösen kein Ereignis aus.
+  const adEvents = {
+    translator_ai: ({ step }) => (step === 'answer' ? 'ViewContent' : ''),
+    translator_result: ({ safety_hint: hint, result_key: key }) => (hint === 'no' && key !== 'none' ? 'ViewContent' : ''),
+    chat_answer: ({ kind }) => (kind === 'answer' ? 'ViewContent' : ''),
+    kw_answer: ({ kind }) => (kind === 'answer' ? 'ViewContent' : ''),
+    web_signup_verified: () => 'CompleteRegistration',
+    kauf_block_checkout: () => 'InitiateCheckout',
+    app_store_click: () => 'AppStoreClick'
+  };
+  const sentAdEvents = new Set();
+  const forwardToAds = (name, parameters) => {
+    try {
+      const event = adEvents[name]?.(parameters ?? {});
+      if (!event || sentAdEvents.has(event) || !marketingOnPage || readMarketing() !== 'granted') return;
+      sentAdEvents.add(event);
+      trackMarketing(event);
+    } catch { /* Messen stört nie. */ }
   };
 
   // Für den Server-Abgleich beim Kauf (Meta Conversions API): nur mit Werbe-Einwilligung, nur die Browser-Kennungen
@@ -373,10 +398,10 @@ const fallbackAnalyticsCopy = usesEnglish
   ? {
       title: 'Your privacy matters to us',
       marketingTitle: 'Your privacy matters to us',
-      lead: 'With your consent, we see which pages help caregivers. This helps us reach more families. We would be glad if you agree. What you type stays with you.',
-      marketingLead: 'With your consent, we see which pages and ads help caregivers. This helps us reach more families. We would be glad if you agree. What you type stays with you.',
+      lead: 'With your consent, we see which pages help caregivers. This helps us reach more families. We would be glad if you agree. We never pass your questions to Meta or Google Analytics.',
+      marketingLead: 'With your consent, we see which pages and ads help caregivers. This helps us reach more families. We would be glad if you agree. We never pass your questions to Meta or Google Analytics.',
       text: 'We use Google Analytics for this. Data may be transferred to the USA. You can change your choice at any time under “Privacy settings”.',
-      marketingText: `We use Google Analytics and Meta (Facebook, Instagram)${tiktokActive ? ' and TikTok' : ''} for this. When you order, we also report the trial and first payment to Meta, with your email only as a hash. Data may be transferred to the USA. You can change your choice at any time under “Privacy settings”.`,
+      marketingText: `We use Google Analytics and Meta (Facebook, Instagram)${tiktokActive ? ' and TikTok' : ''} for this. When you order, we also report the trial and first payment to Meta. Meta can match contact details such as your email only as a hash. Data may be transferred to the USA. You can change your choice at any time under “Privacy settings”.`,
       decline: 'Only necessary',
       accept: 'Accept all',
       acceptAll: 'Accept all',
@@ -390,10 +415,10 @@ const fallbackAnalyticsCopy = usesEnglish
   : {
       title: 'Deine Privatsphäre ist uns wichtig',
       marketingTitle: 'Deine Privatsphäre ist uns wichtig',
-      lead: 'Mit deiner Zustimmung sehen wir, welche Seiten Angehörigen helfen. So erreichen wir mehr Familien. Wir freuen uns, wenn du zustimmst. Was du eintippst, bleibt bei dir.',
-      marketingLead: 'Mit deiner Zustimmung sehen wir, welche Seiten und Anzeigen Angehörigen helfen. So erreichen wir mehr Familien. Wir freuen uns, wenn du zustimmst. Was du eintippst, bleibt bei dir.',
+      lead: 'Mit deiner Zustimmung sehen wir, welche Seiten Angehörigen helfen. So erreichen wir mehr Familien. Wir freuen uns, wenn du zustimmst. Deine Fragen geben wir nicht an Meta oder Google Analytics.',
+      marketingLead: 'Mit deiner Zustimmung sehen wir, welche Seiten und Anzeigen Angehörigen helfen. So erreichen wir mehr Familien. Wir freuen uns, wenn du zustimmst. Deine Fragen geben wir nicht an Meta oder Google Analytics.',
       text: 'Dafür nutzen wir Google Analytics. Dabei können Daten in die USA gehen. Du kannst das jederzeit unter „Datenschutz-Einstellungen“ ändern.',
-      marketingText: `Dafür nutzen wir Google Analytics und Meta (Facebook, Instagram)${tiktokActive ? ' und TikTok' : ''}. Bei einer Bestellung melden wir Meta auch Probezeit und erste Zahlung, die E-Mail nur als Prüfsumme. Dabei können Daten in die USA gehen. Du kannst das jederzeit unter „Datenschutz-Einstellungen“ ändern.`,
+      marketingText: `Dafür nutzen wir Google Analytics und Meta (Facebook, Instagram)${tiktokActive ? ' und TikTok' : ''}. Bei einer Bestellung melden wir Meta auch Probezeit und erste Zahlung. Kontaktdaten wie deine E-Mail kann Meta nur als Prüfsumme abgleichen. Dabei können Daten in die USA gehen. Du kannst das jederzeit unter „Datenschutz-Einstellungen“ ändern.`,
       decline: 'Nur Notwendiges',
       accept: 'Alle akzeptieren',
       acceptAll: 'Alle akzeptieren',
