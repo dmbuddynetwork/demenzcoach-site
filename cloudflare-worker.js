@@ -73,18 +73,15 @@ export const legacyHomeTarget = (pathname) => {
   return null;
 };
 
-// No identifier or cookie is created at the edge. A consented browser can retain
-// its fixed arm; without that consent each new entry is randomized again.
-export const tellerTarget = (request, random = () => crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32) => {
+// /teller war bis 31. Dez 2026 ein 50/50-Test (Startseite gegen /start/). Daniel: „wähle gewinner auc bei zu wneig daten“.
+// Gewinner: die Startseite (das einzige zahlende Web-Abo kam von dort). Alle gehen dorthin, auch mit altem Varianten-Cookie.
+// Ohne ?teller= entsteht keine neue Zuordnung; alte Einträge im Browser laufen nach höchstens 30 Tagen ab.
+export const tellerTarget = (request) => {
   const input = new URL(request.url);
-  const cookie = /(?:^|;\s*)dc_teller_v1=(website|funnel)(?:;|$)/.exec(request.headers.get('Cookie') || '');
-  const arm = cookie?.[1] || (random() < 0.5 ? 'website' : 'funnel');
   const language = input.searchParams.get('lang');
   const home = language === 'de' || LEGACY_HOME_LANGUAGES.has(language) ? language : 'de';
-  const target = new URL(arm === 'website' ? `/${home}/` : '/start/', input.origin);
   // Deliberately do not forward arbitrary queries, ad click IDs or input text.
-  target.searchParams.set('teller', arm);
-  return target.toString();
+  return new URL(`/${home}/`, input.origin).toString();
 };
 
 // Reel-Kurz-Links (Daniel, 28. Nov 2026, Lehre A der Diagnose: „jedes Reel verlinkt die Verkaufs-Startseite mit eigener Quelle“).

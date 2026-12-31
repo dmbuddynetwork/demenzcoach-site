@@ -62,14 +62,14 @@ export const getRedirectResult=async()=>null; export const signInAnonymously=asy
     page.on('requestfailed', r => { if (r.url().startsWith(origin)) console.error('Local request failed:', r.url(), r.failure()); });
     const eventNames = () => page.evaluate(() => (window.dataLayer || []).filter(e => e[0] === 'event').map(e => e[1]));
     await page.goto(origin + '/teller?text=synthetic-secret&utm_source=synthetic-secret', { waitUntil: 'domcontentloaded' });
-    assert.match(new URL(page.url()).pathname, /^\/(de|start)\/$/);
+    assert.match(new URL(page.url()).pathname, /^\/de\/$/);
     assert.equal(new URL(page.url()).search, '');
     assert.equal(await page.evaluate(() => localStorage.getItem('demenzcoach.teller.v1')), null);
     assert.equal((await context.cookies()).some(c => c.name === 'dc_teller_v1'), false);
     assert.equal((await eventNames()).length, 0);
     await page.locator('.consent-decline').click();
     assert.equal(await page.evaluate(() => Object.keys(DemenzTeller.attribution()).length), 0);
-    // Fix both arms explicitly as synthetic inputs; the randomized Worker is tested separately.
+    // The split ended on 31 Dec 2026; earlier assignments in the browser stay valid until they expire.
     for (const arm of ['website', 'funnel']) {
       await page.evaluate(() => localStorage.clear()); await context.clearCookies();
       await page.goto(origin + (arm === 'website' ? '/de/' : '/start/') + '?teller=' + arm);
@@ -79,7 +79,7 @@ export const getRedirectResult=async()=>null; export const signInAnonymously=asy
       assert.equal(await page.evaluate(() => DemenzTeller.attribution().source), 'teller_' + arm);
       for (const entry of ['/teller','/teller/','/teller/index.html']) {
         await page.goto(origin + entry);
-        assert.equal(new URL(page.url()).pathname, arm === 'website' ? '/de/' : '/start/');
+        assert.equal(new URL(page.url()).pathname, '/de/');
         assert.equal(new URL(page.url()).search, '');
       }
       if (screenshotDir) {

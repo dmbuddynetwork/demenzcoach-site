@@ -38,7 +38,7 @@ test('entry endpoints use uncached 302s; subpages remain outside the experiment'
       assert.equal(response.headers.get('Cloudflare-CDN-Cache-Control'), 'no-store');
       assert.equal(response.headers.get('Set-Cookie'), null);
       assert.equal(response.headers.get('X-Robots-Tag'), 'noindex');
-      assert.match(response.headers.get('Location'), /^https:\/\/dementiacoachapp.com\/(de|start)\/\?teller=(website|funnel)$/);
+      assert.match(response.headers.get('Location'), /^https:\/\/dementiacoachapp.com\/de\/$/);
     }
   }
   assert.equal((await worker.fetch(new Request(origin + '/teller', { method: 'POST' }), {})).status, 405);
@@ -47,13 +47,12 @@ test('entry endpoints use uncached 302s; subpages remain outside the experiment'
   const response = await worker.fetch(new Request(origin + '/teller/bestehend.html'), { ASSETS: { fetch: () => new Response('missing', { status: 404 }) } });
   assert.equal(response.status, 404);
 });
-test('fair random boundary, safe language, fixed destinations and consent-cookie reuse', async () => {
-  let website = 0;
-  for (let i = 0; i < 200; i++) if (tellerTarget(new Request(origin + '/teller'), () => i / 200).includes('/de/')) website++;
-  assert.equal(website, 100);
-  assert.equal(tellerTarget(new Request(origin + '/teller?lang=en&url=https://evil.example'), () => 0), origin + '/en/?teller=website');
-  assert.equal(tellerTarget(new Request(origin + '/teller?lang=//evil.example'), () => 0), origin + '/de/?teller=website');
-  for (const arm of ['website', 'funnel']) assert.ok(tellerTarget(new Request(origin + '/teller', { headers: { Cookie: `other=1; dc_teller_v1=${arm}; x=1` } }), () => 0.5).endsWith('teller=' + arm));
+test('test ended: everyone goes to the homepage, safe language, no new assignment, old cookies are ignored', async () => {
+  for (let i = 0; i < 50; i++) assert.equal(tellerTarget(new Request(origin + '/teller')), origin + '/de/');
+  assert.equal(tellerTarget(new Request(origin + '/teller?lang=en&url=https://evil.example')), origin + '/en/');
+  assert.equal(tellerTarget(new Request(origin + '/teller?lang=//evil.example')), origin + '/de/');
+  assert.equal(tellerTarget(new Request(origin + '/teller?teller=funnel')), origin + '/de/');
+  for (const arm of ['website', 'funnel']) assert.equal(tellerTarget(new Request(origin + '/teller', { headers: { Cookie: `other=1; dc_teller_v1=${arm}; x=1` } })), origin + '/de/');
 });
 test('no consent means no experimental storage, cookie, statistics or checkout metadata', async () => {
   const f = fixture();
