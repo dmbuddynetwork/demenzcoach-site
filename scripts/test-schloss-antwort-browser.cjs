@@ -9,7 +9,7 @@ const results = [];
 let BASE = "";
 const ok = (name, cond, extra = '') => { results.push([cond ? 'OK ' : 'FAIL', name, extra]); };
 async function page(b, { phone = true, user = null, arm = 'b', storage = {} } = {}) {
-  const ctx = await b.newContext(phone ? { ...devices['iPhone 13'] } : { viewport: { width: 1280, height: 900 } });
+  const ctx = await b.newContext(phone ? { ...devices['Pixel 7'] } : { viewport: { width: 1280, height: 900 } });
   const counts = [];
   await ctx.route(/cloudfunctions\.net/, async r => {
     const req = r.request();
@@ -146,7 +146,7 @@ async function kacheln(b) {
 }
 const access = { enabled: true, contract: 'signup-bonus-v1', verified: false, paid: false, remaining: 0, registeredAdditional: 3, signupBeforePaywall: true, signupPlacement: 'after-first' };
 async function run(b, arm, { safety = false, selfSupport = false } = {}) {
-  const ctx = await b.newContext({ ...devices['iPhone 13'] });
+  const ctx = await b.newContext({ ...devices['Pixel 7'] });
   const counts = [];
   await ctx.route(/cloudfunctions\.net/, async r => {
     const url = r.request().url();

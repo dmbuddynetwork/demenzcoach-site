@@ -110,6 +110,45 @@ export const reelTarget = (request) => {
   return target.toString();
 };
 
+// iPhone direkt in den App Store (Daniel, 26. Dez 2026, Karte „Ja, Entwürfe für alles“: Reels, Website und Anzeigen auf den
+// App Store ausrichten). Ein Link für alle Geräte: iPhone -> App Store, sonst die Verkaufs-Startseite wie bisher.
+//   /fb/<reel>, /ig, /tt, /yt : Reels (alte Links gehen automatisch mit)
+//   /app, /app/<name>         : Endkarte, Bio, Aushang
+//   /ad/<name>                : Anzeigen
+// Der Name steht im App Store als Kampagne (ct, höchstens 40 Zeichen). Vorschau-Roboter und Computer bekommen die Website.
+// ?weg=web zeigt auch auf dem iPhone die Website. Kein Cookie, keine Kennung.
+export const APP_STORE_URL = 'https://apps.apple.com/app/apple-store/id6790763941?pt=120702089&mt=8';
+const APP_PREVIEW_BOTS = /bot\b|facebookexternalhit|facebookcatalog|Facebot|meta-externalagent|Slackbot|Embedly|SkypeUriPreview|Applebot|Googlebot/i;
+export const appLinkTarget = (request) => {
+  if (!['GET', 'HEAD'].includes(request.method)) return null;
+  const input = new URL(request.url);
+  const match = /^\/(fb|ig|tt|yt|app|ad)(?:\/([^/]*)\/?)?$/i.exec(input.pathname);
+  if (!match) return null;
+  const way = match[1].toLowerCase();
+  let name = '';
+  try { name = decodeURIComponent(match[2] || ''); } catch { name = ''; }
+  const clean = name.toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40);
+  const agent = request.headers.get('User-Agent') || '';
+  if (/iPhone|iPod/.test(agent) && !APP_PREVIEW_BOTS.test(agent) && input.searchParams.get('weg') !== 'web') {
+    const store = new URL(APP_STORE_URL);
+    store.searchParams.set('ct', `${way}-${clean || 'bio'}`.slice(0, 40));
+    return store.toString();
+  }
+  if (way !== 'app' && way !== 'ad') return null; // Reels: weiter mit reelTarget
+  const target = new URL('/de/', input.origin);
+  target.searchParams.set('src', way === 'ad' ? 'fbads' : 'app');
+  target.searchParams.set('utm_source', way === 'ad' ? 'facebook' : 'app');
+  target.searchParams.set('utm_medium', way === 'ad' ? 'paid' : 'link');
+  target.searchParams.set('utm_campaign', way === 'ad' ? 'anzeigen' : 'app_link');
+  target.searchParams.set('utm_content', clean || 'bio');
+  // Anzeigen: Angaben von Meta behalten, damit Kampagne und Klick auf der Website zugeordnet bleiben.
+  if (way === 'ad') for (const key of ['utm_campaign', 'utm_content', 'utm_term', 'fbclid']) {
+    const value = input.searchParams.get(key);
+    if (value) target.searchParams.set(key, value.slice(0, 300));
+  }
+  return target.toString();
+};
+
 // Kurz-Adresse aus der Gratis-Liste zum Ausdrucken (Daniel, 3. Dez 2026): letzte PDF-Seite druckt groß „dementiacoachapp.com/liste“.
 // /liste und /liste/ leiten sofort (302) auf /de/ mit Quelle „pdf“. Nichts aus der Anfrage wird übernommen.
 export const listePdfTarget = (request) => {
@@ -213,9 +252,9 @@ export default {
       headers.set('X-Robots-Tag', 'noindex');
       return new Response(page.body, { status: page.status, headers });
     }
-    const reel = reelTarget(request) || listePdfTarget(request);
+    const reel = appLinkTarget(request) || reelTarget(request) || listePdfTarget(request);
     if (reel) {
-      return new Response(null, { status: 302, headers: { Location: reel, 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer', 'X-Robots-Tag': 'noindex' } });
+      return new Response(null, { status: 302, headers: { Location: reel, 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer', 'X-Robots-Tag': 'noindex', Vary: 'User-Agent' } });
     }
     if (url.pathname === '/teller/liste.html') {
       return new Response(null, { status: 301, headers: { Location: 'https://dementiacoachapp.com/de/demenz-alltagstipps.html', 'Referrer-Policy': 'no-referrer' } });

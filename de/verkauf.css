@@ -444,3 +444,14 @@ body.einfach .hs-ap-alt { font-size: .9375rem !important; line-height: 1.4 !impo
   body.einfach .hs-consent-short .consent-copy .consent-lead { margin-top: 2px; font-size: .8rem !important; line-height: 1.4; }
   body.einfach .hs-consent-short:not(.is-open) .consent-copy > p.consent-fine:not(.hs-consent-links):not(.consent-lead) { -webkit-line-clamp: 1; margin-top: 4px; }
 }
+
+/* iPhone: Knopf zur App unter der Antwort (Daniel, 26. Dez 2026). */
+.hs-store-btn { display: flex !important; align-items: center; justify-content: center; width: 100%; max-width: 420px; min-height: 60px; text-decoration: none !important; }
+body.einfach .hs-answer-buy a.hs-store-btn, body.einfach .hs a.hs-store-btn { color: #fff !important; text-decoration: none !important; }
+body.einfach .hs-store-note { margin: 0 !important; font-size: 1rem !important; line-height: 1.4 !important; color: #3d3850; text-align: center; text-wrap: balance; }
+.hs-final .hs-store-btn { margin: 0 auto; }
+.hs-store-web { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
+.hs-store-head { display: flex; align-items: center; gap: 14px; margin: 6px 0; text-align: left; }
+.hs-store-head img { width: 64px; height: 64px; border-radius: 15px; }
+.hs-store-head > span { display: grid; gap: 4px; }
+.hs-store-head strong { font-size: 1.25rem; line-height: 1.2; }

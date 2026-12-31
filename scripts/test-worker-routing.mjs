@@ -304,6 +304,43 @@ test("Reel-Kurz-Links leiten mit Quelle und Reel-Namen auf /de/", async () => {
   assert.equal((await request("/fb/a", "POST")).status === 302, false);
 });
 
+// iPhone direkt in den App Store (26. Dez 2026): ein Link für alle Geräte.
+const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Mobile/15E148 Safari/604.1";
+const IPHONE_FB = "Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 [FBAN/FBIOS;FBAV/540.0.0.0;FBDV/iPhone15,2]";
+const ANDROID = "Mozilla/5.0 (Linux; Android 16; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36";
+const DESKTOP = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36";
+const visit = (path, agent, method = "GET") => worker.fetch(new Request(`https://dementiacoachapp.com${path}`, { method, headers: agent ? { "User-Agent": agent } : {} }), env);
+test("App-Link: iPhone geht in den App Store, mit Weg und Name als Kampagne", async () => {
+  for (const [path, ct] of [
+    ["/fb/mama-nach-hause", "fb-mama-nach-hause"], ["/IG/Teller_Trick/", "ig-tellertrick"], ["/tt", "tt-bio"], ["/yt/r12?fbclid=abc", "yt-r12"],
+    ["/app", "app-bio"], ["/app/endkarte", "app-endkarte"], ["/ad/video-1?utm_source=fb", "ad-video-1"], ["/app/%E0%A4%A", "app-bio"], [`/ad/${"x".repeat(80)}`, `ad-${"x".repeat(37)}`]
+  ]) for (const agent of [IPHONE, IPHONE_FB]) {
+    const response = await visit(path, agent);
+    assert.equal(response.status, 302, path);
+    const target = new URL(response.headers.get("Location"));
+    assert.equal(target.origin + target.pathname, "https://apps.apple.com/app/apple-store/id6790763941", path);
+    assert.deepEqual(Object.fromEntries(target.searchParams), { pt: "120702089", mt: "8", ct }, path);
+    assert.equal(response.headers.get("Cache-Control"), "no-store");
+    assert.equal(response.headers.get("Vary"), "User-Agent");
+  }
+});
+test("App-Link: Android, Computer, Vorschau-Roboter und ?weg=web bekommen die Website", async () => {
+  for (const [path, agent, src] of [
+    ["/fb/r12", ANDROID, "fbreel"], ["/app/endkarte", ANDROID, "app"], ["/app", DESKTOP, "app"], ["/ad/video-1", ANDROID, "fbads"], ["/ad/video-1", undefined, "fbads"],
+    ["/app", "facebookexternalhit/1.1 (iPhone)", "app"], ["/ad/video-1", `${IPHONE} (compatible; Googlebot/2.1)`, "fbads"], ["/fb/r12?weg=web", IPHONE, "fbreel"], ["/app?weg=web", IPHONE, "app"]
+  ]) {
+    const response = await visit(path, agent);
+    assert.equal(response.status, 302, path);
+    const target = new URL(response.headers.get("Location"));
+    assert.equal(target.origin + target.pathname, "https://dementiacoachapp.com/de/", path);
+    assert.equal(target.searchParams.get("src"), src, path);
+  }
+  const ad = new URL((await visit("/ad/video-1?utm_campaign=120&fbclid=abc&next=https://x.de", ANDROID)).headers.get("Location"));
+  assert.deepEqual(Object.fromEntries(ad.searchParams), { src: "fbads", utm_source: "facebook", utm_medium: "paid", utm_campaign: "120", utm_content: "video-1", fbclid: "abc" });
+  for (const path of ["/apps", "/app/a/b", "/address", "/ads"]) assert.notEqual((await visit(path, IPHONE)).headers.get("Location")?.includes("apps.apple.com"), true, path);
+  assert.notEqual((await visit("/app", IPHONE, "POST")).status, 302);
+});
+
 test('list confirmation link opens the thank-you page', async () => {
   const { listConfirmedTarget } = await import('../cloudflare-worker.js');
   for (const path of ['/demenz-uebersetzer/?bestaetigt', '/demenz-uebersetzer/?bestaetigt=1', '/de/?bestaetigt', '/de/demenz-uebersetzer/?bestaetigt']) {

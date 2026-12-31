@@ -94,7 +94,17 @@ function mount() {
     apObserver ||= new IntersectionObserver(entries => { for (const entry of entries) if (entry.isIntersecting) { apObserver.unobserve(entry.target); mountSlot(entry.target.querySelector('.hs-ap-slot')); } }, { rootMargin: '400px 0px' });
     apObserver.observe(wrap);
   };
+  // iPhone: Die Kaufknöpfe unter Antwort, Schritten, Beispielen, Stimmen und Schluss führen in den App Store (Daniel, 26. Dez
+  // 2026). Die App verkauft, die Web-Kasse nicht. Die Pläne unter „Wähle deinen Plan“ bleiben für den Kauf im Browser.
+  const appFirst = page === 'home' && root.dataset.weg === 'app';
+  const storeURL = place => `${globalThis.SITE_BRAND?.app?.appStoreURL || 'https://apps.apple.com/app/apple-store/id6790763941'}?pt=${globalThis.SITE_BRAND?.app?.appStoreProviderToken || '120702089'}&ct=web_iphone_${place}&mt=8`;
+  const storeCta = where => [
+    el('a', { class: 'hs-btn hs-store-btn', href: storeURL(where), 'data-store-link': `iphone-${where}`, onclick: () => { tally('app'); track('home_sales_app', { place: `iphone_${where}` }); }, text: 'Im App Store laden' }),
+    el('p', { class: 'hs-store-note', text: 'Laden ist kostenlos. Für die Antworten brauchst du ein Abo.' }),
+    el('a', { class: 'hs-link hs-store-web', href: '#preise', text: 'Lieber im Browser nutzen' })
+  ];
   const yearlyCta = where => {
+    if (appFirst) return storeCta(where);
     const wrap = el('div', { class: 'hs-cta-wrap' }, [buyButton('yearly', where), el('div', { class: 'hs-ap-slot', hidden: true, 'data-ap': where })]);
     apWatch(wrap);
     // Reihenfolge: Knopf, Preis direkt darunter, dann der Link zu anderen Zahlarten.
@@ -350,10 +360,14 @@ function mount() {
   };
   const answerBuy = (says = situationSays()) => el('aside', { class: 'hs-answer-buy', 'aria-label': 'Demenz Coach freischalten' }, [
     el('p', { class: 'hs-answer-buy-kicker', text: says ? `Wenn du morgen wieder hörst: „${says}“` : 'Wenn das morgen wieder passiert:' }),
-    el('h3', { text: 'Dann hast du sofort die passenden Worte' }),
-    el('ul', { class: 'hs-answer-buy-list' }, [el('li', {}, [el('span', { class: 'hs-ico', html: ICON.check }), el('span', { text: 'Passende Worte für jede Situation' })]), el('li', {}, [el('span', { class: 'hs-ico', html: ICON.check }), el('span', { text: 'Nachfragen und Gespräche üben' })]), el('li', {}, [el('span', { class: 'hs-ico', html: ICON.check }), el('span', { text: 'Tag und Nacht sofort da' })])]),
+    el('h3', { text: appFirst ? 'Dann hast du die Worte auf dem iPhone dabei' : 'Dann hast du sofort die passenden Worte' }),
+    appFirst ? el('div', { class: 'hs-store-head' }, [
+      el('img', { src: '/assets/lovable-logo.jpg', width: 64, height: 64, alt: '', decoding: 'async' }),
+      el('span', {}, [el('strong', { text: 'Demenz Coach' }), appStars('5,0 im App Store', '5,0 von 5 Sternen im App Store')])
+    ]) : null,
+    el('ul', { class: 'hs-answer-buy-list' }, [el('li', {}, [el('span', { class: 'hs-ico', html: ICON.check }), el('span', { text: 'Passende Worte für jede Situation' })]), el('li', {}, [el('span', { class: 'hs-ico', html: ICON.check }), el('span', { text: appFirst ? 'Tippen oder einfach sprechen' : 'Nachfragen und Gespräche üben' })]), el('li', {}, [el('span', { class: 'hs-ico', html: ICON.check }), el('span', { text: 'Tag und Nacht sofort da' })])]),
     ...yearlyCta('antwort'),
-    el('p', { class: 'hs-answer-buy-seal' }, [el('span', { class: 'hs-ico', html: ICON.shield }), el('span', { text: '30 Tage Geld\u2011zurück\u2011Garantie' })]),
+    appFirst ? null : el('p', { class: 'hs-answer-buy-seal' }, [el('span', { class: 'hs-ico', html: ICON.shield }), el('span', { text: '30 Tage Geld\u2011zurück\u2011Garantie' })]),
     answerVoice()
   ].filter(Boolean));
   const placeAnswerBuy = () => {
@@ -392,7 +406,7 @@ function mount() {
   if (resultRoot) new MutationObserver(() => placeAnswerBuy()).observe(resultRoot, { childList: true, subtree: true });
 
   // „Schloss auf der Antwort“ (Daniel, 3. Dez 2026; seit 16. Dez 2026 für alle): de/schloss.js. Nicht auf der alten Seite (?home=a).
-  if (page !== 'chat') import('/de/schloss.js?v=20261216a').then(({ mountLockTest }) => mountLockTest({ answerBuy, track, counterReady: tallyReady })).catch(() => { /* ohne Test bleibt alles wie heute */ });
+  if (page !== 'chat') import('/de/schloss.js?v=20261226a').then(({ mountLockTest }) => mountLockTest({ answerBuy, track, counterReady: tallyReady, appFirst })).catch(() => { /* ohne Test bleibt alles wie heute */ });
 
   // Einwilligungs-Fenster: seit 3. Dez 2026 ein Banner für alle Seiten (Daniel: „wieso zeigst du mir zwei verschiedene an?“).
   // Die frühere Kurzfassung mit „Ganzen Text lesen“ entfällt; die kleine Schrift hält den Banner flach.
@@ -465,7 +479,7 @@ function mount() {
     el('img', { src: '/assets/zeichnungen/v-umarmung.webp', width: 480, height: 489, alt: 'Eine Tochter umarmt ihre lachende Mutter', loading: 'lazy', decoding: 'async' }),
     el('h2', { text: 'Fang heute an. In Ruhe.' }),
     el('p', { class: 'hs-sub', text: 'Probiere Demenz Coach 7 Tage aus. Passt es nicht, kündigst du online.' }),
-    ...yearlyCta('schluss'), appHint('schluss')
+    ...yearlyCta('schluss'), appFirst ? null : appHint('schluss')
   ])]);
   const more = el('h2', { class: 'hs-more-title', text: 'Noch mehr Situationen und Alltagstricks' });
 
