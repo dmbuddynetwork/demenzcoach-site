@@ -90,7 +90,7 @@ const clean = { de: 'Meine Mutter sucht ihre Tasche.', en: 'My mother is looking
       });
       const page = await context.newPage(); page.setDefaultTimeout(12000);
       await page.goto(`${base}/${lang}/${schloss ? `?schloss=${schloss}` : ''}`, { waitUntil: 'domcontentloaded' });
-      const consent = page.locator('.consent-decline, button:has-text("Nur Notwendiges"), button:has-text("Only necessary")').first();
+      const consent = page.locator('.consent-decline, button:has-text("Nein, danke"), button:has-text("No, thanks")').first();
       await page.waitForTimeout(800); if (await consent.isVisible().catch(() => false)) await consent.click();
       if (await page.locator('#translator-input').isVisible()) { await page.locator('#translator-input').fill(typed[lang]); await page.locator('#translator-input').press('Enter'); }
       else { await page.locator('.translator-chat-input').fill(typed[lang]); await page.locator('.translator-chat-send').click(); }

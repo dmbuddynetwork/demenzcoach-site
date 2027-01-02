@@ -145,7 +145,7 @@ const footer = `  <footer class="e-footer">
     </div>
   </footer>
   <script>window.demenzCoachSiteLocale={"menuOpen":"Menü öffnen","menuClose":"Menü schließen","privacyURL":"/datenschutz.html"};</script>
-  <script src="/lovable-home.js?v=20261108a"></script>
+  <script src="/lovable-home.js?v=20270102a"></script>
   <script src="/demenz-uebersetzer/translator-signup.js"></script>
   <script src="/alltagstricks/tips-chat.js"></script>
   <script>(function(){var list=document.getElementById('e-tiles'),end=document.getElementById('e-tiles-end');if(!list||!end||!('IntersectionObserver' in window))return;var step=6,items=[].slice.call(list.children);items.forEach(function(li,i){if(i>=step)li.hidden=true;});function rest(){return list.querySelectorAll('li[hidden]');}var io=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;var h=rest();for(var i=0;i<step&&i<h.length;i++)h[i].hidden=false;if(!rest().length)io.disconnect();else{io.unobserve(end);io.observe(end);}},{rootMargin:'400px 0px'});io.observe(end);})();</script>

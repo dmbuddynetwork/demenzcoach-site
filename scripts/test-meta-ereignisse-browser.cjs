@@ -34,7 +34,7 @@ const ownHost = new URL(site).host;
     assert.equal(await first.page.evaluate(() => Boolean(window.fbq)), false, `${path}: Pixel vor der Einwilligung`);
     assert.equal(first.pixelRequests.length, 0, `${path}: Anfrage an Meta vor der Einwilligung`);
     await first.page.locator(banner).click();
-    assert.deepEqual(names(await first.events()), ['PageView'], `${path}: PageView nach „Alle akzeptieren“`);
+    assert.deepEqual(names(await first.events()), ['PageView'], `${path}: PageView nach „Ja, gern“`);
     assert.equal(first.pixelRequests.length, 1, `${path}: fbevents.js einmal`);
     assert.deepEqual(first.errors, [], `${path}: Skriptfehler`);
     await first.context.close();

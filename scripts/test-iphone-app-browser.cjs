@@ -20,7 +20,7 @@ const { createPreviewServer } = require('./generator-preview.cjs');
     const page = await context.newPage();
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(`${preview.origin}/de/${query}`, { waitUntil: 'networkidle' });
-    await page.getByRole('button', { name: /Nur Notwendiges/ }).first().click().catch(() => {});
+    await page.getByRole('button', { name: /Nein, danke/ }).first().click().catch(() => {});
     await page.getByText('Will nach Hause').first().click();
     await page.getByText('Jetzt beruhigen').first().click();
     await page.locator('.hs-answer-buy').waitFor({ state: 'attached' });

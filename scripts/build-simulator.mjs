@@ -296,7 +296,7 @@ const page = (language) => {
     </div>
   </footer>
   <script>window.demenzCoachSiteLocale=${json(language === "en" ? { menuOpen: "Open menu", menuClose: "Close menu", privacyURL: "/privacy-en.html" } : { menuOpen: "Menü öffnen", menuClose: "Menü schließen", privacyURL: "/datenschutz.html" })};</script>
-  <script src="/lovable-home.js?v=20261108a"></script>
+  <script src="/lovable-home.js?v=20270102a"></script>
   <script type="application/json" id="sim-data">${json(data)}</script>
   <script src="/simulator.js?v=20261120i"></script>
 </body>

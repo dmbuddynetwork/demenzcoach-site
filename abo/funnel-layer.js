@@ -61,10 +61,8 @@ export function openFunnelLayer({ doc = document, returnFocus = null, onClose = 
   close.addEventListener('click', () => { skip(); finish(); });
   dialog.addEventListener('cancel', event => { event.preventDefault(); skip(); finish(); });
   // Daniel, 26. Nov 2026: ein Klick neben den Layer schließt ihn nicht mehr (versehentlich weggeklickt). Schließen nur über das ×.
-  // Noch keine Entscheidung zu Cookies: derselbe Banner der Seite bleibt über dem Layer sichtbar (kein zweiter Banner im Rahmen).
-  const banner = doc.querySelector('body > .consent-banner:not([hidden])');
+  // Noch keine Entscheidung zu Cookies: Das Blatt unten tritt zurück, solange der Layer offen ist (lovable-home.js), und kommt danach wieder.
   doc.body.append(dialog); root.style.overflow = 'hidden'; body.style.overflow = 'hidden';
-  if (banner) dialog.append(banner);
   // Fokus auf den Layer selbst, nicht auf „Schließen“: so erscheint beim Öffnen kein Rahmen um das ×.
   dialog.tabIndex = -1; dialog.showModal(); dialog.focus({ preventScroll: true });
   current = { dialog, close: finish };
