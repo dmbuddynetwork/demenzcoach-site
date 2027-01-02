@@ -154,10 +154,24 @@ function tileHTML(t) {
   };
 }
 
+// „Was steht euch zu?“ (texts.claims): feste Beträge der Pflegekasse zum Aufklappen plus Knopf „prüfen lassen“.
+// Nur Information, keine Beratung. Im Rauchtest zeigt der Knopf einen Startet-bald-Hinweis (Zähler claim / claimcta).
+export function claimsHTML(t) {
+  const c = t.claims;
+  if (!c?.items?.length) return "";
+  return `<section class="sp-claims" id="sp-claims" aria-labelledby="sp-claims-title"><h2 id="sp-claims-title">${escapeHTML(c.headline)}</h2>`
+    + (c.intro ? `<p class="sp-claims-intro">${escapeHTML(c.intro)}</p>` : "")
+    + list(c.items, (item) => `<details class="sp-claim" data-claim="${escapeHTML(item.key)}"><summary><span>${escapeHTML(item.label)}</span><strong>${escapeHTML(item.amount)}</strong></summary><p>${escapeHTML(item.note)}</p></details>`)
+    + (c.button ? `<button type="button" class="sp-button sp-claim-cta" data-claim-cta>${escapeHTML(c.button)}</button><p class="sp-soon" data-claim-soon hidden>${escapeHTML(c.comingSoon || t.comingSoon || "")}</p>` : "")
+    + (c.footnote ? `<p class="sp-claims-note">${escapeHTML(c.footnote)}</p>` : "")
+    + `</section>`;
+}
+
 // Startseite: Kacheln mit festen Antworten (texts.tiles) oder freie Frage an die KI.
 function homeBody(brand) {
   const ctx = context(brand);
   ctx.plansHTML = fill(plansTemplate, ctx);
+  ctx.claimsHTML = claimsHTML(ctx.t);
   if (!ctx.t.tiles?.length) return fill(homeTemplate, { ...ctx, mainHTML: fill(askTemplate, ctx) });
   const withTiles = { ...ctx, t: { tilesQuestion: "Wähle deine Situation:", ...ctx.t }, ...tileHTML(ctx.t) };
   // texts.askHeadline: unter den Kacheln zusätzlich die eigene Situation frei an die KI (gleiches Backend wie Demenz).
@@ -221,12 +235,12 @@ function salesHomeBody(brand) {
       + `<span>${escapeHTML(tile.label)}</span></a></li>`;
   });
   const salesJSON = JSON.stringify({ ...s, comingSoon: brand.pricing?.comingSoon === true ? brand.texts.comingSoon || "" : "" }).replace(/</gu, "\\u003c");
-  return fill(salesHomeTemplate, { ...context(brand), s, tilesHTML, salesJSON });
+  return fill(salesHomeTemplate, { ...context(brand), s, tilesHTML, salesJSON, claimsHTML: claimsHTML(brand.texts || {}) });
 }
 
 // Anonyme Zähler je Marke (Rauchtest): POST /c/<event>. Kein Cookie, keine IP, keine Kennung.
 // Ziel: Cloudflare Workers Analytics Engine, Datensatz spinoff_events (Bindung EVENTS in wrangler.jsonc).
-export const COUNTER_EVENTS = new Set(["view", "tile", "cta", "ask", "answer"]);
+export const COUNTER_EVENTS = new Set(["view", "tile", "cta", "ask", "answer", "claim", "claimcta"]);
 const clean = (value, pattern, max) => (typeof value === "string" && pattern.test(value) ? value.slice(0, max) : "");
 export async function countEvent(request, env, brand, event) {
   if (request.method !== "POST") return new Response(null, { status: 405 });
