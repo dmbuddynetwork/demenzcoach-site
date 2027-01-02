@@ -31,7 +31,8 @@ function readingNodes(doc) {
 export function contentInteractionBusy(doc) {
   if (doc.visibilityState === 'hidden' || doc.defaultView.matchMedia?.('print').matches) return true;
   if (doc.querySelector('dialog[open],.dc-signup-sheet,.ki-angebot,.e-menu[open],.site-menu[open]')) return true;
-  if ([...doc.querySelectorAll('[aria-modal="true"],.consent-banner:not([hidden]),.translator-ai-wait,[aria-busy="true"],.safety-urgent')].some(visible)) return true;
+  // Das Datenschutz-Blatt sperrt seit 2. Jan 2027 nichts mehr. Wer es stehen lässt und liest, bekommt die Einladung trotzdem.
+  if ([...doc.querySelectorAll('[aria-modal="true"],.translator-ai-wait,[aria-busy="true"],.safety-urgent')].some(visible)) return true;
   if (doc.activeElement?.matches('input,textarea,select,[contenteditable="true"]')) return true;
   return [...doc.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=hidden]),textarea,[contenteditable="true"]')]
     .some(node => visible(node) && String(node.value ?? node.textContent ?? '').trim());

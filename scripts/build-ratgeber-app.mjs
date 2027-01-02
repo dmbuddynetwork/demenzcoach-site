@@ -86,7 +86,7 @@ const footer = `  <footer class="e-footer">
     </div>
   </footer>
   <script>window.demenzCoachSiteLocale={"menuOpen":"Menü öffnen","menuClose":"Menü schließen","privacyURL":"/datenschutz.html"};</script>
-  <script src="/lovable-home.js?v=20261108a"></script>
+  <script src="/lovable-home.js?v=20270102a"></script>
 </body>
 </html>
 `;

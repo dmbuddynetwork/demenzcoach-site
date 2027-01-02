@@ -30,7 +30,7 @@ async function page(b, { phone = true, user = null, arm = 'b', storage = {} } = 
 }
 async function tile(p) {
   await p.goto(BASE + '/de/', { waitUntil: 'networkidle' });
-  await p.getByRole('button', { name: /Nur Notwendiges|Ablehnen/ }).first().click().catch(() => {});
+  await p.getByRole('button', { name: /Nein, danke|Ablehnen/ }).first().click().catch(() => {});
   await p.getByText('Will nach Hause').first().click();
   await p.waitForTimeout(600);
   await p.getByText('Jetzt beruhigen').first().click();
@@ -95,7 +95,7 @@ async function kacheln(b) {
   {
     const { ctx, p, counts, errors } = await page(b, { arm: '' });
     await p.goto(BASE + '/de/?schloss=a', { waitUntil: 'networkidle' });
-    await p.getByRole('button', { name: /Nur Notwendiges|Ablehnen/ }).first().click().catch(() => {});
+    await p.getByRole('button', { name: /Nein, danke|Ablehnen/ }).first().click().catch(() => {});
     await p.getByText('Will nach Hause').first().click();
     await p.waitForTimeout(600);
     await p.getByText('Jetzt beruhigen').first().click();
@@ -121,7 +121,7 @@ async function kacheln(b) {
     const pending = JSON.stringify({ arm: 'b', at: Date.now() - 60000, said: '„Ich will nach Hause.“', blocks: [['h', 'Das kannst du sagen'], ['q', '„Du möchtest nach Hause. Erzähl mir, wie es da ist.“'], ['q', '„Du fühlst dich hier gerade nicht wohl. Ich bin bei dir.“'], ['h', 'Das kannst du tun'], ['p', 'Geht zusammen ein paar Schritte.'], ['h', 'Was dahintersteckt'], ['p', '„Zuhause“ meint oft ein Gefühl.']] });
     const { ctx, p, counts, errors } = await page(b, { arm: 'b', user: { uid: 'u1', isAnonymous: false, emailVerified: true, email: 'x@netsetter.de' }, storage: { 'demenzcoach.schlossOffen.v1': pending } });
     await p.goto(BASE + '/de/', { waitUntil: 'networkidle' });
-    await p.getByRole('button', { name: /Nur Notwendiges|Ablehnen/ }).first().click().catch(() => {});
+    await p.getByRole('button', { name: /Nein, danke|Ablehnen/ }).first().click().catch(() => {});
     await p.waitForTimeout(800);
     ok('Rückkehr: Antwort oben gezeigt', await p.locator('.dz-restored').isVisible().catch(() => false));
     ok('Rückkehr: 2 Sätze', await p.locator('.dz-restored .translator-phrase').count() === 2);
@@ -166,7 +166,7 @@ async function run(b, arm, { safety = false, selfSupport = false } = {}) {
   await ctx.addInitScript(a => { try { localStorage.setItem('demenzcoach.schlossTest.v1', a); } catch {} }, arm);
   const p = await ctx.newPage(); const errors = []; p.on('pageerror', e => errors.push(e.message));
   await p.goto(BASE + '/de/', { waitUntil: 'networkidle' });
-  await p.getByRole('button', { name: /Nur Notwendiges|Ablehnen/ }).first().click().catch(() => {});
+  await p.getByRole('button', { name: /Nein, danke|Ablehnen/ }).first().click().catch(() => {});
   await p.fill('#translator-input', 'Mein Vater versteckt seine Autoschlüssel im Kühlschrank und wird wütend.');
   await p.locator('#translator-form').evaluate(f => f.requestSubmit());
   await p.waitForTimeout(2500);

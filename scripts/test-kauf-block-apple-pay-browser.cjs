@@ -68,7 +68,7 @@ const MAC = { viewport: { width: 1280, height: 900 }, isMobile: false, hasTouch:
     const quick = () => state.sessions.filter(s => s.quick).length;
     const open = async (url) => {
       await page.goto(origin + url);
-      const decline = page.getByRole('button', { name: 'Nur Notwendiges', exact: true });
+      const decline = page.getByRole('button', { name: 'Nein, danke', exact: true });
       if (await decline.count().catch(() => 0)) await decline.click().catch(() => {});
       await page.locator('.kb [data-kb-buy]').first().waitFor({ state: 'attached', timeout: 10000 });
     };

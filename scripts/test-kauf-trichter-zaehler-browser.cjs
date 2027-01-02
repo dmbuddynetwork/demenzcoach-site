@@ -54,7 +54,7 @@ const server = http.createServer((req, res) => { try {
     try {
       page.on('pageerror', e => process.env.DBG && console.log('pageerror:', e.message));
       await page.goto(origin + url);
-      const decline = page.getByRole('button', { name: /^(Nur Notwendiges|Ablehnen)$/ });
+      const decline = page.getByRole('button', { name: /^(Nein, danke|Ablehnen)$/ });
       if (await decline.count()) await decline.click();
       await check({ page, counts, sessions });
       cases++;

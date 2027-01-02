@@ -72,7 +72,7 @@ const MIN = 60_000;
     const currentToken = () => page.evaluate(() => window.DemenzAngebot?.current?.()?.token || null);
     try {
       await page.goto(origin + url);
-      const decline = page.getByRole('button', { name: 'Nur Notwendiges', exact: true });
+      const decline = page.getByRole('button', { name: 'Nein, danke', exact: true });
       if (await decline.count()) await decline.click();
       await check({ page, state, forward, settle, prepared, currentToken });
       cases++; results.push(`ok - ${name}`);

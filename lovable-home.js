@@ -389,22 +389,25 @@ const websiteAnalytics = (() => {
   return { clearSessionChoices, startStatistics, stopStatistics, deny, denyMarketing, grant, grantMarketing, askMarketing, loadPixels, loadTag, marketingOnPage, metaContext, readConsent, readMarketing, track, trackMarketing };
 })();
 
-// Banner-Text (4. Dez 2026, Daniel: „Akzeptieren viel besser sichtbar … Wordings übernehmen“ von Seiten für Angehörige und 60+):
+// Seit 2. Jan 2027 (Daniel: „behebe das“ zu „Das Fenster sperrt die Seite, und viele gehen weg“): Debby fragt, unten am Rand.
+// Alle Pflichtangaben bleiben: Google, Meta, Bestellung, Prüfsumme, USA, Widerruf.
+// Früherer Banner-Text (4. Dez 2026, Daniel: „Akzeptieren viel besser sichtbar … Wordings übernehmen“ von Seiten für Angehörige und 60+):
 // Aufbau und Wortlaut wie Alzheimer Forschung Initiative, AOK, Deutsche Alzheimer Gesellschaft, Curendo, Pflegehilfe:
 // Titel „Ihre Privatsphäre ist uns wichtig“, Zustimmen voll gefärbt mit Haken oben, „Nur Notwendiges“ gleich groß als Rahmen-Knopf
 // direkt darunter (Ablehnen bleibt auf der ersten Ebene, gleich groß, klar lesbar). Nichts ist vorausgewählt.
 const tiktokActive = Boolean(marketingPixelIDs.tiktok);
 const fallbackAnalyticsCopy = usesEnglish
   ? {
-      title: 'Your privacy matters to us',
-      marketingTitle: 'Your privacy matters to us',
-      lead: 'With your consent, we see which pages help caregivers. This helps us reach more families. We would be glad if you agree. We never pass your questions to Meta or Google Analytics.',
-      marketingLead: 'With your consent, we see which pages and ads help caregivers. This helps us reach more families. We would be glad if you agree. We never pass your questions to Meta or Google Analytics.',
+      title: 'Will you help me reach more families?',
+      marketingTitle: 'Will you help me reach more families?',
+      lead: 'Then I can see which pages help caregivers. Your questions never go to Meta or Google Analytics.',
+      marketingLead: 'Then I can see what helps caregivers. Your questions never go to Meta or Google Analytics.',
+      face: 'Deborah, geriatric nurse',
       text: 'We use Google Analytics for this. Data may be transferred to the USA. You can change your choice at any time under “Privacy settings”.',
-      marketingText: `We use Google Analytics and Meta (Facebook, Instagram)${tiktokActive ? ' and TikTok' : ''} for this. When you order, we also report the trial and first payment to Meta. Meta can match contact details such as your email only as a hash. Data may be transferred to the USA. You can change your choice at any time under “Privacy settings”.`,
-      decline: 'Only necessary',
-      accept: 'Accept all',
-      acceptAll: 'Accept all',
+      marketingText: `We measure pages and ads with Google Analytics and Meta (Facebook, Instagram)${tiktokActive ? ' and TikTok' : ''}, also with data in the USA. When you order, we report the trial and first payment to Meta. Contact details such as your email go to Meta only as a hash. Change this any time under “Privacy settings”.`,
+      decline: 'No, thanks',
+      accept: 'Yes, gladly',
+      acceptAll: 'Yes, gladly',
       choose: 'Settings',
       statistics: 'Count visits (Google Analytics)',
       marketing: `Measure ads (Meta${tiktokActive ? ', TikTok' : ''})`,
@@ -413,15 +416,16 @@ const fallbackAnalyticsCopy = usesEnglish
       settings: 'Privacy settings'
     }
   : {
-      title: 'Deine Privatsphäre ist uns wichtig',
-      marketingTitle: 'Deine Privatsphäre ist uns wichtig',
-      lead: 'Mit deiner Zustimmung sehen wir, welche Seiten Angehörigen helfen. So erreichen wir mehr Familien. Wir freuen uns, wenn du zustimmst. Deine Fragen geben wir nicht an Meta oder Google Analytics.',
-      marketingLead: 'Mit deiner Zustimmung sehen wir, welche Seiten und Anzeigen Angehörigen helfen. So erreichen wir mehr Familien. Wir freuen uns, wenn du zustimmst. Deine Fragen geben wir nicht an Meta oder Google Analytics.',
+      title: 'Hilfst du mir, mehr Familien zu erreichen?',
+      marketingTitle: 'Hilfst du mir, mehr Familien zu erreichen?',
+      lead: 'Dann sehe ich, was Angehörigen hilft. Deine Fragen gehen nie an Meta oder Google Analytics.',
+      marketingLead: 'Dann sehe ich, was Angehörigen hilft. Deine Fragen gehen nie an Meta oder Google Analytics.',
+      face: 'Deborah, Altenpflegerin',
       text: 'Dafür nutzen wir Google Analytics. Dabei können Daten in die USA gehen. Du kannst das jederzeit unter „Datenschutz-Einstellungen“ ändern.',
-      marketingText: `Dafür nutzen wir Google Analytics und Meta (Facebook, Instagram)${tiktokActive ? ' und TikTok' : ''}. Bei einer Bestellung melden wir Meta auch Probezeit und erste Zahlung. Kontaktdaten wie deine E-Mail kann Meta nur als Prüfsumme abgleichen. Dabei können Daten in die USA gehen. Du kannst das jederzeit unter „Datenschutz-Einstellungen“ ändern.`,
-      decline: 'Nur Notwendiges',
-      accept: 'Alle akzeptieren',
-      acceptAll: 'Alle akzeptieren',
+      marketingText: `Wir messen Seiten und Anzeigen mit Google Analytics und Meta (Facebook, Instagram)${tiktokActive ? ' und TikTok' : ''}, auch mit Daten in den USA. Bei einer Bestellung melden wir Meta Probezeit und erste Zahlung. Kontaktdaten wie deine E-Mail gehen nur als Prüfsumme an Meta. Jederzeit änderbar unter „Datenschutz-Einstellungen“.`,
+      decline: 'Nein, danke',
+      accept: 'Ja, gern',
+      acceptAll: 'Ja, gern',
       choose: 'Einstellungen',
       statistics: 'Besuche zählen (Google Analytics)',
       marketing: `Werbung messen (Meta${tiktokActive ? ', TikTok' : ''})`,
@@ -488,21 +492,65 @@ const consentText = baseConsentText + (tellerContext && tellerConsentCopy ? ` ${
 const privacyURL = new URL(localizedSiteCopy.privacyURL ?? (usesEnglish ? 'privacy-en.html' : 'datenschutz.html'), `${location.origin}/`).pathname;
 
 const consentBanner = document.createElement('section');
-// 4. Dez 2026 (Daniel: „Schau dir an wie andere den gestalten und nimm die beste Version“): Fenster in der Mitte mit
-// abgedunkelter Seite statt Leiste unten (Doctolib, Freeletics, pflege.de; Didomi 2026: Vollbild 77 % statt 70 % Zustimmung),
-// Logo oben wie AOK, gesundheit.de, Feierabend.de. Zustimmen und „Nur Notwendiges“ gleich groß, nichts vorausgewählt.
-consentBanner.className = 'consent-banner consent-modal';
+// 2. Jan 2027: kein Fenster über der Seite mehr, sondern ein Blatt unten. Die Seite bleibt lesbar und bedienbar.
+// Der Stil steht hier an einer Stelle, weil die Seiten vier verschiedene Stylesheets nutzen.
+const consentStyle = document.createElement('style');
+consentStyle.textContent = `
+#consent-sheet { box-sizing: border-box; position: fixed; z-index: 950; top: auto; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: stretch; gap: 4px; width: auto; max-width: none; max-height: 62vh; max-height: 62dvh; margin: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); overflow: hidden; transform: none; background: #fff; color: #1c1b1f; border: 0; border-top: 1px solid #dedce3; border-radius: 18px 18px 0 0; box-shadow: 0 -8px 28px rgba(28, 27, 31, .16); font-size: 16px; }
+#consent-sheet[hidden] { display: none; }
+#consent-sheet:focus { outline: none; }
+#consent-sheet .consent-copy { flex: 1 1 auto; min-width: 0; min-height: 0; max-width: none; overflow: auto; }
+#consent-sheet .consent-head { display: flex; align-items: center; gap: 12px; }
+#consent-sheet .consent-head img { flex: 0 0 auto; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+#consent-sheet .consent-face { margin: 0 0 1px !important; color: #5b5668; font-size: 13px !important; line-height: 1.3; }
+#consent-sheet strong { display: block; color: #1c1b1f; font-family: inherit; font-size: 16px !important; font-weight: 700; line-height: 1.25; }
+#consent-sheet .consent-copy > p { margin: 6px 0 0; color: #1c1b1f; font-size: 14px !important; line-height: 1.4; }
+#consent-sheet .consent-copy > p.consent-fine { display: block; margin-top: 4px; color: #5b5668; font-size: 11px !important; line-height: 1.35; }
+#consent-sheet .consent-copy a { color: #47408c; font-size: inherit !important; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+#consent-sheet .consent-copy a::after { content: none; }
+#consent-sheet .consent-actions { position: static; flex: 0 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; min-width: 0; background: none; }
+#consent-sheet .consent-button { box-sizing: border-box; width: 100%; min-height: 48px; padding: 6px 10px; border: 2px solid #47408c; border-radius: 12px; font: inherit; font-size: 17px !important; font-weight: 700 !important; line-height: 1.2; cursor: pointer; }
+#consent-sheet :is(.consent-accept, .consent-save) { background: #47408c; color: #fff; }
+#consent-sheet .consent-decline { background: #fff; color: #47408c; }
+#consent-sheet .consent-check { margin-right: 4px; font-weight: 800; }
+#consent-sheet .consent-choices { flex: 0 0 auto; display: grid; gap: 4px; }
+#consent-sheet .consent-choices[hidden] { display: none; }
+#consent-sheet:has(.consent-choices:not([hidden])) { max-height: 94vh; max-height: 94dvh; gap: 10px; }
+#consent-sheet .consent-choice { display: flex; align-items: center; gap: 12px; min-height: 44px; color: #1c1b1f; font-size: 15px; cursor: pointer; }
+#consent-sheet .consent-choice input { flex: 0 0 auto; width: 24px; height: 24px; accent-color: #47408c; }
+#consent-sheet .consent-links { display: flex; flex-wrap: wrap; gap: 0 22px; }
+#consent-sheet .consent-links :is(a, button) { display: inline-flex; align-items: center; min-height: 32px; margin: 0; padding: 0; background: none; border: 0; color: #47408c; font: inherit; font-size: 13px !important; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+#consent-sheet .consent-links .consent-choose[hidden] { display: none; }
+#consent-sheet.consent-away { visibility: hidden; }
+html:has(#consent-sheet:not([hidden])) { scroll-padding-bottom: calc(var(--consent-space, 0px) + 12px); }
+html:has(#consent-sheet:not([hidden], .consent-away)) body { padding-bottom: var(--consent-space, 0px); }
+html:has(#consent-sheet:not([hidden], .consent-away)) :is(.start-bar, .sim-bar) { bottom: var(--consent-space, 0px) !important; }
+@media (min-width: 720px) {
+  #consent-sheet { display: grid; grid-template-columns: minmax(0, 1fr) 320px; grid-template-rows: 1fr auto auto 1fr; gap: 0 36px; padding: 14px max(24px, calc((100vw - 1060px) / 2)) 10px; }
+  #consent-sheet .consent-copy { grid-column: 1; grid-row: 1 / -1; }
+  #consent-sheet .consent-choices { grid-column: 2; grid-row: 2; margin-bottom: 10px; }
+  #consent-sheet .consent-actions { grid-column: 2; grid-row: 3; }
+  #consent-sheet .consent-copy > p.consent-fine { font-size: 12px !important; }
+}
+@media print { #consent-sheet { display: none !important; } }`;
+document.head.appendChild(consentStyle);
+consentBanner.id = 'consent-sheet';
+consentBanner.className = 'consent-banner';
 consentBanner.hidden = true;
-consentBanner.setAttribute('role', 'dialog');
-consentBanner.setAttribute('aria-modal', 'true');
+consentBanner.setAttribute('role', 'region');
 consentBanner.setAttribute('aria-labelledby', 'consent-title');
 consentBanner.tabIndex = -1;
 consentBanner.innerHTML = `
   <div class="consent-copy">
-    <p class="consent-face"><img src="/assets/logo-128.webp" alt="" width="40" height="40"><span>Demenz Coach</span></p>
-    <strong id="consent-title">${websiteAnalytics.askMarketing ? analyticsCopy.marketingTitle : analyticsCopy.title}</strong>
+    <div class="consent-head">
+      <img src="${consentLead ? '/assets/debby/debby-rund-192.webp' : '/assets/logo-128.webp'}" alt="" width="52" height="52">
+      <div>
+        <p class="consent-face">${consentLead ? analyticsCopy.face : 'Demenz Coach'}</p>
+        <strong id="consent-title">${websiteAnalytics.askMarketing ? analyticsCopy.marketingTitle : analyticsCopy.title}</strong>
+      </div>
+    </div>
     ${consentLead ? `<p class="consent-lead">${consentLead}</p>` : ''}
-    <p${consentLead ? ' class="consent-fine"' : ''}>${consentText} <a href="${privacyURL}">${analyticsCopy.privacy}</a></p>
+    <p${consentLead ? ' class="consent-fine"' : ''}>${consentText} <span class="consent-links"><a href="${privacyURL}">${analyticsCopy.privacy}</a>${websiteAnalytics.askMarketing ? `<button class="consent-choose" type="button" aria-expanded="false">${analyticsCopy.choose}</button>` : ''}</span></p>
   </div>
   <div class="consent-choices" hidden>
     <label class="consent-choice"><input type="checkbox" name="statistics"> <span>${analyticsCopy.statistics}</span></label>
@@ -512,14 +560,8 @@ consentBanner.innerHTML = `
   <div class="consent-actions">
     <button class="consent-button consent-accept" type="button"><span class="consent-check" aria-hidden="true">✓</span> ${websiteAnalytics.askMarketing ? analyticsCopy.acceptAll : analyticsCopy.accept}</button>
     <button class="consent-button consent-decline" type="button">${analyticsCopy.decline}</button>
-  </div>
-  ${websiteAnalytics.askMarketing ? `<button class="consent-choose" type="button" aria-expanded="false">${analyticsCopy.choose}</button>` : ''}`;
+  </div>`;
 document.body.appendChild(consentBanner);
-const consentBackdrop = document.createElement('div');
-consentBackdrop.className = 'consent-backdrop';
-consentBackdrop.hidden = true;
-document.body.insertBefore(consentBackdrop, consentBanner);
-
 const consentSettingsButton = document.createElement('button');
 consentSettingsButton.className = 'consent-settings';
 consentSettingsButton.type = 'button';
@@ -529,23 +571,61 @@ document.body.appendChild(consentSettingsButton);
 const consentChoices = consentBanner.querySelector('.consent-choices');
 const consentChooseButton = consentBanner.querySelector('.consent-choose');
 
-const showConsentBanner = () => {
+// Die Seite bekommt unten so viel Platz, wie das Blatt hoch ist: So bleibt auch der Seitenfuß erreichbar.
+const fitConsentSpace = () => {
+  const space = consentBanner.hidden ? 0 : Math.ceil(consentBanner.getBoundingClientRect().height);
+  document.documentElement.style.setProperty('--consent-space', `${space}px`);
+};
+if ('ResizeObserver' in window) new ResizeObserver(fitConsentSpace).observe(consentBanner);
+window.addEventListener('resize', fitConsentSpace);
+
+// Beim Tippen, bei der Frage nach dem Ziel, beim Laden der Antwort und bei offenem Menü oder Fenster
+// (Kasse, Anmeldung, Fragebogen, Chat im Vollbild) tritt das Blatt zurück. Auf der fertigen Antwort ist es wieder da.
+// Es kommt erst nach dem Tippen wieder, damit der Druck auf „Antwort“ nicht auf dem Blatt landet: leeres Feld nach 1 s,
+// Feld mit Text nach 20 s (Tastatur zu, Knopf suchen).
+const consentLayers = 'dialog[open], [aria-modal="true"], .kasse, .sheet-back, .dc-signup-sheet, :is(.e-menu, .site-menu, .dc-navigation-menu)[open], body[data-translator-state="goal"] main, .translator-ai-wait';
+let consentTypingUntil = 0;
+let consentTypedField = null;
+const typingField = (node) => node?.matches?.('textarea, select, [contenteditable="true"], input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"])') === true;
+const layerOpen = () => document.documentElement.classList.contains('cb-full')
+  || [...document.querySelectorAll(consentLayers)].some((node) => !node.hidden && node.getClientRects().length > 0);
+const tuckConsentBanner = () => {
+  if (consentBanner.hidden) return;
+  const typing = typingField(document.activeElement) && !consentBanner.contains(document.activeElement);
+  if (typing) { consentTypedField = document.activeElement; consentTypingUntil = Date.now() + 20000; }
+  else if (!String(consentTypedField?.value ?? '').trim()) consentTypingUntil = Math.min(consentTypingUntil, Date.now() + 900);
+  consentBanner.classList.toggle('consent-away', typing || Date.now() < consentTypingUntil || layerOpen());
+};
+let consentWatch = 0;
+const watchConsentLayers = (on) => {
+  window.clearInterval(consentWatch);
+  if (on) consentWatch = window.setInterval(tuckConsentBanner, 300);
+};
+document.addEventListener('focusin', tuckConsentBanner);
+document.addEventListener('toggle', tuckConsentBanner, true);
+
+const showConsentBanner = ({ byUser = false } = {}) => {
   consentBanner.hidden = false;
-  consentBackdrop.hidden = false;
-  document.documentElement.classList.add('consent-open');
   consentSettingsButton.hidden = true;
-  // Fokus auf den Banner selbst, nicht auf einen Knopf: ein Fokusring würde eine Wahl hervorheben.
-  consentBanner.focus({ preventScroll: true });
+  consentTypingUntil = 0;
+  fitConsentSpace();
+  tuckConsentBanner();
+  watchConsentLayers(true);
+  // Nur wer das Blatt selbst öffnet, bekommt den Fokus dorthin. Sonst bleibt er auf der Seite, auch beim Tippen.
+  // Fokus auf das Blatt, nicht auf einen Knopf: ein Fokusring würde eine Wahl hervorheben.
+  if (byUser) consentBanner.focus({ preventScroll: true });
 };
 
 const hideConsentBanner = () => {
+  const hadFocus = consentBanner.contains(document.activeElement);
   consentBanner.hidden = true;
-  consentBackdrop.hidden = true;
-  document.documentElement.classList.remove('consent-open');
+  watchConsentLayers(false);
+  fitConsentSpace();
   consentChoices.hidden = true;
   consentChooseButton?.setAttribute('aria-expanded', 'false');
   if (consentChooseButton) consentChooseButton.hidden = false;
   consentSettingsButton.hidden = false;
+  if (!hadFocus) return;
   const focusMenu = document.querySelector('.dc-navigation-menu > summary') || menuButton;
   if (mobileLayout.matches && focusMenu) focusMenu.focus({ preventScroll: true });
   else consentSettingsButton.focus({ preventScroll: true });
@@ -554,9 +634,28 @@ const hideConsentBanner = () => {
 // Zustimmungsrate ohne Einwilligung messen (Daniel, 3. Dez 2026: „wir wollen ja sofort tracken“): wie abo/zaehler.js nur
 // Summen je Tag und Schritt (consent_shown, consent_yes, consent_no, consent_custom). Keine Kennung, nichts im Browser gespeichert.
 // Nur der automatisch gezeigte Banner zählt, nicht das erneute Öffnen über „Datenschutz-Einstellungen“.
+// Seit 2. Jan 2027 zählt consent_shown Besuche statt Seitenaufrufe: nur auf der ersten Seite eines Besuchs (kein Klick von
+// einer eigenen Seite, kein Neuladen), nur wenn das Blatt zu sehen ist, und ohne erkennbare Bots. Auch dafür wird nichts gespeichert.
 let consentAutoShown = false;
+const automatedVisit = navigator.webdriver === true || /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit/i.test(navigator.userAgent);
+const visitStart = (() => {
+  const type = window.performance?.getEntriesByType?.('navigation')?.[0]?.type;
+  if (type && type !== 'navigate' && type !== 'prerender') return false;
+  try { return !document.referrer || new URL(document.referrer).host !== location.host; } catch { return true; }
+})();
+let consentShownPending = false;
+const countConsentShown = () => {
+  if (!consentShownPending || consentBanner.hidden) return;
+  consentShownPending = false;
+  countConsent('consent_shown');
+};
+const waitForConsentView = () => {
+  if (!consentShownPending) return;
+  if (document.visibilityState === 'visible' && !consentBanner.classList.contains('consent-away')) countConsentShown();
+  else window.setTimeout(waitForConsentView, 1000);
+};
 const countConsent = (step) => {
-  if (!consentAutoShown && step !== 'consent_shown') return;
+  if (automatedVisit || (!consentAutoShown && step !== 'consent_shown')) return;
   try {
     if (window.DemenzZaehler) { if (!window.DemenzZaehler.test) window.DemenzZaehler.count(step); return; }
     const params = new URLSearchParams(location.search);
@@ -569,6 +668,7 @@ const countConsent = (step) => {
 };
 
 const applyConsent = (statistics, marketing, step) => {
+  countConsentShown();
   countConsent(step);
   consentAutoShown = false;
   if (statistics) websiteAnalytics.grant();
@@ -598,13 +698,13 @@ consentBanner.querySelector('.consent-save').addEventListener('click', () => app
   'consent_custom'
 ));
 
-consentSettingsButton.addEventListener('click', showConsentBanner);
+consentSettingsButton.addEventListener('click', () => showConsentBanner({ byUser: true }));
 
 // Für eigene Seiten wie /start/ und die Web-Kasse: dieselbe Einwilligung, nie eigene Banner.
 window.DemenzConsent = {
   statistics: () => websiteAnalytics.readConsent() === 'granted',
   marketing: () => websiteAnalytics.marketingOnPage && websiteAnalytics.readMarketing() === 'granted',
-  open: showConsentBanner,
+  open: () => showConsentBanner({ byUser: true }),
   track: websiteAnalytics.track,
   trackMarketing: websiteAnalytics.trackMarketing,
   metaContext: websiteAnalytics.metaContext
@@ -639,7 +739,8 @@ if (!embeddedInLayer && (websiteAnalytics.readConsent() === null
   || (websiteAnalytics.askMarketing && websiteAnalytics.readMarketing() === null))) {
   showConsentBanner();
   consentAutoShown = true;
-  countConsent('consent_shown');
+  consentShownPending = visitStart;
+  window.setTimeout(waitForConsentView, 1000);
 }
 
 // Messung: Karte „Persönliche Hilfe“ gesehen (einmal je Seite, zu mindestens 30 % im Bild).
